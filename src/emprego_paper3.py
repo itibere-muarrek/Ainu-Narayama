@@ -8,8 +8,8 @@ Entradas
   - Perfis por idade de consumo C(a) e de renda do trabalho YL(a): Itália (NTA 2008, portal NTA) e Coreia do Sul (KOSIS 2024), via src/nta_derivados.py.
   - População por idade e cenários (Tendência da ONU e Meta): motor src/projecao.py.
   - Constantes derivadas da ICIO 2019 (OCDE) e do ILOSTAT, calculadas fora do repositório (os arquivos brutos não são redistribuídos): PARAMETROS.
-  - Costa Rica: o perfil por idade vem do CCP-UCR e não é redistribuído; entra só por parâmetros agregados (razão custo/renda e razão de consumo), o que
-    aproxima a curva em J com perfis planos (ver aproximacao_agregada).
+  - Costa Rica: desde 18/11/2026 o perfil por idade (2013) vem do portal NTA e reproduz a curva em J do paper (-8,787% em 2057, cruza em 2075). Os parâmetros
+    agregados (razão custo/renda e razão de consumo, do CNT_CR2013 do CCP-UCR, não redistribuído) ficam como alternativa para quando não há perfil.
 """
 
 from __future__ import annotations
@@ -104,7 +104,7 @@ def _curva(rel: np.ndarray, anos: np.ndarray, ganho: np.ndarray) -> CurvaJ:
 def curva_j(iso: str, tfr_alvo: float = 2.1, rampa: int = 25, retorno: float = 0.0, perfis=None, base_custo: str = "total") -> CurvaJ:
     """Curva em J: [renda dos Estruturadores na Meta menos na Tendência] menos [custo das crianças adicionais de 0 a 22 anos], em % da renda na Tendência.
     retorno = parcela do custo que volta como renda de terceiros (0 = sem retorno; PARAMETROS[iso]["retorno_demanda"] = teto do paper).
-    Itália e Coreia do Sul: com os perfis por idade. Costa Rica (sem perfil por idade no repositório): aproximação agregada com perfis planos.
+    Itália e Coreia do Sul: com os perfis por idade. Costa Rica: perfil do portal NTA (2013); sem perfil, usa a aproximação agregada com perfis planos.
     base_custo (só Costa Rica): "total" (déficit do ciclo de vida), "privado" ou "privado_publico"."""
     bm, tm = _cortes(iso)
     meta = projetar(iso, trajetoria_tfr(iso, tfr_alvo, rampa))

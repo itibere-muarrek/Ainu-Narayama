@@ -40,11 +40,11 @@ def test_curva_j_da_coreia_com_o_perfil_kosis_2024():
     assert abs(c.fundo_pct - (-9.84)) < 0.1 and c.ano_fundo == 2057 and c.ano_cruza == 2069
 
 
-def test_costa_rica_agregada_fica_perto_do_paper():
-    s = E.curva_j("CRI")                    # paper (perfil por idade): -8,79% em 2057; 2075
-    assert abs(s.fundo_pct - (-8.787)) < 0.6 and abs(s.ano_fundo - 2057) <= 1 and abs(s.ano_cruza - 2075) <= 1
+def test_costa_rica_com_o_perfil_do_portal_reproduz_o_paper():
+    s = E.curva_j("CRI")                    # paper (perfil por idade): -8,787% em 2057; 2075 (perfil de 2013 do portal NTA, incluído em 18/11/2026)
+    assert abs(s.fundo_pct - (-8.787)) < 0.02 and s.ano_fundo == 2057 and s.ano_cruza == 2075
     c = E.curva_j("CRI", retorno=E.PARAMETROS["CRI"]["retorno_demanda"])    # paper: -4,73% em 2054; 2067
-    assert abs(c.fundo_pct - (-4.731)) < 0.6 and abs(c.ano_fundo - 2054) <= 1 and abs(c.ano_cruza - 2067) <= 1
+    assert abs(c.fundo_pct - (-4.731)) < 0.02 and c.ano_fundo == 2054 and c.ano_cruza == 2067
 
 
 def test_propriedades_gerais():
