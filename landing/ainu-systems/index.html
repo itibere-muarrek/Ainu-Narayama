@@ -896,6 +896,111 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
+  /* RANK-CSS-BEGIN */
+    /* ─── TOPO v3: logo menor com a pergunta ao lado, "N* em 30 segundos" e ranking do N*_Obs ─── */
+    .hero-body { align-items: stretch; justify-content: center; text-align: left; max-width: 1180px; width: 100%; margin: 0 auto; padding: 2.2rem 2rem 2rem; gap: 1.3rem; }
+    .hero-head { display: flex; align-items: center; gap: 1.7rem; }
+    .hero-logo { width: clamp(120px, 14vw, 190px); height: auto; margin: 0; flex: none; filter: none; }
+    .hero-headtext { min-width: 0; }
+    .hero-body .hero-eyebrow { margin-bottom: 0.5rem; }
+    .hero-body .hero-title { font-size: clamp(1.45rem, 3vw, 2.3rem); max-width: none; margin: 0; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.4rem; align-items: start; }
+    .hero-text .hero-sub { max-width: none; margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.7; }
+    .hero-text .hero-tag { margin: 0 0 1.2rem; }
+    .hero-text .btn-row { justify-content: flex-start; }
+    .hero-text .btn-group { align-items: flex-start; }
+    .hero-text .wake-note { margin-top: 0.8rem; }
+    /* novidades: detalhe discreto (uma linha pequena e apagada, não uma caixa) */
+    .hero-body .novidades { margin: -0.5rem 0 0; max-width: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.55rem; padding: 0; background: none; border: 0; font-size: 0.7rem; line-height: 1.5; color: var(--ink-soft); opacity: 0.8; }
+    .hero-body .novidades .nov-data { margin: 0; text-align: left; font-size: 0.64rem; letter-spacing: 0.06em; }
+    .hero-body .novidades .nov-rotulo { margin: 0; font-size: 0.7rem; font-weight: 600; color: var(--ink-soft); }
+    .hero-body .novidades .nov-lista { display: inline; flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; border: 0; }
+    .hero-body .novidades .nov-lista li { display: inline; margin: 0; }
+    .hero-body .novidades .nov-lista li::before { content: ""; margin: 0; }
+    .hero-body .novidades .nov-lista li + li::before { content: "·"; margin: 0 0.4rem; color: var(--glow); font-weight: 400; }
+    .hero-body .novidades a { color: var(--sky); text-decoration: none; }
+    .hero-body .novidades a:hover { text-decoration: underline; }
+    .thirty { background: var(--white); border: 1px solid var(--divider); border-left: 3px solid var(--sky); border-radius: var(--radius); padding: 0.9rem 1.1rem 1rem; margin-bottom: 1.4rem; font-size: 0.9rem; line-height: 1.55; color: var(--ink-soft); }
+    .thirty p { margin: 0.5rem 0 0; }
+    .thirty strong { color: var(--ink); font-weight: 600; }
+    .thirty-title { font-family: var(--f-mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); margin: 0; }
+    .rank { --rk-name: 7.8rem; --rk-val: 2.7rem; --rk-row: 1.22rem; margin: 0; background: var(--white); border: 1px solid var(--divider); border-radius: var(--radius); padding: 1rem 1.1rem; }
+    .rank figcaption { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 0.8rem; }
+    .rank-title { font-family: var(--f-mono); font-size: 0.82rem; letter-spacing: 0.06em; color: var(--ink); font-weight: 500; }
+    .rank-sub { font-size: 0.76rem; color: var(--ink-soft); line-height: 1.45; }
+    .rank-plot { position: relative; }
+    .rk-bands { position: absolute; top: 0; bottom: 0; left: var(--rk-name); right: var(--rk-val); pointer-events: none; }
+    .rk-band { position: absolute; top: 0; bottom: 0; opacity: 0.4; }
+    .rk-guide { position: absolute; top: 0; bottom: 0; border-left: 1px dashed rgba(13, 27, 42, 0.3); }
+    .rk-row { position: relative; display: grid; grid-template-columns: var(--rk-name) minmax(0, 1fr) var(--rk-val); align-items: center; height: var(--rk-row); font-size: 0.76rem; line-height: 1; }
+    .rk-name { text-align: right; padding-right: 0.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-soft); }
+    .rk-track { position: relative; height: 100%; }
+    .rk-stem { position: absolute; left: 0; top: 50%; height: 1px; background: rgba(13, 27, 42, 0.32); }
+    .rk-dot { position: absolute; top: 50%; width: 0.62rem; height: 0.62rem; margin: -0.31rem 0 0 -0.31rem; border-radius: 50%; border: 1.5px solid rgba(13, 27, 42, 0.6); }
+    .rk-val { font-family: var(--f-mono); font-size: 0.72rem; text-align: right; color: var(--ink); padding-left: 0.4rem; }
+    .rk-row.p3 .rk-name { font-weight: 600; color: var(--sky); }
+    .rk-row.p3 .rk-val { font-weight: 600; }
+    .rk-row.p3 .rk-dot { width: 0.84rem; height: 0.84rem; margin: -0.42rem 0 0 -0.42rem; box-shadow: 0 0 0 2px var(--white), 0 0 0 3.5px var(--sky); }
+    .rank-axis { position: relative; height: 1.3rem; margin: 0 var(--rk-val) 0 var(--rk-name); font-family: var(--f-mono); font-size: 0.66rem; color: var(--ink-soft); }
+    .rank-axis span { position: absolute; top: 0.25rem; transform: translateX(-50%); }
+    .rank-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin: 0.5rem 0 0.3rem; font-size: 0.7rem; color: var(--ink-soft); }
+    .rk-chip { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+    .rk-chip i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 1.5px solid rgba(13, 27, 42, 0.6); }
+    .rank-src { font-size: 0.7rem; color: var(--ink-soft); margin-top: 0.5rem; line-height: 1.5; }
+    .rank-src a { color: var(--sky); }
+    .rank-details { margin-top: 0.5rem; font-size: 0.74rem; }
+    .rank-details summary { cursor: pointer; color: var(--sky); }
+    .rank-details table { border-collapse: collapse; width: 100%; margin-top: 0.4rem; }
+    .rank-details th, .rank-details td { padding: 0.22rem 0.4rem; border-bottom: 1px solid var(--divider); text-align: left; font-weight: 400; }
+    .rank-details th { color: var(--ink-soft); font-size: 0.68rem; }
+    .rank-details td:nth-child(2), .rank-details th:nth-child(2) { font-family: var(--f-mono); text-align: right; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+      .rank { --rk-name: 6.6rem; }
+    }
+    @media (max-width: 640px) {
+      .hero-body { padding: 1.5rem 1.1rem 1.4rem; }
+      .hero-head { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
+      .hero-logo { width: 104px; }
+      .rank { --rk-name: 5.6rem; --rk-val: 2.4rem; padding: 0.9rem 0.7rem; }
+      .rk-row { font-size: 0.72rem; }
+    }
+    /* RANK-CSS-END */
+  /* FLOR-CSS-BEGIN */
+    .box-head-flower { display: flex; align-items: flex-start; gap: 0.9rem; margin-bottom: 0.9rem; }
+    .box-head-flower .box-tag { margin-bottom: 0.3rem; }
+    .box-head-flower .box-sub { margin-bottom: 0; }
+    .flor-ico { overflow: visible; flex: none; }
+    .flor-mini { width: 2.7rem; height: 2.7rem; }
+    .flor-grande { display: block; width: 9rem; height: 9rem; margin: 0 auto 1.5rem; }
+    .flor-petala { stroke: var(--ink-soft); stroke-width: 1.2; opacity: 0.55; }
+    .flor-petala-on { fill: var(--sky); stroke: var(--sky); opacity: 1; }
+    .flor-petala-off { fill: var(--paper); }
+    .flor-centro { fill: var(--white); stroke: var(--divider); stroke-width: 1.3; }
+    .flor-centro-txt { font-family: var(--f-mono); font-size: 9px; font-weight: 700; fill: var(--ink); }
+    .flor-rotulo { font-family: var(--f-mono); font-size: 7.5px; fill: var(--ink-soft); }
+    .flor-rotulo-on { fill: var(--white); font-weight: 700; }
+
+    /* esquema: Framework Narayama (teoria) ramifica em AINU.Systems (colaboradores) e Narayama.live (aberto) */
+    .fw-scheme { max-width: 640px; margin: 0 auto 2.2rem; }
+    .fw-scheme-top { position: relative; text-align: center; padding-bottom: 1.3rem; }
+    .fw-scheme-top::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 1.3rem; background: var(--divider); transform: translateX(-50%); }
+    .fw-scheme-top strong { display: block; font-family: var(--f-display); font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+    .fw-scheme-top span { display: block; font-size: 0.74rem; color: var(--ink-soft); margin-top: 0.2rem; }
+    .fw-scheme-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; position: relative; padding-top: 1.3rem; }
+    .fw-scheme-row::before { content: ""; position: absolute; top: 0; left: 25%; right: 25%; height: 1px; background: var(--divider); }
+    .fw-scheme-node { position: relative; display: block; text-align: center; background: var(--white); border: 1px solid var(--divider); border-radius: var(--radius); padding: 0.85rem 1rem; text-decoration: none; transition: border-color 0.2s; }
+    .fw-scheme-node:hover { border-color: var(--sky); }
+    .fw-scheme-node::before { content: ""; position: absolute; left: 50%; top: -1.3rem; width: 1px; height: 1.3rem; background: var(--divider); transform: translateX(-50%); }
+    .fw-scheme-node strong { display: block; font-family: var(--f-display); font-weight: 600; color: var(--ink); font-size: 0.9rem; }
+    .fw-scheme-node span { display: block; font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.25rem; line-height: 1.4; }
+    .fw-scheme-node em { display: block; font-style: normal; font-size: 0.68rem; color: var(--glow); margin-top: 0.35rem; }
+    @media (max-width: 640px) {
+      .fw-scheme-row { grid-template-columns: 1fr; gap: 1rem; }
+      .fw-scheme-row::before { left: 50%; right: 50%; width: 1px; height: 1rem; top: -1rem; }
+      .fw-scheme-node::before { display: none; }
+    }
+    /* FLOR-CSS-END */
   /* NOV-CSS-BEGIN */
     .novidades {
       margin: -1.2rem 0 1.9rem;
@@ -926,6 +1031,23 @@
 
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="flor-narayama" viewBox="0 0 120 120">
+    <g class="flor-petala flor-petala-on"><ellipse cx="60" cy="27" rx="12" ry="24"/></g>
+    <g class="flor-petala flor-petala-off" transform="rotate(72 60 60)"><ellipse cx="60" cy="27" rx="12" ry="24"/></g>
+    <g class="flor-petala flor-petala-off" transform="rotate(144 60 60)"><ellipse cx="60" cy="27" rx="12" ry="24"/></g>
+    <g class="flor-petala flor-petala-off" transform="rotate(216 60 60)"><ellipse cx="60" cy="27" rx="12" ry="24"/></g>
+    <g class="flor-petala flor-petala-off" transform="rotate(288 60 60)"><ellipse cx="60" cy="27" rx="12" ry="24"/></g>
+    <text class="flor-rotulo flor-rotulo-on" x="60" y="11" text-anchor="middle">NGII</text>
+    <text class="flor-rotulo" x="108" y="46" text-anchor="middle">NCII</text>
+    <text class="flor-rotulo" x="89" y="101" text-anchor="middle">NTAI</text>
+    <text class="flor-rotulo" x="31" y="101" text-anchor="middle">NSII</text>
+    <text class="flor-rotulo" x="12" y="46" text-anchor="middle">NGIO</text>
+    <circle class="flor-centro" cx="60" cy="60" r="11"/>
+    <text class="flor-centro-txt" x="60" y="63" text-anchor="middle">N*</text>
+  </symbol>
+</svg>
+
 <!-- ─── NAV ──────────────────────────────────────────────────── -->
 <nav>
   <a class="nav-logo" href="#inicio">AINU.SYSTEMS</a>
@@ -955,29 +1077,61 @@
 <!-- ─── HERO ──────────────────────────────────────────────────── -->
 <section class="hero" id="inicio">
   <div class="hero-body">
-    <img src="Ainu-transparente.png" alt="AINU — Ancestral Isonomic Nexus Unit" class="hero-logo">
+    <header class="hero-head">
+      <img src="Ainu-transparente.png" alt="AINU — Ancestral Isonomic Nexus Unit" class="hero-logo">
+      <div class="hero-headtext">
+        <p class="hero-eyebrow" data-i18n="hero_eyebrow">Infraestrutura de Pesquisa Aberta · Narayama Framework</p>
+        <h1 class="hero-title" data-i18n="hero_title">Em que condições uma sociedade consegue sustentar sua continuidade entre gerações?</h1>
+      </div>
+    </header>
+    <!-- NOV-ANCHOR -->
     <!-- NOV-BEGIN -->
     <div class="novidades">
-      <p class="nov-data" data-i18n="nov_ultima">Última atualização: 18/11/2026</p>
+      <p class="nov-data" data-i18n="nov_ultima">Última atualização: 22/11/2026</p>
       <p class="nov-rotulo" data-i18n="nov_novo">Novo:</p>
-      <ul class="nov-lista" data-i18n="nov_lista"><li>Perfis NTA por idade de 21 países (<a href="perfis-nta/">ver a página</a>).</li><li>Paper 3 v2.7: Coreia do Sul pelo KOSIS (2024).</li><li class="nov-todas"><a href="novidades/">Todas as novidades →</a></li></ul>
+      <ul class="nov-lista" data-i18n="nov_lista"><li>Topo da página: “N* em 30 segundos” e ranking do N*_Obs de 30 países.</li><li>Perfis NTA por idade de 21 países (<a href="perfis-nta/">ver a página</a>).</li><li class="nov-todas"><a href="novidades/">Todas as novidades →</a></li></ul>
     </div>
     <!-- NOV-END -->
-    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Infraestrutura de Pesquisa Aberta · Narayama Framework</p>
-    <h1 class="hero-title" data-i18n="hero_title">Em que condições uma sociedade consegue sustentar sua continuidade entre gerações?</h1>
-    <p class="hero-sub" data-i18n="hero_sub">O AINU.Systems investiga as relações entre demografia, economia, reprodução social e instituições. Desenvolve indicadores e instrumentos para compreender os desafios da sustentabilidade geracional e civilizacional.</p>
-    <p class="hero-tag" data-i18n="hero_tag">Observar. Investigar. Simular.</p>
-    <div class="btn-row">
-      <div class="btn-group">
-        <a class="btn-primary lang-link" data-base="https://ainu-systems.onrender.com" href="https://ainu-systems.onrender.com" target="_blank" rel="noopener" data-i18n="btn_access">↗ Acessar a Plataforma</a>
-        <span class="btn-caption" data-i18n="btn_access_caption">(colaboradores)</span>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="hero-sub" data-i18n="hero_sub">O AINU.Systems investiga as relações entre demografia, economia, reprodução social e instituições. Desenvolve indicadores e instrumentos para compreender os desafios da sustentabilidade geracional e civilizacional.</p>
+        <p class="hero-tag" data-i18n="hero_tag">Observar. Investigar. Simular.</p>
+        <aside class="thirty" aria-labelledby="thirty-title">
+          <h2 class="thirty-title" id="thirty-title" data-i18n="thirty_title">N* em 30 segundos</h2>
+          <p data-i18n="thirty_1"></p>
+          <p data-i18n="thirty_2"></p>
+          <p data-i18n="thirty_3"></p>
+        </aside>
+        <div class="btn-row">
+          <div class="btn-group">
+            <a class="btn-primary lang-link" data-base="https://ainu-systems.onrender.com" href="https://ainu-systems.onrender.com" target="_blank" rel="noopener" data-i18n="btn_access">↗ Acessar a Plataforma</a>
+            <span class="btn-caption" data-i18n="btn_access_caption">(colaboradores)</span>
+          </div>
+          <div class="btn-group">
+            <a class="btn-ghost lang-link" data-base="https://narayama-live.onrender.com" href="https://narayama-live.onrender.com" target="_blank" rel="noopener" data-i18n="btn_observatory">Narayama.live</a>
+            <span class="btn-caption" data-i18n="btn_observatory_caption">(conteúdo aberto)</span>
+          </div>
+        </div>
+        <p class="wake-note" data-i18n="wake_note">O app roda em servidor gratuito: na primeira visita pode levar 30–60 s para acordar.</p>
       </div>
-      <div class="btn-group">
-        <a class="btn-ghost lang-link" data-base="https://narayama-live.onrender.com" href="https://narayama-live.onrender.com" target="_blank" rel="noopener" data-i18n="btn_observatory">Narayama.live</a>
-        <span class="btn-caption" data-i18n="btn_observatory_caption">(conteúdo aberto)</span>
-      </div>
+      <figure class="rank" id="rank">
+        <figcaption>
+          <span class="rank-title" data-i18n="rank_title">N*_Obs 2024 · 30 países</span>
+          <span class="rank-sub" data-i18n="rank_sub"></span>
+        </figcaption>
+        <div class="rank-plot" id="rank-plot" role="list"></div>
+        <div class="rank-axis" id="rank-axis" aria-hidden="true"></div>
+        <div class="rank-legend" id="rank-legend"></div>
+        <p class="rank-src"><span data-i18n="rank_src"></span> <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/data/processed/n_index_2024.csv" target="_blank" rel="noopener" data-i18n="rank_csv">Dados (CSV)</a></p>
+        <details class="rank-details">
+          <summary data-i18n="rank_table">Ver a tabela de dados</summary>
+          <div id="rank-table"></div>
+        </details>
+        <!-- RANK-DATA-BEGIN -->
+        <script type="application/json" id="rank-data">{"ano":2024,"max":5.0,"limiares":[0.71,0.9,1.4,2.0],"paises":[{"iso":"COD","iso2":"CD","nome":"República Democrática do Congo","n":4.5831,"z":"PEEC"},{"iso":"SAU","iso2":"SA","nome":"Arábia Saudita","n":4.0495,"z":"PEEC"},{"iso":"ETH","iso2":"ET","nome":"Etiópia","n":3.9963,"z":"PEEC"},{"iso":"NGA","iso2":"NG","nome":"Nigéria","n":3.3614,"z":"PEEC"},{"iso":"EGY","iso2":"EG","nome":"Egito","n":3.2633,"z":"PEEC"},{"iso":"PRY","iso2":"PY","nome":"Paraguai","n":2.4001,"z":"PEEC"},{"iso":"ZAF","iso2":"ZA","nome":"África do Sul","n":2.1103,"z":"PEEC"},{"iso":"MEX","iso2":"MX","nome":"México","n":2.054,"z":"PEEC"},{"iso":"IRN","iso2":"IR","nome":"Irã","n":2.0471,"z":"PEEC"},{"iso":"MAR","iso2":"MA","nome":"Marrocos","n":2.0395,"z":"PEEC"},{"iso":"VNM","iso2":"VN","nome":"Vietnã","n":1.7891,"z":"TP"},{"iso":"IDN","iso2":"ID","nome":"Indonésia","n":1.7817,"z":"TP"},{"iso":"IND","iso2":"IN","nome":"Índia","n":1.7118,"z":"TP"},{"iso":"BRA","iso2":"BR","nome":"Brasil","n":1.4278,"z":"TP"},{"iso":"AUS","iso2":"AU","nome":"Austrália","n":1.3267,"z":"PEA"},{"iso":"CRI","iso2":"CR","nome":"Costa Rica","n":1.3229,"z":"PEA","p3":1},{"iso":"ARG","iso2":"AR","nome":"Argentina","n":1.2529,"z":"PEA"},{"iso":"USA","iso2":"US","nome":"Estados Unidos","n":1.1465,"z":"PEA"},{"iso":"RUS","iso2":"RU","nome":"Rússia","n":0.978,"z":"PEA"},{"iso":"CHL","iso2":"CL","nome":"Chile","n":0.977,"z":"PEA"},{"iso":"GBR","iso2":"GB","nome":"Reino Unido","n":0.9667,"z":"PEA"},{"iso":"SWE","iso2":"SE","nome":"Suécia","n":0.9613,"z":"PEA"},{"iso":"FRA","iso2":"FR","nome":"França","n":0.9093,"z":"PEA"},{"iso":"DEU","iso2":"DE","nome":"Alemanha","n":0.7665,"z":"TA"},{"iso":"CHN","iso2":"CN","nome":"China","n":0.7368,"z":"TA"},{"iso":"POL","iso2":"PL","nome":"Polônia","n":0.7328,"z":"TA"},{"iso":"THA","iso2":"TH","nome":"Tailândia","n":0.6757,"z":"PEC"},{"iso":"ITA","iso2":"IT","nome":"Itália","n":0.6079,"z":"PEC","p3":1},{"iso":"JPN","iso2":"JP","nome":"Japão","n":0.5364,"z":"PEC"},{"iso":"KOR","iso2":"KR","nome":"Coreia do Sul","n":0.4842,"z":"PEC","p3":1}]}</script>
+        <!-- RANK-DATA-END -->
+      </figure>
     </div>
-    <p class="wake-note" data-i18n="wake_note">O app roda em servidor gratuito: na primeira visita pode levar 30–60 s para acordar.</p>
   </div>
   <div class="stats-strip">
     <div class="stat-item"><span class="stat-num">30</span><span class="stat-label" data-i18n="stat_n">países · índice N*</span></div>
@@ -1141,13 +1295,26 @@
 <section class="wrap" id="framework">
   <div class="sec-head">
     <h2 class="section-title" data-i18n="s5_title">Infraestrutura científica e arquitetura conceitual</h2>
-    <p class="section-sub" data-i18n="s5_sub">Duas estruturas para desenvolver e disponibilizar a pesquisa.</p>
+    <p class="section-sub" data-i18n="s5_sub">Três estruturas para desenvolver, publicar e articular a pesquisa.</p>
   </div>
-  <div class="pair">
+  <div class="fw-scheme" aria-label="Framework Narayama, AINU.Systems e Narayama.live">
+    <div class="fw-scheme-top"><strong>Framework Narayama</strong><span data-i18n="fw_scheme_top_sub">teoria · 5 pilares (agenda de pesquisa)</span></div>
+    <div class="fw-scheme-row">
+      <a class="fw-scheme-node lang-link" data-base="https://ainu-systems.onrender.com" href="https://ainu-systems.onrender.com" target="_blank" rel="noopener">
+        <strong>AINU.Systems</strong><span data-i18n="fw_scheme_ainu_sub">infraestrutura de pesquisa</span><em data-i18n="btn_access_caption">(colaboradores)</em>
+      </a>
+      <a class="fw-scheme-node lang-link" data-base="https://narayama.live" href="https://narayama.live" target="_blank" rel="noopener">
+        <strong>Narayama.live</strong><span data-i18n="fw_scheme_nar_sub">N* e Tabela Geracional publicados</span><em data-i18n="btn_observatory_caption">(conteúdo aberto)</em>
+      </a>
+    </div>
+  </div>
+  <div class="trio">
     <div class="box"><p class="box-tag">AINU.Systems</p><h3 class="box-sub" data-i18n="b5_sub">Infraestrutura científica</h3><div class="box-lines"><p data-i18n="b5_l1">Integra dados, indicadores e documentação metodológica.</p><p data-i18n="b5_l2">Disponibiliza análises, séries históricas e simulações.</p><p data-i18n="b5_l3">Código no GitHub e testes do protocolo documentados, inclusive os que falharam.</p></div><div class="box-foot"><div class="btn-group"><a class="btn-ghost lang-link" data-base="https://ainu-systems.onrender.com" href="https://ainu-systems.onrender.com" target="_blank" rel="noopener" data-i18n="b5_btn">Acessar AINU.Systems</a><span class="btn-caption" data-i18n="btn_access_caption">(colaboradores)</span></div></div></div>
-    <div class="box"><p class="box-tag">Framework Narayama</p><h3 class="box-sub" data-i18n="b6_sub">Flor de Narayama: cinco pilares</h3><div class="box-lines"><p data-i18n="b6_l1">Cinco pilares: potência geracional, coesão, autonomia institucional transferencial, capital social e glocalização.</p><p data-i18n="b6_l2">Hoje só o primeiro está implementado (N*); os outros quatro são agenda de pesquisa.</p><p data-i18n="b6_l3">Articula os instrumentos de análise da continuidade civilizacional.</p></div><div class="box-foot"><button type="button" class="btn-ghost" data-panel="panel-fw" data-group="fw" aria-expanded="false" aria-controls="panel-fw" data-i18n="b6_btn">Conhecer o Framework</button></div></div>
+    <div class="box"><p class="box-tag">Narayama.live</p><h3 class="box-sub" data-i18n="b_nar_sub">Observatório público do N*</h3><div class="box-lines"><p data-i18n="b_nar_l1">Publica o N*_Obs e a Tabela Geracional de forma aberta, sem necessidade de login.</p><p data-i18n="b_nar_l2">URL próprio (narayama.live), conteúdo em 9 idiomas.</p><p data-i18n="b_nar_l3">Mesma base de dados do AINU.Systems, numa leitura voltada ao público geral.</p></div><div class="box-foot"><div class="btn-group"><a class="btn-ghost lang-link" data-base="https://narayama.live" href="https://narayama.live" target="_blank" rel="noopener" data-i18n="b_nar_btn">Acessar Narayama.live</a><span class="btn-caption" data-i18n="btn_observatory_caption">(conteúdo aberto)</span></div></div></div>
+    <div class="box"><div class="box-head-flower"><svg class="flor-ico flor-mini" aria-hidden="true" focusable="false"><use href="#flor-narayama"></use></svg><div><p class="box-tag">Framework Narayama</p><h3 class="box-sub" data-i18n="b6_sub">Flor de Narayama: cinco pilares</h3></div></div><div class="box-lines"><p data-i18n="b6_l1">Cinco pilares: potência geracional, coesão, autonomia institucional transferencial, capital social e glocalização.</p><p data-i18n="b6_l2">Hoje só o primeiro está implementado (N*); os outros quatro são agenda de pesquisa.</p><p data-i18n="b6_l3">Articula os instrumentos de análise da continuidade civilizacional.</p></div><div class="box-foot"><button type="button" class="btn-ghost" data-panel="panel-fw" data-group="fw" aria-expanded="false" aria-controls="panel-fw" data-i18n="b6_btn">Conhecer o Framework</button></div></div>
   </div>
   <div class="panel" id="panel-fw" data-group="fw">
+    <svg class="flor-ico flor-grande" aria-hidden="true" focusable="false"><use href="#flor-narayama"></use></svg>
     <ul class="fw-list">
 <li><span class="fw-code">NGII</span><span data-i18n="fw_1">Potência geracional</span><span class="pill on" data-i18n="fw_on">Implementado</span></li>
 <li><span class="fw-code">NCII</span><span data-i18n="fw_2">Coesão civilizacional intergeracional</span><span class="pill" data-i18n="fw_off">Não implementado</span></li>
@@ -1218,9 +1385,22 @@
 <script>
 const i18n = {
   pt: {
-    nov_ultima: "Última atualização: 18/11/2026", // NOV
+    nov_ultima: "Última atualização: 22/11/2026", // NOV
     nov_novo: "Novo:", // NOV
-    nov_lista: "<li>Perfis NTA por idade de 21 países (<a href=\"perfis-nta/\">ver a página</a>).</li><li>Paper 3 v2.7: Coreia do Sul pelo KOSIS (2024).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas as novidades →</a></li>", // NOV
+    nov_lista: "<li>Topo da página: “N* em 30 segundos” e ranking do N*_Obs de 30 países.</li><li>Perfis NTA por idade de 21 países (<a href=\"perfis-nta/\">ver a página</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas as novidades →</a></li>", // NOV
+    thirty_title: "N* em 30 segundos", // RANK
+    thirty_1: "<strong>O que mede:</strong> se uma sociedade renova suas gerações. Combina a razão entre quem forma o futuro e quem já cumpriu o ciclo, os nascimentos frente às mortes e a variação da fecundidade em 25 anos.", // RANK
+    thirty_2: "<strong>Como ler:</strong> não é “quanto maior, melhor”. A faixa de equilíbrio vai de 0,90 a 1,40; abaixo, a base geracional encolhe; acima, cresce além do que a sociedade consegue absorver.", // RANK
+    thirty_3: "<strong>Limites:</strong> é o valor observado, sem ajustes, e as zonas são provisórias: em vários países mudam com pequenas escolhas (teste F4). Não é previsão.", // RANK
+    rank_title: "N*_Obs 2024 · 30 países", // RANK
+    rank_sub: "Cor do ponto = zona provisória. Em destaque: países do Paper 3.", // RANK
+    rank_src: "Fonte: UN WPP 2024; cálculo do AINU.Systems (derivado, DER).", // RANK
+    rank_csv: "Dados (CSV)", // RANK
+    rank_table: "Ver a tabela de dados", // RANK
+    rank_col_pais: "País", // RANK
+    rank_col_zona: "Zona (provisória)", // RANK
+    rank_prov: "provisória", // RANK
+    rank_aria: "Ranking do N*_Obs 2024 de 30 países, do maior (acima) ao menor (abaixo).", // RANK
     ai_translation_note: "Traduções feitas por IA, ainda sem revisão nativa; em caso de dúvida, vale o texto em português.",
     b1_btn: "Conhecer o índice N*",
     b1_l1: "Leitura da condição geracional das sociedades, a partir de dados oficiais.",
@@ -1250,6 +1430,14 @@ const i18n = {
     b5_l3: "Código no GitHub e testes do protocolo documentados, inclusive os que falharam.",
     b5_sub: "Infraestrutura científica",
     b6_btn: "Conhecer o Framework",
+    fw_scheme_top_sub: "teoria · 5 pilares (agenda de pesquisa)",
+    fw_scheme_ainu_sub: "infraestrutura de pesquisa",
+    fw_scheme_nar_sub: "N* e Tabela Geracional publicados",
+    b_nar_sub: "Observatório público do N*",
+    b_nar_l1: "Publica o N*_Obs e a Tabela Geracional de forma aberta, sem necessidade de login.",
+    b_nar_l2: "URL próprio (narayama.live), conteúdo em 9 idiomas.",
+    b_nar_l3: "Mesma base de dados do AINU.Systems, numa leitura voltada ao público geral.",
+    b_nar_btn: "Acessar Narayama.live",
     b6_l1: "Cinco pilares: potência geracional, coesão, autonomia institucional transferencial, capital social e glocalização.",
     b6_l2: "Hoje só o primeiro está implementado (N*); os outros quatro são agenda de pesquisa.",
     b6_l3: "Articula os instrumentos de análise da continuidade civilizacional.",
@@ -1334,7 +1522,7 @@ const i18n = {
     s3_title: "Duas frentes complementares de investigação",
     s4_sub: "Ferramentas experimentais para explorar trajetórias demográficas e econômicas.",
     s4_title: "Da observação às hipóteses de futuro",
-    s5_sub: "Duas estruturas para desenvolver e disponibilizar a pesquisa.",
+    s5_sub: "Três estruturas para desenvolver, publicar e articular a pesquisa.",
     s5_title: "Infraestrutura científica e arquitetura conceitual",
     sim_note: "Simulações experimentais baseadas em premissas explícitas. Não são previsões e não estimam efeito causal de política.",
     snapshot_cta: "→ Ver Análise Completa do Índice (12 Países)",
@@ -1354,9 +1542,22 @@ const i18n = {
     zones_eyebrow: "Os Cinco Regimes Geracionais",
   },
   en: {
-    nov_ultima: "Last updated: 18 Nov 2026", // NOV
+    nov_ultima: "Last updated: 22 Nov 2026", // NOV
     nov_novo: "New:", // NOV
-    nov_lista: "<li>NTA age profiles of 21 countries (<a href=\"perfis-nta/\">see the page</a>).</li><li>Paper 3 v2.7: South Korea from KOSIS (2024).</li><li class=\"nov-todas\"><a href=\"novidades/\">All updates →</a></li>", // NOV
+    nov_lista: "<li>Top of the page: “N* in 30 seconds” and a ranking of N*_Obs for 30 countries.</li><li>NTA age profiles of 21 countries (<a href=\"perfis-nta/\">see the page</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">All updates →</a></li>", // NOV
+    thirty_title: "N* in 30 seconds", // RANK
+    thirty_1: "<strong>What it measures:</strong> whether a society renews its generations. It combines the ratio between those who shape the future and those who have completed the cycle, births relative to deaths, and the change in fertility over 25 years.", // RANK
+    thirty_2: "<strong>How to read it:</strong> not “higher is better”. The equilibrium band runs from 0.90 to 1.40; below it, the generational base shrinks; above it, it grows beyond what society can absorb.", // RANK
+    thirty_3: "<strong>Limits:</strong> it is the observed value, with no adjustments, and the zones are provisional: for several countries they change with small choices (test F4). It is not a forecast.", // RANK
+    rank_title: "N*_Obs 2024 · 30 countries", // RANK
+    rank_sub: "Dot colour = provisional zone. Highlighted: Paper 3 countries.", // RANK
+    rank_src: "Source: UN WPP 2024; AINU.Systems calculation (derived, DER).", // RANK
+    rank_csv: "Data (CSV)", // RANK
+    rank_table: "View the data table", // RANK
+    rank_col_pais: "Country", // RANK
+    rank_col_zona: "Zone (provisional)", // RANK
+    rank_prov: "provisional", // RANK
+    rank_aria: "Ranking of N*_Obs 2024 for 30 countries, highest at the top.", // RANK
     ai_translation_note: "Translations made by AI, not yet reviewed by native speakers; in case of doubt, the Portuguese text prevails.",
     b1_btn: "Explore the N* index",
     b1_l1: "A reading of societies' generational condition, based on official data.",
@@ -1386,6 +1587,14 @@ const i18n = {
     b5_l3: "Code on GitHub and protocol tests documented, including the ones that failed.",
     b5_sub: "Scientific infrastructure",
     b6_btn: "Explore the Framework",
+    fw_scheme_top_sub: "theory · 5 pillars (research agenda)",
+    fw_scheme_ainu_sub: "research infrastructure",
+    fw_scheme_nar_sub: "N* and Generational Table published",
+    b_nar_sub: "Public observatory of N*",
+    b_nar_l1: "Publishes N*_Obs and the Generational Table openly, with no login required.",
+    b_nar_l2: "Its own URL (narayama.live), content in 9 languages.",
+    b_nar_l3: "Same data base as AINU.Systems, in a reading aimed at the general public.",
+    b_nar_btn: "Open Narayama.live",
     b6_l1: "Five pillars: generational power, cohesion, institutional transfer autonomy, social capital and glocalization.",
     b6_l2: "Today only the first is implemented (N*); the other four are a research agenda.",
     b6_l3: "Articulates the instruments for analysing civilizational continuity.",
@@ -1470,7 +1679,7 @@ const i18n = {
     s3_title: "Two complementary research fronts",
     s4_sub: "Experimental tools to explore demographic and economic trajectories.",
     s4_title: "From observation to hypotheses about the future",
-    s5_sub: "Two structures to develop and deliver the research.",
+    s5_sub: "Three structures to develop, publish and articulate the research.",
     s5_title: "Scientific infrastructure and conceptual architecture",
     sim_note: "Experimental simulations based on explicit premises. They are not forecasts and do not estimate the causal effect of policy.",
     snapshot_cta: "→ See the Full Index Analysis (12 Countries)",
@@ -1490,9 +1699,22 @@ const i18n = {
     zones_eyebrow: "The Five Generational Regimes",
   },
   es: {
-    nov_ultima: "Última actualización: 18/11/2026", // NOV
+    nov_ultima: "Última actualización: 22/11/2026", // NOV
     nov_novo: "Novedades:", // NOV
-    nov_lista: "<li>Perfiles NTA por edad de 21 países (<a href=\"perfis-nta/\">ver la página</a>).</li><li>Paper 3 v2.7: Corea del Sur desde KOSIS (2024).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas las novedades →</a></li>", // NOV
+    nov_lista: "<li>Parte superior: «N* en 30 segundos» y ranking del N*_Obs de 30 países.</li><li>Perfiles NTA por edad de 21 países (<a href=\"perfis-nta/\">ver la página</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas las novedades →</a></li>", // NOV
+    thirty_title: "N* en 30 segundos", // RANK
+    thirty_1: "<strong>Qué mide:</strong> si una sociedad renueva sus generaciones. Combina la razón entre quienes forman el futuro y quienes ya cumplieron el ciclo, los nacimientos frente a las muertes y la variación de la fecundidad en 25 años.", // RANK
+    thirty_2: "<strong>Cómo leerlo:</strong> no es «cuanto más alto, mejor». La franja de equilibrio va de 0,90 a 1,40; por debajo, la base generacional se reduce; por encima, crece más allá de lo que la sociedad puede absorber.", // RANK
+    thirty_3: "<strong>Límites:</strong> es el valor observado, sin ajustes, y las zonas son provisionales: en varios países cambian con pequeñas decisiones (prueba F4). No es una previsión.", // RANK
+    rank_title: "N*_Obs 2024 · 30 países", // RANK
+    rank_sub: "Color del punto = zona provisional. Destacados: países del Paper 3.", // RANK
+    rank_src: "Fuente: UN WPP 2024; cálculo de AINU.Systems (derivado, DER).", // RANK
+    rank_csv: "Datos (CSV)", // RANK
+    rank_table: "Ver la tabla de datos", // RANK
+    rank_col_pais: "País", // RANK
+    rank_col_zona: "Zona (provisional)", // RANK
+    rank_prov: "provisional", // RANK
+    rank_aria: "Ranking del N*_Obs 2024 de 30 países, del mayor (arriba) al menor (abajo).", // RANK
     ai_translation_note: "Traducciones hechas por IA, aún sin revisión de hablantes nativos; en caso de duda, prevalece el texto en portugués.",
     b1_btn: "Conocer el índice N*",
     b1_l1: "Lectura de la condición generacional de las sociedades, a partir de datos oficiales.",
@@ -1522,6 +1744,14 @@ const i18n = {
     b5_l3: "Código en GitHub y pruebas del protocolo documentadas, incluidas las que fallaron.",
     b5_sub: "Infraestructura científica",
     b6_btn: "Conocer el Framework",
+    fw_scheme_top_sub: "teoría · 5 pilares (agenda de investigación)",
+    fw_scheme_ainu_sub: "infraestructura de investigación",
+    fw_scheme_nar_sub: "N* y Tabla Generacional publicados",
+    b_nar_sub: "Observatorio público del N*",
+    b_nar_l1: "Publica el N*_Obs y la Tabla Generacional de forma abierta, sin necesidad de inicio de sesión.",
+    b_nar_l2: "URL propia (narayama.live), contenido en 9 idiomas.",
+    b_nar_l3: "Misma base de datos que AINU.Systems, con una lectura orientada al público general.",
+    b_nar_btn: "Acceder a Narayama.live",
     b6_l1: "Cinco pilares: potencia generacional, cohesión, autonomía institucional transferencial, capital social y glocalización.",
     b6_l2: "Hoy solo el primero está implementado (N*); los otros cuatro son agenda de investigación.",
     b6_l3: "Articula los instrumentos de análisis de la continuidad civilizatoria.",
@@ -1606,7 +1836,7 @@ const i18n = {
     s3_title: "Dos frentes complementarias de investigación",
     s4_sub: "Herramientas experimentales para explorar trayectorias demográficas y económicas.",
     s4_title: "De la observación a las hipótesis de futuro",
-    s5_sub: "Dos estructuras para desarrollar y poner a disposición la investigación.",
+    s5_sub: "Tres estructuras para desarrollar, publicar y articular la investigación.",
     s5_title: "Infraestructura científica y arquitectura conceptual",
     sim_note: "Simulaciones experimentales basadas en premisas explícitas. No son pronósticos ni estiman el efecto causal de políticas.",
     snapshot_cta: "→ Ver el Análisis Completo del Índice (12 Países)",
@@ -1626,9 +1856,22 @@ const i18n = {
     zones_eyebrow: "Los Cinco Regímenes Generacionales",
   },
   fr: {
-    nov_ultima: "Dernière mise à jour : 18/11/2026", // NOV
+    nov_ultima: "Dernière mise à jour : 22/11/2026", // NOV
     nov_novo: "Nouveau :", // NOV
-    nov_lista: "<li>Profils NTA par âge de 21 pays (<a href=\"perfis-nta/\">voir la page</a>).</li><li>Paper 3 v2.7 : Corée du Sud d’après KOSIS (2024).</li><li class=\"nov-todas\"><a href=\"novidades/\">Toutes les nouveautés →</a></li>", // NOV
+    nov_lista: "<li>En haut de page : « N* en 30 secondes » et classement du N*_Obs de 30 pays.</li><li>Profils NTA par âge de 21 pays (<a href=\"perfis-nta/\">voir la page</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Toutes les nouveautés →</a></li>", // NOV
+    thirty_title: "N* en 30 secondes", // RANK
+    thirty_1: "<strong>Ce qu’il mesure :</strong> si une société renouvelle ses générations. Il combine le rapport entre ceux qui forment l’avenir et ceux qui ont achevé leur cycle, les naissances rapportées aux décès et l’évolution de la fécondité sur 25 ans.", // RANK
+    thirty_2: "<strong>Comment le lire :</strong> ce n’est pas « plus c’est haut, mieux c’est ». La zone d’équilibre va de 0,90 à 1,40 ; en dessous, la base générationnelle se réduit ; au-dessus, elle croît au-delà de ce que la société peut absorber.", // RANK
+    thirty_3: "<strong>Limites :</strong> c’est la valeur observée, sans ajustement, et les zones sont provisoires : pour plusieurs pays, elles changent selon de petits choix (test F4). Ce n’est pas une prévision.", // RANK
+    rank_title: "N*_Obs 2024 · 30 pays", // RANK
+    rank_sub: "Couleur du point = zone provisoire. En évidence : pays du Paper 3.", // RANK
+    rank_src: "Source : UN WPP 2024 ; calcul d’AINU.Systems (dérivé, DER).", // RANK
+    rank_csv: "Données (CSV)", // RANK
+    rank_table: "Voir le tableau de données", // RANK
+    rank_col_pais: "Pays", // RANK
+    rank_col_zona: "Zone (provisoire)", // RANK
+    rank_prov: "provisoire", // RANK
+    rank_aria: "Classement du N*_Obs 2024 de 30 pays, du plus élevé (en haut) au plus bas (en bas).", // RANK
     ai_translation_note: "Traductions réalisées par IA, pas encore relues par des locuteurs natifs ; en cas de doute, le texte portugais fait foi.",
     b1_btn: "Découvrir l'indice N*",
     b1_l1: "Lecture de la condition générationnelle des sociétés, à partir de données officielles.",
@@ -1658,6 +1901,14 @@ const i18n = {
     b5_l3: "Code sur GitHub et tests du protocole documentés, y compris ceux qui ont échoué.",
     b5_sub: "Infrastructure scientifique",
     b6_btn: "Découvrir le Framework",
+    fw_scheme_top_sub: "théorie · 5 piliers (agenda de recherche)",
+    fw_scheme_ainu_sub: "infrastructure de recherche",
+    fw_scheme_nar_sub: "N* et Tableau Générationnel publiés",
+    b_nar_sub: "Observatoire public du N*",
+    b_nar_l1: "Publie le N*_Obs et le Tableau Générationnel de façon ouverte, sans connexion requise.",
+    b_nar_l2: "URL propre (narayama.live), contenu en 9 langues.",
+    b_nar_l3: "Même base de données qu’AINU.Systems, avec une lecture destinée au grand public.",
+    b_nar_btn: "Accéder à Narayama.live",
     b6_l1: "Cinq piliers : puissance générationnelle, cohésion, autonomie institutionnelle des transferts, capital social et glocalisation.",
     b6_l2: "Aujourd'hui, seul le premier est implémenté (N*) ; les quatre autres relèvent de l'agenda de recherche.",
     b6_l3: "Articule les instruments d'analyse de la continuité civilisationnelle.",
@@ -1742,7 +1993,7 @@ const i18n = {
     s3_title: "Deux fronts de recherche complémentaires",
     s4_sub: "Outils expérimentaux pour explorer des trajectoires démographiques et économiques.",
     s4_title: "De l'observation aux hypothèses d'avenir",
-    s5_sub: "Deux structures pour développer et mettre à disposition la recherche.",
+    s5_sub: "Trois structures pour développer, publier et articuler la recherche.",
     s5_title: "Infrastructure scientifique et architecture conceptuelle",
     sim_note: "Simulations expérimentales fondées sur des prémisses explicites. Ce ne sont pas des prévisions et elles n'estiment pas l'effet causal des politiques.",
     snapshot_cta: "→ Voir l'analyse complète de l'indice (12 pays)",
@@ -1762,9 +2013,22 @@ const i18n = {
     zones_eyebrow: "Les Cinq Régimes Générationnels",
   },
   ko: {
-    nov_ultima: "최종 업데이트: 2026년 11월 18일", // NOV
+    nov_ultima: "최종 업데이트: 2026년 11월 22일", // NOV
     nov_novo: "새 소식:", // NOV
-    nov_lista: "<li>21개국 연령별 NTA 프로파일 (<a href=\"perfis-nta/\">페이지 보기</a>).</li><li>Paper 3 v2.7: 한국 KOSIS(2024) 반영.</li><li class=\"nov-todas\"><a href=\"novidades/\">모든 새 소식 →</a></li>", // NOV
+    nov_lista: "<li>페이지 상단: ‘30초로 보는 N*’와 30개국 N*_Obs 순위.</li><li>21개국 연령별 NTA 프로파일 (<a href=\"perfis-nta/\">페이지 보기</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">모든 새 소식 →</a></li>", // NOV
+    thirty_title: "30초로 보는 N*", // RANK
+    thirty_1: "<strong>무엇을 측정하나:</strong> 사회가 세대를 갱신하고 있는지입니다. 미래를 만드는 층과 이미 주기를 마친 층의 비율, 사망 대비 출생, 25년간의 출산율 변화를 결합합니다.", // RANK
+    thirty_2: "<strong>읽는 법:</strong> “높을수록 좋다”가 아닙니다. 균형 구간은 0.90~1.40이며, 그보다 낮으면 세대의 기반이 줄어들고 높으면 사회가 감당할 수 있는 범위를 넘어 늘어납니다.", // RANK
+    thirty_3: "<strong>한계:</strong> 조정을 가하지 않은 관측값이며 구간은 잠정적입니다. 여러 나라에서 작은 선택에도 구간이 바뀝니다(F4 검정). 예측이 아닙니다.", // RANK
+    rank_title: "N*_Obs 2024 · 30개국", // RANK
+    rank_sub: "점 색 = 잠정 구간. 강조: Paper 3 대상 국가.", // RANK
+    rank_src: "출처: UN WPP 2024; AINU.Systems 계산(파생값, DER).", // RANK
+    rank_csv: "데이터(CSV)", // RANK
+    rank_table: "데이터 표 보기", // RANK
+    rank_col_pais: "국가", // RANK
+    rank_col_zona: "구간(잠정)", // RANK
+    rank_prov: "잠정", // RANK
+    rank_aria: "30개국의 2024년 N*_Obs 순위. 위가 높고 아래가 낮음.", // RANK
     ai_translation_note: "번역은 AI로 작성되었으며 원어민 검수를 거치지 않았습니다. 의문이 있을 경우 포르투갈어 원문이 우선합니다.",
     b1_btn: "N* 지수 알아보기",
     b1_l1: "공식 자료에 근거해 사회의 세대적 조건을 읽어냅니다.",
@@ -1794,6 +2058,14 @@ const i18n = {
     b5_l3: "GitHub의 코드와 프로토콜 검정을 문서화하며, 실패한 검정도 포함합니다.",
     b5_sub: "과학 인프라",
     b6_btn: "프레임워크 알아보기",
+    fw_scheme_top_sub: "이론 · 5개 기둥(연구 의제)",
+    fw_scheme_ainu_sub: "연구 인프라",
+    fw_scheme_nar_sub: "N*와 세대 표가 공개됨",
+    b_nar_sub: "N*의 공개 관측소",
+    b_nar_l1: "로그인 없이 N*_Obs와 세대 표를 공개적으로 게시합니다.",
+    b_nar_l2: "자체 URL(narayama.live), 9개 언어로 제공.",
+    b_nar_l3: "AINU.Systems와 동일한 데이터베이스를 일반 대중을 위한 해석으로 제공합니다.",
+    b_nar_btn: "Narayama.live 접속",
     b6_l1: "다섯 기둥: 세대적 역량, 응집, 제도적 이전 자율성, 사회적 자본, 글로컬화.",
     b6_l2: "현재 첫 번째만 구현되어 있고(N*), 나머지 네 개는 연구 과제입니다.",
     b6_l3: "문명적 연속성을 분석하는 도구들을 엮어 줍니다.",
@@ -1878,7 +2150,7 @@ const i18n = {
     s3_title: "서로 보완하는 두 연구 축",
     s4_sub: "인구와 경제의 궤적을 탐색하는 실험적 도구입니다.",
     s4_title: "관찰에서 미래에 대한 가설로",
-    s5_sub: "연구를 발전시키고 제공하는 두 구조입니다.",
+    s5_sub: "연구를 발전시키고, 공개하고, 연결하는 세 가지 구조입니다.",
     s5_title: "과학 인프라와 개념 구조",
     sim_note: "명시된 전제에 기반한 실험적 시뮬레이션입니다. 예측이 아니며 정책의 인과 효과를 추정하지 않습니다.",
     snapshot_cta: "→ 지수 전체 분석 보기 (12개국)",
@@ -1898,9 +2170,22 @@ const i18n = {
     zones_eyebrow: "다섯 가지 세대적 체제",
   },
   it: {
-    nov_ultima: "Ultimo aggiornamento: 18/11/2026", // NOV
+    nov_ultima: "Ultimo aggiornamento: 22/11/2026", // NOV
     nov_novo: "Novità:", // NOV
-    nov_lista: "<li>Profili NTA per età di 21 paesi (<a href=\"perfis-nta/\">vedi la pagina</a>).</li><li>Paper 3 v2.7: Corea del Sud da KOSIS (2024).</li><li class=\"nov-todas\"><a href=\"novidades/\">Tutte le novità →</a></li>", // NOV
+    nov_lista: "<li>In cima alla pagina: «N* in 30 secondi» e classifica del N*_Obs di 30 paesi.</li><li>Profili NTA per età di 21 paesi (<a href=\"perfis-nta/\">vedi la pagina</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Tutte le novità →</a></li>", // NOV
+    thirty_title: "N* in 30 secondi", // RANK
+    thirty_1: "<strong>Cosa misura:</strong> se una società rinnova le proprie generazioni. Combina il rapporto tra chi forma il futuro e chi ha già concluso il ciclo, le nascite rispetto ai decessi e la variazione della fecondità in 25 anni.", // RANK
+    thirty_2: "<strong>Come leggerlo:</strong> non è «più alto, meglio è». La fascia di equilibrio va da 0,90 a 1,40; al di sotto, la base generazionale si restringe; al di sopra, cresce oltre ciò che la società riesce ad assorbire.", // RANK
+    thirty_3: "<strong>Limiti:</strong> è il valore osservato, senza correzioni, e le zone sono provvisorie: in vari paesi cambiano con piccole scelte (test F4). Non è una previsione.", // RANK
+    rank_title: "N*_Obs 2024 · 30 paesi", // RANK
+    rank_sub: "Colore del punto = zona provvisoria. In evidenza: paesi del Paper 3.", // RANK
+    rank_src: "Fonte: UN WPP 2024; calcolo di AINU.Systems (derivato, DER).", // RANK
+    rank_csv: "Dati (CSV)", // RANK
+    rank_table: "Vedi la tabella dei dati", // RANK
+    rank_col_pais: "Paese", // RANK
+    rank_col_zona: "Zona (provvisoria)", // RANK
+    rank_prov: "provvisoria", // RANK
+    rank_aria: "Classifica del N*_Obs 2024 di 30 paesi, dal più alto (in alto) al più basso (in basso).", // RANK
     ai_translation_note: "Traduzioni realizzate con IA, non ancora riviste da madrelingua; in caso di dubbio fa fede il testo in portoghese.",
     b1_btn: "Scopri l'indice N*",
     b1_l1: "Lettura della condizione generazionale delle società, a partire da dati ufficiali.",
@@ -1930,6 +2215,14 @@ const i18n = {
     b5_l3: "Codice su GitHub e test del protocollo documentati, compresi quelli falliti.",
     b5_sub: "Infrastruttura scientifica",
     b6_btn: "Scopri il Framework",
+    fw_scheme_top_sub: "teoria · 5 pilastri (agenda di ricerca)",
+    fw_scheme_ainu_sub: "infrastruttura di ricerca",
+    fw_scheme_nar_sub: "N* e Tabella Generazionale pubblicati",
+    b_nar_sub: "Osservatorio pubblico dell'N*",
+    b_nar_l1: "Pubblica l'N*_Obs e la Tabella Generazionale in modo aperto, senza bisogno di accesso.",
+    b_nar_l2: "URL proprio (narayama.live), contenuto in 9 lingue.",
+    b_nar_l3: "Stessa base di dati di AINU.Systems, con una lettura rivolta al pubblico generale.",
+    b_nar_btn: "Accedi a Narayama.live",
     b6_l1: "Cinque pilastri: potenza generazionale, coesione, autonomia istituzionale dei trasferimenti, capitale sociale e glocalizzazione.",
     b6_l2: "Oggi solo il primo è implementato (N*); gli altri quattro sono agenda di ricerca.",
     b6_l3: "Articola gli strumenti di analisi della continuità civilizzazionale.",
@@ -2014,7 +2307,7 @@ const i18n = {
     s3_title: "Due fronti di ricerca complementari",
     s4_sub: "Strumenti sperimentali per esplorare traiettorie demografiche ed economiche.",
     s4_title: "Dall'osservazione alle ipotesi sul futuro",
-    s5_sub: "Due strutture per sviluppare e rendere disponibile la ricerca.",
+    s5_sub: "Tre strutture per sviluppare, pubblicare e articolare la ricerca.",
     s5_title: "Infrastruttura scientifica e architettura concettuale",
     sim_note: "Simulazioni sperimentali basate su premesse esplicite. Non sono previsioni e non stimano l'effetto causale delle politiche.",
     snapshot_cta: "→ Vedi l'analisi completa dell'indice (12 paesi)",
@@ -2034,9 +2327,22 @@ const i18n = {
     zones_eyebrow: "I Cinque Regimi Generazionali",
   },
   zh: {
-    nov_ultima: "最近更新：2026年11月18日", // NOV
+    nov_ultima: "最近更新：2026年11月22日", // NOV
     nov_novo: "新增：", // NOV
-    nov_lista: "<li>21个国家的NTA分年龄概况（<a href=\"perfis-nta/\">查看页面</a>）。</li><li>Paper 3 第2.7版：韩国采用KOSIS（2024年）。</li><li class=\"nov-todas\"><a href=\"novidades/\">全部更新 →</a></li>", // NOV
+    nov_lista: "<li>页面顶部：“30秒了解N*”及30个国家的N*_Obs排名。</li><li>21个国家的NTA分年龄概况（<a href=\"perfis-nta/\">查看页面</a>）。</li><li class=\"nov-todas\"><a href=\"novidades/\">全部更新 →</a></li>", // NOV
+    thirty_title: "30秒了解N*", // RANK
+    thirty_1: "<strong>衡量什么：</strong>一个社会能否更新自己的世代。它综合了塑造未来的人群与已完成生命周期的人群之比、出生与死亡之比，以及25年间生育率的变化。", // RANK
+    thirty_2: "<strong>如何解读：</strong>并非“越高越好”。均衡区间为0.90至1.40；低于该区间，世代基础萎缩；高于该区间，增长超出社会的承载能力。", // RANK
+    thirty_3: "<strong>局限：</strong>这是未经调整的观测值，分区仅为暂定：在多个国家，细微的选择就会改变分区（F4检验）。这不是预测。", // RANK
+    rank_title: "N*_Obs 2024 · 30个国家", // RANK
+    rank_sub: "圆点颜色 = 暂定分区。突出显示：Paper 3 涉及的国家。", // RANK
+    rank_src: "来源：UN WPP 2024；AINU.Systems 计算（衍生数据，DER）。", // RANK
+    rank_csv: "数据（CSV）", // RANK
+    rank_table: "查看数据表", // RANK
+    rank_col_pais: "国家", // RANK
+    rank_col_zona: "分区（暂定）", // RANK
+    rank_prov: "暂定", // RANK
+    rank_aria: "30个国家2024年N*_Obs排名，由高（上）到低（下）。", // RANK
     ai_translation_note: "译文由人工智能生成，尚未经母语者审校；如有疑义，以葡萄牙语原文为准。",
     b1_btn: "了解N*指数",
     b1_l1: "基于官方数据解读各社会的代际状况。",
@@ -2066,6 +2372,14 @@ const i18n = {
     b5_l3: "代码公开于GitHub，协议检验均有记录，包括未通过的检验。",
     b5_sub: "科学基础设施",
     b6_btn: "了解Framework",
+    fw_scheme_top_sub: "理论 · 5大支柱（研究议程）",
+    fw_scheme_ainu_sub: "研究基础设施",
+    fw_scheme_nar_sub: "公开发布N*与世代表",
+    b_nar_sub: "N*的公开观测站",
+    b_nar_l1: "公开发布N*_Obs和世代表，无需登录。",
+    b_nar_l2: "拥有独立网址（narayama.live），提供9种语言内容。",
+    b_nar_l3: "与AINU.Systems使用相同的数据基础，面向普通公众进行解读。",
+    b_nar_btn: "访问Narayama.live",
     b6_l1: "五大支柱：代际力量、凝聚、转移的制度自主性、社会资本与全球在地化。",
     b6_l2: "目前仅第一个已实现（N*）；其余四个属于研究议程。",
     b6_l3: "统合用于分析文明延续的各项工具。",
@@ -2150,7 +2464,7 @@ const i18n = {
     s3_title: "两条互补的研究主线",
     s4_sub: "用于探索人口与经济轨迹的实验性工具。",
     s4_title: "从观察到对未来的假设",
-    s5_sub: "用于开展并提供研究的两种结构。",
+    s5_sub: "开展、发布并衔接研究的三种结构。",
     s5_title: "科学基础设施与概念架构",
     sim_note: "基于明确前提的实验性模拟。它们不是预测，也不估计政策的因果效应。",
     snapshot_cta: "→ 查看指数完整分析（12个国家）",
@@ -2170,9 +2484,22 @@ const i18n = {
     zones_eyebrow: "五大代际区间",
   },
   ja: {
-    nov_ultima: "最終更新：2026年11月18日", // NOV
+    nov_ultima: "最終更新：2026年11月22日", // NOV
     nov_novo: "新着：", // NOV
-    nov_lista: "<li>21か国の年齢別NTAプロファイル（<a href=\"perfis-nta/\">ページを見る</a>）。</li><li>Paper 3 v2.7：韓国はKOSIS（2024年）に移行。</li><li class=\"nov-todas\"><a href=\"novidades/\">すべての更新 →</a></li>", // NOV
+    nov_lista: "<li>ページ上部：「30秒でわかるN*」と30か国のN*_Obsランキング。</li><li>21か国の年齢別NTAプロファイル（<a href=\"perfis-nta/\">ページを見る</a>）。</li><li class=\"nov-todas\"><a href=\"novidades/\">すべての更新 →</a></li>", // NOV
+    thirty_title: "30秒でわかるN*", // RANK
+    thirty_1: "<strong>何を測るか：</strong>社会が世代を更新できているかどうか。未来を担う層とすでに周期を終えた層の比、死亡に対する出生、25年間の出生力の変化を組み合わせています。", // RANK
+    thirty_2: "<strong>読み方：</strong>「高いほど良い」ではありません。均衡の範囲は0.90〜1.40で、それより低いと世代の基盤が縮み、高いと社会が吸収できる範囲を超えて増えます。", // RANK
+    thirty_3: "<strong>限界：</strong>調整を加えない観測値で、区分は暫定です。いくつかの国では小さな選択で区分が変わります（F4検定）。予測ではありません。", // RANK
+    rank_title: "N*_Obs 2024 · 30か国", // RANK
+    rank_sub: "点の色＝暫定区分。強調表示：Paper 3 の対象国。", // RANK
+    rank_src: "出典：UN WPP 2024；AINU.Systems による算出（派生値、DER）。", // RANK
+    rank_csv: "データ（CSV）", // RANK
+    rank_table: "データ表を見る", // RANK
+    rank_col_pais: "国", // RANK
+    rank_col_zona: "区分（暫定）", // RANK
+    rank_prov: "暫定", // RANK
+    rank_aria: "30か国の2024年N*_Obsランキング。上が高く、下が低い。", // RANK
     ai_translation_note: "翻訳はAIによるもので、ネイティブによる校閲はまだ行われていません。疑義がある場合はポルトガル語の原文が優先されます。",
     b1_btn: "N*指数を知る",
     b1_l1: "公的データに基づき、各社会の世代的状況を読み解きます。",
@@ -2202,6 +2529,14 @@ const i18n = {
     b5_l3: "コードはGitHubで公開し、プロトコルの検定は不合格のものも含めて記録しています。",
     b5_sub: "科学的インフラ",
     b6_btn: "フレームワークを知る",
+    fw_scheme_top_sub: "理論・5つの柱（研究課題）",
+    fw_scheme_ainu_sub: "研究インフラ",
+    fw_scheme_nar_sub: "N*と世代別表を公開",
+    b_nar_sub: "N*の公開観測サイト",
+    b_nar_l1: "ログイン不要でN*_Obsと世代別表を公開しています。",
+    b_nar_l2: "独自のURL（narayama.live）、9言語でのコンテンツ。",
+    b_nar_l3: "AINU.Systemsと同じデータを、一般向けの読み方で提供します。",
+    b_nar_btn: "Narayama.liveを開く",
     b6_l1: "五つの柱：世代的パワー、結束、移転の制度的自律性、社会関係資本、グローカル化。",
     b6_l2: "現時点で実装済みなのは最初の一つ（N*）のみで、残り四つは研究課題です。",
     b6_l3: "文明の連続性を分析する手法を結びつけます。",
@@ -2286,7 +2621,7 @@ const i18n = {
     s3_title: "相互に補い合う二つの研究の柱",
     s4_sub: "人口と経済の軌道を探るための実験的ツールです。",
     s4_title: "観察から将来の仮説へ",
-    s5_sub: "研究を発展させ提供するための二つの構造です。",
+    s5_sub: "研究を発展させ、公開し、結びつける三つの構造です。",
     s5_title: "科学的インフラと概念的アーキテクチャ",
     sim_note: "明示した前提に基づく実験的なシミュレーションです。予測ではなく、政策の因果効果も推定しません。",
     snapshot_cta: "→ 指数の完全な分析を見る（12か国）",
@@ -2306,9 +2641,22 @@ const i18n = {
     zones_eyebrow: "5つの世代的体制",
   },
   fi: {
-    nov_ultima: "Viimeksi päivitetty: 18.11.2026", // NOV
+    nov_ultima: "Viimeksi päivitetty: 22.11.2026", // NOV
     nov_novo: "Uutta:", // NOV
-    nov_lista: "<li>21 maan NTA-ikäprofiilit (<a href=\"perfis-nta/\">katso sivu</a>).</li><li>Paper 3 v2.7: Etelä-Korea KOSISin (2024) mukaan.</li><li class=\"nov-todas\"><a href=\"novidades/\">Kaikki päivitykset →</a></li>", // NOV
+    nov_lista: "<li>Sivun yläosa: ”N* 30 sekunnissa” ja 30 maan N*_Obs-järjestys.</li><li>21 maan NTA-ikäprofiilit (<a href=\"perfis-nta/\">katso sivu</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Kaikki päivitykset →</a></li>", // NOV
+    thirty_title: "N* 30 sekunnissa", // RANK
+    thirty_1: "<strong>Mitä se mittaa:</strong> uudistaako yhteiskunta sukupolviaan. Se yhdistää tulevaisuutta rakentavien ja kiertonsa jo päättäneiden suhteen, syntyvyyden suhteessa kuolemiin ja hedelmällisyyden muutoksen 25 vuoden ajalta.", // RANK
+    thirty_2: "<strong>Miten lukea:</strong> ei ole kyse siitä, että suurempi on parempi. Tasapainoalue on 0,90–1,40; sen alapuolella sukupolvien perusta kapenee, yläpuolella se kasvaa yli sen, mitä yhteiskunta pystyy omaksumaan.", // RANK
+    thirty_3: "<strong>Rajoitukset:</strong> kyseessä on havaittu arvo ilman korjauksia, ja vyöhykkeet ovat alustavia: useassa maassa ne muuttuvat pienillä valinnoilla (F4-testi). Se ei ole ennuste.", // RANK
+    rank_title: "N*_Obs 2024 · 30 maata", // RANK
+    rank_sub: "Pisteen väri = alustava vyöhyke. Korostettu: Paper 3 -maat.", // RANK
+    rank_src: "Lähde: UN WPP 2024; AINU.Systemsin laskenta (johdettu, DER).", // RANK
+    rank_csv: "Data (CSV)", // RANK
+    rank_table: "Näytä datataulukko", // RANK
+    rank_col_pais: "Maa", // RANK
+    rank_col_zona: "Vyöhyke (alustava)", // RANK
+    rank_prov: "alustava", // RANK
+    rank_aria: "30 maan N*_Obs 2024 -järjestys, suurin ylhäällä.", // RANK
     ai_translation_note: "Käännökset on tehty tekoälyllä, eikä äidinkielinen puhuja ole vielä tarkistanut niitä; epäselvissä tapauksissa portugalinkielinen teksti on ensisijainen.",
     b1_btn: "Tutustu N*-indeksiin",
     b1_l1: "Yhteiskuntien sukupolvitilan tulkinta virallisten tietojen pohjalta.",
@@ -2338,6 +2686,14 @@ const i18n = {
     b5_l3: "Koodi on GitHubissa ja protokollan testit dokumentoitu, myös ne, jotka epäonnistuivat.",
     b5_sub: "Tieteellinen infrastruktuuri",
     b6_btn: "Tutustu Frameworkiin",
+    fw_scheme_top_sub: "teoria · 5 pilaria (tutkimusagenda)",
+    fw_scheme_ainu_sub: "tutkimusinfrastruktuuri",
+    fw_scheme_nar_sub: "N* ja sukupolvitaulukko julkaistu",
+    b_nar_sub: "N*:n julkinen seuranta-alusta",
+    b_nar_l1: "Julkaisee N*_Obsin ja sukupolvitaulukon avoimesti, ilman kirjautumista.",
+    b_nar_l2: "Oma verkko-osoite (narayama.live), sisältö 9 kielellä.",
+    b_nar_l3: "Sama tietopohja kuin AINU.Systemsissä, yleisölle suunnatulla tulkinnalla.",
+    b_nar_btn: "Avaa Narayama.live",
     b6_l1: "Viisi pilaria: sukupolvien voima, yhteenkuuluvuus, instituutioiden siirtojen autonomia, sosiaalinen pääoma ja glokalisaatio.",
     b6_l2: "Tällä hetkellä vain ensimmäinen on toteutettu (N*); muut neljä ovat tutkimusagendaa.",
     b6_l3: "Yhdistää sivilisaation jatkuvuuden analyysivälineet.",
@@ -2422,7 +2778,7 @@ const i18n = {
     s3_title: "Kaksi toisiaan täydentävää tutkimuslinjaa",
     s4_sub: "Kokeellisia työkaluja väestöllisten ja taloudellisten kehityskulkujen tutkimiseen.",
     s4_title: "Havainnoista tulevaisuuden hypoteeseihin",
-    s5_sub: "Kaksi rakennetta tutkimuksen kehittämiseen ja saataville tuomiseen.",
+    s5_sub: "Kolme rakennetta tutkimuksen kehittämiseen, julkaisemiseen ja yhdistämiseen.",
     s5_title: "Tieteellinen infrastruktuuri ja käsitteellinen arkkitehtuuri",
     sim_note: "Kokeellisia simulaatioita, jotka perustuvat avoimiin oletuksiin. Ne eivät ole ennusteita eivätkä arvioi politiikan kausaalivaikutusta.",
     snapshot_cta: "→ Katso indeksin täydellinen analyysi (12 maata)",
@@ -2443,6 +2799,60 @@ const i18n = {
   },
 };
 
+// Ranking do N*_Obs no topo da página: os valores vêm do JSON #rank-data (scripts/gerar_ranking_landing.py);
+// nomes dos países, decimais e textos seguem o idioma escolhido.
+function renderRank(lang) {
+  const plot = document.getElementById('rank-plot');
+  const raw = document.getElementById('rank-data');
+  if (!plot || !raw || !raw.textContent.trim()) return;
+  const D = JSON.parse(raw.textContent);
+  const t = i18n[lang] || i18n['en'];
+  const fmt = n => n.toLocaleString(lang, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  let reg = null;
+  try { reg = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {}
+  const nome = p => {
+    if (lang === 'pt' && p.iso === 'COD') return 'RD Congo';  // o nome padrão do navegador ("Congo - Kinshasa") é estranho em português
+    try { return (reg && reg.of(p.iso2)) || p.nome; } catch (e) { return p.nome; }
+  };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const cor = {PEC: '#f5c2c7', TA: '#ffdba8', PEA: '#cfe2ff', TP: '#fff3cd', PEEC: '#ffd60a'};
+  const chave = {PEC: 'zone_pec', TA: 'zone_ta', PEA: 'zone_pea', TP: 'zone_tp', PEEC: 'zone_peec'};
+  const pct = v => (v / D.max * 100).toFixed(2) + '%';
+  const L = D.limiares;
+  const faixas = [[0, L[0], 'PEC'], [L[0], L[1], 'TA'], [L[1], L[2], 'PEA'], [L[2], L[3], 'TP'], [L[3], D.max, 'PEEC']];
+
+  let h = '<div class="rk-bands" aria-hidden="true">';
+  faixas.forEach(f => {
+    h += '<div class="rk-band" style="left:' + pct(f[0]) + ';width:' + ((f[1] - f[0]) / D.max * 100).toFixed(2) + '%;background:' + cor[f[2]] + ';opacity:' + (f[2] === 'PEEC' ? 0.22 : 0.4) + '"></div>';
+  });
+  L.forEach(v => { h += '<div class="rk-guide" style="left:' + pct(v) + '"></div>'; });
+  h += '</div>';
+  D.paises.forEach(p => {
+    const n = esc(nome(p));
+    const tip = n + ' · N*_Obs ' + fmt(p.n) + ' · ' + esc(t[chave[p.z]]) + ' (' + esc(t.rank_prov) + ')';
+    h += '<div class="rk-row' + (p.p3 ? ' p3' : '') + '" role="listitem" title="' + tip + '">'
+      + '<span class="rk-name">' + n + '</span>'
+      + '<span class="rk-track"><span class="rk-stem" style="width:' + pct(p.n) + '"></span>'
+      + '<span class="rk-dot" style="left:' + pct(p.n) + ';background:' + cor[p.z] + '"></span></span>'
+      + '<span class="rk-val">' + fmt(p.n) + '</span></div>';
+  });
+  plot.innerHTML = h;
+  plot.setAttribute('aria-label', t.rank_aria);
+
+  let eixo = '';
+  for (let i = 0; i <= D.max; i++) eixo += '<span style="left:' + pct(i) + '">' + i.toLocaleString(lang) + '</span>';
+  document.getElementById('rank-axis').innerHTML = eixo;
+
+  const leg = [['PEC', '< ' + fmt(L[0])], ['TA', fmt(L[0]) + '–' + fmt(L[1])], ['PEA', fmt(L[1]) + '–' + fmt(L[2])],
+               ['TP', fmt(L[2]) + '–' + fmt(L[3])], ['PEEC', '≥ ' + fmt(L[3])]];
+  document.getElementById('rank-legend').innerHTML = leg.map(x =>
+    '<span class="rk-chip" title="' + esc(t[chave[x[0]]]) + '"><i style="background:' + cor[x[0]] + '"></i>' + x[0] + ' ' + x[1] + '</span>').join('');
+
+  let tb = '<table><thead><tr><th>' + esc(t.rank_col_pais) + '</th><th>N*_Obs</th><th>' + esc(t.rank_col_zona) + '</th></tr></thead><tbody>';
+  D.paises.forEach(p => { tb += '<tr><td>' + esc(nome(p)) + '</td><td>' + fmt(p.n) + '</td><td>' + esc(t[chave[p.z]]) + '</td></tr>'; });
+  document.getElementById('rank-table').innerHTML = tb + '</tbody></table>';
+}
+
 function setLang(lang) {
   document.documentElement.lang = lang;
   const t = i18n[lang] || i18n['en'];
@@ -2454,6 +2864,7 @@ function setLang(lang) {
     const base = el.getAttribute('data-base');
     el.href = base + '?lang=' + lang;
   });
+  renderRank(lang);
   localStorage.setItem('ainu_lang', lang);
 }
 

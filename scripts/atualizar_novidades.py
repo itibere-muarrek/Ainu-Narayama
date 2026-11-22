@@ -21,7 +21,7 @@ PAGINAS = {
 }
 
 # data por site: cada um só muda de data quando muda de fato
-DATA_SITE = {"ainu-systems": date(2026, 11, 18), "narayama-live": date(2026, 11, 11)}
+DATA_SITE = {"ainu-systems": date(2026, 11, 22), "narayama-live": date(2026, 11, 11)}
 IDIOMAS = ["pt", "en", "es", "fr", "ko", "it", "zh", "ja", "fi"]
 
 # --------------------------------------------------------------------------- textos fixos
@@ -57,6 +57,8 @@ def data_fmt(lang: str, site: str) -> str:
 ITENS = {
     "ainu-systems": {
         "pt": [
+            "Página inicial: logo menor com a pergunta ao lado, quadro “N* em 30 segundos” e ranking do N*_Obs de 30 países (cores = zona provisória; países do Paper 3 em destaque), com tabela de dados e link para o CSV.",
+            "Seção “Infraestrutura científica e arquitetura conceitual”: esquema mostra o Framework Narayama ramificando em AINU.Systems (colaboradores) e Narayama.live (aberto, URL próprio); Narayama.live ganha card próprio; a Flor de Narayama (1 pétala implementada, 4 em agenda) ilustra o card e o painel do Framework.",
             "Perfis NTA por idade de 21 países (dez incluídos: Rússia, Suécia, Tailândia, Austrália, Polônia, África do Sul, Indonésia, Alemanha, Chile e Costa Rica), com a parcela de cada coorte no consumo: <a href=\"perfis-nta/\">ver a página</a>.",
             "Paper 3, versão 2.7: a Coreia do Sul passa ao perfil do KOSIS (2024): 0,31 emprego por criança e vale da curva em J de −20,9% (era 0,30 e −19,7%); páginas de cálculos, método, simulador e PDFs atualizados.",
             "Paper 3: simulador de empregos por criança e curva em J no app (Itália, Coreia do Sul e Costa Rica), com páginas públicas de método e de cálculos.",
@@ -73,6 +75,8 @@ ITENS = {
             "A simulação por coorte inclui Costa Rica e Paraguai.",
         ],
         "en": [
+            "Home page: smaller logo with the question beside it, an “N* in 30 seconds” box and a ranking of N*_Obs for 30 countries (colours = provisional zone; Paper 3 countries highlighted), with a data table and a link to the CSV.",
+            "“Scientific infrastructure and conceptual architecture” section: a diagram shows the Narayama Framework branching into AINU.Systems (collaborators) and Narayama.live (open, own URL); Narayama.live gets its own card; the Narayama Flower (1 pillar implemented, 4 on the research agenda) illustrates the card and the Framework panel.",
             "NTA age profiles of 21 countries (ten added: Russia, Sweden, Thailand, Australia, Poland, South Africa, Indonesia, Germany, Chile and Costa Rica), with each cohort’s share of consumption: <a href=\"perfis-nta/\">see the page</a>.",
             "Paper 3, version 2.7: South Korea moves to the KOSIS profile (2024): 0.31 jobs per child and a J-curve trough of −20.9% (was 0.30 and −19.7%); calculations and method pages, simulator and PDFs updated.",
             "Paper 3: simulator of jobs per child and the J-curve in the app (Italy, South Korea and Costa Rica), with public method and calculations pages.",
@@ -142,7 +146,7 @@ ITENS = {
 # datas dos commits que publicaram cada item). A lista completa vai para ainu.systems/novidades/ (só PT e EN, como as
 # demais subpáginas); a landing mostra apenas o RESUMO abaixo (2 linhas) e o link para essa página.
 DATAS_AINU = [
-    date(2026, 11, 18), date(2026, 11, 17), date(2026, 11, 17), date(2026, 11, 15), date(2026, 11, 14),
+    date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 18), date(2026, 11, 17), date(2026, 11, 17), date(2026, 11, 15), date(2026, 11, 14),
     date(2026, 11, 12), date(2026, 11, 11), date(2026, 11, 11), date(2026, 11, 11), date(2026, 11, 11),
     date(2026, 11, 11), date(2026, 11, 10), date(2026, 11, 10), date(2026, 11, 10),
 ]
@@ -151,24 +155,24 @@ assert len(DATAS_AINU) == len(ITENS["ainu-systems"]["pt"]) == len(ITENS["ainu-sy
 # RESUMO: o que aparece sob o logo da landing (2 itens curtos); o 1º usa o link relativo da landing
 RESUMO = {
     "ainu-systems": {
-        "pt": ["Perfis NTA por idade de 21 países (<a href=\"perfis-nta/\">ver a página</a>).",
-               "Paper 3 v2.7: Coreia do Sul pelo KOSIS (2024)."],
-        "en": ["NTA age profiles of 21 countries (<a href=\"perfis-nta/\">see the page</a>).",
-               "Paper 3 v2.7: South Korea from KOSIS (2024)."],
-        "es": ["Perfiles NTA por edad de 21 países (<a href=\"perfis-nta/\">ver la página</a>).",
-               "Paper 3 v2.7: Corea del Sur desde KOSIS (2024)."],
-        "fr": ["Profils NTA par âge de 21 pays (<a href=\"perfis-nta/\">voir la page</a>).",
-               "Paper 3 v2.7 : Corée du Sud d’après KOSIS (2024)."],
-        "ko": ["21개국 연령별 NTA 프로파일 (<a href=\"perfis-nta/\">페이지 보기</a>).",
-               "Paper 3 v2.7: 한국 KOSIS(2024) 반영."],
-        "it": ["Profili NTA per età di 21 paesi (<a href=\"perfis-nta/\">vedi la pagina</a>).",
-               "Paper 3 v2.7: Corea del Sud da KOSIS (2024)."],
-        "zh": ["21个国家的NTA分年龄概况（<a href=\"perfis-nta/\">查看页面</a>）。",
-               "Paper 3 第2.7版：韩国采用KOSIS（2024年）。"],
-        "ja": ["21か国の年齢別NTAプロファイル（<a href=\"perfis-nta/\">ページを見る</a>）。",
-               "Paper 3 v2.7：韓国はKOSIS（2024年）に移行。"],
-        "fi": ["21 maan NTA-ikäprofiilit (<a href=\"perfis-nta/\">katso sivu</a>).",
-               "Paper 3 v2.7: Etelä-Korea KOSISin (2024) mukaan."],
+        "pt": ["Topo da página: “N* em 30 segundos” e ranking do N*_Obs de 30 países.",
+               "Perfis NTA por idade de 21 países (<a href=\"perfis-nta/\">ver a página</a>)."],
+        "en": ["Top of the page: “N* in 30 seconds” and a ranking of N*_Obs for 30 countries.",
+               "NTA age profiles of 21 countries (<a href=\"perfis-nta/\">see the page</a>)."],
+        "es": ["Parte superior: «N* en 30 segundos» y ranking del N*_Obs de 30 países.",
+               "Perfiles NTA por edad de 21 países (<a href=\"perfis-nta/\">ver la página</a>)."],
+        "fr": ["En haut de page : « N* en 30 secondes » et classement du N*_Obs de 30 pays.",
+               "Profils NTA par âge de 21 pays (<a href=\"perfis-nta/\">voir la page</a>)."],
+        "ko": ["페이지 상단: ‘30초로 보는 N*’와 30개국 N*_Obs 순위.",
+               "21개국 연령별 NTA 프로파일 (<a href=\"perfis-nta/\">페이지 보기</a>)."],
+        "it": ["In cima alla pagina: «N* in 30 secondi» e classifica del N*_Obs di 30 paesi.",
+               "Profili NTA per età di 21 paesi (<a href=\"perfis-nta/\">vedi la pagina</a>)."],
+        "zh": ["页面顶部：“30秒了解N*”及30个国家的N*_Obs排名。",
+               "21个国家的NTA分年龄概况（<a href=\"perfis-nta/\">查看页面</a>）。"],
+        "ja": ["ページ上部：「30秒でわかるN*」と30か国のN*_Obsランキング。",
+               "21か国の年齢別NTAプロファイル（<a href=\"perfis-nta/\">ページを見る</a>）。"],
+        "fi": ["Sivun yläosa: ”N* 30 sekunnissa” ja 30 maan N*_Obs-järjestys.",
+               "21 maan NTA-ikäprofiilit (<a href=\"perfis-nta/\">katso sivu</a>)."],
     },
 }
 VER_TODAS = {  # link para a lista completa, só no ainu.systems
@@ -254,9 +258,10 @@ def aplicar(site: str, caminho: Path) -> None:
     assert s.count("</style>") >= 1
     s = s.replace("</style>", CSS + "\n  </style>", 1)
 
-    # 3) HTML logo depois da imagem do logo do hero
-    m = re.search(r'(<img [^>]*class="hero-logo"[^>]*>\n)', s)
-    assert m, f"{site}: logo do hero não encontrado"
+    # 3) HTML: depois do marcador <!-- NOV-ANCHOR --> (topo novo do ainu.systems, com o logo ao lado da pergunta);
+    #    nas páginas sem o marcador, logo depois da imagem do logo do hero
+    m = re.search(r"(<!-- NOV-ANCHOR -->\n)", s) or re.search(r'(<img [^>]*class="hero-logo"[^>]*>\n)', s)
+    assert m, f"{site}: ponto de inserção do bloco de novidades não encontrado"
     s = s[: m.end()] + "    " + bloco_html(site) + "\n" + s[m.end():]
 
     # 4) chaves em cada idioma
