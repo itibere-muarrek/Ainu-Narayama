@@ -966,6 +966,35 @@
       .rk-row { font-size: 0.72rem; }
     }
     /* RANK-CSS-END */
+  /* CJ-CSS-BEGIN */
+    .cj { margin-bottom: 1.8rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--divider); }
+    .cj-title { font-family: var(--f-display); font-size: 1.05rem; font-weight: 600; color: var(--ink); line-height: 1.4; margin-bottom: 0.5rem; max-width: 640px; }
+    .cj-sub { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.6; max-width: 640px; margin-bottom: 1rem; }
+    .cj-tabs { display: flex; gap: 0.5rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
+    .cj-tab { font-family: var(--f-mono); font-size: 0.78rem; padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid var(--divider); background: var(--white); color: var(--ink-soft); cursor: pointer; }
+    .cj-tab:hover { border-color: var(--sky); }
+    .cj-tab.on { background: var(--sky); border-color: var(--sky); color: var(--white); font-weight: 600; }
+    .cj-chart-wrap { max-width: 700px; }
+    .cj-svg { width: 100%; height: auto; }
+    .cj-axis-text { font-family: var(--f-mono); font-size: 9.5px; fill: var(--ink-soft); }
+    .cj-grid { stroke: var(--divider); stroke-width: 1; }
+    .cj-zero-line { stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 3; }
+    .cj-band { fill: var(--sky); opacity: 0.14; }
+    .cj-line-low { fill: none; stroke: var(--sky); stroke-width: 2; }
+    .cj-line-high { fill: none; stroke: var(--glow); stroke-width: 2; stroke-dasharray: 4 3; }
+    .cj-dot { fill: var(--white); stroke: var(--sky); stroke-width: 2; }
+    .cj-dot-label { font-family: var(--f-mono); font-size: 9.5px; fill: var(--ink); font-weight: 600; }
+    .cj-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0.7rem 0 0.9rem; font-size: 0.78rem; color: var(--ink-soft); }
+    .cj-chip { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .cj-sw { display: inline-block; width: 1.1rem; height: 0; border-top-width: 2px; border-top-style: solid; }
+    .cj-sw-low { border-color: var(--sky); }
+    .cj-sw-high { border-color: var(--glow); border-top-style: dashed; }
+    .cj-sw-zero { border-color: var(--ink-soft); border-top-style: dashed; }
+    .cj-stat { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.6; max-width: 640px; }
+    .cj-stat strong { color: var(--ink); font-family: var(--f-mono); }
+    .cj-note { font-size: 0.74rem; color: var(--ink-soft); opacity: 0.85; margin-top: 0.7rem; max-width: 640px; line-height: 1.5; }
+    .cj-note a { color: var(--sky); }
+    /* CJ-CSS-END */
   /* FLOR-CSS-BEGIN */
     .box-head-flower { display: flex; align-items: flex-start; gap: 0.9rem; margin-bottom: 0.9rem; }
     .box-head-flower .box-tag { margin-bottom: 0.3rem; }
@@ -1266,6 +1295,23 @@
   <p class="snapshot-note" data-i18n="snapshot_note">Amostra reduzida — a análise completa dos 30 países da amostra, com todos os componentes técnicos, é exclusiva da plataforma (colaboradores).</p>
   </div>
   <div class="panel" id="panel-nta" data-group="inv">
+    <div class="cj">
+      <h4 class="cj-title" data-i18n="cj_title">Ter mais filhos custa renda por mais de uma geração, e só depois devolve</h4>
+      <p class="cj-sub" data-i18n="cj_sub"></p>
+      <div class="cj-tabs" id="cj-tabs" role="tablist"></div>
+      <div class="cj-chart-wrap"><svg class="cj-svg" id="cj-svg" viewBox="0 0 700 300" role="img"></svg></div>
+      <div class="cj-legend">
+        <span class="cj-chip"><i class="cj-sw cj-sw-low"></i><span data-i18n="cj_band_low">sem retorno da demanda</span></span>
+        <span class="cj-chip"><i class="cj-sw cj-sw-high"></i><span data-i18n="cj_band_high">com retorno da demanda (teto)</span></span>
+        <span class="cj-chip"><i class="cj-sw cj-sw-zero"></i><span data-i18n="cj_zero_label">equilíbrio</span></span>
+      </div>
+      <p class="cj-stat" id="cj-stat-low"></p>
+      <p class="cj-stat" id="cj-stat-high"></p>
+      <p class="cj-note"><span data-i18n="cj_note"></span> <a href="metodo-paper3/" data-i18n="cj_method">Ver o método</a></p>
+      <!-- CJ-DATA-BEGIN -->
+        <script type="application/json" id="cj-data">{"anoMin":2024,"anoMax":2100,"yMin":-25.0,"yMax":70.0,"yTicks":[-20,0,20,40,60],"xTicks":[2024,2049,2074,2099],"paises":[{"iso":"CRI","iso2":"CR","baixa":[0.0,-0.01,-0.05,-0.09,-0.16,-0.24,-0.34,-0.46,-0.61,-0.78,-0.97,-1.19,-1.43,-1.69,-1.98,-2.29,-2.62,-2.98,-3.37,-3.78,-4.22,-4.69,-5.19,-5.71,-6.22,-6.71,-7.15,-7.54,-7.88,-8.18,-8.42,-8.6,-8.73,-8.79,-8.78,-8.7,-8.56,-8.35,-8.07,-7.72,-7.31,-6.84,-6.32,-5.74,-5.1,-4.4,-3.64,-2.82,-1.94,-1.02,-0.09,0.86,1.82,2.79,3.77,4.77,5.78,6.8,7.83,8.89,9.98,11.09,12.22,13.35,14.48,15.62,16.79,17.97,19.18,20.41,21.67,22.96,24.25,25.56,26.87,28.18,29.49],"alta":[0.0,-0.01,-0.03,-0.06,-0.1,-0.14,-0.21,-0.28,-0.37,-0.47,-0.58,-0.71,-0.86,-1.02,-1.19,-1.38,-1.58,-1.79,-2.03,-2.27,-2.54,-2.83,-3.13,-3.44,-3.74,-4.01,-4.25,-4.44,-4.58,-4.68,-4.73,-4.72,-4.66,-4.54,-4.35,-4.1,-3.79,-3.41,-2.97,-2.46,-1.89,-1.26,-0.57,0.18,1.0,1.88,2.82,3.83,4.91,6.04,7.19,8.38,9.59,10.83,12.09,13.36,14.66,15.95,17.25,18.57,19.91,21.28,22.66,24.03,25.4,26.79,28.18,29.59,31.03,32.49,33.97,35.47,36.99,38.52,40.07,41.61,43.17],"fundoAnoBaixa":2057,"fundoPctBaixa":-8.79,"fundoAnoAlta":2054,"fundoPctAlta":-4.73,"cruzaBaixa":2075,"cruzaAlta":2067,"retornoPct":39.8},{"iso":"ITA","iso2":"IT","baixa":[0.0,-0.01,-0.03,-0.06,-0.11,-0.18,-0.27,-0.38,-0.51,-0.68,-0.87,-1.09,-1.34,-1.62,-1.94,-2.3,-2.69,-3.11,-3.57,-4.07,-4.59,-5.13,-5.69,-6.27,-6.85,-7.42,-7.95,-8.45,-8.89,-9.28,-9.62,-9.88,-10.08,-10.22,-10.29,-10.29,-10.23,-10.09,-9.89,-9.62,-9.29,-8.89,-8.43,-7.91,-7.33,-6.71,-6.03,-5.31,-4.55,-3.77,-2.98,-2.19,-1.4,-0.6,0.2,1.01,1.85,2.7,3.59,4.5,5.45,6.43,7.43,8.44,9.46,10.51,11.57,12.65,13.75,14.86,15.99,17.13,18.28,19.43,20.57,21.7,22.82],"alta":[0.0,-0.0,-0.02,-0.03,-0.06,-0.1,-0.15,-0.21,-0.28,-0.37,-0.47,-0.6,-0.73,-0.89,-1.06,-1.26,-1.47,-1.71,-1.96,-2.23,-2.51,-2.81,-3.12,-3.44,-3.75,-4.05,-4.32,-4.55,-4.75,-4.9,-5.0,-5.05,-5.05,-4.99,-4.87,-4.7,-4.46,-4.17,-3.81,-3.38,-2.89,-2.33,-1.71,-1.02,-0.27,0.54,1.41,2.33,3.31,4.33,5.37,6.42,7.49,8.58,9.68,10.8,11.93,13.08,14.27,15.48,16.71,17.96,19.23,20.49,21.76,23.03,24.32,25.61,26.92,28.23,29.56,30.89,32.23,33.58,34.92,36.25,37.58],"fundoAnoBaixa":2059,"fundoPctBaixa":-10.29,"fundoAnoAlta":2055,"fundoPctAlta":-5.05,"cruzaBaixa":2078,"cruzaAlta":2069,"retornoPct":45.2},{"iso":"KOR","iso2":"KR","baixa":[0.0,-0.01,-0.04,-0.09,-0.17,-0.27,-0.39,-0.55,-0.76,-1.02,-1.35,-1.73,-2.17,-2.67,-3.22,-3.83,-4.52,-5.28,-6.12,-7.04,-8.02,-9.03,-10.1,-11.21,-12.34,-13.45,-14.54,-15.58,-16.57,-17.52,-18.39,-19.16,-19.81,-20.32,-20.68,-20.86,-20.88,-20.74,-20.42,-19.89,-19.19,-18.35,-17.36,-16.21,-14.98,-13.67,-12.29,-10.86,-9.41,-7.99,-6.64,-5.37,-4.19,-3.09,-2.05,-1.08,-0.15,0.77,1.69,2.67,3.72,4.87,6.09,7.36,8.7,10.12,11.64,13.26,15.0,16.85,18.81,20.88,23.05,25.29,27.61,29.97,32.35],"alta":[0.0,-0.01,-0.02,-0.05,-0.09,-0.14,-0.21,-0.29,-0.41,-0.55,-0.73,-0.93,-1.17,-1.44,-1.73,-2.06,-2.43,-2.84,-3.3,-3.79,-4.32,-4.87,-5.44,-6.04,-6.64,-7.22,-7.77,-8.27,-8.73,-9.13,-9.45,-9.69,-9.83,-9.84,-9.72,-9.47,-9.08,-8.55,-7.87,-7.04,-6.06,-4.95,-3.69,-2.28,-0.75,0.89,2.65,4.52,6.48,8.5,10.53,12.54,14.55,16.55,18.49,20.36,22.19,23.99,25.77,27.59,29.45,31.39,33.39,35.42,37.48,39.59,41.76,43.99,46.29,48.65,51.07,53.56,56.09,58.68,61.31,63.99,66.69],"fundoAnoBaixa":2060,"fundoPctBaixa":-20.88,"fundoAnoAlta":2057,"fundoPctAlta":-9.84,"cruzaBaixa":2081,"cruzaAlta":2069,"retornoPct":46.2}]}</script>
+        <!-- CJ-DATA-END -->
+    </div>
     <p data-i18n="pn_p1">O Diretório reúne dados levantados e testados dos 11 países da amostra: consumo por coorte, gasto público em família, maior programa infantil e instrumentos oficiais de transferência. Só entram dados observados (OBS) ou contas simples sobre eles (DER); estimativas e simulações ficam em outra área.</p>
     <p data-i18n="pn_p2">A cobertura é desigual: microdados de orçamento familiar só existem para 5 países; os demais têm perfis NTA ou insumo-produto.</p>
     <div class="btn-group"><a class="btn-ghost lang-link" data-base="https://ainu-systems.onrender.com/Contas_por_Nascimentos" href="https://ainu-systems.onrender.com/Contas_por_Nascimentos" target="_blank" rel="noopener" data-i18n="pn_cta">Abrir o Diretório na plataforma</a><span class="btn-caption" data-i18n="btn_access_caption">(colaboradores)</span></div>
@@ -1401,6 +1447,17 @@ const i18n = {
     rank_col_zona: "Zona (provisória)", // RANK
     rank_prov: "provisória", // RANK
     rank_aria: "Ranking do N*_Obs 2024 de 30 países, do maior (acima) ao menor (abaixo).", // RANK
+    cj_title: "Ter mais filhos custa renda por mais de uma geração, e só depois devolve", // CJ
+    cj_sub: "Renda de quem forma o futuro (Estruturadores) na Meta (fecundidade a 2,1) menos na Tendência da ONU, já descontado o custo das crianças adicionais de 0 a 22 anos.", // CJ
+    cj_band_low: "sem retorno da demanda", // CJ
+    cj_band_high: "com retorno da demanda (teto)", // CJ
+    cj_fundo_label: "Fundo", // CJ
+    cj_cruza_label: "Volta a ficar positivo em", // CJ
+    cj_zero_label: "equilíbrio", // CJ
+    cj_note: "Estudo exploratório; não é previsão. O “retorno da demanda” é o teto: parte do custo que volta como renda de terceiros.", // CJ
+    cj_method: "Ver o método", // CJ
+    cj_stat_low: "Sem retorno: fundo de {fundo}% em {ano}, volta a ficar positivo em {cruza}.", // CJ
+    cj_stat_high: "Com retorno ({retorno}% do custo): fundo de {fundo}% em {ano}, volta a ficar positivo em {cruza}.", // CJ
     ai_translation_note: "Traduções feitas por IA, ainda sem revisão nativa; em caso de dúvida, vale o texto em português.",
     b1_btn: "Conhecer o índice N*",
     b1_l1: "Leitura da condição geracional das sociedades, a partir de dados oficiais.",
@@ -1558,6 +1615,17 @@ const i18n = {
     rank_col_zona: "Zone (provisional)", // RANK
     rank_prov: "provisional", // RANK
     rank_aria: "Ranking of N*_Obs 2024 for 30 countries, highest at the top.", // RANK
+    cj_title: "Having more children costs income for more than a generation, and only then pays back", // CJ
+    cj_sub: "Income of those shaping the future (Structurers) under the Target (fertility at 2.1) minus the UN Trend, net of the cost of the additional children aged 0–22.", // CJ
+    cj_band_low: "no demand return", // CJ
+    cj_band_high: "with demand return (ceiling)", // CJ
+    cj_fundo_label: "Trough", // CJ
+    cj_cruza_label: "Turns positive again in", // CJ
+    cj_zero_label: "break-even", // CJ
+    cj_note: "Exploratory study; not a forecast. “Demand return” is the ceiling: the share of the cost that comes back as income for third parties.", // CJ
+    cj_method: "See the method", // CJ
+    cj_stat_low: "No return: trough of {fundo}% in {ano}, turns positive again in {cruza}.", // CJ
+    cj_stat_high: "With return ({retorno}% of the cost): trough of {fundo}% in {ano}, turns positive again in {cruza}.", // CJ
     ai_translation_note: "Translations made by AI, not yet reviewed by native speakers; in case of doubt, the Portuguese text prevails.",
     b1_btn: "Explore the N* index",
     b1_l1: "A reading of societies' generational condition, based on official data.",
@@ -1715,6 +1783,17 @@ const i18n = {
     rank_col_zona: "Zona (provisional)", // RANK
     rank_prov: "provisional", // RANK
     rank_aria: "Ranking del N*_Obs 2024 de 30 países, del mayor (arriba) al menor (abajo).", // RANK
+    cj_title: "Tener más hijos cuesta ingresos por más de una generación, y solo después se recupera", // CJ
+    cj_sub: "Ingreso de quienes forman el futuro (Estructuradores) en la Meta (fecundidad a 2,1) menos en la Tendencia de la ONU, ya descontado el costo de los hijos adicionales de 0 a 22 años.", // CJ
+    cj_band_low: "sin retorno de la demanda", // CJ
+    cj_band_high: "con retorno de la demanda (techo)", // CJ
+    cj_fundo_label: "Fondo", // CJ
+    cj_cruza_label: "Vuelve a ser positivo en", // CJ
+    cj_zero_label: "equilibrio", // CJ
+    cj_note: "Estudio exploratorio; no es una previsión. El «retorno de la demanda» es el techo: parte del costo que vuelve como ingreso de terceros.", // CJ
+    cj_method: "Ver el método", // CJ
+    cj_stat_low: "Sin retorno: fondo de {fundo}% en {ano}, vuelve a ser positivo en {cruza}.", // CJ
+    cj_stat_high: "Con retorno ({retorno}% del costo): fondo de {fundo}% en {ano}, vuelve a ser positivo en {cruza}.", // CJ
     ai_translation_note: "Traducciones hechas por IA, aún sin revisión de hablantes nativos; en caso de duda, prevalece el texto en portugués.",
     b1_btn: "Conocer el índice N*",
     b1_l1: "Lectura de la condición generacional de las sociedades, a partir de datos oficiales.",
@@ -1872,6 +1951,17 @@ const i18n = {
     rank_col_zona: "Zone (provisoire)", // RANK
     rank_prov: "provisoire", // RANK
     rank_aria: "Classement du N*_Obs 2024 de 30 pays, du plus élevé (en haut) au plus bas (en bas).", // RANK
+    cj_title: "Avoir plus d’enfants coûte du revenu pendant plus d’une génération, et ne se rembourse qu’ensuite", // CJ
+    cj_sub: "Revenu de ceux qui forment l’avenir (Structurants) dans la Cible (fécondité à 2,1) moins dans la Tendance de l’ONU, net du coût des enfants supplémentaires de 0 à 22 ans.", // CJ
+    cj_band_low: "sans retour de la demande", // CJ
+    cj_band_high: "avec retour de la demande (plafond)", // CJ
+    cj_fundo_label: "Creux", // CJ
+    cj_cruza_label: "Redevient positif en", // CJ
+    cj_zero_label: "équilibre", // CJ
+    cj_note: "Étude exploratoire ; ce n’est pas une prévision. Le « retour de la demande » est le plafond : la part du coût qui revient en revenu pour des tiers.", // CJ
+    cj_method: "Voir la méthode", // CJ
+    cj_stat_low: "Sans retour : creux de {fundo}% en {ano}, redevient positif en {cruza}.", // CJ
+    cj_stat_high: "Avec retour ({retorno}% du coût) : creux de {fundo}% en {ano}, redevient positif en {cruza}.", // CJ
     ai_translation_note: "Traductions réalisées par IA, pas encore relues par des locuteurs natifs ; en cas de doute, le texte portugais fait foi.",
     b1_btn: "Découvrir l'indice N*",
     b1_l1: "Lecture de la condition générationnelle des sociétés, à partir de données officielles.",
@@ -2029,6 +2119,17 @@ const i18n = {
     rank_col_zona: "구간(잠정)", // RANK
     rank_prov: "잠정", // RANK
     rank_aria: "30개국의 2024년 N*_Obs 순위. 위가 높고 아래가 낮음.", // RANK
+    cj_title: "자녀가 늘면 소득은 한 세대 넘게 줄고, 그 후에야 회복됩니다", // CJ
+    cj_sub: "목표(출산율 2.1) 시나리오에서 미래를 만드는 세대(구조자)의 소득에서 UN 추세 시나리오의 소득을 뺀 값으로, 0~22세 추가 자녀 비용을 이미 뺀 수치입니다.", // CJ
+    cj_band_low: "수요 환류 없음", // CJ
+    cj_band_high: "수요 환류 포함(상한)", // CJ
+    cj_fundo_label: "최저점", // CJ
+    cj_cruza_label: "다시 플러스로 전환되는 시점", // CJ
+    cj_zero_label: "균형점", // CJ
+    cj_note: "탐색적 연구이며 예측이 아닙니다. “수요 환류”는 상한선으로, 비용 중 제3자의 소득으로 돌아오는 부분입니다.", // CJ
+    cj_method: "방법 보기", // CJ
+    cj_stat_low: "환류 없음: {ano}년에 {fundo}%로 최저점, {cruza}년에 다시 플러스로 전환.", // CJ
+    cj_stat_high: "환류 포함(비용의 {retorno}%): {ano}년에 {fundo}%로 최저점, {cruza}년에 다시 플러스로 전환.", // CJ
     ai_translation_note: "번역은 AI로 작성되었으며 원어민 검수를 거치지 않았습니다. 의문이 있을 경우 포르투갈어 원문이 우선합니다.",
     b1_btn: "N* 지수 알아보기",
     b1_l1: "공식 자료에 근거해 사회의 세대적 조건을 읽어냅니다.",
@@ -2186,6 +2287,17 @@ const i18n = {
     rank_col_zona: "Zona (provvisoria)", // RANK
     rank_prov: "provvisoria", // RANK
     rank_aria: "Classifica del N*_Obs 2024 di 30 paesi, dal più alto (in alto) al più basso (in basso).", // RANK
+    cj_title: "Avere più figli costa reddito per più di una generazione, e solo dopo si ripaga", // CJ
+    cj_sub: "Reddito di chi forma il futuro (Strutturatori) nell'Obiettivo (fecondità a 2,1) meno nella Tendenza dell'ONU, già al netto del costo dei figli aggiuntivi da 0 a 22 anni.", // CJ
+    cj_band_low: "senza ritorno della domanda", // CJ
+    cj_band_high: "con ritorno della domanda (tetto)", // CJ
+    cj_fundo_label: "Minimo", // CJ
+    cj_cruza_label: "Torna positivo nel", // CJ
+    cj_zero_label: "equilibrio", // CJ
+    cj_note: "Studio esplorativo; non è una previsione. Il «ritorno della domanda» è il tetto: la quota del costo che torna come reddito di terzi.", // CJ
+    cj_method: "Vedi il metodo", // CJ
+    cj_stat_low: "Senza ritorno: minimo del {fundo}% nel {ano}, torna positivo nel {cruza}.", // CJ
+    cj_stat_high: "Con ritorno ({retorno}% del costo): minimo del {fundo}% nel {ano}, torna positivo nel {cruza}.", // CJ
     ai_translation_note: "Traduzioni realizzate con IA, non ancora riviste da madrelingua; in caso di dubbio fa fede il testo in portoghese.",
     b1_btn: "Scopri l'indice N*",
     b1_l1: "Lettura della condizione generazionale delle società, a partire da dati ufficiali.",
@@ -2343,6 +2455,17 @@ const i18n = {
     rank_col_zona: "分区（暂定）", // RANK
     rank_prov: "暂定", // RANK
     rank_aria: "30个国家2024年N*_Obs排名，由高（上）到低（下）。", // RANK
+    cj_title: "多生一个孩子会让收入减少超过一代人，之后才会回报", // CJ
+    cj_sub: "在目标情景（生育率2.1）下，塑造未来者（中坚世代）的收入减去联合国趋势情景下的收入，已扣除0至22岁新增子女的成本。", // CJ
+    cj_band_low: "无需求回流", // CJ
+    cj_band_high: "含需求回流（上限）", // CJ
+    cj_fundo_label: "谷底", // CJ
+    cj_cruza_label: "转为正值的年份", // CJ
+    cj_zero_label: "收支平衡", // CJ
+    cj_note: "探索性研究，并非预测。“需求回流”为上限：成本中转化为他人收入的部分。", // CJ
+    cj_method: "查看方法", // CJ
+    cj_stat_low: "无回流：{ano}年谷底为{fundo}%，{cruza}年转为正值。", // CJ
+    cj_stat_high: "含回流（成本的{retorno}%）：{ano}年谷底为{fundo}%，{cruza}年转为正值。", // CJ
     ai_translation_note: "译文由人工智能生成，尚未经母语者审校；如有疑义，以葡萄牙语原文为准。",
     b1_btn: "了解N*指数",
     b1_l1: "基于官方数据解读各社会的代际状况。",
@@ -2500,6 +2623,17 @@ const i18n = {
     rank_col_zona: "区分（暫定）", // RANK
     rank_prov: "暫定", // RANK
     rank_aria: "30か国の2024年N*_Obsランキング。上が高く、下が低い。", // RANK
+    cj_title: "子どもが増えると所得は1世代以上減り、その後でようやく回収される", // CJ
+    cj_sub: "目標シナリオ（出生率2.1）における未来を形づくる世代（ストラクチャラー）の所得から、国連トレンドシナリオの所得を差し引いた値（0〜22歳の追加の子どもの費用を控除済み）。", // CJ
+    cj_band_low: "需要還元なし", // CJ
+    cj_band_high: "需要還元あり（上限）", // CJ
+    cj_fundo_label: "底", // CJ
+    cj_cruza_label: "再びプラスに転じる年", // CJ
+    cj_zero_label: "収支均衡", // CJ
+    cj_note: "探索的研究であり予測ではありません。「需要還元」は上限であり、費用のうち第三者の所得として戻る部分です。", // CJ
+    cj_method: "方法を見る", // CJ
+    cj_stat_low: "還元なし：{ano}年に{fundo}%で底、{cruza}年に再びプラスへ。", // CJ
+    cj_stat_high: "還元あり（費用の{retorno}%）：{ano}年に{fundo}%で底、{cruza}年に再びプラスへ。", // CJ
     ai_translation_note: "翻訳はAIによるもので、ネイティブによる校閲はまだ行われていません。疑義がある場合はポルトガル語の原文が優先されます。",
     b1_btn: "N*指数を知る",
     b1_l1: "公的データに基づき、各社会の世代的状況を読み解きます。",
@@ -2657,6 +2791,17 @@ const i18n = {
     rank_col_zona: "Vyöhyke (alustava)", // RANK
     rank_prov: "alustava", // RANK
     rank_aria: "30 maan N*_Obs 2024 -järjestys, suurin ylhäällä.", // RANK
+    cj_title: "Useampi lapsi maksaa tuloja yli sukupolven ajan, ja vasta sitten se maksaa itsensä takaisin", // CJ
+    cj_sub: "Tulevaisuuden rakentajien (Rakentajat) tulo Tavoitteessa (hedelmällisyys 2,1) miinus YK:n Trendissä, josta on jo vähennetty 0–22-vuotiaiden lisälasten kustannus.", // CJ
+    cj_band_low: "ilman kysynnän paluuta", // CJ
+    cj_band_high: "kysynnän paluun kanssa (katto)", // CJ
+    cj_fundo_label: "Pohja", // CJ
+    cj_cruza_label: "Muuttuu jälleen positiiviseksi", // CJ
+    cj_zero_label: "tasapaino", // CJ
+    cj_note: "Kokeellinen tutkimus; ei ennuste. ”Kysynnän paluu” on katto: osuus kustannuksesta, joka palautuu kolmansien osapuolten tulona.", // CJ
+    cj_method: "Katso menetelmä", // CJ
+    cj_stat_low: "Ilman paluuta: pohja {fundo} % vuonna {ano}, muuttuu positiiviseksi vuonna {cruza}.", // CJ
+    cj_stat_high: "Paluun kanssa ({retorno} % kustannuksesta): pohja {fundo} % vuonna {ano}, muuttuu positiiviseksi vuonna {cruza}.", // CJ
     ai_translation_note: "Käännökset on tehty tekoälyllä, eikä äidinkielinen puhuja ole vielä tarkistanut niitä; epäselvissä tapauksissa portugalinkielinen teksti on ensisijainen.",
     b1_btn: "Tutustu N*-indeksiin",
     b1_l1: "Yhteiskuntien sukupolvitilan tulkinta virallisten tietojen pohjalta.",
@@ -2801,6 +2946,64 @@ const i18n = {
 
 // Ranking do N*_Obs no topo da página: os valores vêm do JSON #rank-data (scripts/gerar_ranking_landing.py);
 // nomes dos países, decimais e textos seguem o idioma escolhido.
+// Curva em J (Paper 3) no painel "Contas Nacionais por Nascimentos": os valores vêm do JSON #cj-data
+// (scripts/gerar_curva_j_landing.py, motor em src/emprego_paper3.py); nomes e decimais seguem o idioma.
+let cjPaisAtual = null;
+function renderCurvaJ(lang) {
+  const raw = document.getElementById('cj-data');
+  const svg = document.getElementById('cj-svg');
+  if (!raw || !svg || !raw.textContent.trim()) return;
+  const D = JSON.parse(raw.textContent);
+  const t = i18n[lang] || i18n['en'];
+  if (!cjPaisAtual) cjPaisAtual = D.paises[0].iso;
+  const p = D.paises.find(x => x.iso === cjPaisAtual) || D.paises[0];
+  const fmt = n => n.toLocaleString(lang, {maximumFractionDigits: 1});
+  let reg = null;
+  try { reg = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {}
+  const nomePais = q => { try { return (reg && reg.of(q.iso2)) || q.iso; } catch (e) { return q.iso; } };
+
+  // abas
+  const tabs = document.getElementById('cj-tabs');
+  tabs.innerHTML = D.paises.map(q => '<button type="button" class="cj-tab' + (q.iso === p.iso ? ' on' : '') +
+    '" data-iso="' + q.iso + '" role="tab" aria-selected="' + (q.iso === p.iso) + '">' + nomePais(q) + '</button>').join('');
+  tabs.querySelectorAll('.cj-tab').forEach(b => b.onclick = () => { cjPaisAtual = b.dataset.iso; renderCurvaJ(lang); });
+
+  // escalas
+  const ML = 34, MR = 12, MT = 10, MB = 24, W = 700, H = 300;
+  const PW = W - ML - MR, PH = H - MT - MB;
+  const x = ano => ML + (ano - D.anoMin) / (D.anoMax - D.anoMin) * PW;
+  const y = v => MT + (D.yMax - v) / (D.yMax - D.yMin) * PH;
+  const anos = []; for (let a = D.anoMin; a <= D.anoMax; a++) anos.push(a);
+  const pathOf = serie => anos.map((a, i) => (i === 0 ? 'M' : 'L') + x(a).toFixed(1) + ',' + y(serie[i]).toFixed(1)).join('');
+  const pathBaixa = pathOf(p.baixa), pathAlta = pathOf(p.alta);
+  const bandPts = anos.map((a, i) => x(a).toFixed(1) + ',' + y(p.alta[i]).toFixed(1)).join(' ') + ' ' +
+    [...anos].reverse().map((a, i) => x(a).toFixed(1) + ',' + y(p.baixa[anos.length - 1 - i]).toFixed(1)).join(' ');
+
+  let g = '';
+  D.yTicks.forEach(v => {
+    g += '<line class="cj-grid" x1="' + ML + '" x2="' + (W - MR) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '"/>';
+    g += '<text class="cj-axis-text" x="' + (ML - 6) + '" y="' + (y(v) + 3).toFixed(1) + '" text-anchor="end">' + fmt(v) + '%</text>';
+  });
+  D.xTicks.forEach(a => {
+    g += '<text class="cj-axis-text" x="' + x(a).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' + a + '</text>';
+  });
+  g += '<line class="cj-zero-line" x1="' + ML + '" x2="' + (W - MR) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '"/>';
+  g += '<polygon class="cj-band" points="' + bandPts + '"/>';
+  g += '<path class="cj-line cj-line-high" d="' + pathAlta + '"/>';
+  g += '<path class="cj-line cj-line-low" d="' + pathBaixa + '"/>';
+  const fx = x(p.fundoAnoBaixa), fy = y(p.fundoPctBaixa);
+  g += '<circle class="cj-dot" cx="' + fx.toFixed(1) + '" cy="' + fy.toFixed(1) + '" r="3.5"/>';
+  g += '<text class="cj-dot-label" x="' + fx.toFixed(1) + '" y="' + (fy - 8).toFixed(1) + '" text-anchor="middle">' +
+    fmt(p.fundoPctBaixa) + '%</text>';
+  svg.innerHTML = g;
+  svg.setAttribute('aria-label', t.cj_title + ' — ' + nomePais(p));
+
+  document.getElementById('cj-stat-low').innerHTML = '<strong>' + nomePais(p) + ':</strong> ' +
+    t.cj_stat_low.replace('{fundo}', fmt(p.fundoPctBaixa)).replace('{ano}', p.fundoAnoBaixa).replace('{cruza}', p.cruzaBaixa);
+  document.getElementById('cj-stat-high').innerHTML =
+    t.cj_stat_high.replace('{retorno}', fmt(p.retornoPct)).replace('{fundo}', fmt(p.fundoPctAlta)).replace('{ano}', p.fundoAnoAlta).replace('{cruza}', p.cruzaAlta);
+}
+
 function renderRank(lang) {
   const plot = document.getElementById('rank-plot');
   const raw = document.getElementById('rank-data');
@@ -2865,6 +3068,7 @@ function setLang(lang) {
     el.href = base + '?lang=' + lang;
   });
   renderRank(lang);
+  renderCurvaJ(lang);
   localStorage.setItem('ainu_lang', lang);
 }
 

@@ -59,6 +59,7 @@ ITENS = {
         "pt": [
             "Página inicial: logo menor com a pergunta ao lado, quadro “N* em 30 segundos” e ranking do N*_Obs de 30 países (cores = zona provisória; países do Paper 3 em destaque), com tabela de dados e link para o CSV.",
             "Seção “Infraestrutura científica e arquitetura conceitual”: esquema mostra o Framework Narayama ramificando em AINU.Systems (colaboradores) e Narayama.live (aberto, URL próprio); Narayama.live ganha card próprio; a Flor de Narayama (1 pétala implementada, 4 em agenda) ilustra o card e o painel do Framework.",
+            "Curva em J do Paper 3 (Costa Rica, Itália e Coreia do Sul) no painel “Conhecer as contas por nascimentos”: renda de quem forma o futuro na Meta menos na Tendência, com e sem o retorno da demanda, mesma escala nos 3 países para comparar a profundidade do vale.",
             "Perfis NTA por idade de 21 países (dez incluídos: Rússia, Suécia, Tailândia, Austrália, Polônia, África do Sul, Indonésia, Alemanha, Chile e Costa Rica), com a parcela de cada coorte no consumo: <a href=\"perfis-nta/\">ver a página</a>.",
             "Paper 3, versão 2.7: a Coreia do Sul passa ao perfil do KOSIS (2024): 0,31 emprego por criança e vale da curva em J de −20,9% (era 0,30 e −19,7%); páginas de cálculos, método, simulador e PDFs atualizados.",
             "Paper 3: simulador de empregos por criança e curva em J no app (Itália, Coreia do Sul e Costa Rica), com páginas públicas de método e de cálculos.",
@@ -77,6 +78,7 @@ ITENS = {
         "en": [
             "Home page: smaller logo with the question beside it, an “N* in 30 seconds” box and a ranking of N*_Obs for 30 countries (colours = provisional zone; Paper 3 countries highlighted), with a data table and a link to the CSV.",
             "“Scientific infrastructure and conceptual architecture” section: a diagram shows the Narayama Framework branching into AINU.Systems (collaborators) and Narayama.live (open, own URL); Narayama.live gets its own card; the Narayama Flower (1 pillar implemented, 4 on the research agenda) illustrates the card and the Framework panel.",
+            "Paper 3's J-curve (Costa Rica, Italy and South Korea) in the “Explore the accounts by births” panel: income of those shaping the future under the Target minus the Trend, with and without demand return, same scale across the 3 countries to compare the depth of the trough.",
             "NTA age profiles of 21 countries (ten added: Russia, Sweden, Thailand, Australia, Poland, South Africa, Indonesia, Germany, Chile and Costa Rica), with each cohort’s share of consumption: <a href=\"perfis-nta/\">see the page</a>.",
             "Paper 3, version 2.7: South Korea moves to the KOSIS profile (2024): 0.31 jobs per child and a J-curve trough of −20.9% (was 0.30 and −19.7%); calculations and method pages, simulator and PDFs updated.",
             "Paper 3: simulator of jobs per child and the J-curve in the app (Italy, South Korea and Costa Rica), with public method and calculations pages.",
@@ -146,7 +148,7 @@ ITENS = {
 # datas dos commits que publicaram cada item). A lista completa vai para ainu.systems/novidades/ (só PT e EN, como as
 # demais subpáginas); a landing mostra apenas o RESUMO abaixo (2 linhas) e o link para essa página.
 DATAS_AINU = [
-    date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 18), date(2026, 11, 17), date(2026, 11, 17), date(2026, 11, 15), date(2026, 11, 14),
+    date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 18), date(2026, 11, 17), date(2026, 11, 17), date(2026, 11, 15), date(2026, 11, 14),
     date(2026, 11, 12), date(2026, 11, 11), date(2026, 11, 11), date(2026, 11, 11), date(2026, 11, 11),
     date(2026, 11, 11), date(2026, 11, 10), date(2026, 11, 10), date(2026, 11, 10),
 ]
