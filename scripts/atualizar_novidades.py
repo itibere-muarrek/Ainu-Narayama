@@ -101,40 +101,40 @@ ITENS = {
     },
     "narayama-live": {
         "pt": [
-            "“Como ler o N*”: o que significa renovação insuficiente.",
-            "Tabela Geracional (no app): estoque não é fluxo.",
+            "Publicações: Paper 3, “O emprego que nascerá”.",
+            "Renovação insuficiente (“Como ler o N*”) e, no app, “estoque não é fluxo”.",
         ],
         "en": [
-            "“How to read N*”: what insufficient renewal means.",
-            "Generational Table (in the app): a stock is not a flow.",
+            "Publications: Paper 3, “The job that will be born”.",
+            "Insufficient renewal (“How to read N*”) and, in the app, “a stock is not a flow”.",
         ],
         "es": [
-            "«Cómo leer el N*»: qué significa una renovación insuficiente.",
-            "Tabla Generacional (en la app): el stock no es el flujo.",
+            "Publicaciones: Paper 3, «The job that will be born».",
+            "Renovación insuficiente («Cómo leer el N*») y, en la app, «el stock no es el flujo».",
         ],
         "fr": [
-            "« Comment lire le N* » : ce que signifie un renouvellement insuffisant.",
-            "Tableau Générationnel (dans l’application) : un stock n’est pas un flux.",
+            "Publications : Paper 3, « The job that will be born ».",
+            "Renouvellement insuffisant (« Comment lire le N* ») et, dans l’application, « un stock n’est pas un flux ».",
         ],
         "ko": [
-            "‘N* 읽는 법’: 갱신이 불충분하다는 것의 의미.",
-            "세대 표(앱): 저량은 유량이 아닙니다.",
+            "출판물: Paper 3, ‘The job that will be born’.",
+            "불충분한 갱신(‘N* 읽는 법’)과, 앱의 ‘저량은 유량이 아니다’.",
         ],
         "it": [
-            "«Come leggere l'N*»: che cosa significa un rinnovamento insufficiente.",
-            "Tabella Generazionale (nell'app): lo stock non è il flusso.",
+            "Pubblicazioni: Paper 3, «The job that will be born».",
+            "Rinnovamento insufficiente («Come leggere l'N*») e, nell'app, «lo stock non è il flusso».",
         ],
         "zh": [
-            "“如何解读N*”：更新不足意味着什么。",
-            "代际表（应用内）：存量不是流量。",
+            "出版物：Paper 3《The job that will be born》。",
+            "更新不足（“如何解读N*”），以及应用内的“存量不是流量”。",
         ],
         "ja": [
-            "「N*の読み方」：更新が不十分とは何を意味するか。",
-            "世代表（アプリ内）：ストックはフローではありません。",
+            "出版物：Paper 3「The job that will be born」。",
+            "不十分な更新（「N*の読み方」）と、アプリ内の「ストックはフローではない」。",
         ],
         "fi": [
-            "”Näin luet N*:ää”: mitä riittämätön uusiutuminen tarkoittaa.",
-            "Sukupolvitaulukko (sovelluksessa): kanta ei ole virta.",
+            "Julkaisut: Paper 3, ”The job that will be born”.",
+            "Riittämätön uusiutuminen (”Näin luet N*:ää”) ja sovelluksessa ”kanta ei ole virta”.",
         ],
     },
 }

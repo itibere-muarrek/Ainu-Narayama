@@ -703,7 +703,7 @@
     .zcard .country-flag { font-size: 1.3rem; }
     .zcard .country-nstar { font-size: 1.25rem; }
     .cta-row { margin-top: 1.8rem; }
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: stretch; }
+    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: stretch; }
     .box { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--divider); border-top: 3px solid var(--glow); border-radius: var(--radius); padding: 1.5rem 1.6rem; min-width: 0; }
     .box-tag { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sky); margin-bottom: 0.5rem; }
     .box-lines p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.55; padding: 0.45rem 0 0.45rem 0.9rem; border-left: 2px solid var(--divider); }
@@ -727,7 +727,8 @@
     .foot-ainu:hover { text-decoration: underline; }
     .foot-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--divider); }
     .foot-bottom .footer-left { font-size: 0.7rem; }
-    @media (max-width: 800px) { .pair { grid-template-columns: 1fr; } .box-foot { min-height: 0; } }
+    @media (max-width: 1000px) { .trio { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 800px) { .trio { grid-template-columns: 1fr; } .box-foot { min-height: 0; } }
     @media (max-width: 640px) {
       .wrap { padding: 2.4rem 1.2rem 0; }
       .zgrid { grid-template-columns: 1fr; gap: 1.2rem; }
@@ -807,7 +808,7 @@
     <div class="novidades">
       <p class="nov-data" data-i18n="nov_ultima">Última atualização: 03/12/2026</p>
       <p class="nov-rotulo" data-i18n="nov_novo">Novo:</p>
-      <ul class="nov-lista" data-i18n="nov_lista"><li>“Como ler o N*”: o que significa renovação insuficiente.</li><li>Tabela Geracional (no app): estoque não é fluxo.</li></ul>
+      <ul class="nov-lista" data-i18n="nov_lista"><li>Publicações: Paper 3, “O emprego que nascerá”.</li><li>Renovação insuficiente (“Como ler o N*”) e, no app, “estoque não é fluxo”.</li></ul>
     </div>
     <!-- NOV-END -->
     <p class="hero-eyebrow" data-i18n="hero_eyebrow">Termômetro do Índice de Narayama Sistêmico</p>
@@ -845,7 +846,8 @@
 <!-- ─── PUBLICAÇÕES ───────────────────────────────────────────── -->
 <section class="wrap" id="publicacoes">
   <div class="sec-head"><h2 class="section-title" data-i18n="papers_title">Publicações</h2></div>
-  <div class="pair">
+  <div class="trio">
+    <div class="box"><p class="box-tag">PAPER 3</p><h3 class="paper-t">O emprego que nascerá: ciclo geracional, URSS e retorno do investimento parental em Costa Rica, Coreia do Sul e Itália</h3><p class="paper-st">The job that will be born: generational cycle, URSS, and return on parental investment in Costa Rica, South Korea, and Italy</p><div class="box-lines"><p data-i18n="p3_l1">Cada criança adicional sustenta de 0,19 a 0,31 empregos brutos por ano (teto de demanda) em Costa Rica, Coreia do Sul e Itália.</p><p data-i18n="p3_l2">O custo recai sobretudo sobre os pais: na Costa Rica, as transferências privadas financiam 61% do consumo de quem tem de 0 a 22 anos.</p><p data-i18n="p3_l3">Estudo exploratório e condicional; o N* é o ponto de partida, não a evidência.</p></div><p class="paper-m">Itiberê L. G. C. Muarrek · Working Paper · 11/2026</p><div class="box-foot"><p class="paper-card-mirror" data-i18n="p3_metodo">Método (base lógica e matemática): <a href="https://ainu.systems/metodo-paper3/?lang=pt" target="_blank" rel="noopener">ler a página</a></p><p class="paper-card-mirror" data-i18n="p3_row_full">Texto integral (PDF):</p><div class="btn-row"><a class="btn-ghost" href="https://ainu.systems/papers/paper-emprego-nascera-integral-pt.pdf" target="_blank" rel="noopener">Português</a><a class="btn-ghost" href="https://ainu.systems/papers/paper-emprego-nascera-integral-en.pdf" target="_blank" rel="noopener">English</a></div><p class="paper-card-mirror" data-i18n="p3_row_abr">Versão resumida (PDF):</p><div class="btn-row"><a class="btn-ghost" href="https://ainu.systems/papers/paper-emprego-nascera-resumido-pt.pdf" target="_blank" rel="noopener">Português</a><a class="btn-ghost" href="https://ainu.systems/papers/paper-emprego-nascera-resumido-en.pdf" target="_blank" rel="noopener">English</a></div><p class="paper-card-mirror" data-i18n="p3_row_art">Artigo de divulgação (PDF):</p><div class="btn-row"><a class="btn-ghost" href="https://ainu.systems/papers/paper-emprego-nascera-artigo-pt.pdf" target="_blank" rel="noopener">Português</a><a class="btn-ghost" href="https://ainu.systems/papers/paper-emprego-nascera-artigo-en.pdf" target="_blank" rel="noopener">English</a></div><p class="paper-card-mirror" data-i18n="p3_academia_note">Também disponível no Academia.edu: <a href="https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia" target="_blank" rel="noopener">PT</a> · <a href="https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy" target="_blank" rel="noopener">EN</a></p><p class="paper-card-mirror" data-i18n="p3_doi_note">DOI do texto integral (versão em inglês, Zenodo): <a href="https://doi.org/10.5281/zenodo.24326808" target="_blank" rel="noopener">10.5281/zenodo.24326808</a></p></div></div>
     <div class="box"><p class="box-tag">PAPER 2</p><h3 class="paper-t">Por que o Índice Narayama? Extensão da vida e redução do potencial geracional: custos da reprodução social e a necessidade de uma nova métrica demográfica</h3><p class="paper-st">Why the Narayama Index? Life Extension and the Reduction of Generational Potential: Costs of Social Reproduction and the Need for a New Demographic Metric</p><div class="box-lines"><p data-i18n="p2_l1">As sociedades prolongam a vida das gerações existentes enquanto perdem capacidade de produzir a seguinte.</p><p data-i18n="p2_l2">Introduz a Unidade de Reprodução Social Sustentável (URSS).</p><p data-i18n="p2_l3">Propõe o N* como hipótese testável de mensuração, não como medida definitiva.</p></div><p class="paper-m">Itiberê L. G. C. Muarrek · Working Paper · 10/2026</p><div class="box-foot"><div class="btn-row"><a class="btn-ghost" href="papers/paper-indice-narayama-pt.pdf" target="_blank" rel="noopener" data-i18n="paper_read_pt">Ler em Português (PDF)</a><a class="btn-ghost" href="papers/paper-indice-narayama-en.pdf" target="_blank" rel="noopener" data-i18n="paper_read_en">Read in English (PDF)</a></div><p class="paper-card-mirror" data-i18n="paper2_academia_note">Também disponível no Academia.edu: <a href="https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica" target="_blank" rel="noopener">PT</a> · <a href="https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric" target="_blank" rel="noopener">EN</a></p><p class="paper-card-mirror" data-i18n="paper_doi_note">ResearchGate: <a href="https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA" target="_blank" rel="noopener">PT</a> · <a href="https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX" target="_blank" rel="noopener">EN</a> · DOI da versão original em português: <a href="https://doi.org/10.13140/RG.2.2.16911.55206" target="_blank" rel="noopener">10.13140/RG.2.2.16911.55206</a></p></div></div>
     <div class="box"><p class="box-tag">PAPER 1</p><h3 class="paper-t">Glocalização Destruída, Reprodução Geracional Colapsada: A Floresta como Lápide Demográfica nas Cidades Pequenas e Médias da Itália</h3><p class="paper-st">Glocalization Collapse and Generational Reproduction Failure in Small and Medium Italian Cities: The Narayama Systemic and the Forest as Demographic Tombstone</p><div class="box-lines"><p data-i18n="p1_l1">Aplica o Índice de Narayama Sistêmico ao caso italiano: TFR 1,21, N* 0,61, zona PEC.</p><p data-i18n="p1_l2">Propõe a expansão da floresta como marca territorial da perda de reprodução geracional.</p><p data-i18n="p1_l3">Propõe IVAT e glocalização ativa como reversão.</p></div><p class="paper-note" data-i18n="p1_note">O PDF está em revisão: a versão 2 trará os valores atuais do AINU.</p><p class="paper-m">Itiberê L. G. C. Muarrek · Working Paper · 09/2026</p><div class="box-foot"><div class="btn-row"><a class="btn-ghost" href="papers/paper-floresta-italia-pt.pdf" target="_blank" rel="noopener" data-i18n="paper_read_pt">Ler em Português (PDF)</a><a class="btn-ghost" href="papers/paper-floresta-italia-en.pdf" target="_blank" rel="noopener" data-i18n="paper_read_en">Read in English (PDF)</a></div><p class="paper-card-mirror" data-i18n="paper_academia_note">Também disponível no Academia.edu: <a href="https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia" target="_blank" rel="noopener">PT</a> · <a href="https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone" target="_blank" rel="noopener">EN</a></p><p class="paper-card-mirror" data-i18n="paper_floresta_doi_note">DOI da versão original em português: <a href="https://doi.org/10.13140/RG.2.2.29067.25122" target="_blank" rel="noopener">10.13140/RG.2.2.29067.25122</a></p></div></div>
   </div>
@@ -877,7 +879,7 @@ const i18n = {
   pt: {
     nov_ultima: "Última atualização: 03/12/2026", // NOV
     nov_novo: "Novo:", // NOV
-    nov_lista: "<li>“Como ler o N*”: o que significa renovação insuficiente.</li><li>Tabela Geracional (no app): estoque não é fluxo.</li>", // NOV
+    nov_lista: "<li>Publicações: Paper 3, “O emprego que nascerá”.</li><li>Renovação insuficiente (“Como ler o N*”) e, no app, “estoque não é fluxo”.</li>", // NOV
     ai_translation_note: "Traduções feitas por IA, ainda sem revisão nativa; em caso de dúvida, vale o texto em português.",
     country_arg: "Argentina",
     country_bra: "Brasil",
@@ -907,6 +909,15 @@ const i18n = {
     p1_l2: "Propõe a expansão da floresta como marca territorial da perda de reprodução geracional.",
     p1_l3: "Propõe IVAT e glocalização ativa como reversão.",
     p1_note: "O PDF está em revisão: a versão 2 trará os valores atuais do AINU.",
+    p3_metodo: "Método (base lógica e matemática): <a href=\"https://ainu.systems/metodo-paper3/?lang=pt\" target=\"_blank\" rel=\"noopener\">ler a página</a>",
+    p3_academia_note: "Também disponível no Academia.edu: <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
+    p3_doi_note: "DOI do texto integral (versão em inglês, Zenodo): <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
+    p3_l1: "Cada criança adicional sustenta de 0,19 a 0,31 empregos brutos por ano (teto de demanda) em Costa Rica, Coreia do Sul e Itália.",
+    p3_l2: "O custo recai sobretudo sobre os pais: na Costa Rica, as transferências privadas financiam 61% do consumo de quem tem de 0 a 22 anos.",
+    p3_l3: "Estudo exploratório e condicional; o N* é o ponto de partida, não a evidência.",
+    p3_row_abr: "Versão resumida (PDF):",
+    p3_row_art: "Artigo de divulgação (PDF):",
+    p3_row_full: "Texto integral (PDF):",
     p2_l1: "As sociedades prolongam a vida das gerações existentes enquanto perdem capacidade de produzir a seguinte.",
     p2_l2: "Introduz a Unidade de Reprodução Social Sustentável (URSS).",
     p2_l3: "Propõe o N* como hipótese testável de mensuração, não como medida definitiva.",
@@ -930,7 +941,7 @@ const i18n = {
   en: {
     nov_ultima: "Last updated: 3 Dec 2026", // NOV
     nov_novo: "New:", // NOV
-    nov_lista: "<li>“How to read N*”: what insufficient renewal means.</li><li>Generational Table (in the app): a stock is not a flow.</li>", // NOV
+    nov_lista: "<li>Publications: Paper 3, “The job that will be born”.</li><li>Insufficient renewal (“How to read N*”) and, in the app, “a stock is not a flow”.</li>", // NOV
     ai_translation_note: "Translations made by AI, not yet reviewed by native speakers; in case of doubt, the Portuguese text prevails.",
     country_arg: "Argentina",
     country_bra: "Brazil",
@@ -960,6 +971,15 @@ const i18n = {
     p1_l2: "Proposes forest expansion as the territorial mark of lost generational reproduction.",
     p1_l3: "Proposes IVAT and active glocalization as the reversal.",
     p1_note: "The PDF is under revision: version 2 will carry AINU's current values.",
+    p3_metodo: "Method (logic and mathematics): <a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">read the page</a>",
+    p3_academia_note: "Also available on Academia.edu: <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
+    p3_doi_note: "DOI of the full text (English version, Zenodo): <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
+    p3_l1: "Each additional child supports 0.19 to 0.31 gross jobs per year (demand ceiling) in Costa Rica, South Korea and Italy.",
+    p3_l2: "The cost falls mainly on parents: in Costa Rica, private transfers finance 61% of the consumption of those aged 0–22.",
+    p3_l3: "Exploratory and conditional study; N* is the starting point, not the evidence.",
+    p3_row_abr: "Abridged version (PDF):",
+    p3_row_art: "Article for general readers (PDF):",
+    p3_row_full: "Full text (PDF):",
     p2_l1: "Societies prolong the lives of existing generations while losing the capacity to produce the next.",
     p2_l2: "Introduces the Sustainable Social Reproduction Unit (URSS).",
     p2_l3: "Proposes N* as a testable measurement hypothesis, not a definitive measure.",
@@ -983,7 +1003,7 @@ const i18n = {
   es: {
     nov_ultima: "Última actualización: 03/12/2026", // NOV
     nov_novo: "Novedades:", // NOV
-    nov_lista: "<li>«Cómo leer el N*»: qué significa una renovación insuficiente.</li><li>Tabla Generacional (en la app): el stock no es el flujo.</li>", // NOV
+    nov_lista: "<li>Publicaciones: Paper 3, «The job that will be born».</li><li>Renovación insuficiente («Cómo leer el N*») y, en la app, «el stock no es el flujo».</li>", // NOV
     ai_translation_note: "Traducciones hechas por IA, aún sin revisión de hablantes nativos; en caso de duda, prevalece el texto en portugués.",
     country_arg: "Argentina",
     country_bra: "Brasil",
@@ -1013,6 +1033,15 @@ const i18n = {
     p1_l2: "Propone la expansión del bosque como marca territorial de la pérdida de reproducción generacional.",
     p1_l3: "Propone IVAT y glocalización activa como reversión.",
     p1_note: "El PDF está en revisión: la versión 2 traerá los valores actuales del AINU.",
+    p3_metodo: "Método (base lógica y matemática): <a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">leer la página</a>",
+    p3_academia_note: "También disponible en Academia.edu: <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
+    p3_doi_note: "DOI del texto completo (versión en inglés, Zenodo): <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
+    p3_l1: "Cada niño adicional sostiene de 0,19 a 0,31 empleos brutos por año (techo de demanda) en Costa Rica, Corea del Sur e Italia.",
+    p3_l2: "El costo recae sobre todo en los padres: en Costa Rica, las transferencias privadas financian el 61% del consumo de las personas de 0 a 22 años.",
+    p3_l3: "Estudio exploratorio y condicional; el N* es el punto de partida, no la evidencia.",
+    p3_row_abr: "Versión resumida (PDF):",
+    p3_row_art: "Artículo de divulgación (PDF):",
+    p3_row_full: "Texto completo (PDF):",
     p2_l1: "Las sociedades prolongan la vida de las generaciones existentes mientras pierden capacidad de producir la siguiente.",
     p2_l2: "Introduce la Unidad de Reproducción Social Sostenible (URSS).",
     p2_l3: "Propone el N* como hipótesis de medición contrastable, no como medida definitiva.",
@@ -1036,7 +1065,7 @@ const i18n = {
   fr: {
     nov_ultima: "Dernière mise à jour : 03/12/2026", // NOV
     nov_novo: "Nouveau :", // NOV
-    nov_lista: "<li>« Comment lire le N* » : ce que signifie un renouvellement insuffisant.</li><li>Tableau Générationnel (dans l’application) : un stock n’est pas un flux.</li>", // NOV
+    nov_lista: "<li>Publications : Paper 3, « The job that will be born ».</li><li>Renouvellement insuffisant (« Comment lire le N* ») et, dans l’application, « un stock n’est pas un flux ».</li>", // NOV
     ai_translation_note: "Traductions réalisées par IA, pas encore relues par des locuteurs natifs ; en cas de doute, le texte portugais fait foi.",
     country_arg: "Argentine",
     country_bra: "Brésil",
@@ -1066,6 +1095,15 @@ const i18n = {
     p1_l2: "Propose l'expansion de la forêt comme marque territoriale de la perte de reproduction générationnelle.",
     p1_l3: "Propose l'IVAT et la glocalisation active comme renversement.",
     p1_note: "Le PDF est en révision : la version 2 reprendra les valeurs actuelles de l'AINU.",
+    p3_metodo: "Méthode (base logique et mathématique) : <a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">lire la page</a>",
+    p3_academia_note: "Également disponible sur Academia.edu : <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
+    p3_doi_note: "DOI du texte intégral (version anglaise, Zenodo) : <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
+    p3_l1: "Chaque enfant supplémentaire soutient de 0,19 à 0,31 emploi brut par an (plafond de demande) au Costa Rica, en Corée du Sud et en Italie.",
+    p3_l2: "Le coût pèse surtout sur les parents : au Costa Rica, les transferts privés financent 61 % de la consommation des 0-22 ans.",
+    p3_l3: "Étude exploratoire et conditionnelle ; le N* est le point de départ, pas la preuve.",
+    p3_row_abr: "Version abrégée (PDF) :",
+    p3_row_art: "Article de vulgarisation (PDF) :",
+    p3_row_full: "Texte intégral (PDF) :",
     p2_l1: "Les sociétés prolongent la vie des générations existantes tout en perdant la capacité de produire la suivante.",
     p2_l2: "Introduit l'Unité de Reproduction Sociale Durable (URSS).",
     p2_l3: "Propose le N* comme hypothèse de mesure testable, et non comme mesure définitive.",
@@ -1089,7 +1127,7 @@ const i18n = {
   ko: {
     nov_ultima: "최종 업데이트: 2026년 12월 3일", // NOV
     nov_novo: "새 소식:", // NOV
-    nov_lista: "<li>‘N* 읽는 법’: 갱신이 불충분하다는 것의 의미.</li><li>세대 표(앱): 저량은 유량이 아닙니다.</li>", // NOV
+    nov_lista: "<li>출판물: Paper 3, ‘The job that will be born’.</li><li>불충분한 갱신(‘N* 읽는 법’)과, 앱의 ‘저량은 유량이 아니다’.</li>", // NOV
     ai_translation_note: "번역은 AI로 작성되었으며 원어민 검수를 거치지 않았습니다. 의문이 있을 경우 포르투갈어 원문이 우선합니다.",
     country_arg: "아르헨티나",
     country_bra: "브라질",
@@ -1119,6 +1157,15 @@ const i18n = {
     p1_l2: "숲의 확장을 세대 재생산 상실의 영토적 표지로 제안합니다.",
     p1_l3: "IVAT와 능동적 글로컬화를 반전 수단으로 제안합니다.",
     p1_note: "PDF는 개정 중이며, 2판에는 AINU의 현재 값이 반영됩니다.",
+    p3_metodo: "방법(논리·수학 기초): <a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">페이지 보기</a>",
+    p3_academia_note: "Academia.edu에서도 확인 가능: <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
+    p3_doi_note: "전문(영어판) DOI, Zenodo: <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
+    p3_l1: "추가 아동 한 명은 코스타리카, 한국, 이탈리아에서 연간 0.19~0.31개의 총 일자리를 뒷받침합니다(수요 상한).",
+    p3_l2: "비용은 주로 부모에게 돌아갑니다. 코스타리카에서는 민간 이전이 0~22세 소비의 61%를 충당합니다.",
+    p3_l3: "탐색적이고 조건부인 연구이며, N*는 증거가 아니라 출발점입니다.",
+    p3_row_abr: "요약본 (PDF):",
+    p3_row_art: "일반 독자용 글 (PDF):",
+    p3_row_full: "전문 (PDF):",
     p2_l1: "사회는 현존 세대의 수명을 늘리는 동안 다음 세대를 낳을 능력을 잃어 갑니다.",
     p2_l2: "지속가능한 사회적 재생산 단위(URSS)를 소개합니다.",
     p2_l3: "N*를 확정된 척도가 아니라 검증 가능한 측정 가설로 제안합니다.",
@@ -1142,7 +1189,7 @@ const i18n = {
   it: {
     nov_ultima: "Ultimo aggiornamento: 03/12/2026", // NOV
     nov_novo: "Novità:", // NOV
-    nov_lista: "<li>«Come leggere l'N*»: che cosa significa un rinnovamento insufficiente.</li><li>Tabella Generazionale (nell'app): lo stock non è il flusso.</li>", // NOV
+    nov_lista: "<li>Pubblicazioni: Paper 3, «The job that will be born».</li><li>Rinnovamento insufficiente («Come leggere l'N*») e, nell'app, «lo stock non è il flusso».</li>", // NOV
     ai_translation_note: "Traduzioni realizzate con IA, non ancora riviste da madrelingua; in caso di dubbio fa fede il testo in portoghese.",
     country_arg: "Argentina",
     country_bra: "Brasile",
@@ -1172,6 +1219,15 @@ const i18n = {
     p1_l2: "Propone l'espansione del bosco come segno territoriale della perdita di riproduzione generazionale.",
     p1_l3: "Propone IVAT e glocalizzazione attiva come inversione.",
     p1_note: "Il PDF è in revisione: la versione 2 riporterà i valori attuali dell'AINU.",
+    p3_metodo: "Metodo (base logica e matematica): <a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">leggi la pagina</a>",
+    p3_academia_note: "Disponibile anche su Academia.edu: <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
+    p3_doi_note: "DOI del testo integrale (versione inglese, Zenodo): <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
+    p3_l1: "Ogni figlio in più sostiene da 0,19 a 0,31 posti di lavoro lordi all’anno (tetto di domanda) in Costa Rica, Corea del Sud e Italia.",
+    p3_l2: "Il costo ricade soprattutto sui genitori: in Costa Rica i trasferimenti privati finanziano il 61% dei consumi delle persone da 0 a 22 anni.",
+    p3_l3: "Studio esplorativo e condizionale; l’N* è il punto di partenza, non la prova.",
+    p3_row_abr: "Versione ridotta (PDF):",
+    p3_row_art: "Articolo divulgativo (PDF):",
+    p3_row_full: "Testo integrale (PDF):",
     p2_l1: "Le società prolungano la vita delle generazioni esistenti mentre perdono la capacità di produrre la successiva.",
     p2_l2: "Introduce l'Unità di Riproduzione Sociale Sostenibile (URSS).",
     p2_l3: "Propone l'N* come ipotesi di misurazione verificabile, non come misura definitiva.",
@@ -1195,7 +1251,7 @@ const i18n = {
   zh: {
     nov_ultima: "最近更新：2026年12月3日", // NOV
     nov_novo: "新增：", // NOV
-    nov_lista: "<li>“如何解读N*”：更新不足意味着什么。</li><li>代际表（应用内）：存量不是流量。</li>", // NOV
+    nov_lista: "<li>出版物：Paper 3《The job that will be born》。</li><li>更新不足（“如何解读N*”），以及应用内的“存量不是流量”。</li>", // NOV
     ai_translation_note: "译文由人工智能生成，尚未经母语者审校；如有疑义，以葡萄牙语原文为准。",
     country_arg: "阿根廷",
     country_bra: "巴西",
@@ -1225,6 +1281,15 @@ const i18n = {
     p1_l2: "提出以森林扩张作为代际再生产丧失的地域标记。",
     p1_l3: "提出以IVAT和主动全球在地化来扭转。",
     p1_note: "PDF正在修订：第2版将采用AINU当前的数值。",
+    p3_metodo: "方法（逻辑与数学基础）：<a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">阅读页面</a>",
+    p3_academia_note: "也可在 Academia.edu 上查看：<a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
+    p3_doi_note: "全文（英文版）DOI，Zenodo：<a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
+    p3_l1: "在哥斯达黎加、韩国和意大利，每增加一个孩子每年可支撑0.19至0.31个总就业岗位（需求上限）。",
+    p3_l2: "成本主要落在父母身上：在哥斯达黎加，私人转移支付承担了0至22岁人群消费的61%。",
+    p3_l3: "这是探索性、有条件的研究；N*是出发点，而非证据。",
+    p3_row_abr: "精简版（PDF）：",
+    p3_row_art: "科普文章（PDF）：",
+    p3_row_full: "全文（PDF）：",
     p2_l1: "社会延长了现有世代的寿命，却在丧失产生下一代的能力。",
     p2_l2: "提出可持续社会再生产单元（URSS）。",
     p2_l3: "将N*作为可检验的测量假设提出，而非定论性的度量。",
@@ -1248,7 +1313,7 @@ const i18n = {
   ja: {
     nov_ultima: "最終更新：2026年12月3日", // NOV
     nov_novo: "新着：", // NOV
-    nov_lista: "<li>「N*の読み方」：更新が不十分とは何を意味するか。</li><li>世代表（アプリ内）：ストックはフローではありません。</li>", // NOV
+    nov_lista: "<li>出版物：Paper 3「The job that will be born」。</li><li>不十分な更新（「N*の読み方」）と、アプリ内の「ストックはフローではない」。</li>", // NOV
     ai_translation_note: "翻訳はAIによるもので、ネイティブによる校閲はまだ行われていません。疑義がある場合はポルトガル語の原文が優先されます。",
     country_arg: "アルゼンチン",
     country_bra: "ブラジル",
@@ -1278,6 +1343,15 @@ const i18n = {
     p1_l2: "森林の拡大を、世代的再生産の喪失を示す地域的な痕跡として提示します。",
     p1_l3: "IVATと能動的なグローカル化を逆転の手段として提案します。",
     p1_note: "PDFは改訂中で、第2版にはAINUの現在の値を反映します。",
+    p3_metodo: "方法（論理と数学の基礎）：<a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">ページを読む</a>",
+    p3_academia_note: "Academia.eduでも公開中：<a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
+    p3_doi_note: "全文（英語版）のDOI、Zenodo：<a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
+    p3_l1: "子どもが1人増えるごとに、コスタリカ・韓国・イタリアで年間0.19〜0.31件の総雇用が支えられます（需要の上限）。",
+    p3_l2: "費用は主に親にかかります。コスタリカでは、民間移転が0〜22歳の消費の61%を賄っています。",
+    p3_l3: "探索的で条件付きの研究であり、N*は証拠ではなく出発点です。",
+    p3_row_abr: "要約版（PDF）：",
+    p3_row_art: "一般向け記事（PDF）：",
+    p3_row_full: "全文（PDF）：",
     p2_l1: "社会は現存世代の寿命を延ばす一方で、次の世代を生み出す力を失っています。",
     p2_l2: "持続可能な社会的再生産単位（URSS）を提示します。",
     p2_l3: "N*を最終的な尺度ではなく、検証可能な測定仮説として提案します。",
@@ -1301,7 +1375,7 @@ const i18n = {
   fi: {
     nov_ultima: "Viimeksi päivitetty: 3.12.2026", // NOV
     nov_novo: "Uutta:", // NOV
-    nov_lista: "<li>”Näin luet N*:ää”: mitä riittämätön uusiutuminen tarkoittaa.</li><li>Sukupolvitaulukko (sovelluksessa): kanta ei ole virta.</li>", // NOV
+    nov_lista: "<li>Julkaisut: Paper 3, ”The job that will be born”.</li><li>Riittämätön uusiutuminen (”Näin luet N*:ää”) ja sovelluksessa ”kanta ei ole virta”.</li>", // NOV
     ai_translation_note: "Käännökset on tehty tekoälyllä, eikä äidinkielinen puhuja ole vielä tarkistanut niitä; epäselvissä tapauksissa portugalinkielinen teksti on ensisijainen.",
     country_arg: "Argentiina",
     country_bra: "Brasilia",
@@ -1331,6 +1405,15 @@ const i18n = {
     p1_l2: "Ehdottaa metsän laajenemista sukupolvien uusintamisen menetyksen alueellisena merkkinä.",
     p1_l3: "Ehdottaa IVATia ja aktiivista glokalisaatiota käänteen keinoksi.",
     p1_note: "PDF on tarkistettavana: versio 2 sisältää AINUn nykyiset arvot.",
+    p3_metodo: "Menetelmä (looginen ja matemaattinen perusta): <a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">lue sivu</a>",
+    p3_academia_note: "Saatavilla myös Academia.edu:ssa: <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
+    p3_doi_note: "Koko tekstin (englanninkielinen versio) DOI, Zenodo: <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
+    p3_l1: "Jokainen lisälapsi tukee 0,19–0,31 bruttotyöpaikkaa vuodessa (kysynnän yläraja) Costa Ricassa, Etelä-Koreassa ja Italiassa.",
+    p3_l2: "Kustannus lankeaa pääosin vanhemmille: Costa Ricassa yksityiset tulonsiirrot rahoittavat 61 % 0–22-vuotiaiden kulutuksesta.",
+    p3_l3: "Tutkimus on kokeileva ja ehdollinen; N* on lähtökohta, ei todiste.",
+    p3_row_abr: "Tiivistetty versio (PDF):",
+    p3_row_art: "Yleistajuinen artikkeli (PDF):",
+    p3_row_full: "Koko teksti (PDF):",
     p2_l1: "Yhteiskunnat pidentävät nykyisten sukupolvien elinikää mutta menettävät kyvyn tuottaa seuraava.",
     p2_l2: "Esittelee kestävän sosiaalisen uusintamisen yksikön (URSS).",
     p2_l3: "Ehdottaa N*:ää testattavaksi mittaushypoteesiksi, ei lopulliseksi mittariksi.",
