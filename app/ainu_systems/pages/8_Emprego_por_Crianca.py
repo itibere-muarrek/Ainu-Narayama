@@ -53,6 +53,7 @@ TEXTOS = {
         "cri_nota": ("Costa Rica: o perfil por idade do CCP-UCR não é redistribuído, então a curva usa parâmetros agregados (perfis planos). A aproximação fica a cerca de 0,4 ponto "
                      "percentual do vale do paper, que usa o perfil completo."),
         "paper_exp": "Valores do paper v2.7 (Meta de 2,1 em 25 anos)", "paper_cols": ["País", "Sem retorno: fundo (ano; volta em)", "Com retorno da demanda: fundo (ano; volta em)"],
+        "assimetria": "#### O que o fundo da curva significa: custo concentrado, benefício socializado\nO custo de criar os filhos, que forma o fundo da curva, recai sobre quem forma a geração seguinte. A base produtiva e contributiva que essa formação entrega depois sustenta toda a sociedade, inclusive quem não formou descendentes.\n\n- Sem compensação durante a vida produtiva, os Estruturadores que criam filhos pagam a formação e também financiam os benefícios de todos.\n- A penalização retroalimenta o declínio: a sobrecarga reduz a capacidade de constituir novas URSS, o que reduz as coortes seguintes.\n- **Reciprocidade intergeracional:** quem não assume compromisso geracional equivalente participa de mecanismos compensatórios durante a vida produtiva.\n\nO paradoxo da produtividade sob contração geracional (oferta crescente sobre um mercado consumidor que encolhe) é o contexto em que a curva se insere; o cálculo de empregos desta página não o mede.",
         "limites": ("**Limites.** Valores médios, não marginais; empregos em pessoas ocupadas, com intensidade uniforme por seção; ICIO 2019 e perfis NTA suavizados; renda por idade constante "
                     "(sem produtividade); um único cenário, sem intervalo de incerteza. O custo cobrado aos Estruturadores é um limite superior, e o retorno da demanda também é um teto. "
                     "O gradiente de custo por número de filhos não é usado aqui porque falha como estimativa de gasto."),
@@ -83,6 +84,7 @@ TEXTOS = {
         "cri_nota": ("Costa Rica: the age profile from CCP-UCR is not redistributed, so the curve uses aggregate parameters (flat profiles). The approximation lies about 0.4 percentage points "
                      "from the paper's trough, which uses the full profile."),
         "paper_exp": "Paper v2.7 values (Target of 2.1 in 25 years)", "paper_cols": ["Country", "No return: trough (year; overtakes in)", "With demand return: trough (year; overtakes in)"],
+        "assimetria": "#### What the trough means: concentrated cost, socialized benefit\nThe cost of raising children, which creates the trough, falls on those who form the next generation. The productive and contributory base that this formation later delivers supports the whole society, including those who formed no descendants.\n\n- Without compensation during working life, the Structurers who raise children pay for the formation and also finance everyone's benefits.\n- The penalty feeds back into the decline: the overload reduces the capacity to set up new URSS, which shrinks the following cohorts.\n- **Intergenerational reciprocity:** whoever does not take on an equivalent generational commitment takes part in compensatory mechanisms during working life.\n\nThe productivity paradox under generational contraction (growing supply over a shrinking consumer market) is the context in which the curve sits; the job calculation on this page does not measure it.",
         "limites": ("**Limits.** Averages, not marginal values; jobs in employed persons, with uniform intensity by section; ICIO 2019 and smoothed NTA profiles; income by age held constant "
                     "(no productivity); a single scenario, with no uncertainty interval. The cost charged to Structurers is an upper bound, and the demand return is also a ceiling. "
                     "The cost gradient by number of children is not used here because it fails as an expenditure estimate."),
@@ -167,5 +169,6 @@ with st.expander(L["paper_exp"]):
            L["paper_cols"][2]: [f"{PAPER[i][1][0]:.1f}% ({PAPER[i][1][1]}; {PAPER[i][1][2]})" for i in PAISES]}
     st.table(tab)
 
+st.markdown(L["assimetria"])
 st.markdown(L["limites"])
 st.caption(L["fontes"])

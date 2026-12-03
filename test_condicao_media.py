@@ -54,6 +54,32 @@ def test_traducoes_da_pagina_completas():
         assert "CRI = C50/D50" in tcm("cm_aviso", lg) and "2026-11-10" in tcm("cm_aviso", lg)
 
 
+def test_sem_migracao_e_razao_de_sucessao():
+    from src.condicao_media import contagem_migracao, resumo_migracao
+
+    un = tabela_condicao(["ITA", "KOR", "DEU"])
+    zero = tabela_condicao(["ITA", "KOR", "DEU"], migracao="zero")
+    rm = resumo_migracao(un, zero).set_index("pais")
+    # 2024 é o mesmo ponto de partida nos dois
+    z24 = zero[(zero.ano == 2024) & (zero.cenario == "tendencia")].set_index("pais").n_estrela
+    assert (rm.n_2024 - z24).abs().max() < 1e-9
+    assert abs(rm.loc["ITA", "n_2074_t_com"] - 0.45) < 0.01 and abs(rm.loc["ITA", "n_2074_t_sem"] - 0.36) < 0.01
+    assert abs(rm.loc["DEU", "n_2074_t_sem"] - 0.51) < 0.01
+    assert (rm.e_var_sem < rm.e_var_com).all()
+    c = contagem_migracao(rm.reset_index())
+    assert c["cai"] == 3 and c["total"] == 3 and c["a74s"] == 3
+    r = un[(un.pais == "ITA") & (un.ano == 2024) & (un.cenario == "tendencia")].iloc[0]
+    assert abs(r.A_D - r.A / r.D) < 1e-12
+
+
+def test_tabela_do_modelo_abstrato():
+    from src.i18n_urss import PREMISSAS
+
+    for lg, texto in PREMISSAS.items():
+        assert "| G4 | 333 | 143 | 87 | 17 |" in texto, lg
+        assert "| 0% | 57% | 74% | 95% |" in texto, lg
+
+
 if __name__ == "__main__":
     for nome, fn in list(globals().items()):
         if nome.startswith("test_") and callable(fn):

@@ -16,8 +16,8 @@
  },
  {
   "termo": "URSS (Unidade de Reprodução Social Sustentável)",
-  "definicao": "Estrutura funcional de caráter privado, familiar e civil que assume responsabilidade efetiva pela formação de Capital Humano Relacional (CHR) e pela continuidade geracional. Ativo civilizacional primário, não beneficiária de política social. Condição URSS: Ativa, Cumprida ou Inativa, por critério observável e independente da situação laboral.",
-  "fonte": "EcoPol V1_1, tabela V.I; src/i18n.py; Leia-me da planilha"
+  "definicao": "Estrutura funcional de caráter privado, familiar e civil que assume responsabilidade efetiva pela formação de Capital Humano Relacional (CHR) e pela continuidade geracional. Ativo civilizacional primário, não beneficiária de política social. Tipologia: URSS padrão (o casal que participa do ciclo reprodutivo e forma seus descendentes; há continuidade quando a geração formada ingressa no ciclo reprodutivo); adaptada (desde a origem não reproduz integralmente o padrão biológico; acolhe, cuida, forma e transmite; somente o ingresso dos descendentes formados no ciclo padrão retoma a continuidade, e sem ele é fonte não renovável); recombinada (originalmente padrão, sofre ruptura e rearranja-se; recompõe cuidado, renda, formação e vínculos, mas a recomposição não restaura a reprodução).",
+  "fonte": "EcoPol V1_1, tabela V.I; Compêndio de Fundamento da URSS (documento de trabalho do autor, 2026)"
  },
  {
   "termo": "CHR (Capital Humano Relacional)",
@@ -51,7 +51,7 @@
  },
  {
   "termo": "REAc",
-  "definicao": "Renda do trabalho apropriada por Estruturadores em URSS-Ativa; exige microdados.",
+  "definicao": "Renda do trabalho apropriada por Estruturadores em URSS com descendentes em formação; exige microdados.",
   "fonte": "Leia-me da planilha"
  },
  {
@@ -78,5 +78,50 @@
   "termo": "PQDF-N*",
   "definicao": "Protocolo de Qualidade, Decomposição e Falseabilidade do N*: o N*_Obs é sempre publicado; ajustes de migração, inércia, políticas e sub-registro são cenários separados (N*_k).",
   "fonte": "EcoPol V1_1, Anexo 9"
+ },
+ {
+  "termo": "Elo estruturador (G2)",
+  "definicao": "A segunda geração recebe da anterior (G1), investe nas gerações seguintes e integra a base produtiva e contributiva. É descendente em relação aos pais e estruturadora em relação aos filhos: dessa dupla posição vem a sua centralidade. O que se rompe nela rompe-se em tudo o que viria depois.",
+  "fonte": "Compêndio de Fundamento da URSS (documento de trabalho do autor, 2026)"
+ },
+ {
+  "termo": "Renovação endógena",
+  "definicao": "Nascimento, formação e ingresso dos descendentes no ciclo reprodutivo. É o critério de sustentabilidade geracional; a TFT de 2,1 é o parâmetro de reposição do conjunto das URSS.",
+  "fonte": "Compêndio de Fundamento da URSS (documento de trabalho do autor, 2026)"
+ },
+ {
+  "termo": "Assimetria geracional (custo concentrado, benefício socializado)",
+  "definicao": "Os Estruturadores que criam filhos suportam diretamente os custos de renda, tempo, cuidado e oportunidades; os descendentes formados integram a base produtiva e contributiva de toda a sociedade. Sem compensação durante a vida produtiva, a sustentação de quem não formou descendentes recai sobre os descendentes formados por outras URSS: é transferência de encargo, que sobrecarrega e penaliza quem já pagou o custo de formar a geração seguinte.",
+  "fonte": "Compêndio de Fundamento da URSS (documento de trabalho do autor, 2026)"
+ },
+ {
+  "termo": "Reciprocidade intergeracional (princípio)",
+  "definicao": "Os custos privados da reprodução e da formação das novas gerações produzem benefícios coletivos. Quem não assume compromisso geracional equivalente participa de mecanismos compensatórios durante a vida produtiva, para que o encargo previdenciário e assistencial futuro não seja transferido aos Estruturadores de outras URSS.",
+  "fonte": "Compêndio de Fundamento da URSS (documento de trabalho do autor, 2026)"
+ },
+ {
+  "termo": "Não transferência integral do encargo (princípio)",
+  "definicao": "A ausência de investimento direto na formação da geração seguinte não pode resultar na transferência integral dos custos futuros de sustentação a quem assumiu esse investimento.",
+  "fonte": "Compêndio de Fundamento da URSS (documento de trabalho do autor, 2026)"
+ },
+ {
+  "termo": "Reposição artificial",
+  "definicao": "Todo arranjo que recompõe o estoque, o fluxo financeiro ou a função sem restaurar o circuito de nascimento, formação e ingresso dos descendentes no ciclo: inércia etária e longevidade, imigração, automação e produtividade, mais participação e aposentadoria tardia, dívida, fundos e capitalização, recomposição social tomada como substituto. É falso arranjo, porque apresenta como renovação o que é recomposição, e provisório, porque depende de repetição sem fim, de fonte externa ou de uma base que ele próprio não produz.",
+  "fonte": "Compêndio de Fundamento da URSS (documento de trabalho do autor, 2026)"
+ },
+ {
+  "termo": "Inércia etária",
+  "definicao": "Permanência, no total da população, de coortes formadas sob fecundidade mais alta. Mascara a contração: o total cai mais devagar do que a base que produz, contribui e reproduz.",
+  "fonte": "Compêndio de Fundamento da URSS (documento de trabalho do autor, 2026)"
+ },
+ {
+  "termo": "Refluxo econômico",
+  "definicao": "Inversão das condições de escala: cidades, redes e serviços dimensionados para mais gente passam a servir menos gente, a custo maior por habitante. Cai a demanda, setores dependentes de renovação perdem escala, faltam sucessores nas profissões e contraem-se renda, emprego e arrecadação.",
+  "fonte": "Compêndio de Fundamento da URSS (documento de trabalho do autor, 2026)"
+ },
+ {
+  "termo": "Paradoxo da produtividade sob contração geracional",
+  "definicao": "A capacidade técnica de produzir se amplia enquanto se reduz a base humana que trabalha, recebe salário, consome, contribui e renova as gerações: a oferta cresce sobre um mercado consumidor que encolhe, pressiona preços, salários e empregos, e a produção não se realiza.",
+  "fonte": "Compêndio de Fundamento da URSS (documento de trabalho do autor, 2026)"
  }
 ]

@@ -21,7 +21,7 @@ PAGINAS = {
 }
 
 # data por site: cada um só muda de data quando muda de fato
-DATA_SITE = {"ainu-systems": date(2026, 11, 22), "narayama-live": date(2026, 11, 11)}
+DATA_SITE = {"ainu-systems": date(2026, 12, 3), "narayama-live": date(2026, 12, 3)}
 IDIOMAS = ["pt", "en", "es", "fr", "ko", "it", "zh", "ja", "fi"]
 
 # --------------------------------------------------------------------------- textos fixos
@@ -35,8 +35,8 @@ ROTULO = {  # por site: "Novo:" quando há novidade própria; "Atualizado:" quan
         "zh": "新增：", "ja": "新着：", "fi": "Uutta:",
     },
     "narayama-live": {
-        "pt": "Atualizado:", "en": "Updated:", "es": "Actualizado:", "fr": "Mis à jour :", "ko": "업데이트:",
-        "it": "Aggiornato:", "zh": "已更新：", "ja": "更新：", "fi": "Päivitetty:",
+        "pt": "Novo:", "en": "New:", "es": "Novedades:", "fr": "Nouveau :", "ko": "새 소식:", "it": "Novità:",
+        "zh": "新增：", "ja": "新着：", "fi": "Uutta:",
     },
 }
 
@@ -57,6 +57,8 @@ def data_fmt(lang: str, site: str) -> str:
 ITENS = {
     "ainu-systems": {
         "pt": [
+            "URSS: a tipologia padrão, adaptada e recombinada substitui a condição Ativa, Cumprida ou Inativa; página inicial com o mote e o custo concentrado, benefício socializado, e leitura complementar no <a href=\"metodo-paper3/?lang=pt#urss-complemento-pt\">método do Paper 3</a> e nos <a href=\"perfis-nta/?lang=pt\">Perfis NTA</a>. Os papers publicados não mudam.",
+            "No app (colaboradores): comparação com e sem migração na Simulação e na Condição média, razão Ascendentes por Descendente, premissas da contração geracional, glossários ampliados, matriz de diagnóstico no Diretório, fundamento do Dividendo e leitura da curva em J.",
             "Página inicial: logo menor com a pergunta ao lado, quadro “N* em 30 segundos” e ranking do N*_Obs de 30 países (cores = zona provisória; países do Paper 3 em destaque), com tabela de dados e link para o CSV.",
             "Seção “Infraestrutura científica e arquitetura conceitual”: esquema mostra o Framework Narayama ramificando em AINU.Systems (colaboradores) e Narayama.live (aberto, URL próprio); Narayama.live ganha card próprio; a Flor de Narayama (1 pétala implementada, 4 em agenda) ilustra o card e o painel do Framework.",
             "Curva em J do Paper 3 (Costa Rica, Itália e Coreia do Sul) no painel “Conhecer as contas por nascimentos”: renda de quem forma o futuro na Meta menos na Tendência, com e sem o retorno da demanda, mesma escala nos 3 países para comparar a profundidade do vale.",
@@ -76,6 +78,8 @@ ITENS = {
             "A simulação por coorte inclui Costa Rica e Paraguai.",
         ],
         "en": [
+            "URSS: the standard, adapted and recombined typology replaces the Active, Fulfilled or Inactive condition; home page with the motto and concentrated cost, socialized benefit, and further reading on the <a href=\"metodo-paper3/?lang=en#urss-complemento-en\">Paper 3 method</a> and <a href=\"perfis-nta/?lang=en\">NTA profiles</a> pages. The published papers are unchanged.",
+            "In the app (collaborators): comparison with and without migration in the Simulation and Average condition pages, Ascendants-per-Descendant ratio, premises of generational contraction, expanded glossaries, diagnostic matrix in the Directory, basis of the Dividend and a reading of the J-curve.",
             "Home page: smaller logo with the question beside it, an “N* in 30 seconds” box and a ranking of N*_Obs for 30 countries (colours = provisional zone; Paper 3 countries highlighted), with a data table and a link to the CSV.",
             "“Scientific infrastructure and conceptual architecture” section: a diagram shows the Narayama Framework branching into AINU.Systems (collaborators) and Narayama.live (open, own URL); Narayama.live gets its own card; the Narayama Flower (1 pillar implemented, 4 on the research agenda) illustrates the card and the Framework panel.",
             "Paper 3's J-curve (Costa Rica, Italy and South Korea) in the “Explore the accounts by births” panel: income of those shaping the future under the Target minus the Trend, with and without demand return, same scale across the 3 countries to compare the depth of the trough.",
@@ -97,49 +101,40 @@ ITENS = {
     },
     "narayama-live": {
         "pt": [
-            "Costa Rica incluída no painel (agora 12 países): N*_Obs 2024 de 1,32, em equilíbrio.",
-            "Coreia do Sul: perfil estrutural revisto de C80/D20 para C50/D50 (regra de TFT por fonte); N*_Obs 2024 de 0,456 para 0,484, ainda em PEC. Os demais países ficam como estavam.",
-            "Paraguai entrou no ainu.systems (fora deste painel).",
+            "“Como ler o N*”: o que significa renovação insuficiente.",
+            "Tabela Geracional (no app): estoque não é fluxo.",
         ],
         "en": [
-            "Costa Rica added to the panel (now 12 countries): 2024 N*_Obs of 1.32, in the equilibrium zone.",
-            "South Korea: structural profile revised from C80/D20 to C50/D50 (fertility-by-source rule); 2024 N*_Obs from 0.456 to 0.484, still PEC. The other countries are unchanged.",
-            "Paraguay was added to ainu.systems (outside this panel).",
+            "“How to read N*”: what insufficient renewal means.",
+            "Generational Table (in the app): a stock is not a flow.",
         ],
         "es": [
-            "Costa Rica incluida en el panel (ahora 12 países): N*_Obs 2024 de 1,32, en equilibrio.",
-            "Corea del Sur: perfil estructural revisado de C80/D20 a C50/D50 (regla de TFR por fuente); N*_Obs 2024 de 0,456 a 0,484, aún PEC. Los demás países no cambian.",
-            "Paraguay se añadió a ainu.systems (fuera de este panel).",
+            "«Cómo leer el N*»: qué significa una renovación insuficiente.",
+            "Tabla Generacional (en la app): el stock no es el flujo.",
         ],
         "fr": [
-            "Costa Rica ajouté au panneau (désormais 12 pays) : N*_Obs 2024 de 1,32, en zone d’équilibre.",
-            "Corée du Sud : profil structurel révisé de C80/D20 à C50/D50 (règle de TFR par source) ; N*_Obs 2024 de 0,456 à 0,484, toujours PEC. Les autres pays sont inchangés.",
-            "Le Paraguay a été ajouté à ainu.systems (hors de ce panneau).",
+            "« Comment lire le N* » : ce que signifie un renouvellement insuffisant.",
+            "Tableau Générationnel (dans l’application) : un stock n’est pas un flux.",
         ],
         "ko": [
-            "코스타리카가 패널에 추가되었습니다(이제 12개국): 2024년 N*_Obs 1.32, 균형 구간.",
-            "한국: 구조 프로파일을 C80/D20에서 C50/D50으로 수정(출처별 TFR 규칙); 2024년 N*_Obs 0.456 → 0.484, 여전히 PEC. 다른 국가는 그대로입니다.",
-            "파라과이는 ainu.systems에 추가되었습니다(이 패널에는 포함되지 않음).",
+            "‘N* 읽는 법’: 갱신이 불충분하다는 것의 의미.",
+            "세대 표(앱): 저량은 유량이 아닙니다.",
         ],
         "it": [
-            "Costa Rica aggiunta al pannello (ora 12 paesi): N*_Obs 2024 di 1,32, in zona di equilibrio.",
-            "Corea del Sud: profilo strutturale rivisto da C80/D20 a C50/D50 (regola del TFR per fonte); N*_Obs 2024 da 0,456 a 0,484, ancora PEC. Gli altri paesi restano invariati.",
-            "Il Paraguay è stato aggiunto a ainu.systems (fuori da questo pannello).",
+            "«Come leggere l'N*»: che cosa significa un rinnovamento insufficiente.",
+            "Tabella Generazionale (nell'app): lo stock non è il flusso.",
         ],
         "zh": [
-            "哥斯达黎加已加入面板（现为 12 个国家）：2024 年 N*_Obs 为 1.32，处于均衡区。",
-            "韩国：结构类型由 C80/D20 修订为 C50/D50（分来源生育率规则）；2024 年 N*_Obs 由 0.456 变为 0.484，仍为 PEC。其他国家不变。",
-            "巴拉圭已加入 ainu.systems（不在此面板内）。",
+            "“如何解读N*”：更新不足意味着什么。",
+            "代际表（应用内）：存量不是流量。",
         ],
         "ja": [
-            "コスタリカをパネルに追加（12か国に）：2024年のN*_Obsは1.32で、均衡ゾーン。",
-            "韓国：構造プロファイルをC80/D20からC50/D50に見直し（出典別TFR規則）。2024年のN*_Obsは0.456から0.484で、PECのまま。他の国は変更なし。",
-            "パラグアイはainu.systemsに追加されました（このパネルには含まれません）。",
+            "「N*の読み方」：更新が不十分とは何を意味するか。",
+            "世代表（アプリ内）：ストックはフローではありません。",
         ],
         "fi": [
-            "Costa Rica lisätty paneeliin (nyt 12 maata): N*_Obs 2024 1,32, tasapainovyöhykkeellä.",
-            "Etelä-Korea: rakenneprofiili tarkistettu C80/D20:sta C50/D50:ksi (lähdekohtainen TFR-sääntö); N*_Obs 2024 0,456 → 0,484, edelleen PEC. Muut maat ennallaan.",
-            "Paraguay lisättiin ainu.systems-sivustoon (tämän paneelin ulkopuolella).",
+            "”Näin luet N*:ää”: mitä riittämätön uusiutuminen tarkoittaa.",
+            "Sukupolvitaulukko (sovelluksessa): kanta ei ole virta.",
         ],
     },
 }
@@ -148,6 +143,7 @@ ITENS = {
 # datas dos commits que publicaram cada item). A lista completa vai para ainu.systems/novidades/ (só PT e EN, como as
 # demais subpáginas); a landing mostra apenas o RESUMO abaixo (2 linhas) e o link para essa página.
 DATAS_AINU = [
+    date(2026, 12, 3), date(2026, 12, 3),
     date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 18), date(2026, 11, 17), date(2026, 11, 17), date(2026, 11, 15), date(2026, 11, 14),
     date(2026, 11, 12), date(2026, 11, 11), date(2026, 11, 11), date(2026, 11, 11), date(2026, 11, 11),
     date(2026, 11, 11), date(2026, 11, 10), date(2026, 11, 10), date(2026, 11, 10),
@@ -157,24 +153,24 @@ assert len(DATAS_AINU) == len(ITENS["ainu-systems"]["pt"]) == len(ITENS["ainu-sy
 # RESUMO: o que aparece sob o logo da landing (2 itens curtos); o 1º usa o link relativo da landing
 RESUMO = {
     "ainu-systems": {
-        "pt": ["Topo da página: “N* em 30 segundos” e ranking do N*_Obs de 30 países.",
-               "Perfis NTA por idade de 21 países (<a href=\"perfis-nta/\">ver a página</a>)."],
-        "en": ["Top of the page: “N* in 30 seconds” and a ranking of N*_Obs for 30 countries.",
-               "NTA age profiles of 21 countries (<a href=\"perfis-nta/\">see the page</a>)."],
-        "es": ["Parte superior: «N* en 30 segundos» y ranking del N*_Obs de 30 países.",
-               "Perfiles NTA por edad de 21 países (<a href=\"perfis-nta/\">ver la página</a>)."],
-        "fr": ["En haut de page : « N* en 30 secondes » et classement du N*_Obs de 30 pays.",
-               "Profils NTA par âge de 21 pays (<a href=\"perfis-nta/\">voir la page</a>)."],
-        "ko": ["페이지 상단: ‘30초로 보는 N*’와 30개국 N*_Obs 순위.",
-               "21개국 연령별 NTA 프로파일 (<a href=\"perfis-nta/\">페이지 보기</a>)."],
-        "it": ["In cima alla pagina: «N* in 30 secondi» e classifica del N*_Obs di 30 paesi.",
-               "Profili NTA per età di 21 paesi (<a href=\"perfis-nta/\">vedi la pagina</a>)."],
-        "zh": ["页面顶部：“30秒了解N*”及30个国家的N*_Obs排名。",
-               "21个国家的NTA分年龄概况（<a href=\"perfis-nta/\">查看页面</a>）。"],
-        "ja": ["ページ上部：「30秒でわかるN*」と30か国のN*_Obsランキング。",
-               "21か国の年齢別NTAプロファイル（<a href=\"perfis-nta/\">ページを見る</a>）。"],
-        "fi": ["Sivun yläosa: ”N* 30 sekunnissa” ja 30 maan N*_Obs-järjestys.",
-               "21 maan NTA-ikäprofiilit (<a href=\"perfis-nta/\">katso sivu</a>)."],
+        "pt": ["URSS: tipologia padrão, adaptada e recombinada (<a href=\"metodo-paper3/?lang=pt#urss-complemento-pt\">leitura complementar</a>).",
+               "Simulação e Condição média com e sem migração (colaboradores)."],
+        "en": ["URSS: standard, adapted and recombined typology (<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">further reading</a>).",
+               "Simulation and Average condition with and without migration (collaborators)."],
+        "es": ["URSS: tipología estándar, adaptada y recombinada (<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">lectura complementaria</a>).",
+               "Simulación y Condición media con y sin migración (colaboradores)."],
+        "fr": ["URSS : typologie standard, adaptée et recomposée (<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">lecture complémentaire</a>).",
+               "Simulation et Condition moyenne avec et sans migration (collaborateurs)."],
+        "ko": ["URSS: 표준형·적응형·재결합형 유형 (<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">보충 읽기</a>).",
+               "시뮬레이션과 평균 조건: 이주 포함·미포함 (협력 연구자)."],
+        "it": ["URSS: tipologia standard, adattata e ricombinata (<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">lettura complementare</a>).",
+               "Simulazione e Condizione media con e senza migrazione (collaboratori)."],
+        "zh": ["URSS：标准型、适应型和重组型分类（<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">补充阅读</a>）。",
+               "模拟与平均状况页面：含迁移与无迁移对比（协作者）。"],
+        "ja": ["URSS：標準型・適応型・再結合型の類型（<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">補足解説</a>）。",
+               "シミュレーションと平均条件：移民あり・なしの比較（協力者向け）。"],
+        "fi": ["URSS: vakiomuotoinen, mukautettu ja uudelleen yhdistynyt tyyppi (<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">lisälukemista</a>).",
+               "Simulointi ja keskimääräinen tila muuttoliikkeellä ja ilman (yhteistyökumppanit)."],
     },
 }
 VER_TODAS = {  # link para a lista completa, só no ainu.systems
@@ -299,7 +295,8 @@ def gerar_pagina_lista() -> None:
         for d, textos in por_dia.items():
             rot = f"{d.day:02d}/{d.month:02d}/{d.year}" if lang == "pt" else f"{d.day} {MESES_EN[d.month - 1]} {d.year}"
             saida.append(f"<h2>{rot}</h2><ul>{lista_html(textos)}</ul>")
-        return "".join(saida)
+        # os itens são escritos com links relativos à raiz do site; esta página fica um nível abaixo, em novidades/
+        return re.sub(r'href="(?!https?:|\.\./|#)', 'href="../', "".join(saida))
 
     ult = DATA_SITE["ainu-systems"]
     pagina = f"""<!DOCTYPE html>

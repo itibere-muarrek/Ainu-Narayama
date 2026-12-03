@@ -172,7 +172,8 @@ def projetar(
     mulheres_ref: Optional[np.ndarray] = None,
 ) -> Resultado:
     """Projeta 2024-2100. `tfr_cenario=None` => cenário-base (TFR da ONU).
-    `migracao`: "un" (padrão, tendência da ONU) ou "zero" (só p/ validação).
+    `migracao`: "un" (padrão, tendência da ONU) ou "zero" (sem migração líquida; validado contra a variante
+    "Zero migration" da ONU e usado na comparação "sem migração" da Simulação e da Condição média).
     `mulheres_ref` [idade, ano]: só p/ validação — usa estas mulheres (ex.: as do
     cenário-base) como exposição à fecundidade em vez das simuladas, o que desliga o
     "efeito de eco" (nascimentos de hoje mudando o nº de mulheres 25 anos depois)."""

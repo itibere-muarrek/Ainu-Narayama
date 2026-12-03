@@ -101,6 +101,11 @@ from src.i18n_condicao_outros import TRAD  # noqa: E402
 for _chave, _traducoes in TRAD.items():
     TX[_chave].update(_traducoes)
 
+# complemento URSS (sucessão e migração), já nos 9 idiomas
+from src.i18n_urss import CONDICAO  # noqa: E402
+
+TX.update(CONDICAO)
+
 
 def tcm(chave: str, lang: str, **fmt) -> str:
     entrada = TX.get(chave)

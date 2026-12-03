@@ -28,6 +28,8 @@ from __future__ import annotations
 
 import streamlit as st
 
+from src.i18n_urss import UI as UI_URSS, verbetes_app
+
 IDIOMA_PADRAO = "pt"
 
 IDIOMAS: dict[str, str] = {
@@ -927,15 +929,15 @@ GLOSSARIO: list[dict] = [
     },
     {
         "termo": "URSS (Unidade de Reprodução Social Sustentável)", "resumido": False,
-        "pt": "Estrutura familiar/civil responsável pela formação do CHR e continuidade geracional. Ativo civilizacional primário, não beneficiária de política social.",
-        "en": "The family/civil structure responsible for CHR formation and generational continuity. A primary civilizational asset, not a welfare beneficiary.",
-        "es": "Estructura familiar/civil responsable de la formación del CHR y la continuidad generacional. Activo civilizacional primario, no beneficiaria de política social.",
-        "ja": "CHRの形成と世代の継続に責任を持つ家族・市民構造。福祉の受益者ではなく、文明の一次的資産。",
-        "ko": "CHR 형성과 세대 연속성을 책임지는 가족/시민 구조. 복지 수혜자가 아니라 문명의 1차 자산.",
-        "it": "Struttura familiare/civile responsabile della formazione del CHR e della continuità generazionale. Attivo civilizzazionale primario, non beneficiaria di politiche sociali.",
-        "fi": "Perhe-/kansalaisrakenne, joka vastaa CHR:n muodostumisesta ja sukupolvien jatkuvuudesta. Ensisijainen sivilisaation voimavara, ei sosiaalietuuksien saaja.",
-        "fr": "La structure familiale/civile responsable de la formation du CHR et de la continuité générationnelle. Un actif civilisationnel primaire, pas une bénéficiaire de politique sociale.",
-        "zh": "负责CHR形成和世代延续的家庭/民间结构。是文明的首要资产，而非社会福利受益者。",
+        "pt": "Estrutura familiar/civil responsável pela formação do CHR e continuidade geracional. Ativo civilizacional primário, não beneficiária de política social. Tipologia: **padrão** (o casal que participa do ciclo reprodutivo e forma seus descendentes; há continuidade quando a geração formada ingressa no ciclo reprodutivo); **adaptada** (desde a origem não reproduz integralmente o padrão biológico; acolhe, cuida, forma e transmite; somente o ingresso dos descendentes formados no ciclo padrão retoma a continuidade, e sem ele é fonte não renovável); **recombinada** (originalmente padrão, sofre ruptura e rearranja-se; recompõe cuidado, renda, formação e vínculos, mas a recomposição não restaura a reprodução). Adaptar e recombinar recompõe funções; não substitui a renovação que deixou de ocorrer.",
+        "en": "The family/civil structure responsible for CHR formation and generational continuity. A primary civilizational asset, not a welfare beneficiary. Typology: **standard** (the couple that takes part in the reproductive cycle and forms its descendants; continuity exists when the generation formed enters the reproductive cycle); **adapted** (from the outset it does not fully reproduce the biological pattern; it receives, cares for, forms and transmits; only the entry of the descendants it formed into the standard cycle resumes continuity, and without it the unit is a non-renewable source); **recombined** (originally standard, it suffers a rupture and rearranges itself; it recomposes care, income, formation and bonds, but recomposition does not restore reproduction). Adapting and recombining recompose functions; they do not replace the renewal that ceased to occur.",
+        "es": "Estructura familiar/civil responsable de la formación del CHR y la continuidad generacional. Activo civilizacional primario, no beneficiaria de política social. Tipología: **estándar** (la pareja que participa en el ciclo reproductivo y forma a sus descendientes; hay continuidad cuando la generación formada ingresa en el ciclo reproductivo); **adaptada** (desde su origen no reproduce íntegramente el patrón biológico; acoge, cuida, forma y transmite; solo el ingreso de los descendientes formados en el ciclo estándar retoma la continuidad, y sin él es una fuente no renovable); **recombinada** (originalmente estándar, sufre una ruptura y se reorganiza; recompone cuidado, renta, formación y vínculos, pero la recomposición no restaura la reproducción). Adaptar y recombinar recompone funciones; no sustituye la renovación que dejó de ocurrir.",
+        "ja": "CHRの形成と世代の継続に責任を持つ家族・市民構造。福祉の受益者ではなく、文明の一次的資産。類型:**標準型**(生殖の周期に参加し、子孫を形成する夫婦。形成された世代が生殖の周期に入るとき、連続性が成り立ちます)、**適応型**(当初から生物学的な標準を完全には再現せず、受け入れ、ケアし、形成し、伝えます。形成した子孫が標準の周期に入ることだけが連続性を再開させ、それがなければ再生不可能な源泉です)、**再結合型**(もとは標準型で、断絶を経て組み直されたもの。ケア・所得・形成・絆を再構成しますが、再構成は再生産を回復しません)。適応と再結合は機能を組み直すものであり、起こらなくなった更新の代わりにはなりません。",
+        "ko": "CHR 형성과 세대 연속성을 책임지는 가족/시민 구조. 복지 수혜자가 아니라 문명의 1차 자산. 유형: **표준형**(생식 주기에 참여하고 자손을 양육·형성하는 부부. 형성된 세대가 생식 주기에 진입할 때 연속성이 성립합니다), **적응형**(처음부터 생물학적 표준을 온전히 재현하지 않으며, 받아들이고 돌보고 형성하고 전수합니다. 형성한 자손이 표준 주기에 진입해야만 연속성이 재개되며, 그렇지 않으면 재생 불가능한 원천입니다), **재결합형**(본래 표준이었으나 단절을 겪고 다시 구성된 단위. 돌봄·소득·형성·유대를 재구성하지만, 재구성은 재생산을 회복하지 않습니다). 적응과 재결합은 기능을 재구성할 뿐, 일어나지 않게 된 갱신을 대신하지 못합니다.",
+        "it": "Struttura familiare/civile responsabile della formazione del CHR e della continuità generazionale. Attivo civilizzazionale primario, non beneficiaria di politiche sociali. Tipologia: **standard** (la coppia che partecipa al ciclo riproduttivo e forma i propri discendenti; vi è continuità quando la generazione formata entra nel ciclo riproduttivo); **adattata** (fin dall'origine non riproduce integralmente il modello biologico; accoglie, cura, forma e trasmette; solo l'ingresso dei discendenti formati nel ciclo standard riprende la continuità, e senza di esso è una fonte non rinnovabile); **ricombinata** (originariamente standard, subisce una rottura e si riorganizza; ricompone cura, reddito, formazione e legami, ma la ricomposizione non ripristina la riproduzione). Adattare e ricombinare ricompone funzioni; non sostituisce il rinnovamento che ha smesso di avvenire.",
+        "fi": "Perhe-/kansalaisrakenne, joka vastaa CHR:n muodostumisesta ja sukupolvien jatkuvuudesta. Ensisijainen sivilisaation voimavara, ei sosiaalietuuksien saaja. Tyypit: **vakiomuotoinen** (lisääntymiskiertoon osallistuva pari, joka kasvattaa jälkeläisensä; jatkuvuus toteutuu, kun kasvatettu sukupolvi siirtyy lisääntymiskiertoon); **mukautettu** (ei alusta alkaen toista biologista perusmallia kokonaan; se ottaa vastaan, hoivaa, kasvattaa ja välittää; vain sen kasvattamien jälkeläisten siirtyminen vakiokiertoon palauttaa jatkuvuuden, ja ilman sitä se on uusiutumaton lähde); **uudelleen yhdistynyt** (alun perin vakiomuotoinen, kokee katkoksen ja järjestyy uudelleen; se kokoaa uudelleen hoivan, tulot, kasvatuksen ja siteet, mutta uudelleenjärjestely ei palauta lisääntymistä). Mukauttaminen ja yhdistäminen kokoavat uudelleen tehtäviä; ne eivät korvaa uusiutumista, jota ei enää tapahdu.",
+        "fr": "La structure familiale/civile responsable de la formation du CHR et de la continuité générationnelle. Un actif civilisationnel primaire, pas une bénéficiaire de politique sociale. Typologie : **standard** (le couple qui participe au cycle reproductif et forme ses descendants ; il y a continuité lorsque la génération formée entre dans le cycle reproductif) ; **adaptée** (dès l'origine, elle ne reproduit pas intégralement le modèle biologique ; elle accueille, soigne, forme et transmet ; seule l'entrée des descendants formés dans le cycle standard rétablit la continuité, faute de quoi elle est une source non renouvelable) ; **recomposée** (à l'origine standard, elle subit une rupture et se réorganise ; elle recompose le soin, le revenu, la formation et les liens, mais la recomposition ne restaure pas la reproduction). Adapter et recomposer recompose des fonctions ; cela ne remplace pas le renouvellement qui a cessé de se produire.",
+        "zh": "负责CHR形成和世代延续的家庭/民间结构。是文明的首要资产，而非社会福利受益者。类型:**标准型**(参与生育周期并养育、培养后代的夫妇;当培养出的一代进入生育周期时,延续性成立);**适应型**(从一开始就未完整再现生物学标准;它接纳、照护、培养和传承;只有其培养的后代进入标准周期,延续性才得以恢复,否则它是不可再生的来源);**重组型**(原为标准型,经历断裂后重新组合;它重建照护、收入、培养和纽带,但重组并不恢复生育)。适应与重组只是重建功能,不能替代已不再发生的更新。",
     },
     {
         "termo": "CHR (Capital Humano Relacional)", "resumido": False,
@@ -1132,6 +1134,9 @@ GLOSSARIO: list[dict] = [
 ]
 
 
+T.update(UI_URSS)
+
+
 def t(chave: str, lang: str, **fmt) -> str:
     """Busca o texto traduzido; cai em PT se faltar, nunca quebra."""
     entrada = T.get(chave)
@@ -1200,11 +1205,16 @@ def seletor_idioma() -> str:
     return escolhido
 
 
+GLOSSARIO += verbetes_app()
+
+
 def glossario_termo(entrada: dict, lang: str) -> str:
     """Nome do termo de uma entrada do GLOSSARIO — constante (acrônimo) ou
     traduzido via ZONAS quando a entrada é uma das 5 zonas do N\\*."""
     if entrada.get("termo") is not None:
         return entrada["termo"]
+    if entrada.get("termos"):
+        return entrada["termos"].get(lang) or entrada["termos"][IDIOMA_PADRAO]
     return nome_zona(entrada["nome_zona"], lang)
 
 

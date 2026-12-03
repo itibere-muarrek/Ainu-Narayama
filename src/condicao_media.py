@@ -2,12 +2,13 @@
 Condição média em TFT de reposição (exploratório) — cálculo por país.
 
 Usa o motor de projeção (src/projecao.py): a única alavanca é a TFT; mortalidade e migração seguem a projeção média da UN
-WPP 2024. Para cada país compara a Tendência (TFT da ONU) com uma Meta (TFT -> alvo em `anos_rampa` anos e mantida), nos
+WPP 2024 (com `migracao="zero"`, a mesma conta é refeita sem migração líquida). Para cada país compara a Tendência (TFT da ONU) com uma Meta (TFT -> alvo em `anos_rampa` anos e mantida), nos
 ciclos de 25 anos (2024, 2049, 2074, 2099), e devolve, por país/cenário/ano:
 
   N*                 N*_Obs da trajetória (função da TFT e da estrutura etária: serve como checagem de coerência do
                      índice, não como evidência de sustentabilidade);
   A_E                razão Ascendentes / Estruturadores (cortes etários do país, Pop_Topo e Pop_Base do N*);
+  A_D                razão Ascendentes / Descendentes (sucessão: quem precisa de sustentação x a coorte que virá sustentar);
   E_80               Estruturadores por pessoa de 80+ (cuidador POTENCIAL, não cuidador efetivo);
   pop, D, E, A       populações em milhões.
 
@@ -48,19 +49,20 @@ def _linhas(pais: str, cenario: str, res, serie_n: dict) -> list[dict]:
                 "E": float(e / 1000),
                 "A": float(a / 1000),
                 "A_E": float(a / e) if e > 0 else np.nan,
+                "A_D": float(a / d) if d > 0 else np.nan,
                 "E_80": float(e / o80) if o80 > 0 else np.nan,
             }
         )
     return out
 
 
-def tabela_condicao(paises: list[str] | None = None, alvo: float = 2.1, anos_rampa: int = 25) -> pd.DataFrame:
-    """Uma linha por país × cenário ("tendencia" | "meta") × ano de ciclo."""
+def tabela_condicao(paises: list[str] | None = None, alvo: float = 2.1, anos_rampa: int = 25, migracao: str = "un") -> pd.DataFrame:
+    """Uma linha por país × cenário ("tendencia" | "meta") × ano de ciclo. `migracao`: "un" (ONU) ou "zero"."""
     paises = paises or list(PAISES.keys())
     linhas: list[dict] = []
     for p in paises:
-        base = projetar(p)
-        meta = projetar(p, trajetoria_tfr(p, alvo, anos_rampa))
+        base = projetar(p, migracao=migracao)
+        meta = projetar(p, trajetoria_tfr(p, alvo, anos_rampa), migracao=migracao)
         linhas += _linhas(p, "tendencia", base, n_estrela_serie(base))
         linhas += _linhas(p, "meta", meta, n_estrela_serie(meta))
     return pd.DataFrame(linhas)
@@ -87,3 +89,29 @@ def resumo_2099(df: pd.DataFrame) -> pd.DataFrame:
             "e80_2099_tendencia": t99["E_80"],
         }
     ).reset_index(names="pais")
+
+
+def resumo_migracao(df_un: pd.DataFrame, df_zero: pd.DataFrame) -> pd.DataFrame:
+    """Uma linha por país, com e sem migração: N* (2024, 2074 e 2099 na Tendência; 2099 na Meta) e a variação dos
+    Estruturadores entre 2024 e 2099 na Tendência (%)."""
+    def col(df, cen, ano, campo):
+        return df[(df.cenario == cen) & (df.ano == ano)].set_index("pais")[campo]
+
+    out = {"n_2024": col(df_un, "tendencia", 2024, "n_estrela")}
+    for sufixo, df in (("com", df_un), ("sem", df_zero)):
+        out[f"n_2074_t_{sufixo}"] = col(df, "tendencia", 2074, "n_estrela")
+        out[f"n_2099_t_{sufixo}"] = col(df, "tendencia", 2099, "n_estrela")
+        out[f"n_2099_m_{sufixo}"] = col(df, "meta", 2099, "n_estrela")
+        out[f"e_var_{sufixo}"] = (col(df, "tendencia", 2099, "E") / col(df, "tendencia", 2024, "E") - 1) * 100
+    return pd.DataFrame(out).reset_index(names="pais")
+
+
+def contagem_migracao(rm: pd.DataFrame, piso: float = 0.90) -> dict:
+    """Contagens exibidas na página: países em que o N* cai até 2074 mesmo com migração e países abaixo do piso."""
+    return {
+        "cai": int((rm.n_2074_t_com < rm.n_2024).sum()),
+        "total": int(len(rm)),
+        "a24": int((rm.n_2024 < piso).sum()),
+        "a74c": int((rm.n_2074_t_com < piso).sum()),
+        "a74s": int((rm.n_2074_t_sem < piso).sum()),
+    }

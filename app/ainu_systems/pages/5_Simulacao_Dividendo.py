@@ -28,6 +28,7 @@ from src.i18n import nome_pais, seletor_idioma
 from src.i18n_consumo import tc
 from src.i18n_realidade import tr
 from src.i18n_simulacao import ts
+from src.i18n_urss import DIVIDENDO
 
 def _mostrar_html(h: str, altura: int) -> None:
     """HTML gerado por nós (dados do Diretório) num iframe: st.iframe nas versões novas do Streamlit, components.html nas antigas."""
@@ -63,6 +64,8 @@ st.warning(tc("c_aviso_sup", lang))
 st.caption(tc("c_naturezas", lang))
 if lang not in ("pt", "en"):
     st.caption(tc("c_nota_idioma", lang))
+with st.expander(DIVIDENDO["titulo"][lang], expanded=True):
+    st.markdown(DIVIDENDO["texto"][lang])
 
 dados = carregar()
 if dados is None:

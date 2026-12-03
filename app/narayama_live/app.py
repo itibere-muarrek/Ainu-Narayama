@@ -104,6 +104,7 @@ st.markdown(
 )
 with st.expander(t("como_ler_nstar_expander_label", lang)):
     st.markdown(t("narayama_info", lang))
+    st.markdown(t("ler_renovacao_insuficiente", lang))
 
 # -----------------------------------------------------------------------
 # Carregamento de dados
@@ -171,6 +172,7 @@ st.caption(t("n_obs_nota_publica", lang))
 st.caption(t("narayama_caption_grade", lang))
 st.caption(t("farol_provisorio_caption", lang))
 st.caption(t("projecoes_resumo_curto", lang))
+st.caption(t("estoque_nao_e_fluxo", lang))
 with st.expander(t("como_calculamos_expander_label", lang)):
     st.markdown(t("caption_arrow_narayama", lang))
 

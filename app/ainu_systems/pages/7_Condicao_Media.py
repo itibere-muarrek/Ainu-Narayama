@@ -17,11 +17,11 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
 
 from src.auth import exigir_login
-from src.condicao_media import resumo_2099, tabela_condicao
+from src.condicao_media import contagem_migracao, resumo_2099, resumo_migracao, tabela_condicao
 from src.config import CORES_5_ZONAS, LIMIARES_5_ZONAS_NORMALIZADOS, PAISES
 from src.i18n import nome_pais, nome_zona, seletor_idioma
 from src.i18n_condicao import tcm
-from src.i18n_simulacao import ts
+from src.i18n_simulacao import numeros_validacao, ts
 
 st.set_page_config(page_title="ainu.systems — Condição média", layout="wide")
 lang = seletor_idioma()
@@ -45,12 +45,13 @@ with c2:
 
 
 @st.cache_data(show_spinner=False)
-def _calcular(alvo_: float, rampa_: int) -> pd.DataFrame:
-    return tabela_condicao(alvo=alvo_, anos_rampa=rampa_)
+def _calcular(alvo_: float, rampa_: int, migracao_: str = "un") -> pd.DataFrame:
+    return tabela_condicao(alvo=alvo_, anos_rampa=rampa_, migracao=migracao_)
 
 
 with st.spinner(tcm("cm_calculando", lang)):
     df = _calcular(round(alvo, 4), int(rampa))
+    df_zero = _calcular(round(alvo, 4), int(rampa), "zero")
 res = resumo_2099(df)
 
 
@@ -155,6 +156,45 @@ with g2:
     fig.update_layout(height=380, margin=dict(l=10, r=10, t=10, b=10), xaxis_title=tcm("cm_ano", lang),
                       yaxis=dict(range=[0, teto]), legend=dict(orientation="h", y=-0.3))
     st.plotly_chart(fig, use_container_width=True)
+
+# ---------------------------------------------------------------------------
+# 3. Carga presente e sucessão
+# ---------------------------------------------------------------------------
+st.subheader("3. " + tcm("cm_ad_titulo", lang))
+st.markdown(tcm("cm_ad_texto", lang))
+RAZOES = [("A/E", "A_E"), ("A/D", "A_D")]
+BLOCOS = [(2024, "tendencia"), (2099, "tendencia"), (2099, "meta")]
+tab_ad = []
+for p in res.sort_values("n_2024", ascending=False).pais:
+    linha = {tcm("cm_col_pais", lang): nome_pais(p, lang)}
+    for ano, cen in BLOCOS:
+        reg = df[(df.pais == p) & (df.cenario == cen) & (df.ano == ano)].iloc[0]
+        for rotulo, campo in RAZOES:
+            nome = f"{rotulo} {ano}" + ("" if ano == 2024 else " · " + tcm("cm_meta" if cen == "meta" else "cm_tendencia", lang))
+            linha[nome] = num(float(reg[campo]), 2)
+    tab_ad.append(linha)
+st.dataframe(pd.DataFrame(tab_ad), use_container_width=True, hide_index=True)
+
+# ---------------------------------------------------------------------------
+# 4. Com e sem migração
+# ---------------------------------------------------------------------------
+st.subheader("4. " + tcm("cm_mig_titulo", lang))
+st.markdown(tcm("cm_mig_texto", lang))
+st.caption(tcm("cm_mig_nota", lang, **numeros_validacao(lang)))
+rm = resumo_migracao(df, df_zero)
+st.markdown(tcm("cm_mig_contagem", lang, **contagem_migracao(rm)))
+com, sem = tcm("cm_mig_com", lang), tcm("cm_mig_sem", lang)
+tend, meta_ = tcm("cm_tendencia", lang), tcm("cm_meta", lang)
+tab_mig = []
+for _, r in rm.sort_values("n_2024", ascending=False).iterrows():
+    linha = {tcm("cm_col_pais", lang): nome_pais(r["pais"], lang), "N* 2024": num(r["n_2024"])}
+    for ano, cen, rot in ((2074, "t", tend), (2099, "t", tend), (2099, "m", meta_)):
+        linha[f"N* {ano} · {rot} · {com}"] = num(r[f"n_{ano}_{cen}_com"])
+        linha[f"N* {ano} · {rot} · {sem}"] = num(r[f"n_{ano}_{cen}_sem"])
+    linha[f"Estruturadores 2099/2024 · {tend} · {com}"] = num(r["e_var_com"], 0) + "%"
+    linha[f"Estruturadores 2099/2024 · {tend} · {sem}"] = num(r["e_var_sem"], 0) + "%"
+    tab_mig.append(linha)
+st.dataframe(pd.DataFrame(tab_mig), use_container_width=True, hide_index=True)
 
 st.subheader(tcm("cm_ler_titulo", lang))
 st.markdown(tcm("cm_ler", lang))

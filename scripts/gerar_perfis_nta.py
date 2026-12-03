@@ -29,7 +29,7 @@ from src.config import COMPOSICAO_PERFIL_POR_PAIS, cortes_por_composicao
 from src.i18n import nome_pais
 from src.nta_derivados import cfcc_por_coorte, perfil
 
-HOJE = date(2026, 11, 18)
+HOJE = date(2026, 12, 3)
 PAGINA = RAIZ / "landing" / "ainu-systems" / "perfis-nta"
 PAISES = ["ARG", "AUS", "BRA", "CHL", "CHN", "CRI", "DEU", "FRA", "IDN", "IND", "ITA", "JPN", "KOR", "MEX", "NGA", "POL", "RUS", "SWE", "THA", "USA", "ZAF"]
 FONTE_NACIONAL = {"JPN": "IPSS (2019, v3.0)", "KOR": "KOSIS (2024)"}
@@ -193,6 +193,8 @@ TEXTOS = {
         "c_h": "C. Quem consome: parcela de cada coorte", "c_p": "Participação (%) no consumo total (privado e público) de Descendentes, Estruturadores e Ascendentes: perfil NTA × população da ONU de 2025, com os cortes etários de cada país.",
         "d_h": "D. Janela de superávit do ciclo de vida", "d_p": "Idades em que a renda do trabalho supera o consumo, e a distância dessa janela aos cortes dos coortes. Hipótese de trabalho: o ciclo de vida só vira superávit alguns anos depois do corte dos Descendentes e termina perto do corte dos Ascendentes.",
         "d_n": "<strong>Cuidado ao comparar países:</strong> a janela bruta depende do <em>nível</em> relativo das duas curvas, não só da forma. No México (2014), por exemplo, o consumo ficou muito próximo da renda do trabalho em todas as idades (razão agregada de 0,46), e a janela se reduz a 45–46 anos; os dados conferem com o portal.",
+        "u_h": "Leitura complementar: o fluxo da geração formada",
+        "u_p": "As curvas por idade se leem como um fluxo em seis etapas: <strong>formação</strong> (a geração recebe renda e tempo da URSS estruturadora), <strong>vida produtiva</strong> (a formação converte-se em capacidade produtiva e renda), <strong>poupança</strong>, <strong>excedente</strong> (produção acima do consumo imediato e recursos tributáveis), <strong>sustentação</strong> (contribuições, tributos, fundos e instituições que atendem Ascendentes e demais beneficiários) e <strong>renovação</strong> (a geração formada constitui novas URSS e forma descendentes). A faixa de idades em que a renda do trabalho supera o consumo é a janela de excedente; o consumo acima da renda antes dela pertence à formação e, depois dela, à sustentação. A geração formada não sustenta apenas os próprios pais, e sem renovação a janela se estreita nas coortes seguintes. Os perfis desta página medem consumo e renda do trabalho; poupança, tempo de cuidado e constituição de novas URSS não são medidos aqui.",
         "e_h": "E. Fontes, atribuição e limites",
         "e_li": [
             "<strong>Fonte:</strong> National Transfer Accounts Project, <a href='https://ntaccounts.org/' target='_blank' rel='noopener'>ntaccounts.org</a> (acessado em novembro de 2026), tipo \"Smooth Mean\". Para uso comparativo: Lee, R.; Mason, A. (eds.) (2011), <em>Population Aging and the Generational Economy</em>, Edward Elgar.",
@@ -220,6 +222,8 @@ TEXTOS = {
         "c_h": "C. Who consumes: each cohort's share", "c_p": "Share (%) of total consumption (private and public) of Descendants, Structurers and Ascendants: NTA profile × 2025 UN population, with each country's age cut-offs.",
         "d_h": "D. Life-cycle surplus window", "d_p": "Ages at which labor income exceeds consumption, and the distance of that window from the cohort cut-offs. Working hypothesis: the life cycle turns to surplus a few years after the Descendants cut-off and ends near the Ascendants cut-off.",
         "d_n": "<strong>Caution when comparing countries:</strong> the raw window depends on the relative <em>level</em> of the two curves, not only on their shape. In Mexico (2014), for instance, consumption stayed very close to labor income at all ages (aggregate ratio of 0.46) and the window shrinks to ages 45–46; the data match the portal.",
+        "u_h": "Further reading: the flow of the generation formed",
+        "u_p": "The age curves read as a flow in six steps: <strong>formation</strong> (the generation receives income and time from the structuring URSS), <strong>working life</strong> (formation turns into productive capacity and income), <strong>saving</strong>, <strong>surplus</strong> (output above immediate consumption and taxable resources), <strong>support</strong> (contributions, taxes, funds and institutions that serve Ascendants and other beneficiaries) and <strong>renewal</strong> (the generation formed sets up new URSS and forms descendants). The range of ages in which labor income exceeds consumption is the surplus window; consumption above income before it belongs to formation and, after it, to support. The generation formed does not support only its own parents, and without renewal the window narrows in the following cohorts. The profiles on this page measure consumption and labor income; saving, care time and the setting up of new URSS are not measured here.",
         "e_h": "E. Sources, attribution and limits",
         "e_li": [
             "<strong>Source:</strong> National Transfer Accounts Project, <a href='https://ntaccounts.org/' target='_blank' rel='noopener'>ntaccounts.org</a> (accessed November 2026), type \"Smooth Mean\". For comparative use: Lee, R.; Mason, A. (eds.) (2011), <em>Population Aging and the Generational Economy</em>, Edward Elgar.",
@@ -232,7 +236,7 @@ TEXTOS = {
         "down": "Data and verification",
         "d_csv": "Profiles (CSV, GitHub)", "d_json": "Derived values (JSON)", "d_fon": "Sources and licenses", "d_pap": "Paper 3 (method)", "d_pdf": "Presentation (PDF)",
         "nav_metodo": "Paper 3 method",
-        "rodape": f"Itiberê L. G. C. Muarrek · AINU.Systems Research (independent research) · Updated {HOJE.day} Nov {HOJE.year}.",
+        "rodape": f"Itiberê L. G. C. Muarrek · AINU.Systems Research (independent research) · Updated {HOJE.day} Dec {HOJE.year}.",
     },
 }
 
@@ -256,6 +260,7 @@ def pagina(linhas: list[dict]) -> str:
   <h2>{t['b_h']}</h2><p>{t['b_p']}</p><p>{t['leg']}</p>{gr[lang]}
   <h2>{t['c_h']}</h2><p>{t['c_p']}</p>{leg2}{br[lang]}
   <h2>{t['d_h']}</h2><p>{t['d_p']}</p><div class="tw">{c}</div><p class="nota">{t['d_n']}</p>
+  <h2>{t['u_h']}</h2><p>{t['u_p']}</p>
   <h2>{t['e_h']}</h2><ul>{lis}</ul>
 </div>""")
     return f"""<!DOCTYPE html>

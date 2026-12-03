@@ -34,6 +34,8 @@ import openpyxl
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import coortes_motor  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from src.i18n_urss import verbetes_diretorio  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
 SAIDA = RAIZ / "data" / "diretorio"
@@ -116,14 +118,14 @@ GLOSSARIO = [
     ("Descendentes (Prometidos)", "Coorte de base (população jovem), com corte de idade próprio de cada país. Na tese V1_1: Prometidos.", "AINU.Systems; EcoPol V1_1 (tabela de perfis)"),
     ("Estruturadores", "Coorte de idades intermediárias; corresponde ao Provedor Geracional da tese (referência de 25 a 65 anos).", "AINU.Systems; EcoPol V1_1"),
     ("Ascendentes (Legadores)", "Coorte de topo (população idosa).", "Terminologia do autor"),
-    ("URSS (Unidade de Reprodução Social Sustentável)", "Estrutura funcional de caráter privado, familiar e civil que assume responsabilidade efetiva pela formação de Capital Humano Relacional (CHR) e pela continuidade geracional. Ativo civilizacional primário, não beneficiária de política social. Condição URSS: Ativa, Cumprida ou Inativa, por critério observável e independente da situação laboral.", "EcoPol V1_1, tabela V.I; src/i18n.py; Leia-me da planilha"),
+    ("URSS (Unidade de Reprodução Social Sustentável)", "Estrutura funcional de caráter privado, familiar e civil que assume responsabilidade efetiva pela formação de Capital Humano Relacional (CHR) e pela continuidade geracional. Ativo civilizacional primário, não beneficiária de política social. Tipologia: URSS padrão (o casal que participa do ciclo reprodutivo e forma seus descendentes; há continuidade quando a geração formada ingressa no ciclo reprodutivo); adaptada (desde a origem não reproduz integralmente o padrão biológico; acolhe, cuida, forma e transmite; somente o ingresso dos descendentes formados no ciclo padrão retoma a continuidade, e sem ele é fonte não renovável); recombinada (originalmente padrão, sofre ruptura e rearranja-se; recompõe cuidado, renda, formação e vínculos, mas a recomposição não restaura a reprodução).", "EcoPol V1_1, tabela V.I; Compêndio de Fundamento da URSS (documento de trabalho do autor, 2026)"),
     ("CHR (Capital Humano Relacional)", "A formação profissionalizante e socializante que os pais exercem sobre os filhos. Insubstituível, inelástica, sem remuneração.", "src/i18n.py"),
     ("UDE (Unidade Demográfica de Estado)", "O conjunto real das URSS existentes num dado momento; pertence a ela quem exerce responsabilidade efetiva pela formação e sustentação de ao menos um descendente de 0 a 25 anos, biológico ou adotivo. Leitura econômica: Investimento Total em UDE = NTA(0-25) + NTA(25-65) restrito aos Provedores em URSS (segundo termo sem fonte consolidada).", "EcoPol V1_1, seção 4.6"),
     ("CFCc", "Consumo Final por Coorte: despesa final atribuída à coorte.", "Leia-me da planilha"),
     ("CIEc", "Conteúdo Importado por Coorte: conteúdo estrangeiro direto e indireto.", "Leia-me da planilha"),
     ("VADc", "Valor Adicionado Doméstico atribuível à demanda final da coorte (não é PIB da coorte e não soma ao PIB).", "Leia-me da planilha"),
     ("EDPc", "Empregos Domésticos Sustentados pela demanda da coorte (bruto, deslocamento e líquido separados).", "Leia-me da planilha"),
-    ("REAc", "Renda do trabalho apropriada por Estruturadores em URSS-Ativa; exige microdados.", "Leia-me da planilha"),
+    ("REAc", "Renda do trabalho apropriada por Estruturadores em URSS com descendentes em formação; exige microdados.", "Leia-me da planilha"),
     ("AFI (Ativo de Formação Intergeracional)", "Investimento que os Estruturadores realizam em alimentação, habitação, saúde, educação, vestuário, transporte, proteção, desenvolvimento, cuidado cotidiano e acompanhamento e educação não remunerados. Nesta pesquisa é medido de forma operacional (gasto privado com a coorte de Descendentes, líquido de transferências, mais o valor do tempo de cuidado); as fórmulas seguem como proposta não aprovada.", "Protocolo v2.3 (seção A de Prompt 4)"),
     ("Dividendo Intergeracional", "Retorno parcial aos Estruturadores pelo investimento na formação de novas gerações. Não é salário, restituição integral dos gastos nem assistência convencional. Proposta do Narayama; aqui só simulado em custo.", "Protocolo v2.3"),
     ("IFVI (Incentivos Fiscais à Valorização Intergeracional)", "Benefícios tributários a agentes que ofereçam bens, serviços e infraestruturas que reduzam os custos e ampliem a sustentabilidade das URSS. Distinto do AFI e do Dividendo.", "Protocolo v2.3 (seção C de Prompt 4)"),
@@ -147,6 +149,7 @@ def texto(v) -> str | None:
         return None
     s = str(v).strip()
     s = re.sub(r"\bPaper 3\b", "AINU.Systems", s)      # o AINU não se baseia no Paper 3: o Paper 3 sairá das análises do AINU
+    s = s.replace("(separar Cumprida de Inativa)", "(necessário para identificar a URSS padrão, adaptada ou recombinada e a sua trajetória)")  # a planilha ainda traz a condição antiga, substituída pela tipologia
     return s or None
 
 
@@ -654,7 +657,7 @@ def main():
         "publicacao": "Nada deste conjunto foi publicado. Uso interno até a fase 1 e a decisão do autor.",
         "autoria": "Itiberê L. G. C. Muarrek (pesquisa independente; AINU.Systems / Narayama)",
     }
-    glos = [{"termo": t, "definicao": d, "fonte": f} for t, d, f in GLOSSARIO]
+    glos = [{"termo": t, "definicao": d, "fonte": f} for t, d, f in GLOSSARIO] + verbetes_diretorio()
 
     # conjunto privado: tudo
     priv = SAIDA / "privado"
