@@ -18,6 +18,9 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+from src.emprego_paper3 import PARAMETROS
+from src.ficha_urss import JPN as JPN_EMPREGO
+
 BASE = Path(__file__).resolve().parent.parent / "data" / "contas_coorte" / "base.json"
 
 PAISES = ["ITA", "KOR", "JPN", "CRI"]
@@ -253,6 +256,96 @@ def quem_poe(iso: str) -> dict:
             v["U"] += t["sp_rec"]["D"]
     soma = sum(v.values())
     return {p: 100 * v[p] / soma for p in POSICOES}
+
+
+def empregos(iso: str) -> dict:
+    """
+    Empregos que o consumo de cada posição sustenta em um ano (estimativa): consumo final por pessoa e intensidade de emprego da
+    ICIO 2019 x população do ano do perfil, repartidos pela parcela de cada posição no consumo NTA. Valores em número de empregos.
+    """
+    x = base()["paises"][iso]
+    p = JPN_EMPREGO if iso == "JPN" else PARAMETROS[iso]
+    total = p["pc_medio_usd"] * p["inten"] / 1e6 * sum(x["pop_mil"].values()) * 1e3
+    c, s = x["consumo"], PARCELA_COM_FILHOS[iso]
+    soma = sum(c.values())
+    parte = {"D": c["D"] / soma, "U": c["E"] * s / soma, "S": c["E"] * (1 - s) / soma, "A": c["A"] / soma}
+    return {k: total * v for k, v in parte.items()}
+
+
+FLUXOS = (("U", "D"), ("S", "D"), ("A", "D"), ("U", "A"), ("S", "A"))
+
+
+def fluxos(iso: str) -> list:
+    """
+    O que cada posição entrega aos Descendentes e aos Ascendentes em um ano, na moeda local (unidades, não bilhões):
+    dinheiro da família, parte paga por impostos (financiada na proporção dos tributos de cada posição; Coreia: saldo público) e
+    cuidado sem remuneração (valor e horas). None = não disponível na fonte.
+    """
+    x = base()["paises"][iso]
+    t = totais(iso)
+    esc = _ESCALA[x["escala"]]
+    s = PARCELA_COM_FILHOS[iso]
+    tf = x["familia_privada_saldo"]
+    saida = []
+    for de, para in FLUXOS:
+        parte = {"U": s, "S": 1 - s, "A": 0.0}[de]
+        if iso == "KOR":
+            imposto = x["estado_saldo"][para] * parte
+            familia = {"D": tf["D"] if de == "U" else 0.0, "A": tf["A"] * parte}[para]
+        else:
+            imposto = x["estado_recebido"][para] * t["imp"][de] / sum(x["tributos"].values())
+            familia = max(0.0, -tf["E"]) if (de, para) == ("U", "D") else (max(0.0, -tf["A"]) if (de, para) == ("A", "D") else 0.0)
+        cuidado = horas = None
+        if iso == "ITA":
+            cuidado = {("U", "D"): t["sp_rec"]["D"], ("U", "A"): t["sp_da"]["U"] - t["sp_rec"]["D"], ("S", "A"): t["sp_da"]["S"]}.get((de, para), 0.0)
+            horas = cuidado * esc / W_ITA
+        elif iso == "KOR":
+            cuidado = t["sp_da"][de] if para == "D" else 0.0
+            horas = cuidado * esc / SALARIO_HORA["KOR"]["contratacao"]        # derivadas do saldo em won
+        saida.append(dict(de=de, para=para, familia=familia * esc, imposto=imposto * esc,
+                          cuidado=None if cuidado is None else cuidado * esc, horas=horas))
+    return saida
+
+
+def ficha_publica(iso: str) -> dict:
+    """
+    Leitura agregada por posição para a página inicial: população, renda do trabalho, consumo, Estado, empregos, o que cada posição
+    entrega aos Descendentes e aos Ascendentes e, por adulto, a comparação entre a URSS com filhos e o adulto sem filhos.
+    Dinheiro na moeda local (unidades).
+    """
+    x = base()["paises"][iso]
+    t = totais(iso)
+    esc = _ESCALA[x["escala"]]
+    emp = empregos(iso)
+    s = PARCELA_COM_FILHOS[iso]
+    consumo = {"D": x["consumo"]["D"], "U": x["consumo"]["E"] * s, "S": x["consumo"]["E"] * (1 - s), "A": x["consumo"]["A"]}
+    total = {"pop": sum(t["pop"].values()), "yl": sum(t["yl"].values()), "c": sum(consumo.values())}
+    kor = iso == "KOR"
+    posicoes = {}
+    for p in POSICOES:
+        n = t["pop"][p] * 1e3
+        posicoes[p] = dict(
+            pessoas=n, pop_pct=100 * t["pop"][p] / total["pop"],
+            renda=t["yl"][p] * esc, renda_pct=100 * t["yl"][p] / total["yl"],
+            consumo_pct=100 * consumo[p] / total["c"],
+            recebe_estado=None if kor else (t["din"][p] + t["serv"][p]) * esc,
+            paga_estado=None if kor else t["imp"][p] * esc,
+            saldo_estado=t["estado"][p] * esc,
+            empregos=emp[p], empregos_por_pessoa=emp[p] / n,
+        )
+    fx = fluxos(iso)
+    adulto = {}
+    for p in ("U", "S"):
+        meus = [f for f in fx if f["de"] == p]
+        n = posicoes[p]["pessoas"]
+        dinheiro = sum(f["familia"] + f["imposto"] for f in meus)
+        tem_horas = meus[0]["horas"] is not None
+        adulto[p] = dict(
+            dinheiro=dinheiro / n, de_cada_100=100 * dinheiro / posicoes[p]["renda"],
+            cuidado=sum(f["cuidado"] for f in meus) / n if tem_horas else None,
+            horas=sum(f["horas"] for f in meus) / n if tem_horas else None,
+        )
+    return dict(ano=x["ano"], moeda=x["moeda"], posicoes=posicoes, fluxos=fx, adulto=adulto, parcela_com_filhos=s)
 
 
 def razoes(iso: str) -> dict:

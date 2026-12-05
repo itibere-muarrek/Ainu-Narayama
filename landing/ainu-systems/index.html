@@ -896,6 +896,72 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; }
     }
+  /* CG-CSS-BEGIN */
+    /* ─── CONTRIBUIÇÃO ENTRE GERAÇÕES (valores e textos: scripts/gerar_coortes_landing.py) ─── */
+    .cg-eyebrow { font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); margin: 0 0 0.6rem; }
+    .cg-title { font-size: clamp(1.1rem, 1.9vw, 1.45rem); line-height: 1.45; color: var(--ink); max-width: 62rem; margin: 0 0 0.7rem; font-weight: 600; }
+    .cg-urss { font-size: 0.86rem; color: var(--ink-soft); margin: 0 0 1.1rem; }
+    .cg-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .cg-tab { font: inherit; font-size: 0.86rem; padding: 0.42rem 0.95rem; border: 1px solid var(--divider); background: var(--white); color: var(--ink-soft); border-radius: 999px; cursor: pointer; }
+    .cg-tab[aria-selected="true"] { background: var(--sky); border-color: var(--sky); color: var(--white); }
+    .cg-ano { font-size: 0.76rem; color: var(--ink-soft); margin: 0 0 0.8rem; }
+    .cg-cab, .cg-boxes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0.9rem; }
+    .cg-cab > div { text-align: center; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); font-size: 0.92rem; text-transform: uppercase; align-self: end; padding-bottom: 0.45rem; }
+    .cg-cab small { display: block; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink-soft); font-size: 0.72rem; }
+    .cg-cab .cg-h-d { grid-area: 1 / 1 / 3 / 2; }
+    .cg-cab .cg-h-e { grid-area: 1 / 2 / 2 / 4; border-bottom: 2px solid var(--sky); margin-bottom: 0.4rem; }
+    .cg-cab .cg-h-a { grid-area: 1 / 4 / 3 / 5; }
+    .cg-cab .cg-h-u { grid-area: 2 / 2 / 3 / 3; text-transform: none; letter-spacing: 0; }
+    .cg-cab .cg-h-s { grid-area: 2 / 3 / 3 / 4; text-transform: none; letter-spacing: 0; }
+    .cg-box { background: var(--white); border: 1px solid var(--divider); border-radius: var(--radius); padding: 0.8rem 0.85rem; min-width: 0; }
+    .cg-box.cg-u { border: 2px solid var(--sky); }
+    .cg-box-h { display: none; font-weight: 700; color: var(--ink); margin: 0 0 0.35rem; }
+    .cg-box-h small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.74rem; }
+    .cg-pop { font-size: 0.8rem; color: var(--ink-soft); margin: 0 0 0.4rem; }
+    .cg-box dl { margin: 0; }
+    .cg-box dt { font-size: 0.72rem; color: var(--ink-soft); margin-top: 0.55rem; line-height: 1.35; }
+    .cg-box dd { margin: 0.05rem 0 0; font-size: 1.06rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+    .cg-box dd small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--ink-soft); }
+    .cg-h3 { font-size: 1.02rem; color: var(--ink); margin: 1.6rem 0 0.2rem; }
+    .cg-leg { font-size: 0.76rem; color: var(--ink-soft); margin: 0 0 0.6rem; }
+    .cg-fluxos { padding: 0.4rem 0 0.2rem;
+      background-image: linear-gradient(var(--divider), var(--divider)), linear-gradient(var(--divider), var(--divider)), linear-gradient(var(--divider), var(--divider)), linear-gradient(var(--divider), var(--divider));
+      background-size: 1px 100%; background-repeat: no-repeat; background-position: 12.5% 0, 37.5% 0, 62.5% 0, 87.5% 0; }
+    .cg-linha { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 0.55rem 0; }
+    .cg-seta { min-width: 0; text-align: center; }
+    .cg-rotulo { display: inline-block; background: var(--paper); padding: 0.1rem 0.4rem; font-size: 0.74rem; line-height: 1.45; color: var(--ink-soft); }
+    .cg-rotulo b { color: var(--ink); font-weight: 600; }
+    .cg-rotulo .cg-tot { display: block; font-size: 0.86rem; color: var(--ink); }
+    .cg-barra { margin-top: 0.15rem; }
+    .cg-para-d .cg-barra { background: #2a78d6; clip-path: polygon(0 50%, 14px 0, 14px 22%, 100% 22%, 100% 78%, 14px 78%, 14px 100%); }
+    .cg-para-a .cg-barra { background: #eb6834; clip-path: polygon(0 22%, calc(100% - 14px) 22%, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, calc(100% - 14px) 78%, 0 78%); }
+    .cg-adulto { background: var(--white); border: 1px solid var(--divider); border-left: 3px solid var(--sky); border-radius: var(--radius); padding: 0.9rem 1.1rem; margin-top: 1.3rem; }
+    .cg-adulto h3 { margin: 0 0 0.4rem; font-size: 0.95rem; color: var(--ink); }
+    .cg-adulto p { margin: 0.35rem 0 0; font-size: 0.95rem; line-height: 1.6; color: var(--ink-soft); }
+    .cg-adulto strong { color: var(--ink); }
+    .cg-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-top: 0.6rem; }
+    .cg-card { background: var(--white); border: 1px solid var(--divider); border-radius: var(--radius); padding: 0.85rem 1rem; font-size: 0.82rem; color: var(--ink-soft); line-height: 1.5; }
+    .cg-card h4 { margin: 0 0 0.3rem; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); }
+    .cg-card .cg-num { display: block; font-size: 1.5rem; font-weight: 700; color: var(--ink); line-height: 1.25; margin-bottom: 0.25rem; }
+    .cg-card.cg-ret { border: 2px solid var(--sky); }
+    .cg-mais { margin-top: 1.6rem; }
+    .cg-mais .cg-card { color: var(--ink); font-size: 0.88rem; border-style: dashed; }
+    .cg-mais .btn-primary { display: inline-block; margin-top: 0.8rem; }
+    .cg-notas { margin-top: 1.2rem; font-size: 0.8rem; color: var(--ink-soft); line-height: 1.6; }
+    .cg-notas summary { cursor: pointer; color: var(--sky); }
+    .cg-notas a { color: var(--sky); }
+    .cg-notas p { margin: 0.55rem 0 0; }
+    .cg-asterisco { font-size: 0.74rem; color: var(--ink-soft); margin: 0.6rem 0 0; }
+    @media (max-width: 760px) {
+      .cg-cab { display: none; }
+      .cg-boxes { grid-template-columns: 1fr; row-gap: 0.7rem; }
+      .cg-box-h { display: block; }
+      .cg-fluxos { background-image: none; }
+      .cg-linha { grid-template-columns: 1fr; }
+      .cg-seta { grid-column: 1 / -1 !important; }
+      .cg-trio { grid-template-columns: 1fr; }
+    }
+    /* CG-CSS-END */
   /* RANK-CSS-BEGIN */
     /* ─── TOPO v3: logo menor com a pergunta ao lado, "N* em 30 segundos" e ranking do N*_Obs ─── */
     .hero-body { align-items: stretch; justify-content: center; text-align: left; max-width: 1180px; width: 100%; margin: 0 auto; padding: 2.2rem 2rem 2rem; gap: 1.3rem; }
@@ -1119,7 +1185,7 @@
     <div class="novidades">
       <p class="nov-data" data-i18n="nov_ultima">Última atualização: 05/12/2026</p>
       <p class="nov-rotulo" data-i18n="nov_novo">Novo:</p>
-      <ul class="nov-lista" data-i18n="nov_lista"><li>Qualidade de vida por tipo de família e por idade (colaboradores).</li><li>URSS: contas por unidade, idoso avulso e horas a dois preços (colaboradores).</li><li class="nov-todas"><a href="novidades/">Todas as novidades →</a></li></ul>
+      <ul class="nov-lista" data-i18n="nov_lista"><li>Página inicial: contribuição entre gerações em quatro países (<a href="#contribuicao">ver</a>).</li><li>Qualidade de vida por tipo de família e por idade (colaboradores).</li><li class="nov-todas"><a href="novidades/">Todas as novidades →</a></li></ul>
     </div>
     <!-- NOV-END -->
     <div class="hero-grid">
@@ -1169,6 +1235,40 @@
     <div class="stat-item"><span class="stat-num">9</span><span class="stat-label" data-i18n="stat_langs">idiomas</span></div>
   </div>
 </section>
+
+<!-- ─── CONTRIBUIÇÃO ENTRE GERAÇÕES ───────────────────────────── -->
+<!-- CG-HTML-BEGIN -->
+<section class="wrap cg" id="contribuicao">
+  <p class="cg-eyebrow" data-i18n="cg_eyebrow">Contribuição entre gerações</p>
+  <h2 class="cg-title" data-i18n="cg_title"></h2>
+  <p class="cg-urss" data-i18n="cg_urss"></p>
+  <div class="cg-tabs" id="cg-tabs" role="tablist"></div>
+  <p class="cg-ano" id="cg-ano"></p>
+  <div id="cg-body"></div>
+  <div class="cg-mais">
+    <h3 class="cg-h3" data-i18n="cg_mais"></h3>
+    <div class="cg-trio">
+      <div class="cg-card" data-i18n="cg_m1"></div>
+      <div class="cg-card" data-i18n="cg_m2"></div>
+      <div class="cg-card" data-i18n="cg_m3"></div>
+    </div>
+    <a class="btn-primary lang-link" data-base="https://ainu-systems.onrender.com" href="https://ainu-systems.onrender.com" target="_blank" rel="noopener" data-i18n="btn_access">↗ Acessar a Plataforma</a>
+  </div>
+  <details class="cg-notas">
+    <summary data-i18n="cg_notas"></summary>
+    <p data-i18n="cg_n_idades"></p>
+    <p data-i18n="cg_n_sim"></p>
+    <p data-i18n="cg_n_imp"></p>
+    <p data-i18n="cg_n_cuid"></p>
+    <p data-i18n="cg_n_casal"></p>
+    <p data-i18n="cg_n_nd"></p>
+    <p id="cg-fontes"></p>
+  </details>
+    <!-- CG-DATA-BEGIN -->
+    <script type="application/json" id="cg-data">{"rho":0.75,"paises":[{"iso":"ITA","iso2":"IT","ano":2023,"moeda":"EUR","corte_d":22,"corte_a":61,"com_filhos":0.77,"posicoes":{"D":{"pessoas":11924600.0,"pop_pct":20.2167,"renda":13228200000.0,"renda_pct":1.34163,"consumo_pct":17.0426,"recebe_estado":114840000000.0,"paga_estado":32653000000.0,"saldo_estado":82186900000.0,"empregos":2120580.0,"empregos_por_pessoa":0.177832},"U":{"pessoas":22686500.0,"pop_pct":38.462,"renda":652753000000.0,"renda_pct":66.2035,"consumo_pct":37.3941,"recebe_estado":169851000000.0,"paga_estado":421538000000.0,"saldo_estado":-251687000000.0,"empregos":4652880.0,"empregos_por_pessoa":0.205095},"S":{"pessoas":6776480.0,"pop_pct":11.4886,"renda":194978000000.0,"renda_pct":19.7751,"consumo_pct":11.1697,"recebe_estado":43456000000.0,"paga_estado":125914000000.0,"saldo_estado":-82458000000.0,"empregos":1389820.0,"empregos_por_pessoa":0.205095},"A":{"pessoas":17596600.0,"pop_pct":29.8327,"renda":125020000000.0,"renda_pct":12.6798,"consumo_pct":34.3937,"recebe_estado":477454000000.0,"paga_estado":241505000000.0,"saldo_estado":235949000000.0,"empregos":4279550.0,"empregos_por_pessoa":0.243203}},"fluxos":[{"de":"U","para":"D","familia":108430000000.0,"imposto":58920100000.0,"cuidado":42465000000.0,"horas":5700000000.0},{"de":"S","para":"D","familia":0.0,"imposto":17599500000.0,"cuidado":0.0,"horas":0.0},{"de":"A","para":"D","familia":29534600000.0,"imposto":33756200000.0,"cuidado":0.0,"horas":0.0},{"de":"U","para":"A","familia":0.0,"imposto":244964000000.0,"cuidado":2927070000.0,"horas":392895000.0},{"de":"S","para":"A","familia":0.0,"imposto":73171200000.0,"cuidado":874320000.0,"horas":117358000.0}],"adulto":{"U":{"dinheiro":18174.4,"de_cada_100":63.1654,"cuidado":2000.84,"horas":268.569},"S":{"dinheiro":13395.0,"de_cada_100":46.5542,"cuidado":129.023,"horas":17.3185}},"casal":{"tft":1.14,"renda":62526.4,"total":14683.6,"dinheiro":10365.9,"cuidado":4317.71,"horas":579.559,"pct":23.4839,"hoje":2329.6,"retorno":11012.7,"retorno_mes":917.727}},{"iso":"KOR","iso2":"KR","ano":2024,"moeda":"KRW","corte_d":22,"corte_a":61,"com_filhos":0.87,"posicoes":{"D":{"pessoas":9329590.0,"pop_pct":18.0395,"renda":15368000000000.0,"renda_pct":1.19162,"consumo_pct":21.4309,"recebe_estado":null,"paga_estado":null,"saldo_estado":126299000000000.0,"empregos":2914020.0,"empregos_por_pessoa":0.312342},"U":{"pessoas":25234400.0,"pop_pct":48.7928,"renda":972238000000000.0,"renda_pct":75.3862,"consumo_pct":47.539,"recebe_estado":null,"paga_estado":null,"saldo_estado":-217990000000000.0,"empregos":6464030.0,"empregos_por_pessoa":0.256159},"S":{"pessoas":3770660.0,"pop_pct":7.29087,"renda":145277000000000.0,"renda_pct":11.2646,"consumo_pct":7.10353,"recebe_estado":null,"paga_estado":null,"saldo_estado":-32573200000000.0,"empregos":965889.0,"empregos_por_pessoa":0.256159},"A":{"pessoas":13382900.0,"pop_pct":25.8769,"renda":156794000000000.0,"renda_pct":12.1576,"consumo_pct":23.9266,"recebe_estado":null,"paga_estado":null,"saldo_estado":124264000000000.0,"empregos":3253380.0,"empregos_por_pessoa":0.2431}},"fluxos":[{"de":"U","para":"D","familia":165388000000000.0,"imposto":109880000000000.0,"cuidado":115058000000000.0,"horas":9446470000.0},{"de":"S","para":"D","familia":0.0,"imposto":16418900000000.0,"cuidado":0.0,"horas":0.0},{"de":"A","para":"D","familia":0.0,"imposto":0.0,"cuidado":12833000000000.0,"horas":1053610000.0},{"de":"U","para":"A","familia":19401900000000.0,"imposto":108110000000000.0,"cuidado":0.0,"horas":0.0},{"de":"S","para":"A","familia":2899130000000.0,"imposto":16154300000000.0,"cuidado":0.0,"horas":0.0}],"adulto":{"U":{"dinheiro":15961500.0,"de_cada_100":41.4281,"cuidado":4559560.0,"horas":374.348},"S":{"dinheiro":9407450.0,"de_cada_100":24.417,"cuidado":0.0,"horas":0.0}},"casal":{"tft":0.8,"renda":77056400.0,"total":24047900.0,"dinheiro":14181800.0,"cuidado":9866080.0,"horas":810.023,"pct":31.2081,"hoje":null,"retorno":18035900.0,"retorno_mes":1502990.0}},{"iso":"JPN","iso2":"JP","ano":2019,"moeda":"JPY","corte_d":24,"corte_a":63,"com_filhos":0.72,"posicoes":{"D":{"pessoas":27419000.0,"pop_pct":21.7328,"renda":11992300000000.0,"renda_pct":4.05954,"consumo_pct":18.8382,"recebe_estado":35319900000000.0,"paga_estado":5953280000000.0,"saldo_estado":29366600000000.0,"empregos":7258910.0,"empregos_por_pessoa":0.26474},"U":{"pessoas":43053100.0,"pop_pct":34.1247,"renda":184495000000000.0,"renda_pct":62.4542,"consumo_pct":30.7404,"recebe_estado":36187200000000.0,"paga_estado":95768100000000.0,"saldo_estado":-59580800000000.0,"empregos":11845100.0,"empregos_por_pessoa":0.275128},"S":{"pessoas":16742900.0,"pop_pct":13.2707,"renda":71748200000000.0,"renda_pct":24.2878,"consumo_pct":11.9546,"recebe_estado":13376600000000.0,"paga_estado":37243100000000.0,"saldo_estado":-23866600000000.0,"empregos":4606440.0,"empregos_por_pessoa":0.275128},"A":{"pessoas":38949000.0,"pop_pct":30.8717,"renda":27173000000000.0,"renda_pct":9.19844,"consumo_pct":38.4668,"recebe_estado":108341000000000.0,"paga_estado":54461800000000.0,"saldo_estado":53878900000000.0,"empregos":14822400.0,"empregos_por_pessoa":0.380558}},"fluxos":[{"de":"U","para":"D","familia":26915900000000.0,"imposto":17487400000000.0,"cuidado":null,"horas":null},{"de":"S","para":"D","familia":0.0,"imposto":6800640000000.0,"cuidado":null,"horas":null},{"de":"A","para":"D","familia":2890890000000.0,"imposto":9944800000000.0,"cuidado":null,"horas":null},{"de":"U","para":"A","familia":0.0,"imposto":53641000000000.0,"cuidado":null,"horas":null},{"de":"S","para":"A","familia":0.0,"imposto":20860400000000.0,"cuidado":null,"horas":null}],"adulto":{"U":{"dinheiro":2277290.0,"de_cada_100":53.1418,"cuidado":null,"horas":null},"S":{"dinheiro":1652110.0,"de_cada_100":38.5529,"cuidado":null,"horas":null}},"casal":{"tft":1.14,"renda":9114830.0,"total":1119080.0,"dinheiro":1119080.0,"cuidado":null,"horas":null,"pct":12.2776,"hoje":74436.4,"retorno":839311.0,"retorno_mes":69942.6}},{"iso":"CRI","iso2":"CR","ano":2013,"moeda":"CRC","corte_d":22,"corte_a":61,"com_filhos":0.86,"posicoes":{"D":{"pessoas":1756050.0,"pop_pct":37.2348,"renda":545420000000.0,"renda_pct":4.04976,"consumo_pct":31.4906,"recebe_estado":2193390000000.0,"paga_estado":635192000000.0,"saldo_estado":1558190000000.0,"empregos":355266.0,"empregos_por_pessoa":0.202309},"U":{"pessoas":2097210.0,"pop_pct":44.4688,"renda":10591200000000.0,"renda_pct":78.6401,"consumo_pct":48.313,"recebe_estado":1939610000000.0,"paga_estado":4213410000000.0,"saldo_estado":-2273800000000.0,"empregos":545051.0,"empregos_por_pessoa":0.259893},"S":{"pessoas":341407.0,"pop_pct":7.2391,"renda":1724150000000.0,"renda_pct":12.8019,"consumo_pct":7.86491,"recebe_estado":315750000000.0,"paga_estado":685904000000.0,"saldo_estado":-370154000000.0,"empregos":88729.3,"empregos_por_pessoa":0.259893},"A":{"pessoas":521479.0,"pop_pct":11.0573,"renda":607171000000.0,"renda_pct":4.50827,"consumo_pct":12.3315,"recebe_estado":1826580000000.0,"paga_estado":564844000000.0,"saldo_estado":1261740000000.0,"empregos":139120.0,"empregos_por_pessoa":0.266779}},"fluxos":[{"de":"U","para":"D","familia":3343750000000.0,"imposto":1515180000000.0,"cuidado":null,"horas":null},{"de":"S","para":"D","familia":0.0,"imposto":246658000000.0,"cuidado":null,"horas":null},{"de":"A","para":"D","familia":255247000000.0,"imposto":203123000000.0,"cuidado":null,"horas":null},{"de":"U","para":"A","familia":0.0,"imposto":1261790000000.0,"cuidado":null,"horas":null},{"de":"S","para":"A","familia":0.0,"imposto":205408000000.0,"cuidado":null,"horas":null}],"adulto":{"U":{"dinheiro":2918500.0,"de_cada_100":57.7907,"cuidado":null,"horas":null},"S":{"dinheiro":1324130.0,"de_cada_100":26.2196,"cuidado":null,"horas":null}},"casal":{"tft":1.12,"renda":10462800.0,"total":2132630.0,"dinheiro":2132630.0,"cuidado":null,"horas":null,"pct":20.383,"hoje":null,"retorno":1599470.0,"retorno_mes":133289.0}}],"fontes":{"pt":[["European National Transfer Accounts 2.0.1, Itália 2023 (Hammer et al., 2026; CC BY 4.0)","https://doi.org/10.5281/zenodo.24141615"],["KOSIS, contas de transferências e de transferências de tempo, 2024","https://kosis.kr/eng/"],["IPSS (2025), The Japanese NTA Data Fiscal Year 2019, Version 3.0","https://www.ipss.go.jp/projects/NTA/index.html"],["CCP-UCR, Cuentas Nacionales de Transferencias 2013 (somente agregados derivados)","https://ccp.ucr.ac.cr/"],["ISTAT (2019), I tempi della vita quotidiana, cap. 1.3 (horas de 2014)","https://www.istat.it/it/files/2019/05/ebook-I-tempi-della-vita-quotidiana.pdf"],["docs/contas_coorte_fonte.md","https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/contas_coorte_fonte.md"]],"en":[["European National Transfer Accounts 2.0.1, Italy 2023 (Hammer et al., 2026; CC BY 4.0)","https://doi.org/10.5281/zenodo.24141615"],["KOSIS, transfer accounts and time transfer accounts, 2024","https://kosis.kr/eng/"],["IPSS (2025), The Japanese NTA Data Fiscal Year 2019, Version 3.0","https://www.ipss.go.jp/projects/NTA/index.html"],["CCP-UCR, Cuentas Nacionales de Transferencias 2013 (derived aggregates only)","https://ccp.ucr.ac.cr/"],["ISTAT (2019), I tempi della vita quotidiana, ch. 1.3 (2014 hours)","https://www.istat.it/it/files/2019/05/ebook-I-tempi-della-vita-quotidiana.pdf"],["docs/contas_coorte_fonte.md","https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/contas_coorte_fonte.md"]]}}</script>
+    <!-- CG-DATA-END -->
+</section>
+<!-- CG-HTML-END -->
 
 <!-- ─── FRENTES DE INVESTIGAÇÃO ───────────────────────────────── -->
 <section class="wrap" id="pesquisa">
@@ -1435,7 +1535,70 @@ const i18n = {
   pt: {
     nov_ultima: "Última atualização: 05/12/2026", // NOV
     nov_novo: "Novo:", // NOV
-    nov_lista: "<li>Qualidade de vida por tipo de família e por idade (colaboradores).</li><li>URSS: contas por unidade, idoso avulso e horas a dois preços (colaboradores).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas as novidades →</a></li>", // NOV
+    nov_lista: "<li>Página inicial: contribuição entre gerações em quatro países (<a href=\"#contribuicao\">ver</a>).</li><li>Qualidade de vida por tipo de família e por idade (colaboradores).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas as novidades →</a></li>", // NOV
+    cg_eyebrow: "Contribuição entre gerações", // CG
+    cg_title: "Quanto é a contribuição dos adultos que criam filhos, dos adultos avulsos (sem filhos) e dos ascendentes (idosos) no agregado da economia em relação a compartilhar seu trabalho com toda a sociedade, em especial com as futuras gerações? Quanto uma URSS contribui para o desenvolvimento social e econômico de sua sociedade e quanto recebe de retorno desse investimento?", // CG
+    cg_urss: "URSS: Unidade de Reprodução Social Sustentável. Em “URSS com filhos” estão os adultos que têm ou tiveram filhos.", // CG
+    cg_tabs: "País", // CG
+    cg_ano: "Totais por ano · contas de {ano}", // CG
+    cg_d: "Descendentes", // CG
+    cg_e: "Estruturadores", // CG
+    cg_u: "URSS com filhos", // CG
+    cg_s: "Adultos sem filhos", // CG
+    cg_a: "Ascendentes", // CG
+    cg_idade_d: "0 a {x} anos", // CG
+    cg_idade_e: "{x} a {y} anos", // CG
+    cg_idade_a: "{x} anos ou mais", // CG
+    cg_pop: "{p} da população", // CG
+    cg_renda: "Ganham com trabalho", // CG
+    cg_do_total: "{p} do total", // CG
+    cg_consumo: "Consomem", // CG
+    cg_do_consumo: "{p} do consumo", // CG
+    cg_recebe: "Recebem do Estado (dinheiro e serviços)", // CG
+    cg_paga: "Pagam ao Estado", // CG
+    cg_saldo: "Saldo com o Estado", // CG
+    cg_saldo_nota: "+ recebe mais do que paga; − paga mais do que recebe", // CG
+    cg_emp: "Empregos que o consumo sustenta*", // CG
+    cg_emp_pp: "{v} por pessoa", // CG
+    cg_nd: "n/d", // CG
+    cg_fluxos: "Quem entrega a quem, por ano", // CG
+    cg_fluxos_nota: "Quanto mais grossa a seta, maior o total.", // CG
+    cg_familia: "família", // CG
+    cg_impostos: "impostos", // CG
+    cg_cuidado: "cuidado sem pagamento", // CG
+    cg_horas: "{h} horas", // CG
+    cg_cuidado_nd: "cuidado sem pagamento: n/d", // CG
+    cg_total: "total", // CG
+    cg_adulto_t: "Por adulto e por ano", // CG
+    cg_adulto: "De cada 100 que ganha com o trabalho, vão para Descendentes e Ascendentes, em dinheiro da família e impostos: <strong>{u}</strong> na URSS com filhos e <strong>{s}</strong> no adulto sem filhos.", // CG
+    cg_adulto_h: "Além disso, em cuidado sem pagamento: <strong>{hu} horas</strong> (≈ {vu}) por adulto da URSS com filhos e <strong>{hs} horas</strong> (≈ {vs}) por adulto sem filhos.", // CG
+    cg_adulto_hnd: "Cuidado sem pagamento: n/d neste país.", // CG
+    cg_casal_t: "O casal e o retorno do investimento", // CG
+    cg_casal_sub: "Dois Estruturadores com a fecundidade do país ({tft} filho por mulher), por ano", // CG
+    cg_casal_poe: "O casal põe", // CG
+    cg_casal_din: "{v} em dinheiro nos filhos", // CG
+    cg_casal_cuid: "{v} em cuidado sem pagamento ({h} horas)", // CG
+    cg_casal_cuid_nd: "cuidado sem pagamento: n/d (só o dinheiro)", // CG
+    cg_casal_pct: "{p} da renda do casal", // CG
+    cg_casal_hoje: "Hoje recebe em dinheiro para a família", // CG
+    cg_casal_ret: "Retorno de simetria", // CG
+    cg_casal_ret_sub: "{r} do que o casal põe, a devolver pelo Estado", // CG
+    cg_casal_mes: "{v} por mês", // CG
+    cg_mais: "Nas páginas internas (colaboradores), por país", // CG
+    cg_m1: "URSS com 1, 2 e 3 filhos: renda, gasto, horas e empregos", // CG
+    cg_m2: "Adulto avulso e dupla sem filhos", // CG
+    cg_m3: "Idoso avulso, contas por coorte e qualidade de vida", // CG
+    cg_notas: "Como ler: fontes, simulações e limites", // CG
+    cg_n_idades: "Faixas de idade: Itália, Coreia do Sul e Costa Rica, 0 a 22, 23 a 60 e 61 ou mais; Japão, 0 a 24, 25 a 62 e 63 ou mais. Contas: Itália 2023, Coreia do Sul 2024, Japão 2019, Costa Rica 2013.", // CG
+    cg_n_sim: "Simulado: a divisão dos Estruturadores em com e sem filhos usa a parcela que teve filho (Itália 77%, Coreia do Sul 87%, Japão 72%, Costa Rica 86%), com a mesma renda, tributos e recebimentos por pessoa; o dinheiro da família para os Descendentes sai da URSS com filhos.", // CG
+    cg_n_imp: "Impostos nas setas: o que Descendentes e Ascendentes recebem do Estado, financiado na proporção dos tributos de cada grupo. Não aparecem o que um grupo financia para si mesmo nem o que os tributos dos Descendentes financiam para os Ascendentes. Na Coreia do Sul as transferências são publicadas em saldo, e “recebem” e “pagam” ficam n/d.", // CG
+    cg_n_cuid: "Cuidado sem pagamento: Itália, horas de 2014 (ISTAT) a € 7,45 por hora; a parte dos Ascendentes é o cuidado a adultos e dependentes que moram juntos. Coreia do Sul, contas de transferências de tempo de 2024, com horas derivadas do valor em won; o cuidado dado pelos Estruturadores é atribuído à URSS com filhos. Japão e Costa Rica: n/d.", // CG
+    cg_n_emp: "* Empregos: estimativa do que o consumo de cada grupo sustenta em um ano (OCDE, ICIO 2019, e ILOSTAT), sem separar diretos e indiretos (NR). Não são vagas novas.", // CG
+    cg_n_casal: "Retorno de simetria: 0,75 (faixa de 0,65 a 0,85) do que o casal põe em dinheiro e em cuidado. “Hoje recebe” é só a transferência em dinheiro para a família registrada nas contas (no Japão, o abono infantil); educação e saúde vão à criança e não entram.", // CG
+    cg_n_nd: "n/d: a fonte não publica o valor. 0: zero em saldo ou por suposição.", // CG
+    cg_fontes: "Fontes: ", // CG
+    cg_adulto_h0: "Além disso, em cuidado sem pagamento: <strong>{hu} horas</strong> (≈ {vu}) por adulto da URSS com filhos. Ao adulto sem filhos, nas contas deste país, não é atribuída nenhuma hora (simulado).", // CG
+    cg_divisao: "divisão com e sem filhos simulada", // CG
     thirty_title: "N* em 30 segundos", // RANK
     thirty_1: "<strong>O que mede:</strong> se uma sociedade renova suas gerações. Combina a razão entre quem forma o futuro e quem já cumpriu o ciclo, os nascimentos frente às mortes e a variação da fecundidade em 25 anos.", // RANK
     thirty_2: "<strong>Como ler:</strong> não é “quanto maior, melhor”. A faixa de equilíbrio vai de 0,90 a 1,40; abaixo, a base geracional encolhe; acima, cresce além do que a sociedade consegue absorver.", // RANK
@@ -1605,7 +1768,70 @@ const i18n = {
   en: {
     nov_ultima: "Last updated: 5 Dec 2026", // NOV
     nov_novo: "New:", // NOV
-    nov_lista: "<li>Quality of life by type of family and by age (collaborators).</li><li>URSS: accounts by unit, older person living alone and hours at two prices (collaborators).</li><li class=\"nov-todas\"><a href=\"novidades/\">All updates →</a></li>", // NOV
+    nov_lista: "<li>Home page: contribution between generations in four countries (<a href=\"#contribuicao\">see</a>).</li><li>Quality of life by type of family and by age (collaborators).</li><li class=\"nov-todas\"><a href=\"novidades/\">All updates →</a></li>", // NOV
+    cg_eyebrow: "Contribution between generations", // CG
+    cg_title: "How much do adults who raise children, single adults (without children) and ascendants (older people) contribute to the economy as a whole by sharing their work with all of society, especially with future generations? How much does a URSS contribute to the social and economic development of its society, and how much does it get back from that investment?", // CG
+    cg_urss: "URSS: Sustainable Social Reproduction Unit. “URSS with children” covers adults who have or have had children.", // CG
+    cg_tabs: "Country", // CG
+    cg_ano: "Totals per year · {ano} accounts", // CG
+    cg_d: "Descendants", // CG
+    cg_e: "Structurers", // CG
+    cg_u: "URSS with children", // CG
+    cg_s: "Adults without children", // CG
+    cg_a: "Ascendants", // CG
+    cg_idade_d: "ages 0 to {x}", // CG
+    cg_idade_e: "ages {x} to {y}", // CG
+    cg_idade_a: "{x} and over", // CG
+    cg_pop: "{p} of the population", // CG
+    cg_renda: "Earn from work", // CG
+    cg_do_total: "{p} of the total", // CG
+    cg_consumo: "Consume", // CG
+    cg_do_consumo: "{p} of consumption", // CG
+    cg_recebe: "Receive from the State (cash and services)", // CG
+    cg_paga: "Pay to the State", // CG
+    cg_saldo: "Balance with the State", // CG
+    cg_saldo_nota: "+ receives more than it pays; − pays more than it receives", // CG
+    cg_emp: "Jobs sustained by consumption*", // CG
+    cg_emp_pp: "{v} per person", // CG
+    cg_nd: "n/a", // CG
+    cg_fluxos: "Who gives to whom, per year", // CG
+    cg_fluxos_nota: "The thicker the arrow, the larger the total.", // CG
+    cg_familia: "family", // CG
+    cg_impostos: "taxes", // CG
+    cg_cuidado: "unpaid care", // CG
+    cg_horas: "{h} hours", // CG
+    cg_cuidado_nd: "unpaid care: n/a", // CG
+    cg_total: "total", // CG
+    cg_adulto_t: "Per adult per year", // CG
+    cg_adulto: "Of every 100 earned from work, what goes to Descendants and Ascendants as family money and taxes: <strong>{u}</strong> in the URSS with children and <strong>{s}</strong> for the adult without children.", // CG
+    cg_adulto_h: "On top of that, in unpaid care: <strong>{hu} hours</strong> (≈ {vu}) per adult in the URSS with children and <strong>{hs} hours</strong> (≈ {vs}) per adult without children.", // CG
+    cg_adulto_hnd: "Unpaid care: n/a for this country.", // CG
+    cg_casal_t: "The couple and the return on the investment", // CG
+    cg_casal_sub: "Two Structurers at the country's fertility rate ({tft} children per woman), per year", // CG
+    cg_casal_poe: "The couple puts in", // CG
+    cg_casal_din: "{v} in money for the children", // CG
+    cg_casal_cuid: "{v} in unpaid care ({h} hours)", // CG
+    cg_casal_cuid_nd: "unpaid care: n/a (money only)", // CG
+    cg_casal_pct: "{p} of the couple's income", // CG
+    cg_casal_hoje: "Receives today as family cash", // CG
+    cg_casal_ret: "Symmetry return", // CG
+    cg_casal_ret_sub: "{r} of what the couple puts in, to be returned by the State", // CG
+    cg_casal_mes: "{v} per month", // CG
+    cg_mais: "In the internal pages (collaborators), by country", // CG
+    cg_m1: "URSS with 1, 2 and 3 children: income, spending, hours and jobs", // CG
+    cg_m2: "Single adult and couple without children", // CG
+    cg_m3: "Older person living alone, accounts by cohort and quality of life", // CG
+    cg_notas: "How to read: sources, simulations and limits", // CG
+    cg_n_idades: "Age groups: Italy, South Korea and Costa Rica, 0–22, 23–60 and 61 and over; Japan, 0–24, 25–62 and 63 and over. Accounts: Italy 2023, South Korea 2024, Japan 2019, Costa Rica 2013.", // CG
+    cg_n_sim: "Simulated: Structurers are split into with and without children using the share that had a child (Italy 77%, South Korea 87%, Japan 72%, Costa Rica 86%), with the same income, taxes and receipts per person; family money for Descendants comes from the URSS with children.", // CG
+    cg_n_imp: "Taxes in the arrows: what Descendants and Ascendants receive from the State, financed in proportion to each group's taxes. Not shown: what a group finances for itself and what the Descendants' taxes finance for the Ascendants. South Korea publishes transfers as balances, so “receive” and “pay” are n/a.", // CG
+    cg_n_cuid: "Unpaid care: Italy, 2014 hours (ISTAT) at €7.45 per hour; the Ascendants' part is care for adults and dependants living in the same home. South Korea, 2024 time transfer accounts, with hours derived from the value in won; care given by Structurers is assigned to the URSS with children. Japan and Costa Rica: n/a.", // CG
+    cg_n_emp: "* Jobs: estimate of what each group's consumption sustains in a year (OECD ICIO 2019 and ILOSTAT), direct and indirect not separated (NR). These are not new vacancies.", // CG
+    cg_n_casal: "Symmetry return: 0.75 (range 0.65 to 0.85) of what the couple puts in as money and care. “Receives today” is only the family cash transfer recorded in the accounts (in Japan, the child allowance); education and health go to the child and are not counted.", // CG
+    cg_n_nd: "n/a: the source does not publish the figure. 0: zero as a balance or by assumption.", // CG
+    cg_fontes: "Sources: ", // CG
+    cg_adulto_h0: "On top of that, in unpaid care: <strong>{hu} hours</strong> (≈ {vu}) per adult in the URSS with children. In this country's accounts, no hours are assigned to the adult without children (simulated).", // CG
+    cg_divisao: "split with and without children is simulated", // CG
     thirty_title: "N* in 30 seconds", // RANK
     thirty_1: "<strong>What it measures:</strong> whether a society renews its generations. It combines the ratio between those who shape the future and those who have completed the cycle, births relative to deaths, and the change in fertility over 25 years.", // RANK
     thirty_2: "<strong>How to read it:</strong> not “higher is better”. The equilibrium band runs from 0.90 to 1.40; below it, the generational base shrinks; above it, it grows beyond what society can absorb.", // RANK
@@ -1775,7 +2001,70 @@ const i18n = {
   es: {
     nov_ultima: "Última actualización: 05/12/2026", // NOV
     nov_novo: "Novedades:", // NOV
-    nov_lista: "<li>Calidad de vida por tipo de familia y por edad (colaboradores).</li><li>URSS: cuentas por unidad, persona mayor que vive sola y horas a dos precios (colaboradores).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas las novedades →</a></li>", // NOV
+    nov_lista: "<li>Página inicial: contribución entre generaciones en cuatro países (<a href=\"#contribuicao\">ver</a>).</li><li>Calidad de vida por tipo de familia y por edad (colaboradores).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas las novedades →</a></li>", // NOV
+    cg_eyebrow: "Contribución entre generaciones", // CG
+    cg_title: "¿Cuál es la contribución de los adultos que crían hijos, de los adultos solos (sin hijos) y de los ascendientes (mayores) al conjunto de la economía al compartir su trabajo con toda la sociedad, en especial con las generaciones futuras? ¿Cuánto contribuye una URSS al desarrollo social y económico de su sociedad y cuánto recibe de retorno por esa inversión?", // CG
+    cg_urss: "URSS: Unidad de Reproducción Social Sostenible. En “URSS con hijos” están los adultos que tienen o han tenido hijos.", // CG
+    cg_tabs: "País", // CG
+    cg_ano: "Totales por año · cuentas de {ano}", // CG
+    cg_d: "Descendientes", // CG
+    cg_e: "Estructuradores", // CG
+    cg_u: "URSS con hijos", // CG
+    cg_s: "Adultos sin hijos", // CG
+    cg_a: "Ascendientes", // CG
+    cg_idade_d: "0 a {x} años", // CG
+    cg_idade_e: "{x} a {y} años", // CG
+    cg_idade_a: "{x} años o más", // CG
+    cg_pop: "{p} de la población", // CG
+    cg_renda: "Ganan con su trabajo", // CG
+    cg_do_total: "{p} del total", // CG
+    cg_consumo: "Consumen", // CG
+    cg_do_consumo: "{p} del consumo", // CG
+    cg_recebe: "Reciben del Estado (dinero y servicios)", // CG
+    cg_paga: "Pagan al Estado", // CG
+    cg_saldo: "Saldo con el Estado", // CG
+    cg_saldo_nota: "+ recibe más de lo que paga; − paga más de lo que recibe", // CG
+    cg_emp: "Empleos que sostiene el consumo*", // CG
+    cg_emp_pp: "{v} por persona", // CG
+    cg_nd: "n/d", // CG
+    cg_fluxos: "Quién entrega a quién, por año", // CG
+    cg_fluxos_nota: "Cuanto más gruesa la flecha, mayor el total.", // CG
+    cg_familia: "familia", // CG
+    cg_impostos: "impuestos", // CG
+    cg_cuidado: "cuidado no remunerado", // CG
+    cg_horas: "{h} horas", // CG
+    cg_cuidado_nd: "cuidado no remunerado: n/d", // CG
+    cg_total: "total", // CG
+    cg_adulto_t: "Por adulto y por año", // CG
+    cg_adulto: "De cada 100 que gana con su trabajo, van a Descendientes y Ascendientes, en dinero de la familia e impuestos: <strong>{u}</strong> en la URSS con hijos y <strong>{s}</strong> en el adulto sin hijos.", // CG
+    cg_adulto_h: "Además, en cuidado no remunerado: <strong>{hu} horas</strong> (≈ {vu}) por adulto de la URSS con hijos y <strong>{hs} horas</strong> (≈ {vs}) por adulto sin hijos.", // CG
+    cg_adulto_hnd: "Cuidado no remunerado: n/d en este país.", // CG
+    cg_casal_t: "La pareja y el retorno de la inversión", // CG
+    cg_casal_sub: "Dos Estructuradores con la fecundidad del país ({tft} hijos por mujer), por año", // CG
+    cg_casal_poe: "La pareja pone", // CG
+    cg_casal_din: "{v} en dinero para los hijos", // CG
+    cg_casal_cuid: "{v} en cuidado no remunerado ({h} horas)", // CG
+    cg_casal_cuid_nd: "cuidado no remunerado: n/d (solo el dinero)", // CG
+    cg_casal_pct: "{p} de los ingresos de la pareja", // CG
+    cg_casal_hoje: "Hoy recibe en dinero para la familia", // CG
+    cg_casal_ret: "Retorno de simetría", // CG
+    cg_casal_ret_sub: "{r} de lo que pone la pareja, a devolver por el Estado", // CG
+    cg_casal_mes: "{v} por mes", // CG
+    cg_mais: "En las páginas internas (colaboradores), por país", // CG
+    cg_m1: "URSS con 1, 2 y 3 hijos: ingresos, gasto, horas y empleos", // CG
+    cg_m2: "Adulto solo y pareja sin hijos", // CG
+    cg_m3: "Mayor que vive solo, cuentas por cohorte y calidad de vida", // CG
+    cg_notas: "Cómo leer: fuentes, simulaciones y límites", // CG
+    cg_n_idades: "Edades: Italia, Corea del Sur y Costa Rica, 0 a 22, 23 a 60 y 61 o más; Japón, 0 a 24, 25 a 62 y 63 o más. Cuentas: Italia 2023, Corea del Sur 2024, Japón 2019, Costa Rica 2013.", // CG
+    cg_n_sim: "Simulado: la división de los Estructuradores entre con y sin hijos usa la parte que tuvo un hijo (Italia 77%, Corea del Sur 87%, Japón 72%, Costa Rica 86%), con los mismos ingresos, impuestos y percepciones por persona; el dinero familiar para los Descendientes sale de la URSS con hijos.", // CG
+    cg_n_imp: "Impuestos en las flechas: lo que Descendientes y Ascendientes reciben del Estado, financiado en proporción a los impuestos de cada grupo. No aparecen lo que un grupo financia para sí mismo ni lo que los impuestos de los Descendientes financian para los Ascendientes. Corea del Sur publica las transferencias en saldo, y “reciben” y “pagan” quedan n/d.", // CG
+    cg_n_cuid: "Cuidado no remunerado: Italia, horas de 2014 (ISTAT) a € 7,45 por hora; la parte de los Ascendientes es el cuidado a adultos y dependientes del mismo hogar. Corea del Sur, cuentas de transferencias de tiempo de 2024, con horas derivadas del valor en wones; el cuidado que dan los Estructuradores se atribuye a la URSS con hijos. Japón y Costa Rica: n/d.", // CG
+    cg_n_emp: "* Empleos: estimación de lo que el consumo de cada grupo sostiene en un año (OCDE, ICIO 2019, e ILOSTAT), sin separar directos e indirectos (NR). No son vacantes nuevas.", // CG
+    cg_n_casal: "Retorno de simetría: 0,75 (rango 0,65 a 0,85) de lo que la pareja pone en dinero y cuidado. “Hoy recibe” es solo la transferencia en dinero a la familia registrada en las cuentas (en Japón, la asignación infantil); educación y salud van al niño y no se cuentan.", // CG
+    cg_n_nd: "n/d: la fuente no publica el valor. 0: cero en saldo o por supuesto.", // CG
+    cg_fontes: "Fuentes: ", // CG
+    cg_adulto_h0: "Además, en cuidado no remunerado: <strong>{hu} horas</strong> (≈ {vu}) por adulto de la URSS con hijos. Al adulto sin hijos, en las cuentas de este país, no se le atribuye ninguna hora (simulado).", // CG
+    cg_divisao: "división con y sin hijos simulada", // CG
     thirty_title: "N* en 30 segundos", // RANK
     thirty_1: "<strong>Qué mide:</strong> si una sociedad renueva sus generaciones. Combina la razón entre quienes forman el futuro y quienes ya cumplieron el ciclo, los nacimientos frente a las muertes y la variación de la fecundidad en 25 años.", // RANK
     thirty_2: "<strong>Cómo leerlo:</strong> no es «cuanto más alto, mejor». La franja de equilibrio va de 0,90 a 1,40; por debajo, la base generacional se reduce; por encima, crece más allá de lo que la sociedad puede absorber.", // RANK
@@ -1945,7 +2234,70 @@ const i18n = {
   fr: {
     nov_ultima: "Dernière mise à jour : 05/12/2026", // NOV
     nov_novo: "Nouveau :", // NOV
-    nov_lista: "<li>Qualité de vie par type de famille et par âge (collaborateurs).</li><li>URSS : comptes par unité, personne âgée vivant seule et heures à deux prix (collaborateurs).</li><li class=\"nov-todas\"><a href=\"novidades/\">Toutes les nouveautés →</a></li>", // NOV
+    nov_lista: "<li>Page d’accueil : contribution entre générations dans quatre pays (<a href=\"#contribuicao\">voir</a>).</li><li>Qualité de vie par type de famille et par âge (collaborateurs).</li><li class=\"nov-todas\"><a href=\"novidades/\">Toutes les nouveautés →</a></li>", // NOV
+    cg_eyebrow: "Contribution entre générations", // CG
+    cg_title: "Quelle est la contribution des adultes qui élèvent des enfants, des adultes seuls (sans enfants) et des ascendants (personnes âgées) à l’ensemble de l’économie lorsqu’ils partagent leur travail avec toute la société, en particulier avec les générations futures ? Combien une URSS contribue-t-elle au développement social et économique de sa société, et combien reçoit-elle en retour de cet investissement ?", // CG
+    cg_urss: "URSS : Unité de Reproduction Sociale Durable. « URSS avec enfants » désigne les adultes qui ont ou ont eu des enfants.", // CG
+    cg_tabs: "Pays", // CG
+    cg_ano: "Totaux par an · comptes {ano}", // CG
+    cg_d: "Descendants", // CG
+    cg_e: "Structurateurs", // CG
+    cg_u: "URSS avec enfants", // CG
+    cg_s: "Adultes sans enfants", // CG
+    cg_a: "Ascendants", // CG
+    cg_idade_d: "de 0 à {x} ans", // CG
+    cg_idade_e: "de {x} à {y} ans", // CG
+    cg_idade_a: "{x} ans ou plus", // CG
+    cg_pop: "{p} de la population", // CG
+    cg_renda: "Gagnent par leur travail", // CG
+    cg_do_total: "{p} du total", // CG
+    cg_consumo: "Consomment", // CG
+    cg_do_consumo: "{p} de la consommation", // CG
+    cg_recebe: "Reçoivent de l’État (argent et services)", // CG
+    cg_paga: "Paient à l’État", // CG
+    cg_saldo: "Solde avec l’État", // CG
+    cg_saldo_nota: "+ reçoit plus qu’il ne paie ; − paie plus qu’il ne reçoit", // CG
+    cg_emp: "Emplois soutenus par la consommation*", // CG
+    cg_emp_pp: "{v} par personne", // CG
+    cg_nd: "n/d", // CG
+    cg_fluxos: "Qui donne à qui, par an", // CG
+    cg_fluxos_nota: "Plus la flèche est épaisse, plus le total est élevé.", // CG
+    cg_familia: "famille", // CG
+    cg_impostos: "impôts", // CG
+    cg_cuidado: "soins non rémunérés", // CG
+    cg_horas: "{h} heures", // CG
+    cg_cuidado_nd: "soins non rémunérés : n/d", // CG
+    cg_total: "total", // CG
+    cg_adulto_t: "Par adulte et par an", // CG
+    cg_adulto: "Sur 100 gagnés par le travail, vont aux Descendants et aux Ascendants, en argent familial et en impôts : <strong>{u}</strong> dans l’URSS avec enfants et <strong>{s}</strong> chez l’adulte sans enfants.", // CG
+    cg_adulto_h: "En plus, en soins non rémunérés : <strong>{hu} heures</strong> (≈ {vu}) par adulte de l’URSS avec enfants et <strong>{hs} heures</strong> (≈ {vs}) par adulte sans enfants.", // CG
+    cg_adulto_hnd: "Soins non rémunérés : n/d pour ce pays.", // CG
+    cg_casal_t: "Le couple et le retour sur l’investissement", // CG
+    cg_casal_sub: "Deux Structurateurs avec la fécondité du pays ({tft} enfant par femme), par an", // CG
+    cg_casal_poe: "Le couple apporte", // CG
+    cg_casal_din: "{v} en argent pour les enfants", // CG
+    cg_casal_cuid: "{v} en soins non rémunérés ({h} heures)", // CG
+    cg_casal_cuid_nd: "soins non rémunérés : n/d (argent seul)", // CG
+    cg_casal_pct: "{p} du revenu du couple", // CG
+    cg_casal_hoje: "Reçoit aujourd’hui en argent pour la famille", // CG
+    cg_casal_ret: "Retour de symétrie", // CG
+    cg_casal_ret_sub: "{r} de ce qu’apporte le couple, à restituer par l’État", // CG
+    cg_casal_mes: "{v} par mois", // CG
+    cg_mais: "Dans les pages internes (collaborateurs), par pays", // CG
+    cg_m1: "URSS avec 1, 2 et 3 enfants : revenu, dépense, heures et emplois", // CG
+    cg_m2: "Adulte seul et couple sans enfants", // CG
+    cg_m3: "Personne âgée vivant seule, comptes par cohorte et qualité de vie", // CG
+    cg_notas: "Comment lire : sources, simulations et limites", // CG
+    cg_n_idades: "Âges : Italie, Corée du Sud et Costa Rica, 0 à 22, 23 à 60 et 61 ans ou plus ; Japon, 0 à 24, 25 à 62 et 63 ans ou plus. Comptes : Italie 2023, Corée du Sud 2024, Japon 2019, Costa Rica 2013.", // CG
+    cg_n_sim: "Simulé : la division des Structurateurs entre avec et sans enfants utilise la part ayant eu un enfant (Italie 77 %, Corée du Sud 87 %, Japon 72 %, Costa Rica 86 %), avec le même revenu, les mêmes impôts et les mêmes prestations par personne ; l’argent familial destiné aux Descendants vient de l’URSS avec enfants.", // CG
+    cg_n_imp: "Impôts dans les flèches : ce que Descendants et Ascendants reçoivent de l’État, financé au prorata des impôts de chaque groupe. N’apparaissent ni ce qu’un groupe finance pour lui-même ni ce que les impôts des Descendants financent pour les Ascendants. La Corée du Sud publie les transferts en solde ; « reçoivent » et « paient » restent n/d.", // CG
+    cg_n_cuid: "Soins non rémunérés : Italie, heures de 2014 (ISTAT) à 7,45 € l’heure ; la part des Ascendants correspond aux soins aux adultes et dépendants du même foyer. Corée du Sud, comptes de transferts de temps 2024, heures dérivées de la valeur en wons ; les soins donnés par les Structurateurs sont attribués à l’URSS avec enfants. Japon et Costa Rica : n/d.", // CG
+    cg_n_emp: "* Emplois : estimation de ce que la consommation de chaque groupe soutient en un an (OCDE, ICIO 2019, et ILOSTAT), sans séparer directs et indirects (NR). Ce ne sont pas des postes nouveaux.", // CG
+    cg_n_casal: "Retour de symétrie : 0,75 (intervalle 0,65 à 0,85) de ce que le couple apporte en argent et en soins. « Reçoit aujourd’hui » ne couvre que le transfert en argent à la famille inscrit dans les comptes (au Japon, l’allocation pour enfant) ; éducation et santé vont à l’enfant et ne sont pas comptées.", // CG
+    cg_n_nd: "n/d : la source ne publie pas la valeur. 0 : zéro en solde ou par hypothèse.", // CG
+    cg_fontes: "Sources : ", // CG
+    cg_adulto_h0: "En plus, en soins non rémunérés : <strong>{hu} heures</strong> (≈ {vu}) par adulte de l’URSS avec enfants. Dans les comptes de ce pays, aucune heure n’est attribuée à l’adulte sans enfants (simulé).", // CG
+    cg_divisao: "répartition avec et sans enfants simulée", // CG
     thirty_title: "N* en 30 secondes", // RANK
     thirty_1: "<strong>Ce qu’il mesure :</strong> si une société renouvelle ses générations. Il combine le rapport entre ceux qui forment l’avenir et ceux qui ont achevé leur cycle, les naissances rapportées aux décès et l’évolution de la fécondité sur 25 ans.", // RANK
     thirty_2: "<strong>Comment le lire :</strong> ce n’est pas « plus c’est haut, mieux c’est ». La zone d’équilibre va de 0,90 à 1,40 ; en dessous, la base générationnelle se réduit ; au-dessus, elle croît au-delà de ce que la société peut absorber.", // RANK
@@ -2115,7 +2467,70 @@ const i18n = {
   ko: {
     nov_ultima: "최종 업데이트: 2026년 12월 5일", // NOV
     nov_novo: "새 소식:", // NOV
-    nov_lista: "<li>가족 유형과 연령별로 본 삶의 질 (협력 연구자).</li><li>URSS: 단위별 계정, 혼자 사는 노인, 두 가지 가격으로 본 무급 시간 (협력 연구자).</li><li class=\"nov-todas\"><a href=\"novidades/\">모든 새 소식 →</a></li>", // NOV
+    nov_lista: "<li>첫 화면: 네 나라의 세대 간 기여 (<a href=\"#contribuicao\">보기</a>).</li><li>가족 유형과 연령별로 본 삶의 질 (협력 연구자).</li><li class=\"nov-todas\"><a href=\"novidades/\">모든 새 소식 →</a></li>", // NOV
+    cg_eyebrow: "세대 간 기여", // CG
+    cg_title: "자녀를 키우는 성인, 자녀가 없는 성인, 그리고 선세대(노인)는 자신의 노동을 사회 전체, 특히 미래 세대와 나눔으로써 경제 전체에 얼마나 기여하는가? URSS는 사회의 사회·경제 발전에 얼마나 기여하며, 그 투자에서 얼마를 돌려받는가?", // CG
+    cg_urss: "URSS: 지속가능한 사회적 재생산 단위. ‘자녀 있는 URSS’는 자녀가 있거나 있었던 성인입니다.", // CG
+    cg_tabs: "국가", // CG
+    cg_ano: "연간 합계 · {ano}년 계정", // CG
+    cg_d: "후속 세대", // CG
+    cg_e: "구조 형성 세대", // CG
+    cg_u: "자녀 있는 URSS", // CG
+    cg_s: "자녀 없는 성인", // CG
+    cg_a: "선세대", // CG
+    cg_idade_d: "0~{x}세", // CG
+    cg_idade_e: "{x}~{y}세", // CG
+    cg_idade_a: "{x}세 이상", // CG
+    cg_pop: "인구의 {p}", // CG
+    cg_renda: "노동으로 버는 소득", // CG
+    cg_do_total: "전체의 {p}", // CG
+    cg_consumo: "소비", // CG
+    cg_do_consumo: "소비의 {p}", // CG
+    cg_recebe: "국가에서 받음 (현금과 서비스)", // CG
+    cg_paga: "국가에 냄", // CG
+    cg_saldo: "국가와의 수지", // CG
+    cg_saldo_nota: "+ 낸 것보다 많이 받음, − 받은 것보다 많이 냄", // CG
+    cg_emp: "소비가 지탱하는 일자리*", // CG
+    cg_emp_pp: "1인당 {v}", // CG
+    cg_nd: "자료 없음", // CG
+    cg_fluxos: "누가 누구에게 주는가 (연간)", // CG
+    cg_fluxos_nota: "화살표가 굵을수록 합계가 큽니다.", // CG
+    cg_familia: "가족", // CG
+    cg_impostos: "세금", // CG
+    cg_cuidado: "무급 돌봄", // CG
+    cg_horas: "{h}시간", // CG
+    cg_cuidado_nd: "무급 돌봄: 자료 없음", // CG
+    cg_total: "합계", // CG
+    cg_adulto_t: "성인 1인당 연간", // CG
+    cg_adulto: "노동으로 번 100 가운데 가족의 돈과 세금으로 후속 세대와 선세대에게 가는 몫: 자녀 있는 URSS <strong>{u}</strong>, 자녀 없는 성인 <strong>{s}</strong>.", // CG
+    cg_adulto_h: "여기에 무급 돌봄이 더해집니다: 자녀 있는 URSS 성인 1인당 <strong>{hu}시간</strong> (≈ {vu}), 자녀 없는 성인 1인당 <strong>{hs}시간</strong> (≈ {vs}).", // CG
+    cg_adulto_hnd: "무급 돌봄: 이 나라는 자료 없음.", // CG
+    cg_casal_t: "부부와 투자에 대한 환원", // CG
+    cg_casal_sub: "국가의 출산율(여성 1명당 {tft}명)을 적용한 구조 형성 세대 두 사람, 연간", // CG
+    cg_casal_poe: "부부가 투입하는 것", // CG
+    cg_casal_din: "자녀에게 돈 {v}", // CG
+    cg_casal_cuid: "무급 돌봄 {v} ({h}시간)", // CG
+    cg_casal_cuid_nd: "무급 돌봄: 자료 없음 (돈만)", // CG
+    cg_casal_pct: "부부 소득의 {p}", // CG
+    cg_casal_hoje: "현재 가족 현금으로 받는 것", // CG
+    cg_casal_ret: "대칭 환원", // CG
+    cg_casal_ret_sub: "부부 투입분의 {r}, 국가가 돌려주어야 할 몫", // CG
+    cg_casal_mes: "월 {v}", // CG
+    cg_mais: "내부 페이지(협력 연구자), 국가별", // CG
+    cg_m1: "자녀 1·2·3명의 URSS: 소득, 지출, 시간, 일자리", // CG
+    cg_m2: "1인 성인과 자녀 없는 부부", // CG
+    cg_m3: "혼자 사는 노인, 코호트별 계정, 삶의 질", // CG
+    cg_notas: "읽는 법: 출처, 모의 추정, 한계", // CG
+    cg_n_idades: "연령 구분: 이탈리아·한국·코스타리카는 0~22세, 23~60세, 61세 이상; 일본은 0~24세, 25~62세, 63세 이상. 계정: 이탈리아 2023, 한국 2024, 일본 2019, 코스타리카 2013.", // CG
+    cg_n_sim: "모의 추정: 구조 형성 세대를 자녀 유무로 나눌 때 자녀를 가진 비율(이탈리아 77%, 한국 87%, 일본 72%, 코스타리카 86%)을 쓰며, 1인당 소득·세금·수령액은 같다고 가정합니다. 후속 세대에게 가는 가족의 돈은 자녀 있는 URSS에서 나옵니다.", // CG
+    cg_n_imp: "화살표의 세금: 후속 세대와 선세대가 국가에서 받는 것을 각 집단의 납세 비율대로 부담한 것으로 계산합니다. 한 집단이 자기 자신을 위해 부담하는 몫과 후속 세대의 세금이 선세대를 위해 부담하는 몫은 표시하지 않습니다. 한국은 이전을 순액으로 발표하므로 ‘받음’과 ‘냄’은 자료 없음입니다.", // CG
+    cg_n_cuid: "무급 돌봄: 이탈리아는 2014년 시간(ISTAT)을 시간당 €7.45로 평가하며, 선세대 몫은 함께 사는 성인·피부양자 돌봄입니다. 한국은 2024년 시간이전계정이며 시간은 원화 가치에서 도출했으며, 구조 형성 세대가 제공한 돌봄은 자녀 있는 URSS에 귀속합니다. 일본과 코스타리카: 자료 없음.", // CG
+    cg_n_emp: "* 일자리: 각 집단의 소비가 1년 동안 지탱하는 일자리 추정치(OECD ICIO 2019, ILOSTAT). 직접·간접을 구분하지 않습니다(NR). 새 일자리가 아닙니다.", // CG
+    cg_n_casal: "대칭 환원: 부부가 돈과 돌봄으로 투입한 것의 0.75(범위 0.65~0.85). ‘현재 받는 것’은 계정에 기록된 가족 현금 이전(일본은 아동수당)만이며, 아이에게 가는 교육·보건은 제외합니다.", // CG
+    cg_n_nd: "자료 없음: 출처가 값을 발표하지 않음. 0: 순액 또는 가정에 따른 0.", // CG
+    cg_fontes: "출처: ", // CG
+    cg_adulto_h0: "여기에 무급 돌봄이 더해집니다: 자녀 있는 URSS 성인 1인당 <strong>{hu}시간</strong> (≈ {vu}). 이 나라의 계정에서 자녀 없는 성인에게 귀속되는 시간은 없습니다(모의 추정).", // CG
+    cg_divisao: "자녀 유무 구분은 모의 추정", // CG
     thirty_title: "30초로 보는 N*", // RANK
     thirty_1: "<strong>무엇을 측정하나:</strong> 사회가 세대를 갱신하고 있는지입니다. 미래를 만드는 층과 이미 주기를 마친 층의 비율, 사망 대비 출생, 25년간의 출산율 변화를 결합합니다.", // RANK
     thirty_2: "<strong>읽는 법:</strong> “높을수록 좋다”가 아닙니다. 균형 구간은 0.90~1.40이며, 그보다 낮으면 세대의 기반이 줄어들고 높으면 사회가 감당할 수 있는 범위를 넘어 늘어납니다.", // RANK
@@ -2285,7 +2700,70 @@ const i18n = {
   it: {
     nov_ultima: "Ultimo aggiornamento: 05/12/2026", // NOV
     nov_novo: "Novità:", // NOV
-    nov_lista: "<li>Qualità della vita per tipo di famiglia e per età (collaboratori).</li><li>URSS: conti per unità, anziano solo e ore a due prezzi (collaboratori).</li><li class=\"nov-todas\"><a href=\"novidades/\">Tutte le novità →</a></li>", // NOV
+    nov_lista: "<li>Pagina iniziale: contributo tra generazioni in quattro paesi (<a href=\"#contribuicao\">vedi</a>).</li><li>Qualità della vita per tipo di famiglia e per età (collaboratori).</li><li class=\"nov-todas\"><a href=\"novidades/\">Tutte le novità →</a></li>", // NOV
+    cg_eyebrow: "Contributo tra generazioni", // CG
+    cg_title: "Qual è il contributo degli adulti che crescono figli, degli adulti singoli (senza figli) e degli ascendenti (anziani) all’insieme dell’economia nel condividere il proprio lavoro con tutta la società, in particolare con le generazioni future? Quanto contribuisce una URSS allo sviluppo sociale ed economico della sua società e quanto riceve in ritorno da questo investimento?", // CG
+    cg_urss: "URSS: Unità di Riproduzione Sociale Sostenibile. In “URSS con figli” rientrano gli adulti che hanno o hanno avuto figli.", // CG
+    cg_tabs: "Paese", // CG
+    cg_ano: "Totali annui · conti {ano}", // CG
+    cg_d: "Discendenti", // CG
+    cg_e: "Strutturatori", // CG
+    cg_u: "URSS con figli", // CG
+    cg_s: "Adulti senza figli", // CG
+    cg_a: "Ascendenti", // CG
+    cg_idade_d: "da 0 a {x} anni", // CG
+    cg_idade_e: "da {x} a {y} anni", // CG
+    cg_idade_a: "{x} anni e più", // CG
+    cg_pop: "{p} della popolazione", // CG
+    cg_renda: "Guadagnano con il lavoro", // CG
+    cg_do_total: "{p} del totale", // CG
+    cg_consumo: "Consumano", // CG
+    cg_do_consumo: "{p} dei consumi", // CG
+    cg_recebe: "Ricevono dallo Stato (denaro e servizi)", // CG
+    cg_paga: "Pagano allo Stato", // CG
+    cg_saldo: "Saldo con lo Stato", // CG
+    cg_saldo_nota: "+ riceve più di quanto paga; − paga più di quanto riceve", // CG
+    cg_emp: "Posti di lavoro sostenuti dai consumi*", // CG
+    cg_emp_pp: "{v} per persona", // CG
+    cg_nd: "n/d", // CG
+    cg_fluxos: "Chi dà a chi, ogni anno", // CG
+    cg_fluxos_nota: "Più la freccia è spessa, maggiore è il totale.", // CG
+    cg_familia: "famiglia", // CG
+    cg_impostos: "imposte", // CG
+    cg_cuidado: "cura non retribuita", // CG
+    cg_horas: "{h} ore", // CG
+    cg_cuidado_nd: "cura non retribuita: n/d", // CG
+    cg_total: "totale", // CG
+    cg_adulto_t: "Per adulto e per anno", // CG
+    cg_adulto: "Su 100 guadagnati con il lavoro, vanno a Discendenti e Ascendenti, come denaro familiare e imposte: <strong>{u}</strong> nella URSS con figli e <strong>{s}</strong> per l’adulto senza figli.", // CG
+    cg_adulto_h: "Inoltre, in cura non retribuita: <strong>{hu} ore</strong> (≈ {vu}) per adulto della URSS con figli e <strong>{hs} ore</strong> (≈ {vs}) per adulto senza figli.", // CG
+    cg_adulto_hnd: "Cura non retribuita: n/d per questo paese.", // CG
+    cg_casal_t: "La coppia e il ritorno dell’investimento", // CG
+    cg_casal_sub: "Due Strutturatori con la fecondità del paese ({tft} figli per donna), all’anno", // CG
+    cg_casal_poe: "La coppia mette", // CG
+    cg_casal_din: "{v} in denaro per i figli", // CG
+    cg_casal_cuid: "{v} in cura non retribuita ({h} ore)", // CG
+    cg_casal_cuid_nd: "cura non retribuita: n/d (solo denaro)", // CG
+    cg_casal_pct: "{p} del reddito della coppia", // CG
+    cg_casal_hoje: "Oggi riceve in denaro per la famiglia", // CG
+    cg_casal_ret: "Ritorno di simmetria", // CG
+    cg_casal_ret_sub: "{r} di ciò che la coppia mette, da restituire da parte dello Stato", // CG
+    cg_casal_mes: "{v} al mese", // CG
+    cg_mais: "Nelle pagine interne (collaboratori), per paese", // CG
+    cg_m1: "URSS con 1, 2 e 3 figli: reddito, spesa, ore e posti di lavoro", // CG
+    cg_m2: "Adulto singolo e coppia senza figli", // CG
+    cg_m3: "Anziano solo, conti per coorte e qualità della vita", // CG
+    cg_notas: "Come leggere: fonti, simulazioni e limiti", // CG
+    cg_n_idades: "Età: Italia, Corea del Sud e Costa Rica, 0–22, 23–60 e 61 e più; Giappone, 0–24, 25–62 e 63 e più. Conti: Italia 2023, Corea del Sud 2024, Giappone 2019, Costa Rica 2013.", // CG
+    cg_n_sim: "Simulato: la divisione degli Strutturatori tra con e senza figli usa la quota che ha avuto un figlio (Italia 77%, Corea del Sud 87%, Giappone 72%, Costa Rica 86%), con gli stessi redditi, imposte e prestazioni per persona; il denaro familiare ai Discendenti esce dalla URSS con figli.", // CG
+    cg_n_imp: "Imposte nelle frecce: ciò che Discendenti e Ascendenti ricevono dallo Stato, finanziato in proporzione alle imposte di ogni gruppo. Non compaiono ciò che un gruppo finanzia per sé né ciò che le imposte dei Discendenti finanziano per gli Ascendenti. La Corea del Sud pubblica i trasferimenti in saldo, quindi “ricevono” e “pagano” restano n/d.", // CG
+    cg_n_cuid: "Cura non retribuita: Italia, ore del 2014 (ISTAT) a € 7,45 l’ora; la parte degli Ascendenti è la cura di adulti e non autosufficienti conviventi. Corea del Sud, conti dei trasferimenti di tempo 2024, con ore derivate dal valore in won; la cura prestata dagli Strutturatori è attribuita alla URSS con figli. Giappone e Costa Rica: n/d.", // CG
+    cg_n_emp: "* Posti di lavoro: stima di quanto i consumi di ogni gruppo sostengono in un anno (OCSE, ICIO 2019, e ILOSTAT), senza separare diretti e indiretti (NR). Non sono posti nuovi.", // CG
+    cg_n_casal: "Ritorno di simmetria: 0,75 (intervallo 0,65–0,85) di ciò che la coppia mette in denaro e cura. “Oggi riceve” è solo il trasferimento in denaro alla famiglia registrato nei conti (in Giappone, l’assegno per i figli); istruzione e sanità vanno al bambino e non sono contate.", // CG
+    cg_n_nd: "n/d: la fonte non pubblica il valore. 0: zero in saldo o per ipotesi.", // CG
+    cg_fontes: "Fonti: ", // CG
+    cg_adulto_h0: "Inoltre, in cura non retribuita: <strong>{hu} ore</strong> (≈ {vu}) per adulto della URSS con figli. Nei conti di questo paese all’adulto senza figli non è attribuita alcuna ora (simulato).", // CG
+    cg_divisao: "divisione con e senza figli simulata", // CG
     thirty_title: "N* in 30 secondi", // RANK
     thirty_1: "<strong>Cosa misura:</strong> se una società rinnova le proprie generazioni. Combina il rapporto tra chi forma il futuro e chi ha già concluso il ciclo, le nascite rispetto ai decessi e la variazione della fecondità in 25 anni.", // RANK
     thirty_2: "<strong>Come leggerlo:</strong> non è «più alto, meglio è». La fascia di equilibrio va da 0,90 a 1,40; al di sotto, la base generazionale si restringe; al di sopra, cresce oltre ciò che la società riesce ad assorbire.", // RANK
@@ -2455,7 +2933,70 @@ const i18n = {
   zh: {
     nov_ultima: "最近更新：2026年12月5日", // NOV
     nov_novo: "新增：", // NOV
-    nov_lista: "<li>按家庭类型和年龄看生活质量（协作者）。</li><li>URSS：各单位账户、独居老人与两种价格的无偿时间（协作者）。</li><li class=\"nov-todas\"><a href=\"novidades/\">全部更新 →</a></li>", // NOV
+    nov_lista: "<li>首页：四个国家的代际贡献（<a href=\"#contribuicao\">查看</a>）。</li><li>按家庭类型和年龄看生活质量（协作者）。</li><li class=\"nov-todas\"><a href=\"novidades/\">全部更新 →</a></li>", // NOV
+    cg_eyebrow: "代际贡献", // CG
+    cg_title: "养育子女的成年人、无子女的单身成年人和长辈（老年人），在把自己的劳动分享给全社会、尤其是分享给后代时，对整个经济的贡献有多大？一个URSS对所在社会的社会与经济发展贡献多少，又从这项投资中得到多少回报？", // CG
+    cg_urss: "URSS：可持续社会再生产单元。“有子女的URSS”指现在有或曾经有子女的成年人。", // CG
+    cg_tabs: "国家", // CG
+    cg_ano: "年度总额 · {ano}年账户", // CG
+    cg_d: "后代", // CG
+    cg_e: "结构建设者", // CG
+    cg_u: "有子女的URSS", // CG
+    cg_s: "无子女成年人", // CG
+    cg_a: "长辈", // CG
+    cg_idade_d: "0–{x}岁", // CG
+    cg_idade_e: "{x}–{y}岁", // CG
+    cg_idade_a: "{x}岁及以上", // CG
+    cg_pop: "占人口{p}", // CG
+    cg_renda: "劳动收入", // CG
+    cg_do_total: "占总额{p}", // CG
+    cg_consumo: "消费", // CG
+    cg_do_consumo: "占消费{p}", // CG
+    cg_recebe: "从国家获得（现金和服务）", // CG
+    cg_paga: "向国家缴纳", // CG
+    cg_saldo: "与国家的收支差额", // CG
+    cg_saldo_nota: "+ 获得多于缴纳；− 缴纳多于获得", // CG
+    cg_emp: "消费支撑的就业*", // CG
+    cg_emp_pp: "人均{v}", // CG
+    cg_nd: "无数据", // CG
+    cg_fluxos: "谁给了谁（每年）", // CG
+    cg_fluxos_nota: "箭头越粗，总额越大。", // CG
+    cg_familia: "家庭", // CG
+    cg_impostos: "税收", // CG
+    cg_cuidado: "无偿照料", // CG
+    cg_horas: "{h}小时", // CG
+    cg_cuidado_nd: "无偿照料：无数据", // CG
+    cg_total: "合计", // CG
+    cg_adulto_t: "每个成年人每年", // CG
+    cg_adulto: "劳动收入每100中，以家庭资金和税收形式流向后代与长辈的部分：有子女的URSS为<strong>{u}</strong>，无子女成年人为<strong>{s}</strong>。", // CG
+    cg_adulto_h: "此外还有无偿照料：有子女的URSS成年人人均<strong>{hu}小时</strong>（≈ {vu}），无子女成年人人均<strong>{hs}小时</strong>（≈ {vs}）。", // CG
+    cg_adulto_hnd: "无偿照料：该国无数据。", // CG
+    cg_casal_t: "夫妇与投资回报", // CG
+    cg_casal_sub: "两名结构建设者，按该国生育率（每名妇女{tft}个子女），每年", // CG
+    cg_casal_poe: "夫妇投入", // CG
+    cg_casal_din: "用于子女的资金{v}", // CG
+    cg_casal_cuid: "无偿照料{v}（{h}小时）", // CG
+    cg_casal_cuid_nd: "无偿照料：无数据（仅资金）", // CG
+    cg_casal_pct: "占夫妇收入{p}", // CG
+    cg_casal_hoje: "目前以家庭现金形式获得", // CG
+    cg_casal_ret: "对称回报", // CG
+    cg_casal_ret_sub: "夫妇投入的{r}，应由国家返还", // CG
+    cg_casal_mes: "每月{v}", // CG
+    cg_mais: "内部页面（协作者），按国家", // CG
+    cg_m1: "有1、2、3个子女的URSS：收入、支出、时间和就业", // CG
+    cg_m2: "单身成年人与无子女夫妇", // CG
+    cg_m3: "独居老人、队列账户与生活质量", // CG
+    cg_notas: "阅读说明：来源、模拟与局限", // CG
+    cg_n_idades: "年龄分组：意大利、韩国和哥斯达黎加为0–22岁、23–60岁、61岁及以上；日本为0–24岁、25–62岁、63岁及以上。账户年份：意大利2023，韩国2024，日本2019，哥斯达黎加2013。", // CG
+    cg_n_sim: "模拟：结构建设者按生育过子女的比例划分为有子女和无子女（意大利77%、韩国87%、日本72%、哥斯达黎加86%），假设人均收入、税收和所得相同；流向后代的家庭资金来自有子女的URSS。", // CG
+    cg_n_imp: "箭头中的税收：后代和长辈从国家获得的部分，按各群体纳税比例分担。不显示一个群体为自身出资的部分，以及后代纳税为长辈出资的部分。韩国以差额公布转移数据，因此“获得”和“缴纳”为无数据。", // CG
+    cg_n_cuid: "无偿照料：意大利采用2014年时间数据（ISTAT），按每小时€7.45估值；长辈部分为对同住成年人和需照护者的照料。韩国采用2024年时间转移账户，小时数由韩元价值推算；结构建设者提供的照料归于有子女的URSS。日本和哥斯达黎加：无数据。", // CG
+    cg_n_emp: "* 就业：各群体消费一年内支撑的就业估计（经合组织ICIO 2019与ILOSTAT），不区分直接与间接（NR）。并非新增岗位。", // CG
+    cg_n_casal: "对称回报：夫妇以资金和照料投入部分的0.75（区间0.65–0.85）。“目前获得”仅指账户中记录的家庭现金转移（日本为儿童津贴）；流向儿童的教育和卫生不计入。", // CG
+    cg_n_nd: "无数据：来源未公布该值。0：差额为零或按假设为零。", // CG
+    cg_fontes: "来源：", // CG
+    cg_adulto_h0: "此外还有无偿照料：有子女的URSS成年人人均<strong>{hu}小时</strong>（≈ {vu}）。在该国账户中，无子女成年人未分配任何时间（模拟）。", // CG
+    cg_divisao: "有无子女的划分为模拟", // CG
     thirty_title: "30秒了解N*", // RANK
     thirty_1: "<strong>衡量什么：</strong>一个社会能否更新自己的世代。它综合了塑造未来的人群与已完成生命周期的人群之比、出生与死亡之比，以及25年间生育率的变化。", // RANK
     thirty_2: "<strong>如何解读：</strong>并非“越高越好”。均衡区间为0.90至1.40；低于该区间，世代基础萎缩；高于该区间，增长超出社会的承载能力。", // RANK
@@ -2625,7 +3166,70 @@ const i18n = {
   ja: {
     nov_ultima: "最終更新：2026年12月5日", // NOV
     nov_novo: "新着：", // NOV
-    nov_lista: "<li>家族の類型と年齢で見た生活の質（協力者向け）。</li><li>URSS：単位別勘定、一人暮らしの高齢者、二つの価格で見た無償時間（協力者向け）。</li><li class=\"nov-todas\"><a href=\"novidades/\">すべての更新 →</a></li>", // NOV
+    nov_lista: "<li>トップページ：4か国の世代間の貢献（<a href=\"#contribuicao\">見る</a>）。</li><li>家族の類型と年齢で見た生活の質（協力者向け）。</li><li class=\"nov-todas\"><a href=\"novidades/\">すべての更新 →</a></li>", // NOV
+    cg_eyebrow: "世代間の貢献", // CG
+    cg_title: "子を育てる大人、子のいない単身の大人、そして上の世代（高齢者）は、自らの労働を社会全体、とりわけ将来世代と分かち合うことで、経済全体にどれだけ貢献しているのか。URSSは社会の社会的・経済的発展にどれだけ貢献し、その投資からどれだけの見返りを受けているのか。", // CG
+    cg_urss: "URSS：持続可能な社会的再生産単位。「子のいるURSS」は子がいる、またはいた大人を指します。", // CG
+    cg_tabs: "国", // CG
+    cg_ano: "年間総額 · {ano}年の勘定", // CG
+    cg_d: "次世代", // CG
+    cg_e: "構築世代", // CG
+    cg_u: "子のいるURSS", // CG
+    cg_s: "子のいない大人", // CG
+    cg_a: "上の世代", // CG
+    cg_idade_d: "0～{x}歳", // CG
+    cg_idade_e: "{x}～{y}歳", // CG
+    cg_idade_a: "{x}歳以上", // CG
+    cg_pop: "人口の{p}", // CG
+    cg_renda: "労働で稼ぐ所得", // CG
+    cg_do_total: "全体の{p}", // CG
+    cg_consumo: "消費", // CG
+    cg_do_consumo: "消費の{p}", // CG
+    cg_recebe: "国から受け取る（現金とサービス）", // CG
+    cg_paga: "国に支払う", // CG
+    cg_saldo: "国との収支", // CG
+    cg_saldo_nota: "+ 支払うより多く受け取る、− 受け取るより多く支払う", // CG
+    cg_emp: "消費が支える雇用*", // CG
+    cg_emp_pp: "1人当たり{v}", // CG
+    cg_nd: "データなし", // CG
+    cg_fluxos: "誰が誰に渡すか（年間）", // CG
+    cg_fluxos_nota: "矢印が太いほど合計が大きいことを示します。", // CG
+    cg_familia: "家族", // CG
+    cg_impostos: "税", // CG
+    cg_cuidado: "無償ケア", // CG
+    cg_horas: "{h}時間", // CG
+    cg_cuidado_nd: "無償ケア：データなし", // CG
+    cg_total: "合計", // CG
+    cg_adulto_t: "大人1人当たり年間", // CG
+    cg_adulto: "労働で稼ぐ100のうち、家族のお金と税として次世代と上の世代に向かう分：子のいるURSSは<strong>{u}</strong>、子のいない大人は<strong>{s}</strong>。", // CG
+    cg_adulto_h: "さらに無償ケア：子のいるURSSの大人1人当たり<strong>{hu}時間</strong>（≈ {vu}）、子のいない大人1人当たり<strong>{hs}時間</strong>（≈ {vs}）。", // CG
+    cg_adulto_hnd: "無償ケア：この国はデータなし。", // CG
+    cg_casal_t: "夫婦と投資への見返り", // CG
+    cg_casal_sub: "その国の出生率（女性1人当たり{tft}人）を当てはめた構築世代2人、年間", // CG
+    cg_casal_poe: "夫婦が投じるもの", // CG
+    cg_casal_din: "子へのお金 {v}", // CG
+    cg_casal_cuid: "無償ケア {v}（{h}時間）", // CG
+    cg_casal_cuid_nd: "無償ケア：データなし（お金のみ）", // CG
+    cg_casal_pct: "夫婦の所得の{p}", // CG
+    cg_casal_hoje: "現在、家族向け現金として受け取る額", // CG
+    cg_casal_ret: "対称の還元", // CG
+    cg_casal_ret_sub: "夫婦が投じる分の{r}、国が返すべき額", // CG
+    cg_casal_mes: "月 {v}", // CG
+    cg_mais: "内部ページ（協力者向け）、国別", // CG
+    cg_m1: "子1・2・3人のURSS：所得、支出、時間、雇用", // CG
+    cg_m2: "単身の大人と子のいない夫婦", // CG
+    cg_m3: "一人暮らしの高齢者、コホート別勘定、生活の質", // CG
+    cg_notas: "読み方：出典、シミュレーション、限界", // CG
+    cg_n_idades: "年齢区分：イタリア・韓国・コスタリカは0～22歳、23～60歳、61歳以上、日本は0～24歳、25～62歳、63歳以上。勘定：イタリア2023、韓国2024、日本2019、コスタリカ2013。", // CG
+    cg_n_sim: "シミュレーション：構築世代の子の有無の区分には子をもった割合（イタリア77%、韓国87%、日本72%、コスタリカ86%）を用い、1人当たりの所得・税・受取は同じと仮定します。次世代への家族のお金は子のいるURSSから出ます。", // CG
+    cg_n_imp: "矢印の税：次世代と上の世代が国から受け取る分を、各グループの納税割合で負担したものとして計算します。自グループのために負担する分と、次世代の税が上の世代のために負担する分は表示しません。韓国は移転を差額で公表するため、「受け取る」「支払う」はデータなしです。", // CG
+    cg_n_cuid: "無償ケア：イタリアは2014年の時間（ISTAT）を1時間€7.45で評価。上の世代の分は同居する成人・要介護者へのケアです。韓国は2024年の時間移転勘定で、時間はウォン換算額から算出し、構築世代が担うケアは子のいるURSSに帰属させます。日本とコスタリカはデータなし。", // CG
+    cg_n_emp: "* 雇用：各グループの消費が1年間に支える雇用の推計（OECD ICIO 2019とILOSTAT）。直接・間接は区分しません（NR）。新規の求人ではありません。", // CG
+    cg_n_casal: "対称の還元：夫婦がお金とケアで投じる分の0.75（幅0.65～0.85）。「現在受け取る額」は勘定に記録された家族向け現金移転（日本は児童手当）のみで、子に向かう教育・保健は含みません。", // CG
+    cg_n_nd: "データなし：出典が値を公表していない。0：差額がゼロ、または仮定上のゼロ。", // CG
+    cg_fontes: "出典：", // CG
+    cg_adulto_h0: "さらに無償ケア：子のいるURSSの大人1人当たり<strong>{hu}時間</strong>（≈ {vu}）。この国の勘定では、子のいない大人に時間は割り当てていません（シミュレーション）。", // CG
+    cg_divisao: "子の有無の区分はシミュレーション", // CG
     thirty_title: "30秒でわかるN*", // RANK
     thirty_1: "<strong>何を測るか：</strong>社会が世代を更新できているかどうか。未来を担う層とすでに周期を終えた層の比、死亡に対する出生、25年間の出生力の変化を組み合わせています。", // RANK
     thirty_2: "<strong>読み方：</strong>「高いほど良い」ではありません。均衡の範囲は0.90〜1.40で、それより低いと世代の基盤が縮み、高いと社会が吸収できる範囲を超えて増えます。", // RANK
@@ -2795,7 +3399,70 @@ const i18n = {
   fi: {
     nov_ultima: "Viimeksi päivitetty: 5.12.2026", // NOV
     nov_novo: "Uutta:", // NOV
-    nov_lista: "<li>Elämänlaatu perhetyypin ja iän mukaan (yhteistyökumppanit).</li><li>URSS: yksikkökohtaiset tilit, yksin asuva iäkäs ja palkattomat tunnit kahdella hinnalla (yhteistyökumppanit).</li><li class=\"nov-todas\"><a href=\"novidades/\">Kaikki päivitykset →</a></li>", // NOV
+    nov_lista: "<li>Etusivu: sukupolvien välinen panos neljässä maassa (<a href=\"#contribuicao\">katso</a>).</li><li>Elämänlaatu perhetyypin ja iän mukaan (yhteistyökumppanit).</li><li class=\"nov-todas\"><a href=\"novidades/\">Kaikki päivitykset →</a></li>", // NOV
+    cg_eyebrow: "Sukupolvien välinen panos", // CG
+    cg_title: "Kuinka suuri on lapsia kasvattavien aikuisten, yksin elävien (lapsettomien) aikuisten ja edeltävien sukupolvien (iäkkäiden) panos koko talouteen, kun he jakavat työnsä koko yhteiskunnan, erityisesti tulevien sukupolvien, kanssa? Kuinka paljon URSS edistää yhteiskuntansa sosiaalista ja taloudellista kehitystä, ja kuinka paljon se saa tuosta sijoituksesta takaisin?", // CG
+    cg_urss: "URSS: kestävän sosiaalisen uusintamisen yksikkö. ”URSS, jossa on lapsia” kattaa aikuiset, joilla on tai on ollut lapsia.", // CG
+    cg_tabs: "Maa", // CG
+    cg_ano: "Vuosisummat · vuoden {ano} tilit", // CG
+    cg_d: "Jälkeläiset", // CG
+    cg_e: "Rakentajat", // CG
+    cg_u: "URSS, jossa on lapsia", // CG
+    cg_s: "Lapsettomat aikuiset", // CG
+    cg_a: "Edeltäjät", // CG
+    cg_idade_d: "0–{x}-vuotiaat", // CG
+    cg_idade_e: "{x}–{y}-vuotiaat", // CG
+    cg_idade_a: "{x} vuotta täyttäneet", // CG
+    cg_pop: "{p} väestöstä", // CG
+    cg_renda: "Ansaitsevat työllä", // CG
+    cg_do_total: "{p} kokonaismäärästä", // CG
+    cg_consumo: "Kuluttavat", // CG
+    cg_do_consumo: "{p} kulutuksesta", // CG
+    cg_recebe: "Saavat valtiolta (raha ja palvelut)", // CG
+    cg_paga: "Maksavat valtiolle", // CG
+    cg_saldo: "Saldo valtion kanssa", // CG
+    cg_saldo_nota: "+ saa enemmän kuin maksaa; − maksaa enemmän kuin saa", // CG
+    cg_emp: "Kulutuksen ylläpitämät työpaikat*", // CG
+    cg_emp_pp: "{v} henkeä kohti", // CG
+    cg_nd: "ei tietoa", // CG
+    cg_fluxos: "Kuka antaa kenelle, vuodessa", // CG
+    cg_fluxos_nota: "Mitä paksumpi nuoli, sitä suurempi summa.", // CG
+    cg_familia: "perhe", // CG
+    cg_impostos: "verot", // CG
+    cg_cuidado: "palkaton hoiva", // CG
+    cg_horas: "{h} tuntia", // CG
+    cg_cuidado_nd: "palkaton hoiva: ei tietoa", // CG
+    cg_total: "yhteensä", // CG
+    cg_adulto_t: "Aikuista kohti vuodessa", // CG
+    cg_adulto: "Jokaisesta työllä ansaitusta 100:sta jälkeläisille ja edeltäjille menee perheen rahana ja veroina: <strong>{u}</strong> URSS:ssa, jossa on lapsia, ja <strong>{s}</strong> lapsettomalla aikuisella.", // CG
+    cg_adulto_h: "Lisäksi palkatonta hoivaa: <strong>{hu} tuntia</strong> (≈ {vu}) aikuista kohti URSS:ssa, jossa on lapsia, ja <strong>{hs} tuntia</strong> (≈ {vs}) lapsetonta aikuista kohti.", // CG
+    cg_adulto_hnd: "Palkaton hoiva: tästä maasta ei tietoa.", // CG
+    cg_casal_t: "Pariskunta ja sijoituksen tuotto takaisin", // CG
+    cg_casal_sub: "Kaksi rakentajaa maan hedelmällisyydellä ({tft} lasta naista kohti), vuodessa", // CG
+    cg_casal_poe: "Pariskunta panostaa", // CG
+    cg_casal_din: "{v} rahaa lapsiin", // CG
+    cg_casal_cuid: "{v} palkattomana hoivana ({h} tuntia)", // CG
+    cg_casal_cuid_nd: "palkaton hoiva: ei tietoa (vain raha)", // CG
+    cg_casal_pct: "{p} pariskunnan tuloista", // CG
+    cg_casal_hoje: "Saa nykyisin perheen rahana", // CG
+    cg_casal_ret: "Symmetriapalautus", // CG
+    cg_casal_ret_sub: "{r} pariskunnan panoksesta, valtion palautettava", // CG
+    cg_casal_mes: "{v} kuukaudessa", // CG
+    cg_mais: "Sisäisillä sivuilla (yhteistyökumppanit), maittain", // CG
+    cg_m1: "URSS, jossa on 1, 2 tai 3 lasta: tulot, menot, tunnit ja työpaikat", // CG
+    cg_m2: "Yksin elävä aikuinen ja lapseton pari", // CG
+    cg_m3: "Yksin asuva iäkäs, kohorttitilit ja elämänlaatu", // CG
+    cg_notas: "Lukuohje: lähteet, simuloinnit ja rajoitukset", // CG
+    cg_n_idades: "Ikäryhmät: Italia, Etelä-Korea ja Costa Rica 0–22, 23–60 ja 61+; Japani 0–24, 25–62 ja 63+. Tilit: Italia 2023, Etelä-Korea 2024, Japani 2019, Costa Rica 2013.", // CG
+    cg_n_sim: "Simuloitu: rakentajat jaetaan lapsellisiin ja lapsettomiin lapsen saaneiden osuudella (Italia 77 %, Etelä-Korea 87 %, Japani 72 %, Costa Rica 86 %), samat tulot, verot ja saannot henkeä kohti; jälkeläisille menevä perheen raha tulee URSS:sta, jossa on lapsia.", // CG
+    cg_n_imp: "Verot nuolissa: se, mitä jälkeläiset ja edeltäjät saavat valtiolta, rahoitettuna kunkin ryhmän verojen suhteessa. Ryhmän itselleen rahoittamaa osaa eikä jälkeläisten veroilla edeltäjille rahoitettua osaa näytetä. Etelä-Korea julkaisee siirrot saldoina, joten ”saavat” ja ”maksavat” ovat ei tietoa.", // CG
+    cg_n_cuid: "Palkaton hoiva: Italia, vuoden 2014 tunnit (ISTAT) hintaan 7,45 € tunnilta; edeltäjien osuus on samassa taloudessa asuvien aikuisten ja hoidettavien hoivaa. Etelä-Korea, vuoden 2024 aikasiirtotilit, tunnit johdettu won-arvosta; rakentajien antama hoiva kohdistetaan URSS:ään, jossa on lapsia. Japani ja Costa Rica: ei tietoa.", // CG
+    cg_n_emp: "* Työpaikat: arvio siitä, mitä kunkin ryhmän kulutus ylläpitää vuodessa (OECD ICIO 2019 ja ILOSTAT), suoria ja välillisiä ei eritellä (NR). Eivät ole uusia avoimia paikkoja.", // CG
+    cg_n_casal: "Symmetriapalautus: 0,75 (vaihteluväli 0,65–0,85) pariskunnan rahana ja hoivana antamasta panoksesta. ”Saa nykyisin” on vain tileihin kirjattu perheelle maksettu rahasiirto (Japanissa lapsilisä); lapselle menevät koulutus ja terveys eivät ole mukana.", // CG
+    cg_n_nd: "ei tietoa: lähde ei julkaise arvoa. 0: saldona tai oletuksena nolla.", // CG
+    cg_fontes: "Lähteet: ", // CG
+    cg_adulto_h0: "Lisäksi palkatonta hoivaa: <strong>{hu} tuntia</strong> (≈ {vu}) aikuista kohti URSS:ssa, jossa on lapsia. Tämän maan tileissä lapsettomalle aikuiselle ei kohdisteta tunteja (simuloitu).", // CG
+    cg_divisao: "jako lapsellisiin ja lapsettomiin simuloitu", // CG
     thirty_title: "N* 30 sekunnissa", // RANK
     thirty_1: "<strong>Mitä se mittaa:</strong> uudistaako yhteiskunta sukupolviaan. Se yhdistää tulevaisuutta rakentavien ja kiertonsa jo päättäneiden suhteen, syntyvyyden suhteessa kuolemiin ja hedelmällisyyden muutoksen 25 vuoden ajalta.", // RANK
     thirty_2: "<strong>Miten lukea:</strong> ei ole kyse siitä, että suurempi on parempi. Tasapainoalue on 0,90–1,40; sen alapuolella sukupolvien perusta kapenee, yläpuolella se kasvaa yli sen, mitä yhteiskunta pystyy omaksumaan.", // RANK
@@ -3076,6 +3743,99 @@ function renderRank(lang) {
   document.getElementById('rank-table').innerHTML = tb + '</tbody></table>';
 }
 
+// Contribuição entre gerações: valores no JSON #cg-data (scripts/gerar_coortes_landing.py)
+let cgPais = 'ITA';
+function renderCoortes(lang) {
+  const raw = document.getElementById('cg-data');
+  const corpo = document.getElementById('cg-body');
+  if (!corpo || !raw || !raw.textContent.trim()) return;
+  const D = JSON.parse(raw.textContent);
+  const t = i18n[lang] || i18n['en'];
+  const P = D.paises.find(p => p.iso === cgPais) || D.paises[0];
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+  const moeda = (v, extra) => new Intl.NumberFormat(lang, Object.assign({style: 'currency', currency: P.moeda, currencyDisplay: 'narrowSymbol', notation: 'compact', maximumSignificantDigits: 3}, extra || {})).format(v);
+  const din = v => v === null ? t.cg_nd : moeda(v);
+  const num = v => new Intl.NumberFormat(lang, {notation: 'compact', maximumSignificantDigits: 3}).format(v);
+  const dec = (v, c) => v.toLocaleString(lang, {minimumFractionDigits: c, maximumFractionDigits: c});
+  const pct = v => v.toLocaleString(lang, {maximumFractionDigits: v < 10 ? 1 : 0}) + '%';
+  let reg = null;
+  try { reg = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {}
+  const pais = p => { try { return (reg && reg.of(p.iso2)) || p.iso; } catch (e) { return p.iso; } };
+
+  const abas = document.getElementById('cg-tabs');
+  abas.setAttribute('aria-label', t.cg_tabs);
+  abas.innerHTML = D.paises.map(p => '<button type="button" class="cg-tab" role="tab" data-iso="' + p.iso + '" aria-selected="' + (p.iso === P.iso) + '">' + esc(pais(p)) + '</button>').join('');
+  abas.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    cgPais = b.dataset.iso;
+    renderCoortes(document.documentElement.lang);
+    const atual = document.querySelector('#cg-tabs [data-iso="' + cgPais + '"]');
+    if (atual) atual.focus({preventScroll: true});
+  }));
+  document.getElementById('cg-ano').textContent = fill(t.cg_ano, {ano: P.ano});
+
+  const nomes = {D: t.cg_d, U: t.cg_u, S: t.cg_s, A: t.cg_a};
+  const idade = {D: fill(t.cg_idade_d, {x: P.corte_d}), E: fill(t.cg_idade_e, {x: P.corte_d + 1, y: P.corte_a - 1}), A: fill(t.cg_idade_a, {x: P.corte_a})};
+  let h = '<div class="cg-cab" aria-hidden="true">'
+    + '<div class="cg-h-d">' + esc(t.cg_d) + '<small>' + esc(idade.D) + '</small></div>'
+    + '<div class="cg-h-e">' + esc(t.cg_e) + '<small>' + esc(idade.E) + ' · ' + esc(t.cg_divisao) + '</small></div>'
+    + '<div class="cg-h-a">' + esc(t.cg_a) + '<small>' + esc(idade.A) + '</small></div>'
+    + '<div class="cg-h-u">' + esc(t.cg_u) + '</div><div class="cg-h-s">' + esc(t.cg_s) + '</div></div>';
+
+  h += '<div class="cg-boxes">';
+  ['D', 'U', 'S', 'A'].forEach(k => {
+    const x = P.posicoes[k];
+    const sub = k === 'U' || k === 'S' ? t.cg_e + ' · ' + idade.E + ' · ' + t.cg_divisao : idade[k];
+    const saldo = moeda(x.saldo_estado, {signDisplay: 'exceptZero'});
+    h += '<div class="cg-box cg-' + k.toLowerCase() + '"><p class="cg-box-h">' + esc(nomes[k]) + '<small>' + esc(sub) + '</small></p>'
+      + '<p class="cg-pop">' + esc(fill(t.cg_pop, {p: pct(x.pop_pct)})) + ' · ' + num(x.pessoas) + '</p><dl>'
+      + '<dt>' + esc(t.cg_renda) + '</dt><dd>' + din(x.renda) + '<small>' + esc(fill(t.cg_do_total, {p: pct(x.renda_pct)})) + '</small></dd>'
+      + '<dt>' + esc(t.cg_consumo) + '</dt><dd>' + esc(fill(t.cg_do_consumo, {p: pct(x.consumo_pct)})) + '</dd>'
+      + '<dt>' + esc(t.cg_recebe) + '</dt><dd>' + din(x.recebe_estado) + '</dd>'
+      + '<dt>' + esc(t.cg_paga) + '</dt><dd>' + din(x.paga_estado) + '</dd>'
+      + '<dt>' + esc(t.cg_saldo) + '</dt><dd>' + saldo + '</dd>'
+      + '<dt>' + esc(t.cg_emp) + '</dt><dd>' + num(x.empregos) + '<small>' + esc(fill(t.cg_emp_pp, {v: dec(x.empregos_por_pessoa, 2)})) + '</small></dd>'
+      + '</dl></div>';
+  });
+  h += '</div><p class="cg-asterisco">' + esc(t.cg_saldo_nota) + '. ' + esc(t.cg_n_emp) + '</p>';
+
+  const total = f => f.familia + f.imposto + (f.cuidado || 0);
+  const maior = Math.max.apply(null, P.fluxos.map(total));
+  const meia = {D: 2, U: 4, S: 6, A: 8};            // linha central de cada caixa numa grade de 8 meias colunas
+  h += '<h3 class="cg-h3">' + esc(t.cg_fluxos) + '</h3><p class="cg-leg">' + esc(t.cg_fluxos_nota) + '</p><div class="cg-fluxos">';
+  P.fluxos.forEach(f => {
+    const a = Math.min(meia[f.de], meia[f.para]), b = Math.max(meia[f.de], meia[f.para]);
+    const partes = [esc(t.cg_familia) + ' ' + din(f.familia), esc(t.cg_impostos) + ' ' + din(f.imposto)];
+    if (f.cuidado === null) partes.push(esc(t.cg_cuidado_nd));
+    else partes.push(esc(t.cg_cuidado) + ' ' + din(f.cuidado) + (f.horas ? ' (' + esc(fill(t.cg_horas, {h: num(f.horas)})) + ')' : ''));
+    const alt = Math.round(9 + 25 * total(f) / maior);
+    h += '<div class="cg-linha"><div class="cg-seta cg-para-' + f.para.toLowerCase() + '" style="grid-column:' + a + ' / ' + b + '">'
+      + '<span class="cg-rotulo"><b>' + esc(nomes[f.de]) + ' → ' + esc(nomes[f.para]) + '</b>'
+      + '<span class="cg-tot">' + esc(t.cg_total) + ' ' + din(total(f)) + '</span>' + partes.join(' · ') + '</span>'
+      + '<div class="cg-barra" style="height:' + alt + 'px" aria-hidden="true"></div></div></div>';
+  });
+  h += '</div>';
+
+  const u = P.adulto.U, s = P.adulto.S;
+  h += '<div class="cg-adulto"><h3>' + esc(t.cg_adulto_t) + '</h3><p>' + fill(t.cg_adulto, {u: dec(u.de_cada_100, 0), s: dec(s.de_cada_100, 0)}) + '</p><p>'
+    + (u.horas === null ? esc(t.cg_adulto_hnd) : fill(s.horas === 0 ? t.cg_adulto_h0 : t.cg_adulto_h, {hu: dec(u.horas, 0), vu: moeda(u.cuidado), hs: dec(s.horas, 0), vs: moeda(s.cuidado)}))
+    + '</p></div>';
+
+  const c = P.casal;
+  h += '<h3 class="cg-h3">' + esc(t.cg_casal_t) + '</h3><p class="cg-leg">' + esc(fill(t.cg_casal_sub, {tft: dec(c.tft, 2)})) + '</p><div class="cg-trio">'
+    + '<div class="cg-card"><h4>' + esc(t.cg_casal_poe) + '</h4><span class="cg-num">' + moeda(c.total) + '</span>'
+    + esc(fill(t.cg_casal_din, {v: moeda(c.dinheiro)})) + '<br>'
+    + esc(c.cuidado === null ? t.cg_casal_cuid_nd : fill(t.cg_casal_cuid, {v: moeda(c.cuidado), h: dec(Math.round(c.horas), 0)})) + '<br>'
+    + esc(fill(t.cg_casal_pct, {p: pct(c.pct)})) + '</div>'
+    + '<div class="cg-card"><h4>' + esc(t.cg_casal_hoje) + '</h4><span class="cg-num">' + din(c.hoje) + '</span></div>'
+    + '<div class="cg-card cg-ret"><h4>' + esc(t.cg_casal_ret) + '</h4><span class="cg-num">' + moeda(c.retorno) + '</span>'
+    + esc(fill(t.cg_casal_ret_sub, {r: dec(D.rho, 2)})) + '<br>' + esc(fill(t.cg_casal_mes, {v: moeda(c.retorno_mes)})) + '</div></div>';
+  corpo.innerHTML = h;
+
+  const fontes = D.fontes[lang] || D.fontes.en;
+  document.getElementById('cg-fontes').innerHTML = esc(t.cg_fontes) + fontes.map(f => '<a href="' + f[1] + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a>').join(' · ');
+}
+
 function setLang(lang) {
   document.documentElement.lang = lang;
   const t = i18n[lang] || i18n['en'];
@@ -3089,6 +3849,7 @@ function setLang(lang) {
   });
   renderRank(lang);
   renderCurvaJ(lang);
+  renderCoortes(lang);
   localStorage.setItem('ainu_lang', lang);
 }
 
@@ -3105,6 +3866,10 @@ function setLang(lang) {
               : 'pt';
   document.getElementById('langSelect').value = lang;
   setLang(lang);
+  // link direto para a seção (usado nas novidades): rola depois que a página termina de montar os gráficos
+  if (location.hash === '#contribuicao') {
+    window.addEventListener('load', () => setTimeout(() => document.getElementById('contribuicao').scrollIntoView({behavior: 'instant'}), 60));
+  }
 })();
 // Painéis que abrem após o clique (um por grupo)
 document.querySelectorAll('[data-panel]').forEach(btn => {

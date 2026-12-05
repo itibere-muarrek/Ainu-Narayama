@@ -60,7 +60,7 @@ def italia(caminho: Path) -> dict:
     return dict(
         ano=2023, moeda="EUR", escala="bilhoes",
         pop_mil={k: v / 1e3 for k, v in somar(dict(pop), CORTES["ITA"]).items()},
-        renda_trabalho=ag("YL"), servicos=ag("CGE", "CGH", "CGX"),
+        renda_trabalho=ag("YL"), consumo=ag("C"), servicos=ag("CGE", "CGH", "CGX"),
         pensoes=ag("TGICPEN"), familia_publica=ag("TGICF"), outras_transferencias=ag("TGICU", "TGICX"),
         estado_recebido=ag("TGI"), tributos=ag("TGO"), familia_privada_saldo=ag("TF"),
     )
@@ -78,7 +78,7 @@ def japao(caminho: Path) -> dict:
     return dict(
         ano=2019, moeda="JPY", escala="trilhoes",
         pop_mil=somar({i: float(t[i][1]) for i in t}, CORTES["JPN"]),
-        renda_trabalho=ag("yl"), servicos=ag("tgci", "tgei", "tghi", "tgli", "tgxii"),
+        renda_trabalho=ag("yl"), consumo=ag("c"), servicos=ag("tgci", "tgei", "tghi", "tgli", "tgxii"),
         pensoes=ag("tgsoai"), familia_publica=ag("tgjteatei"), outras_transferencias=ag("tgrosaii", "tgempi", "tgxci"),
         estado_recebido=ag("tgi"), tributos=ag("tgo"), familia_privada_saldo=ag("tf"),
     )
@@ -103,7 +103,7 @@ def costa_rica(caminho: Path, hist: Path) -> dict:
     return dict(
         ano=2013, moeda="CRC", escala="bilhoes",
         pop_mil=somar(pop, CORTES["CRI"]),
-        renda_trabalho=ag("YL"), servicos=ag("TGEI", "TGHI", "TGXII"),
+        renda_trabalho=ag("YL"), consumo=ag("C"), servicos=ag("TGEI", "TGHI", "TGXII"),
         pensoes=ag("TGSOAI"), familia_publica=None, outras_transferencias=ag("TGSI"),
         estado_recebido=ag("TGI"), tributos=ag("TGO"), familia_privada_saldo=ag("TF"),
     )
@@ -133,7 +133,7 @@ def coreia(pasta: Path) -> dict:
     return dict(
         ano=2024, moeda="KRW", escala="trilhoes",
         pop_mil={k: v / 1000 for k, v in somar({i: float(pk[i]) for i in range(101)}, CORTES["KOR"]).items()},
-        renda_trabalho=ag(ciclo, "renda_trabalho"), servicos=ag(ciclo, "c_pub_educacao", "c_pub_saude", "c_pub_outros"),
+        renda_trabalho=ag(ciclo, "renda_trabalho"), consumo=ag(ciclo, "consumo"), servicos=ag(ciclo, "c_pub_educacao", "c_pub_saude", "c_pub_outros"),
         pensoes_protecao_social=ag(realoc, "tp_aposentadoria", "tp_protecao_social"),
         estado_saldo=ag(realoc, "transf_publica"), familia_privada_saldo=ag(realoc, "transf_privada"),
         tempo_saldo_dado={g: -tempo[g]["tr"] for g in GRUPOS},     # trilhões de won; negativo = recebe mais do que dá

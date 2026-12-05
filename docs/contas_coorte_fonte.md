@@ -48,3 +48,12 @@ As divisões por 165, 208 e 2.000 horas são suposições. Os salários da Itál
 - A Coreia do Sul publica as transferências em saldo; várias parcelas ficam como não disponíveis.
 - Os anos diferem entre países e diferem da ficha econômica da URSS, que usa a NTA da Itália de 2008. Valores em moeda local nominal: não comparar níveis entre países.
 - A taxa de fecundidade da Costa Rica (1,12, INEC, via imprensa) ainda não foi conferida na publicação do INEC; a estimativa da ONU para 2025 é 1,31.
+
+## Seção "Contribuição entre gerações" na página inicial
+
+Valores de `ficha_publica` (src/contas_coorte.py), gravados na página por `scripts/gerar_coortes_landing.py`. Cada posição: população, renda do trabalho, consumo (NTA, agregado por faixa de idade), o que recebe do Estado e o que paga, saldo e empregos.
+
+- **Setas.** Dinheiro da família para os Descendentes: transferência privada líquida dos Estruturadores (toda à URSS com filhos) e dos Ascendentes. Impostos: o que Descendentes e Ascendentes recebem do Estado, financiado na proporção dos tributos de cada posição; não aparecem a parte financiada pelo próprio grupo nem a que os tributos dos Descendentes financiam para os Ascendentes. Coreia do Sul: saldos, divididos entre as posições dos Estruturadores pela parcela com filhos. Cuidado sem pagamento: Itália (ISTAT) e Coreia do Sul (KOSIS); Japão e Costa Rica sem dado.
+- **Por adulto.** Dinheiro da família mais impostos entregues aos Descendentes e Ascendentes, dividido pela renda do trabalho da posição. O cuidado aparece à parte, em horas e valor.
+- **Empregos (estimativa).** Consumo final por pessoa e empregos por US$ de consumo (OCDE ICIO 2019 e ILOSTAT; constantes do Paper 3, e as do Japão em `src/ficha_urss.py`) x população do ano do perfil, repartidos pela parcela de cada posição no consumo NTA. Diretos e indiretos não separados. Não são vagas novas.
+- **Casal.** Os mesmos valores da página "Contas por Coorte" do app.

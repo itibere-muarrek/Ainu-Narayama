@@ -99,6 +99,31 @@ def test_lacunas_ficam_vazias():
     assert C.casal("KOR")["hoje"] is None and C.casal("CRI")["hoje"] is None
 
 
+# país: entregue por adulto aos Descendentes e Ascendentes, dinheiro e impostos, por 100 da renda do trabalho (URSS com filhos, sem filhos)
+DE_CADA_100 = {"ITA": (63, 47), "KOR": (41, 24), "JPN": (53, 39), "CRI": (58, 26)}
+
+
+def test_ficha_publica():
+    for iso, esperado in DE_CADA_100.items():
+        f = C.ficha_publica(iso)
+        assert (round(f["adulto"]["U"]["de_cada_100"]), round(f["adulto"]["S"]["de_cada_100"])) == esperado, (iso, f["adulto"])
+        for chave in ("pop_pct", "renda_pct", "consumo_pct"):
+            assert abs(sum(v[chave] for v in f["posicoes"].values()) - 100) < 1e-6, (iso, chave)
+        x = C.base()["paises"][iso]
+        esc = 1e12 if x["escala"] == "trilhoes" else 1e9
+        for para, fora in (("D", ("D",)), ("A", ("D", "A"))):    # as setas fecham o que o grupo recebe, fora o que não tem seta
+            vindos = sum(v["imposto"] for v in f["fluxos"] if v["para"] == para)
+            if iso == "KOR":
+                alvo = x["estado_saldo"][para]
+            else:
+                alvo = x["estado_recebido"][para] * (1 - sum(C.totais(iso)["imp"][g] for g in fora) / sum(x["tributos"].values()))
+            assert abs(vindos / esc - alvo) < 1e-6 * abs(alvo), (iso, para)
+    ita = C.ficha_publica("ITA")["posicoes"]
+    assert [f"{ita[p]['empregos'] / 1e6:.2f}" for p in C.POSICOES] == ["2.12", "4.65", "1.39", "4.28"]
+    assert [round(ita[p]["consumo_pct"]) for p in C.POSICOES] == [17, 37, 11, 34]
+    assert all(v["horas"] is None for v in C.ficha_publica("JPN")["fluxos"])
+
+
 if __name__ == "__main__":
     for nome, fn in list(globals().items()):
         if nome.startswith("test_") and callable(fn):
