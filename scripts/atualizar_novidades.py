@@ -57,6 +57,7 @@ def data_fmt(lang: str, site: str) -> str:
 ITENS = {
     "ainu-systems": {
         "pt": [
+            "No app (colaboradores): página Qualidade de Vida: Itália 2024 (Eurostat) por tipo de domicílio, com renda, pobreza, superlotação, dificuldade para fechar o mês e privação; Japão 2024 (MHLW), o dinheiro de cada domicílio; e, pela OCDE, superlotação por idade e pobreza infantil (valores medidos nos gráficos; o Japão não está no de superlotação). Leitura complementar, fora do working paper.",
             "No app (colaboradores): na ficha econômica da URSS, contas por ano do adulto avulso, da dupla sem filhos e da URSS com 1, 2 e 3 filhos, com as horas sem pagamento com os filhos, e o idoso avulso; em Contas por Coorte, as mesmas horas a dois preços (custo de contratação e salário-hora de mulher e homem). Itália, Japão, Coreia do Sul e Costa Rica; n/d onde não há dado; nas horas a dois preços, Japão e Costa Rica são simulação. Leitura complementar, fora do working paper.",
             "No app (colaboradores): página Contas por Coorte para Itália, Coreia do Sul, Japão e Costa Rica: o que Descendentes, URSS com filhos, adultos sem filhos e Ascendentes recebem, entregam e conservam; razões do Narayama Invertido; investimento do casal com a fecundidade de cada país; valor de simetria (ρ 0,75); quem põe nas crianças e nos jovens. A divisão com e sem filhos é simulada; Japão e Costa Rica sem horas sem remuneração. Leitura complementar, fora do working paper.",
             "Japão: o perfil NTA de 2019 (consumo e renda do trabalho) passa a vir da planilha oficial do IPSS, versão 3.0: participação no consumo de 17,9 / 41,8 / 40,3 % e janela de superávit dos 25 aos 61 anos; <a href=\"perfis-nta/?lang=pt\">Perfis NTA</a>, PDFs, Diretório e ficha da URSS atualizados (empregos por um filho: 0,26, era 0,27). O N* e o Paper 3 não mudam.",
@@ -82,6 +83,7 @@ ITENS = {
             "A simulação por coorte inclui Costa Rica e Paraguai.",
         ],
         "en": [
+            "In the app (collaborators): Quality of Life page: Italy 2024 (Eurostat) by household type, with income, poverty, overcrowding, making ends meet and deprivation; Japan 2024 (MHLW), each household's money; and, from the OECD, overcrowding by age and child poverty (values measured from the charts; Japan is not in the overcrowding one). Complementary reading, not part of the working paper.",
             "In the app (collaborators): in the URSS economic sheet, annual accounts for the single adult, the couple without children and the URSS with 1, 2 and 3 children, with the unpaid hours with the children, and the older person living alone; in Accounts by Cohort, the same hours at two prices (hiring cost and the hourly pay of women and men). Italy, Japan, South Korea and Costa Rica; n/a where there is no data; in the two-price hours, Japan and Costa Rica are a simulation. Complementary reading, not part of the working paper.",
             "In the app (collaborators): Accounts by Cohort page for Italy, South Korea, Japan and Costa Rica: what Descendants, URSS with children, adults without children and Ascendants receive, give and keep; Inverted Narayama ratios; the couple's investment at each country's fertility; symmetry value (ρ 0.75); who puts money and care into children and young people. The split with and without children is simulated; no unpaid hours for Japan and Costa Rica. Complementary reading, not part of the working paper.",
             "Japan: the 2019 NTA profile (consumption and labor income) now comes from the official IPSS spreadsheet, version 3.0: consumption shares of 17.9 / 41.8 / 40.3% and a surplus window from age 25 to 61; <a href=\"perfis-nta/?lang=en\">NTA profiles</a>, PDFs, Directory and URSS sheet updated (jobs per one child: 0.26, was 0.27). N* and Paper 3 are unchanged.",
@@ -151,7 +153,7 @@ ITENS = {
 # datas dos commits que publicaram cada item). A lista completa vai para ainu.systems/novidades/ (só PT e EN, como as
 # demais subpáginas); a landing mostra apenas o RESUMO abaixo (2 linhas) e o link para essa página.
 DATAS_AINU = [
-    date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5),
+    date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5),
     date(2026, 12, 3), date(2026, 12, 3),
     date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 18), date(2026, 11, 17), date(2026, 11, 17), date(2026, 11, 15), date(2026, 11, 14),
     date(2026, 11, 12), date(2026, 11, 11), date(2026, 11, 11), date(2026, 11, 11), date(2026, 11, 11),
@@ -162,24 +164,24 @@ assert len(DATAS_AINU) == len(ITENS["ainu-systems"]["pt"]) == len(ITENS["ainu-sy
 # RESUMO: o que aparece sob o logo da landing (2 itens curtos); links relativos à landing
 RESUMO = {
     "ainu-systems": {
-        "pt": ["URSS: contas por unidade, idoso avulso e horas a dois preços (colaboradores).",
-               "URSS: contas por coorte e valor de simetria do casal (colaboradores)."],
-        "en": ["URSS: accounts by unit, older person living alone and hours at two prices (collaborators).",
-               "URSS: accounts by cohort and the couple's symmetry value (collaborators)."],
-        "es": ["URSS: cuentas por unidad, persona mayor que vive sola y horas a dos precios (colaboradores).",
-               "URSS: cuentas por cohorte y valor de simetría de la pareja (colaboradores)."],
-        "fr": ["URSS : comptes par unité, personne âgée vivant seule et heures à deux prix (collaborateurs).",
-               "URSS : comptes par cohorte et valeur de symétrie du couple (collaborateurs)."],
-        "ko": ["URSS: 단위별 계정, 혼자 사는 노인, 두 가지 가격으로 본 무급 시간 (협력 연구자).",
-               "URSS: 코호트별 계정과 부부의 대칭 가치 (협력 연구자)."],
-        "it": ["URSS: conti per unità, anziano solo e ore a due prezzi (collaboratori).",
-               "URSS: conti per coorte e valore di simmetria della coppia (collaboratori)."],
-        "zh": ["URSS：各单位账户、独居老人与两种价格的无偿时间（协作者）。",
-               "URSS：队列账户与夫妇的对称价值（协作者）。"],
-        "ja": ["URSS：単位別勘定、一人暮らしの高齢者、二つの価格で見た無償時間（協力者向け）。",
-               "URSS：コホート別勘定と夫婦の対称価値（協力者向け）。"],
-        "fi": ["URSS: yksikkökohtaiset tilit, yksin asuva iäkäs ja palkattomat tunnit kahdella hinnalla (yhteistyökumppanit).",
-               "URSS: kohorttitilit ja pariskunnan symmetria-arvo (yhteistyökumppanit)."],
+        "pt": ["Qualidade de vida por tipo de família e por idade (colaboradores).",
+               "URSS: contas por unidade, idoso avulso e horas a dois preços (colaboradores)."],
+        "en": ["Quality of life by type of family and by age (collaborators).",
+               "URSS: accounts by unit, older person living alone and hours at two prices (collaborators)."],
+        "es": ["Calidad de vida por tipo de familia y por edad (colaboradores).",
+               "URSS: cuentas por unidad, persona mayor que vive sola y horas a dos precios (colaboradores)."],
+        "fr": ["Qualité de vie par type de famille et par âge (collaborateurs).",
+               "URSS : comptes par unité, personne âgée vivant seule et heures à deux prix (collaborateurs)."],
+        "ko": ["가족 유형과 연령별로 본 삶의 질 (협력 연구자).",
+               "URSS: 단위별 계정, 혼자 사는 노인, 두 가지 가격으로 본 무급 시간 (협력 연구자)."],
+        "it": ["Qualità della vita per tipo di famiglia e per età (collaboratori).",
+               "URSS: conti per unità, anziano solo e ore a due prezzi (collaboratori)."],
+        "zh": ["按家庭类型和年龄看生活质量（协作者）。",
+               "URSS：各单位账户、独居老人与两种价格的无偿时间（协作者）。"],
+        "ja": ["家族の類型と年齢で見た生活の質（協力者向け）。",
+               "URSS：単位別勘定、一人暮らしの高齢者、二つの価格で見た無償時間（協力者向け）。"],
+        "fi": ["Elämänlaatu perhetyypin ja iän mukaan (yhteistyökumppanit).",
+               "URSS: yksikkökohtaiset tilit, yksin asuva iäkäs ja palkattomat tunnit kahdella hinnalla (yhteistyökumppanit)."],
     },
 }
 VER_TODAS = {  # link para a lista completa, só no ainu.systems
