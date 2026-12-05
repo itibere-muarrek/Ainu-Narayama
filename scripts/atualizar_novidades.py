@@ -57,6 +57,7 @@ def data_fmt(lang: str, site: str) -> str:
 ITENS = {
     "ainu-systems": {
         "pt": [
+            "Página inicial: duas leituras ao lado do N* e seção <a href=\"?lang=pt#pressao\">Pressão entre gerações</a>: três gráficos em pizza (quem são, quem ganha com o trabalho e com quanto ficam no consumo), contribuintes por aposentado de 2024 a 2099 com a fecundidade de hoje, esquema de gerações com fecundidade 1,0, parte da renda do trabalho que vai aos aposentados, as duas saídas e o descendente de hoje, para Itália, Coreia do Sul, Japão e Costa Rica; a leitura é tese do autor; a divisão com e sem filhos é simulada. Leitura complementar, fora do working paper.",
             "Página inicial: seção <a href=\"?lang=pt#contribuicao\">Contribuição entre gerações</a>, com Descendentes, URSS com filhos, adultos sem filhos e Ascendentes: renda do trabalho, consumo, Estado, empregos estimados, quem entrega a quem (dinheiro, impostos e cuidado sem pagamento), conta por adulto e retorno de simetria do casal, para Itália, Coreia do Sul, Japão e Costa Rica; n/d onde não há dado; a divisão com e sem filhos é simulada. Leitura complementar, fora do working paper.",
             "No app (colaboradores): página Qualidade de Vida: Itália 2024 (Eurostat) por tipo de domicílio, com renda, pobreza, superlotação, dificuldade para fechar o mês e privação; Japão 2024 (MHLW), o dinheiro de cada domicílio; e, pela OCDE, superlotação por idade e pobreza infantil (valores medidos nos gráficos; o Japão não está no de superlotação). Leitura complementar, fora do working paper.",
             "No app (colaboradores): na ficha econômica da URSS, contas por ano do adulto avulso, da dupla sem filhos e da URSS com 1, 2 e 3 filhos, com as horas sem pagamento com os filhos, e o idoso avulso; em Contas por Coorte, as mesmas horas a dois preços (custo de contratação e salário-hora de mulher e homem). Itália, Japão, Coreia do Sul e Costa Rica; n/d onde não há dado; nas horas a dois preços, Japão e Costa Rica são simulação. Leitura complementar, fora do working paper.",
@@ -84,6 +85,7 @@ ITENS = {
             "A simulação por coorte inclui Costa Rica e Paraguai.",
         ],
         "en": [
+            "Home page: two readings beside N* and a new <a href=\"?lang=en#pressao\">Pressure between generations</a> section: three pie charts (who they are, who earns from work and what they end up with in consumption), contributors per retiree from 2024 to 2099 at today's fertility, a scheme of generations at fertility 1.0, the share of labour income going to retirees, the two ways out and today's descendant, for Italy, South Korea, Japan and Costa Rica; the reading is the author's thesis; the split with and without children is simulated. Complementary reading, not part of the working paper.",
             "Home page: <a href=\"?lang=en#contribuicao\">Contribution between generations</a> section, with Descendants, URSS with children, adults without children and Ascendants: labour income, consumption, the State, estimated jobs, who gives to whom (money, taxes and unpaid care), account per adult and the couple's symmetry return, for Italy, South Korea, Japan and Costa Rica; n/a where there is no data; the split with and without children is simulated. Complementary reading, not part of the working paper.",
             "In the app (collaborators): Quality of Life page: Italy 2024 (Eurostat) by household type, with income, poverty, overcrowding, making ends meet and deprivation; Japan 2024 (MHLW), each household's money; and, from the OECD, overcrowding by age and child poverty (values measured from the charts; Japan is not in the overcrowding one). Complementary reading, not part of the working paper.",
             "In the app (collaborators): in the URSS economic sheet, annual accounts for the single adult, the couple without children and the URSS with 1, 2 and 3 children, with the unpaid hours with the children, and the older person living alone; in Accounts by Cohort, the same hours at two prices (hiring cost and the hourly pay of women and men). Italy, Japan, South Korea and Costa Rica; n/a where there is no data; in the two-price hours, Japan and Costa Rica are a simulation. Complementary reading, not part of the working paper.",
@@ -155,7 +157,7 @@ ITENS = {
 # datas dos commits que publicaram cada item). A lista completa vai para ainu.systems/novidades/ (só PT e EN, como as
 # demais subpáginas); a landing mostra apenas o RESUMO abaixo (2 linhas) e o link para essa página.
 DATAS_AINU = [
-    date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5),
+    date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5),
     date(2026, 12, 3), date(2026, 12, 3),
     date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 18), date(2026, 11, 17), date(2026, 11, 17), date(2026, 11, 15), date(2026, 11, 14),
     date(2026, 11, 12), date(2026, 11, 11), date(2026, 11, 11), date(2026, 11, 11), date(2026, 11, 11),
@@ -166,24 +168,24 @@ assert len(DATAS_AINU) == len(ITENS["ainu-systems"]["pt"]) == len(ITENS["ainu-sy
 # RESUMO: o que aparece sob o logo da landing (2 itens curtos); links relativos à landing
 RESUMO = {
     "ainu-systems": {
-        "pt": ["Página inicial: contribuição entre gerações em quatro países (<a href=\"#contribuicao\">ver</a>).",
-               "Qualidade de vida por tipo de família e por idade (colaboradores)."],
-        "en": ["Home page: contribution between generations in four countries (<a href=\"#contribuicao\">see</a>).",
-               "Quality of life by type of family and by age (collaborators)."],
-        "es": ["Página inicial: contribución entre generaciones en cuatro países (<a href=\"#contribuicao\">ver</a>).",
-               "Calidad de vida por tipo de familia y por edad (colaboradores)."],
-        "fr": ["Page d’accueil : contribution entre générations dans quatre pays (<a href=\"#contribuicao\">voir</a>).",
-               "Qualité de vie par type de famille et par âge (collaborateurs)."],
-        "ko": ["첫 화면: 네 나라의 세대 간 기여 (<a href=\"#contribuicao\">보기</a>).",
-               "가족 유형과 연령별로 본 삶의 질 (협력 연구자)."],
-        "it": ["Pagina iniziale: contributo tra generazioni in quattro paesi (<a href=\"#contribuicao\">vedi</a>).",
-               "Qualità della vita per tipo di famiglia e per età (collaboratori)."],
-        "zh": ["首页：四个国家的代际贡献（<a href=\"#contribuicao\">查看</a>）。",
-               "按家庭类型和年龄看生活质量（协作者）。"],
-        "ja": ["トップページ：4か国の世代間の貢献（<a href=\"#contribuicao\">見る</a>）。",
-               "家族の類型と年齢で見た生活の質（協力者向け）。"],
-        "fi": ["Etusivu: sukupolvien välinen panos neljässä maassa (<a href=\"#contribuicao\">katso</a>).",
-               "Elämänlaatu perhetyypin ja iän mukaan (yhteistyökumppanit)."],
+        "pt": ["Página inicial: pressão entre gerações, contribuintes por aposentado de 2024 a 2099 (<a href=\"#pressao\">ver</a>).",
+               "Contribuição entre gerações em quatro países (<a href=\"#contribuicao\">ver</a>)."],
+        "en": ["Home page: pressure between generations, contributors per retiree from 2024 to 2099 (<a href=\"#pressao\">see</a>).",
+               "Contribution between generations in four countries (<a href=\"#contribuicao\">see</a>)."],
+        "es": ["Página inicial: presión entre generaciones, contribuyentes por jubilado de 2024 a 2099 (<a href=\"#pressao\">ver</a>).",
+               "Contribución entre generaciones en cuatro países (<a href=\"#contribuicao\">ver</a>)."],
+        "fr": ["Page d’accueil : pression entre générations, cotisants par retraité de 2024 à 2099 (<a href=\"#pressao\">voir</a>).",
+               "Contribution entre générations dans quatre pays (<a href=\"#contribuicao\">voir</a>)."],
+        "ko": ["첫 화면: 세대 간 압력, 2024~2099년 은퇴자 1명당 기여자 (<a href=\"#pressao\">보기</a>).",
+               "네 나라의 세대 간 기여 (<a href=\"#contribuicao\">보기</a>)."],
+        "it": ["Pagina iniziale: pressione tra generazioni, contribuenti per pensionato dal 2024 al 2099 (<a href=\"#pressao\">vedi</a>).",
+               "Contributo tra generazioni in quattro paesi (<a href=\"#contribuicao\">vedi</a>)."],
+        "zh": ["首页：代际压力，2024至2099年每位退休者对应的缴费者（<a href=\"#pressao\">查看</a>）。",
+               "四个国家的代际贡献（<a href=\"#contribuicao\">查看</a>）。"],
+        "ja": ["トップページ：世代間の圧力、2024～2099年の退職者1人当たりの拠出者（<a href=\"#pressao\">見る</a>）。",
+               "4か国の世代間の貢献（<a href=\"#contribuicao\">見る</a>）。"],
+        "fi": ["Etusivu: sukupolvien välinen paine, maksajia eläkeläistä kohti 2024–2099 (<a href=\"#pressao\">katso</a>).",
+               "Sukupolvien välinen panos neljässä maassa (<a href=\"#contribuicao\">katso</a>)."],
     },
 }
 VER_TODAS = {  # link para a lista completa, só no ainu.systems

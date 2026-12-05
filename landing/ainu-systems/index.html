@@ -1032,6 +1032,70 @@
       .rk-row { font-size: 0.72rem; }
     }
     /* RANK-CSS-END */
+  /* PG-CSS-BEGIN */
+    /* ─── TOPO v4: N* à esquerda, duas notícias à direita; seção "Pressão entre gerações" (valores e textos: scripts/gerar_pressao_landing.py) ─── */
+    .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "txt news" "rank news"; grid-template-rows: auto 1fr; row-gap: 1.4rem; }
+    .hero-grid > .hero-text { grid-area: txt; }
+    .hero-grid > .hero-news { grid-area: news; min-width: 0; }
+    .hero-grid > .rank { grid-area: rank; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "txt" "news" "rank"; grid-template-rows: auto; }
+    }
+    .news { background: var(--white); border: 1px solid var(--divider); border-top: 3px solid var(--sky); border-radius: var(--radius); padding: 1.1rem 1.2rem 1.2rem; }
+    .news + .news { margin-top: 1.4rem; }
+    .news-eyebrow { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); margin: 0 0 0.45rem; }
+    .news-title { font-family: var(--f-display); font-size: 1.2rem; font-weight: 600; line-height: 1.35; color: var(--ink); margin: 0 0 0.7rem; }
+    .news-q { font-size: 0.95rem; font-weight: 600; line-height: 1.45; color: var(--sky); margin: -0.2rem 0 0.8rem; }
+    .news .cg-tabs { gap: 0.35rem; margin-bottom: 0.7rem; }
+    .news .cg-tab { font-size: 0.76rem; padding: 0.25rem 0.65rem; }
+    .news-tab { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.82rem; color: var(--ink-soft); }
+    .news-tab col.news-nome { width: 34%; }
+    .news-tab th, .news-tab td { padding: 0.28rem 0.2rem; text-align: center; vertical-align: bottom; font-weight: 400; overflow-wrap: break-word; }
+    .news-tab thead th { color: var(--ink); font-weight: 600; line-height: 1.3; }
+    .news-tab thead small { display: block; font-weight: 400; font-size: 0.7rem; color: var(--ink-soft); line-height: 1.3; min-height: 2.6em; }
+    .news-tab tbody th { text-align: left; vertical-align: middle; line-height: 1.3; border-top: 1px solid var(--divider); }
+    .news-tab tbody td { vertical-align: middle; border-top: 1px solid var(--divider); color: var(--ink); }
+    .news-tab i { display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 2px; margin-right: 0.35rem; }
+    .news-tab tr.news-forte th, .news-tab tr.news-forte td { background: rgba(42, 120, 214, 0.09); color: var(--ink); font-weight: 600; }
+    .pizza { display: block; width: min(104px, 100%); height: auto; margin: 0.35rem auto 0; }
+    .bola { display: block; border-radius: 50%; margin: 0 auto 0.25rem; }
+    .news-tab tbody td.bola-cel { vertical-align: bottom; padding-top: 0.5rem; }
+    .news-tab tr.news-razao td { font-size: 1.2rem; font-weight: 700; }
+    .news-text { font-size: 0.88rem; line-height: 1.6; color: var(--ink-soft); margin: 0.7rem 0 0; }
+    .news-text strong { color: var(--ink); }
+    .news-sim { font-size: 0.72rem; color: var(--ink-soft); margin: 0.45rem 0 0; line-height: 1.5; }
+    .news-link { display: inline-block; margin-top: 0.8rem; font-size: 0.86rem; font-weight: 600; color: var(--sky); text-decoration: none; }
+    .news-link:hover { text-decoration: underline; }
+    .pg-q { font-size: 1rem; font-weight: 600; color: var(--sky); margin: 0 0 0.4rem; line-height: 1.45; }
+    .pg-svg { background: var(--white); border: 1px solid var(--divider); border-radius: var(--radius); padding: 0.9rem 0.6rem; max-width: 760px; }
+    .pg-svg svg { display: block; width: 100%; height: auto; }
+    .pg-svg text { font-size: 12px; fill: var(--ink); }
+    .pg-svg text.s { fill: var(--ink-soft); font-size: 11px; }
+    .pg-svg text.h { font-weight: 600; font-size: 13px; }
+    .pg-leg { margin: 0.5rem 0 0.6rem; max-width: 760px; }
+    .pg-leg i { display: inline-block; width: 1.5rem; height: 4px; background: #ef7d1a; vertical-align: middle; margin-right: 0.4rem; }
+    .pg-tabela { width: 100%; max-width: 760px; border-collapse: collapse; margin-top: 0.7rem; font-size: 0.84rem; color: var(--ink-soft); background: var(--white); }
+    .pg-tabela th, .pg-tabela td { padding: 0.5rem 0.55rem; border: 1px solid var(--divider); font-weight: 400; line-height: 1.4; }
+    .pg-tabela thead th, .pg-tabela td { text-align: center; color: var(--ink); font-weight: 600; }
+    .pg-tabela tbody th { text-align: left; width: 38%; }
+    .pg-saidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: 0.6rem; max-width: 760px; }
+    .pg-saidas .cg-card .cg-num { font-size: 1.35rem; }
+    .pg-desc { max-width: 760px; box-sizing: border-box; }
+    .pg-desc .pg-futuro { font-weight: 600; color: var(--ink); }
+    .pg-leitura { max-width: 760px; box-sizing: border-box; margin-top: 1.6rem; padding: 1.1rem 1.3rem; background: var(--white); border: 2px solid var(--sky); border-radius: var(--radius); }
+    .pg-leitura h3 { font-family: var(--f-mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); margin: 0 0 0.6rem; }
+    .pg-leitura p { font-size: 0.95rem; line-height: 1.65; color: var(--ink); margin: 0.55rem 0 0; }
+    .pg-leitura p.pg-frase { font-family: var(--f-display); font-size: 1.12rem; font-weight: 600; line-height: 1.45; margin-top: 0; }
+    @media (max-width: 640px) {
+      .news { padding: 1rem 0.8rem 1.1rem; }
+      .news-tab { font-size: 0.74rem; }
+      .news-tab thead small { font-size: 0.64rem; min-height: 3.9em; }
+      .news-tab tr.news-razao td { font-size: 1.02rem; }
+      .pg-saidas { grid-template-columns: 1fr; }
+      .pg-tabela { font-size: 0.74rem; }
+      .pg-tabela th, .pg-tabela td { padding: 0.4rem 0.25rem; }
+    }
+    /* PG-CSS-END */
   /* CJ-CSS-BEGIN */
     .cj { margin-bottom: 1.8rem; padding-bottom: 1.6rem; border-bottom: 1px solid var(--divider); }
     .cj-title { font-family: var(--f-display); font-size: 1.05rem; font-weight: 600; color: var(--ink); line-height: 1.4; margin-bottom: 0.5rem; max-width: 640px; }
@@ -1185,7 +1249,7 @@
     <div class="novidades">
       <p class="nov-data" data-i18n="nov_ultima">Última atualização: 05/12/2026</p>
       <p class="nov-rotulo" data-i18n="nov_novo">Novo:</p>
-      <ul class="nov-lista" data-i18n="nov_lista"><li>Página inicial: contribuição entre gerações em quatro países (<a href="#contribuicao">ver</a>).</li><li>Qualidade de vida por tipo de família e por idade (colaboradores).</li><li class="nov-todas"><a href="novidades/">Todas as novidades →</a></li></ul>
+      <ul class="nov-lista" data-i18n="nov_lista"><li>Página inicial: pressão entre gerações, contribuintes por aposentado de 2024 a 2099 (<a href="#pressao">ver</a>).</li><li>Contribuição entre gerações em quatro países (<a href="#contribuicao">ver</a>).</li><li class="nov-todas"><a href="novidades/">Todas as novidades →</a></li></ul>
     </div>
     <!-- NOV-END -->
     <div class="hero-grid">
@@ -1210,6 +1274,25 @@
         </div>
         <p class="wake-note" data-i18n="wake_note">O app roda em servidor gratuito: na primeira visita pode levar 30–60 s para acordar.</p>
       </div>
+      <!-- PG-NEWS-BEGIN -->
+      <div class="hero-news">
+        <article class="news" aria-labelledby="n1-titulo">
+          <p class="news-eyebrow" data-i18n="cg_eyebrow">Contribuição entre gerações</p>
+          <h2 class="news-title" id="n1-titulo" data-i18n="pg_n1_titulo"></h2>
+          <div class="cg-tabs" id="n1-tabs" role="tablist"></div>
+          <div id="n1-body"></div>
+          <a class="news-link" href="#contribuicao"><span data-i18n="pg_n1_link"></span> →</a>
+        </article>
+        <article class="news" aria-labelledby="n2-titulo">
+          <p class="news-eyebrow" data-i18n="pg_eyebrow">Pressão entre gerações</p>
+          <h2 class="news-title" id="n2-titulo" data-i18n="pg_frase"></h2>
+          <p class="news-q" data-i18n="pg_pergunta"></p>
+          <div class="cg-tabs" id="n2-tabs" role="tablist"></div>
+          <div id="n2-body"></div>
+          <a class="news-link" href="#pressao"><span data-i18n="pg_n2_link"></span> →</a>
+        </article>
+      </div>
+      <!-- PG-NEWS-END -->
       <figure class="rank" id="rank">
         <figcaption>
           <span class="rank-title" data-i18n="rank_title">N*_Obs 2024 · 30 países</span>
@@ -1269,6 +1352,53 @@
     <!-- CG-DATA-END -->
 </section>
 <!-- CG-HTML-END -->
+
+<!-- ─── PRESSÃO ENTRE GERAÇÕES ────────────────────────────────── -->
+<!-- PG-HTML-BEGIN -->
+<section class="wrap pg" id="pressao">
+  <p class="cg-eyebrow" data-i18n="pg_eyebrow">Pressão entre gerações</p>
+  <h2 class="cg-title" data-i18n="pg_titulo"></h2>
+  <p class="pg-q" data-i18n="pg_pergunta"></p>
+
+  <h3 class="cg-h3" data-i18n="pg_esq_t"></h3>
+  <p class="cg-leg pg-leg" data-i18n="pg_esq_sub"></p>
+  <div class="pg-svg" id="pg-esquema"></div>
+  <p class="cg-leg pg-leg" id="pg-seta"></p>
+
+  <h3 class="cg-h3" data-i18n="pg_paises_t"></h3>
+  <div class="cg-tabs" id="pg-tabs" role="tablist"></div>
+  <p class="cg-leg pg-leg" data-i18n="pg_paises_sub"></p>
+  <div class="pg-svg" id="pg-geracoes"></div>
+  <div id="pg-tabela"></div>
+
+  <h3 class="cg-h3" data-i18n="pg_saidas_t"></h3>
+  <div class="pg-saidas" id="pg-saidas"></div>
+  <div class="cg-adulto pg-desc" id="pg-desc"></div>
+
+  <div class="pg-leitura">
+    <h3 data-i18n="pg_leit_t"></h3>
+    <p class="pg-frase" data-i18n="pg_frase"></p>
+    <p data-i18n="pg_leit_1"></p>
+    <p data-i18n="pg_leit_2"></p>
+    <p data-i18n="pg_leit_3"></p>
+  </div>
+
+  <details class="cg-notas">
+    <summary data-i18n="pg_notas"></summary>
+    <p data-i18n="pg_n_nao"></p>
+    <p data-i18n="pg_n_quem"></p>
+    <p data-i18n="pg_n_valores"></p>
+    <p data-i18n="pg_n_estado"></p>
+    <p id="pg-n-pop"></p>
+    <p data-i18n="pg_n_ciclo"></p>
+    <p data-i18n="pg_n_esq"></p>
+    <p id="pg-fontes"></p>
+  </details>
+    <!-- PG-DATA-BEGIN -->
+    <script type="application/json" id="pg-data">{"anos":[2024,2049,2074,2099],"esquema":{"tfr":1.0,"momentos":[{"coortes":[333.333,333.333,333.333],"total":1000.0,"asc_por_estr":1.0},{"coortes":[158.73,333.333,333.333],"total":825.397,"asc_por_estr":1.0},{"coortes":[75.5858,158.73,333.333],"total":567.649,"asc_por_estr":2.1},{"coortes":[35.9932,75.5858,158.73],"total":270.309,"asc_por_estr":2.1},{"coortes":[17.1396,35.9932,75.5858],"total":128.719,"asc_por_estr":2.1}]},"paises":[{"iso":"ITA","ano_contas":2023,"tfr":1.2058,"corte_d":22,"corte_a":61,"hoje":[{"ano":2024,"D":11.7533,"E":29.5103,"A":18.0793,"e_por_a":1.63228,"carga_pct":28.5505,"perda_saldo_pct":0.0,"perda_consumo_pct":0.0},{"ano":2049,"D":8.41724,"E":21.572,"A":21.7309,"e_por_a":0.992688,"carga_pct":46.9456,"perda_saldo_pct":39.1838,"perda_consumo_pct":19.2386},{"ano":2074,"D":6.23151,"E":16.3548,"A":17.6224,"e_por_a":0.928069,"carga_pct":50.2143,"perda_saldo_pct":43.1427,"perda_consumo_pct":21.1824},{"ano":2099,"D":4.79882,"E":12.5108,"A":14.8269,"e_por_a":0.843787,"carga_pct":55.2299,"perda_saldo_pct":48.3061,"perda_consumo_pct":23.7175}],"reposicao":[{"ano":2024,"D":11.7533,"E":29.5103,"A":18.0793,"e_por_a":1.63228,"carga_pct":28.5505,"perda_saldo_pct":0.0,"perda_consumo_pct":0.0},{"ano":2049,"D":11.594,"E":21.5944,"A":21.7309,"e_por_a":0.993719,"carga_pct":46.8969,"perda_saldo_pct":39.1206,"perda_consumo_pct":19.2076},{"ano":2074,"D":12.4606,"E":20.0087,"A":17.6224,"e_por_a":1.13541,"carga_pct":41.0444,"perda_saldo_pct":30.4399,"perda_consumo_pct":14.9455},{"ano":2099,"D":13.7968,"E":22.0455,"A":15.8469,"e_por_a":1.39115,"carga_pct":33.4991,"perda_saldo_pct":14.7723,"perda_consumo_pct":7.25297}],"sem_migracao":[{"ano":2024,"D":11.7533,"E":29.5103,"A":18.0793,"e_por_a":1.63228,"carga_pct":28.5505,"perda_saldo_pct":0.0,"perda_consumo_pct":0.0},{"ano":2049,"D":7.66712,"E":20.6147,"A":21.7999,"e_por_a":0.945635,"carga_pct":49.2815,"perda_saldo_pct":42.0665,"perda_consumo_pct":20.654},{"ano":2074,"D":4.9928,"E":13.7426,"A":17.7258,"e_por_a":0.775289,"carga_pct":60.1096,"perda_saldo_pct":52.5026,"perda_consumo_pct":25.7779},{"ano":2099,"D":3.35616,"E":9.25898,"A":13.4137,"e_por_a":0.690262,"carga_pct":67.5139,"perda_saldo_pct":57.7117,"perda_consumo_pct":28.3355}],"descendente":{"carga_hoje_pct":28.5505,"carga_2049_pct":46.9456,"mesma_parte_pct":-6.5095,"parte_de_hoje_pct":-43.1427,"reposicao_pct":14.2589}},{"iso":"KOR","ano_contas":2024,"tfr":0.7338,"corte_d":22,"corte_a":61,"hoje":[{"ano":2024,"D":9.32959,"E":29.0051,"A":13.3829,"e_por_a":2.16732,"carga_pct":11.1197,"perda_saldo_pct":0.0,"perda_consumo_pct":0.0},{"ano":2049,"D":4.83752,"E":19.3404,"A":20.4318,"e_por_a":0.94658,"carga_pct":25.46,"perda_saldo_pct":56.325,"perda_consumo_pct":19.3752},{"ano":2074,"D":2.51523,"E":10.1247,"A":17.2079,"e_por_a":0.588375,"carga_pct":40.9601,"perda_saldo_pct":72.8524,"perda_consumo_pct":25.0605},{"ano":2099,"D":1.43631,"E":5.49986,"A":10.7096,"e_por_a":0.513543,"carga_pct":46.9287,"perda_saldo_pct":76.3052,"perda_consumo_pct":26.2482}],"reposicao":[{"ano":2024,"D":9.32959,"E":29.0051,"A":13.3829,"e_por_a":2.16732,"carga_pct":11.1197,"perda_saldo_pct":0.0,"perda_consumo_pct":0.0},{"ano":2049,"D":9.18257,"E":19.3763,"A":20.4318,"e_por_a":0.948338,"carga_pct":25.4128,"perda_saldo_pct":56.2438,"perda_consumo_pct":19.3473},{"ano":2074,"D":9.20804,"E":15.0634,"A":17.2079,"e_por_a":0.875379,"carga_pct":27.5308,"perda_saldo_pct":59.6101,"perda_consumo_pct":20.5053},{"ano":2099,"D":10.2285,"E":16.3149,"A":12.2275,"e_por_a":1.33428,"carga_pct":18.0621,"perda_saldo_pct":38.4365,"perda_consumo_pct":13.2218}],"sem_migracao":[{"ano":2024,"D":9.32959,"E":29.0051,"A":13.3829,"e_por_a":2.16732,"carga_pct":11.1197,"perda_saldo_pct":0.0,"perda_consumo_pct":0.0},{"ano":2049,"D":4.38145,"E":18.6888,"A":20.5105,"e_por_a":0.911181,"carga_pct":26.4491,"perda_saldo_pct":57.9582,"perda_consumo_pct":19.9371},{"ano":2074,"D":1.94846,"E":8.67285,"A":17.4546,"e_por_a":0.49688,"carga_pct":48.5025,"perda_saldo_pct":77.074,"perda_consumo_pct":26.5127},{"ano":2099,"D":0.938086,"E":4.07477,"A":10.0711,"e_por_a":0.404599,"carga_pct":59.565,"perda_saldo_pct":81.3319,"perda_consumo_pct":27.9774}],"descendente":{"carga_hoje_pct":11.1197,"carga_2049_pct":25.46,"mesma_parte_pct":-37.8419,"parte_de_hoje_pct":-72.8524,"reposicao_pct":-7.69334}},{"iso":"JPN","ano_contas":2019,"tfr":1.2168,"corte_d":24,"corte_a":63,"hoje":[{"ano":2024,"D":25.8982,"E":58.0161,"A":39.8388,"e_por_a":1.45627,"carga_pct":22.1666,"perda_saldo_pct":0.0,"perda_consumo_pct":0.0},{"ano":2049,"D":19.248,"E":43.2996,"A":42.1563,"e_por_a":1.02712,"carga_pct":31.4283,"perda_saldo_pct":29.4692,"perda_consumo_pct":11.004},{"ano":2074,"D":15.1318,"E":34.5138,"A":34.8395,"e_por_a":0.990652,"carga_pct":32.5852,"perda_saldo_pct":31.9734,"perda_consumo_pct":11.9391},{"ano":2099,"D":12.3216,"E":27.4915,"A":30.345,"e_por_a":0.905964,"carga_pct":35.6312,"perda_saldo_pct":37.7888,"perda_consumo_pct":14.1106}],"reposicao":[{"ano":2024,"D":25.8982,"E":58.0161,"A":39.8388,"e_por_a":1.45627,"carga_pct":22.1666,"perda_saldo_pct":0.0,"perda_consumo_pct":0.0},{"ano":2049,"D":25.7586,"E":43.2996,"A":42.1563,"e_por_a":1.02712,"carga_pct":31.4283,"perda_saldo_pct":29.4692,"perda_consumo_pct":11.004},{"ano":2074,"D":28.6363,"E":41.0039,"A":34.8395,"e_por_a":1.17694,"carga_pct":27.4276,"perda_saldo_pct":19.1814,"perda_consumo_pct":7.16249},{"ano":2099,"D":32.5589,"E":45.8901,"A":31.8256,"e_por_a":1.44193,"carga_pct":22.3871,"perda_saldo_pct":0.984991,"perda_consumo_pct":0.367803}],"sem_migracao":[{"ano":2024,"D":25.8982,"E":58.0161,"A":39.8388,"e_por_a":1.45627,"carga_pct":22.1666,"perda_saldo_pct":0.0,"perda_consumo_pct":0.0},{"ano":2049,"D":17.0476,"E":41.4184,"A":42.2048,"e_por_a":0.981368,"carga_pct":32.8935,"perda_saldo_pct":32.6109,"perda_consumo_pct":12.1772},{"ano":2074,"D":11.4718,"E":28.6974,"A":35.0043,"e_por_a":0.819826,"carga_pct":39.3749,"perda_saldo_pct":43.7038,"perda_consumo_pct":16.3193},{"ano":2099,"D":7.96948,"E":19.7064,"A":27.1981,"e_por_a":0.724553,"carga_pct":44.5524,"perda_saldo_pct":50.246,"perda_consumo_pct":18.7623}],"descendente":{"carga_hoje_pct":22.1666,"carga_2049_pct":31.4283,"mesma_parte_pct":-3.55053,"parte_de_hoje_pct":-31.9734,"reposicao_pct":14.5863}},{"iso":"CRI","ano_contas":2013,"tfr":1.3185,"corte_d":22,"corte_a":61,"hoje":[{"ano":2024,"D":1.54621,"E":2.74161,"A":0.842103,"e_por_a":3.25567,"carga_pct":14.716,"perda_saldo_pct":0.0,"perda_consumo_pct":0.0},{"ano":2049,"D":1.05778,"E":2.65527,"A":1.63438,"e_por_a":1.62464,"carga_pct":29.4899,"perda_saldo_pct":50.0982,"perda_consumo_pct":27.2612},{"ano":2074,"D":0.743211,"E":1.90844,"A":2.06053,"e_por_a":0.926187,"carga_pct":51.7285,"perda_saldo_pct":71.5515,"perda_consumo_pct":38.9352},{"ano":2099,"D":0.53519,"E":1.36121,"A":1.73267,"e_por_a":0.785619,"carga_pct":60.9842,"perda_saldo_pct":75.8692,"perda_consumo_pct":41.2847}],"reposicao":[{"ano":2024,"D":1.54621,"E":2.74161,"A":0.842103,"e_por_a":3.25567,"carga_pct":14.716,"perda_saldo_pct":0.0,"perda_consumo_pct":0.0},{"ano":2049,"D":1.38645,"E":2.65765,"A":1.63438,"e_por_a":1.62609,"carga_pct":29.4635,"perda_saldo_pct":50.0535,"perda_consumo_pct":27.2369},{"ano":2074,"D":1.39651,"E":2.28522,"A":2.06053,"e_por_a":1.10904,"carga_pct":43.1996,"perda_saldo_pct":65.935,"perda_consumo_pct":35.8789},{"ano":2099,"D":1.44871,"E":2.34726,"A":1.83898,"e_por_a":1.2764,"carga_pct":37.5356,"perda_saldo_pct":60.7947,"perda_consumo_pct":33.0818}],"sem_migracao":[{"ano":2024,"D":1.54621,"E":2.74161,"A":0.842103,"e_por_a":3.25567,"carga_pct":14.716,"perda_saldo_pct":0.0,"perda_consumo_pct":0.0},{"ano":2049,"D":1.04827,"E":2.63653,"A":1.63154,"e_por_a":1.61598,"carga_pct":29.6479,"perda_saldo_pct":50.3641,"perda_consumo_pct":27.4059},{"ano":2074,"D":0.726773,"E":1.87168,"A":2.04605,"e_por_a":0.914775,"carga_pct":52.3739,"perda_saldo_pct":71.9021,"perda_consumo_pct":39.1259},{"ano":2099,"D":0.515172,"E":1.31456,"A":1.70222,"e_por_a":0.772263,"carga_pct":62.0388,"perda_saldo_pct":76.2794,"perda_consumo_pct":41.5079}],"descendente":{"carga_hoje_pct":14.716,"carga_2049_pct":29.4899,"mesma_parte_pct":-42.9911,"parte_de_hoje_pct":-71.5515,"reposicao_pct":-31.797}}]}</script>
+    <!-- PG-DATA-END -->
+</section>
+<!-- PG-HTML-END -->
 
 <!-- ─── FRENTES DE INVESTIGAÇÃO ───────────────────────────────── -->
 <section class="wrap" id="pesquisa">
@@ -1535,7 +1665,74 @@ const i18n = {
   pt: {
     nov_ultima: "Última atualização: 05/12/2026", // NOV
     nov_novo: "Novo:", // NOV
-    nov_lista: "<li>Página inicial: contribuição entre gerações em quatro países (<a href=\"#contribuicao\">ver</a>).</li><li>Qualidade de vida por tipo de família e por idade (colaboradores).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas as novidades →</a></li>", // NOV
+    nov_lista: "<li>Página inicial: pressão entre gerações, contribuintes por aposentado de 2024 a 2099 (<a href=\"#pressao\">ver</a>).</li><li>Contribuição entre gerações em quatro países (<a href=\"#contribuicao\">ver</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas as novidades →</a></li>", // NOV
+    pg_n1_titulo: "Quem cria filhos entrega mais. Quanto volta?", // PG
+    pg_pz_pop: "Quem são", // PG
+    pg_pz_renda: "Quem ganha", // PG
+    pg_pz_consumo: "Com quanto ficam", // PG
+    pg_pz_pop_sub: "das pessoas", // PG
+    pg_pz_renda_sub: "da renda do trabalho", // PG
+    pg_pz_consumo_sub: "do consumo, privado e público", // PG
+    pg_n1_frase: "{pais}, {ano}: a URSS com filhos é <strong>{pop}</strong> das pessoas, ganha <strong>{renda}</strong> do que se ganha com trabalho e fica com <strong>{consumo}</strong> do que se consome.", // PG
+    pg_n1_cem: "De cada 100 que ganha com o trabalho, vão a filhos, jovens e idosos, em dinheiro da família e impostos: <strong>{u}</strong> na URSS com filhos e <strong>{s}</strong> no adulto sem filhos.", // PG
+    pg_n1_link: "Ver a conta completa por país", // PG
+    pg_eyebrow: "Pressão entre gerações", // PG
+    pg_frase: "A cada geração haverá menos contribuintes para cada aposentado, até não haver mais contribuintes ou aposentados.", // PG
+    pg_pergunta: "Quem vai perder: o aposentado, o trabalhador ou quem está nascendo?", // PG
+    pg_contrib: "Contribuintes", // PG
+    pg_apos: "Aposentados", // PG
+    pg_por_apos: "Contribuintes por aposentado", // PG
+    pg_n2_nota: "{pais}, com a fecundidade de hoje ({tfr} filho por mulher). Em milhões de pessoas.", // PG
+    pg_n2_link: "Ver a conta completa e a leitura", // PG
+    pg_mi: "{v} mi", // PG
+    pg_titulo: "Menos contribuintes para cada aposentado: a pressão sobre quem trabalha aumenta.", // PG
+    pg_esq_t: "Como a queda passa de geração em geração", // PG
+    pg_esq_sub: "Esquema com fecundidade 1,0 e gerações separadas por 25 anos. Cada momento traz uma geração menor; a área colorida mostra o tamanho em relação à base.", // PG
+    pg_base: "Base inicial", // PG
+    pg_impacto: "{n}º impacto", // PG
+    pg_total: "total {v}", // PG
+    pg_asc1: "Ascendentes por", // PG
+    pg_asc2: "estruturador", // PG
+    pg_idades: "Em cada linha, da esquerda para a direita: 0–25, 26–50 e 51–75 anos.", // PG
+    pg_seta: "Setas laranja: os jovens que chegam diante de quem passa a aposentado: {lista}.", // PG
+    pg_para: "{a} para {b}", // PG
+    pg_paises_t: "Quatro países, com a fecundidade de hoje", // PG
+    pg_paises_sub: "Cada linha é uma geração e cada coluna um ciclo de 25 anos. A área do círculo é o tamanho; o anel tracejado, o tamanho dessa idade em 2024. A porcentagem é a variação em relação à geração anterior na mesma idade.", // PG
+    pg_g1: "Idosos de hoje", // PG
+    pg_g2: "Estruturadores de hoje", // PG
+    pg_g3: "Descendentes de hoje", // PG
+    pg_g4: "Nascem até 2049", // PG
+    pg_g5: "Nascem até 2074", // PG
+    pg_g6: "Nascem até 2099", // PG
+    pg_descende: "descende", // PG
+    pg_contribui: "contribui", // PG
+    pg_aposenta: "aposenta", // PG
+    pg_lin_razao: "Contribuintes por aposentado", // PG
+    pg_lin_carga: "Parte da renda do trabalho que vai aos aposentados, se eles continuam a receber o mesmo", // PG
+    pg_lin_perda: "O que o aposentado perde do que o Estado lhe entrega, se essa parte não sobe", // PG
+    pg_saidas_t: "As duas saídas", // PG
+    pg_s1_t: "O aposentado continua a receber o mesmo", // PG
+    pg_s1_txt: "da renda do trabalho de quem contribui vai aos aposentados (2024 → 2049 → 2074).", // PG
+    pg_s2_t: "Quem trabalha continua a entregar a mesma parte", // PG
+    pg_s2_txt: "do que o Estado entrega a cada aposentado, em 2049 e 2074. No consumo do aposentado: {c49} e {c74}.", // PG
+    pg_desc_t: "O descendente de hoje", // PG
+    pg_desc_1: "Quando trabalhar, por volta de 2049, a parte da renda dele que vai aos aposentados passa de <strong>{c24}</strong> para <strong>{c49}</strong>, se eles continuam a receber o mesmo.", // PG
+    pg_desc_2: "Quando se aposentar, por volta de 2074, o que ele recebe do Estado muda em <strong>{mesma}</strong> se os filhos entregarem a mesma parte da renda que ele entregou, e em <strong>{hoje}</strong> se entregarem só a parte de hoje.", // PG
+    pg_desc_3: "Se a fecundidade chegar a 2,1 em 25 anos, a primeira variação passa a <strong>{rep}</strong>.", // PG
+    pg_futuro: "O futuro de quem nasce hoje depende de quem ainda vai nascer.", // PG
+    pg_leit_t: "A leitura · tese do autor", // PG
+    pg_leit_1: "Pressionado a contribuir mais, o estruturador protege a própria renda: adia ou evita filhos, ou resiste a pagar. A geração seguinte vem menor, e a pressão volta maior.", // PG
+    pg_leit_2: "A automação e o custo crescente por filho apertam a renda do estruturador e reforçam o ciclo.", // PG
+    pg_leit_3: "Produzir mais não basta: é preciso quem receba por produzir e quem possa comprar. Com a fecundidade abaixo de 2,1, os dois encolhem a cada geração.", // PG
+    pg_notas: "Como ler: o que a conta mede e o que não mede", // PG
+    pg_n_nao: "A conta não mede se uma carga maior leva a menos filhos ou a deixar de pagar. Essa ligação é a tese do autor, na leitura acima.", // PG
+    pg_n_quem: "Contribuintes: Estruturadores (Itália, Coreia do Sul e Costa Rica, 23 a 60 anos; Japão, 25 a 62). Aposentados: Ascendentes (61 anos ou mais; Japão, 63 ou mais). São faixas de idade das contas, não o cadastro de quem paga ou recebe.", // PG
+    pg_n_valores: "Os valores por pessoa são os das contas de cada país (Itália 2023, Coreia do Sul 2024, Japão 2019, Costa Rica 2013) e ficam constantes, sem ganho de produtividade.", // PG
+    pg_n_estado: "“O que o Estado entrega” é o saldo líquido: dinheiro e serviços recebidos menos o que o aposentado paga. Família, poupança e previdência privada ficam de fora. A parte da renda é uma equivalência, não uma alíquota legal.", // PG
+    pg_n_pop: "População: projeção por coorte do AINU sobre a ONU (WPP 2024), com a fecundidade de 2024 mantida e a migração da ONU. Sem migração, os contribuintes por aposentado em 2074 seriam: {lista}.", // PG
+    pg_n_ciclo: "Os ciclos de 25 anos acompanham as gerações de forma aproximada: em 2074, os Descendentes de hoje terão cerca de 50 a 74 anos.", // PG
+    pg_n_esq: "O esquema com fecundidade 1,0 é ilustrativo, sem mortalidade nem migração; os totais vêm das gerações sem arredondar.", // PG
+    pg_fontes: "Fontes: ", // PG
     cg_eyebrow: "Contribuição entre gerações", // CG
     cg_title: "Quanto é a contribuição dos adultos que criam filhos, dos adultos avulsos (sem filhos) e dos ascendentes (idosos) no agregado da economia em relação a compartilhar seu trabalho com toda a sociedade, em especial com as futuras gerações? Quanto uma URSS contribui para o desenvolvimento social e econômico de sua sociedade e quanto recebe de retorno desse investimento?", // CG
     cg_urss: "URSS: Unidade de Reprodução Social Sustentável. Em “URSS com filhos” estão os adultos que têm ou tiveram filhos.", // CG
@@ -1768,7 +1965,74 @@ const i18n = {
   en: {
     nov_ultima: "Last updated: 5 Dec 2026", // NOV
     nov_novo: "New:", // NOV
-    nov_lista: "<li>Home page: contribution between generations in four countries (<a href=\"#contribuicao\">see</a>).</li><li>Quality of life by type of family and by age (collaborators).</li><li class=\"nov-todas\"><a href=\"novidades/\">All updates →</a></li>", // NOV
+    nov_lista: "<li>Home page: pressure between generations, contributors per retiree from 2024 to 2099 (<a href=\"#pressao\">see</a>).</li><li>Contribution between generations in four countries (<a href=\"#contribuicao\">see</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">All updates →</a></li>", // NOV
+    pg_n1_titulo: "Those who raise children give more. How much comes back?", // PG
+    pg_pz_pop: "Who they are", // PG
+    pg_pz_renda: "Who earns", // PG
+    pg_pz_consumo: "What they end up with", // PG
+    pg_pz_pop_sub: "of people", // PG
+    pg_pz_renda_sub: "of labour income", // PG
+    pg_pz_consumo_sub: "of consumption, private and public", // PG
+    pg_n1_frase: "{pais}, {ano}: the URSS with children is <strong>{pop}</strong> of people, earns <strong>{renda}</strong> of all labour income and ends up with <strong>{consumo}</strong> of all consumption.", // PG
+    pg_n1_cem: "Of every 100 earned from work, this goes to children, young people and older people, in family money and taxes: <strong>{u}</strong> in the URSS with children and <strong>{s}</strong> for the adult without children.", // PG
+    pg_n1_link: "See the full account by country", // PG
+    pg_eyebrow: "Pressure between generations", // PG
+    pg_frase: "With each generation there will be fewer contributors for each retiree, until there are no more contributors or retirees.", // PG
+    pg_pergunta: "Who will lose: the retiree, the worker or those being born?", // PG
+    pg_contrib: "Contributors", // PG
+    pg_apos: "Retirees", // PG
+    pg_por_apos: "Contributors per retiree", // PG
+    pg_n2_nota: "{pais}, with today's fertility ({tfr} children per woman). Millions of people.", // PG
+    pg_n2_link: "See the full account and the reading", // PG
+    pg_mi: "{v} m", // PG
+    pg_titulo: "Fewer contributors for each retiree: the pressure on those who work rises.", // PG
+    pg_esq_t: "How the fall passes from generation to generation", // PG
+    pg_esq_sub: "Scheme with fertility of 1.0 and generations 25 years apart. Each moment brings a smaller generation; the shaded area shows its size relative to the base.", // PG
+    pg_base: "Starting base", // PG
+    pg_impacto: "Impact {n}", // PG
+    pg_total: "total {v}", // PG
+    pg_asc1: "Ascendants per", // PG
+    pg_asc2: "structurer", // PG
+    pg_idades: "In each row, left to right: ages 0–25, 26–50 and 51–75.", // PG
+    pg_seta: "Orange arrows: the young people arriving to face those who retire: {lista}.", // PG
+    pg_para: "{a} for {b}", // PG
+    pg_paises_t: "Four countries, with today's fertility", // PG
+    pg_paises_sub: "Each row is a generation and each column a 25-year cycle. The circle's area is its size; the dashed ring is the size of that age in 2024. The percentage is the change from the previous generation at the same age.", // PG
+    pg_g1: "Today's older people", // PG
+    pg_g2: "Today's Structurers", // PG
+    pg_g3: "Today's Descendants", // PG
+    pg_g4: "Born by 2049", // PG
+    pg_g5: "Born by 2074", // PG
+    pg_g6: "Born by 2099", // PG
+    pg_descende: "dependent", // PG
+    pg_contribui: "contributes", // PG
+    pg_aposenta: "retired", // PG
+    pg_lin_razao: "Contributors per retiree", // PG
+    pg_lin_carga: "Share of labour income that goes to retirees, if they keep receiving the same", // PG
+    pg_lin_perda: "What the retiree loses of what the State provides, if that share does not rise", // PG
+    pg_saidas_t: "The two ways out", // PG
+    pg_s1_t: "The retiree keeps receiving the same", // PG
+    pg_s1_txt: "of contributors' labour income goes to retirees (2024 → 2049 → 2074).", // PG
+    pg_s2_t: "Workers keep giving the same share", // PG
+    pg_s2_txt: "of what the State provides to each retiree, in 2049 and 2074. In the retiree's consumption: {c49} and {c74}.", // PG
+    pg_desc_t: "Today's descendant", // PG
+    pg_desc_1: "When working, around 2049, the share of their income that goes to retirees moves from <strong>{c24}</strong> to <strong>{c49}</strong>, if retirees keep receiving the same.", // PG
+    pg_desc_2: "On retiring, around 2074, what they receive from the State changes by <strong>{mesma}</strong> if their children give the same share of income they gave, and by <strong>{hoje}</strong> if the children give only today's share.", // PG
+    pg_desc_3: "If fertility reaches 2.1 within 25 years, the first change becomes <strong>{rep}</strong>.", // PG
+    pg_futuro: "The future of those born today depends on those still to be born.", // PG
+    pg_leit_t: "The reading · the author's thesis", // PG
+    pg_leit_1: "Pressed to contribute more, the structurer protects their own income: postpones or avoids children, or resists paying. The next generation comes smaller, and the pressure returns larger.", // PG
+    pg_leit_2: "Automation and the rising cost per child squeeze the structurer's income and reinforce the cycle.", // PG
+    pg_leit_3: "Producing more is not enough: someone must be paid for producing and someone must be able to buy. With fertility below 2.1, both shrink with every generation.", // PG
+    pg_notas: "How to read: what the account measures and what it does not", // PG
+    pg_n_nao: "The account does not measure whether a heavier burden leads to fewer children or to non-payment. That link is the author's thesis, in the reading above.", // PG
+    pg_n_quem: "Contributors: Structurers (Italy, South Korea and Costa Rica, ages 23–60; Japan, 25–62). Retirees: Ascendants (61 and over; Japan, 63 and over). These are age groups in the accounts, not a register of who pays or receives.", // PG
+    pg_n_valores: "Per-person values are those of each country's accounts (Italy 2023, South Korea 2024, Japan 2019, Costa Rica 2013) and are held constant, with no productivity gain.", // PG
+    pg_n_estado: "“What the State provides” is the net balance: cash and services received minus what the retiree pays. Family, savings and private pensions are left out. The share of income is an equivalence, not a statutory rate.", // PG
+    pg_n_pop: "Population: AINU cohort projection on UN data (WPP 2024), with 2024 fertility held and UN migration. Without migration, contributors per retiree in 2074 would be: {lista}.", // PG
+    pg_n_ciclo: "The 25-year cycles track generations approximately: in 2074, today's Descendants will be about 50 to 74.", // PG
+    pg_n_esq: "The fertility 1.0 scheme is illustrative, with no mortality or migration; totals come from the unrounded generations.", // PG
+    pg_fontes: "Sources: ", // PG
     cg_eyebrow: "Contribution between generations", // CG
     cg_title: "How much do adults who raise children, single adults (without children) and ascendants (older people) contribute to the economy as a whole by sharing their work with all of society, especially with future generations? How much does a URSS contribute to the social and economic development of its society, and how much does it get back from that investment?", // CG
     cg_urss: "URSS: Sustainable Social Reproduction Unit. “URSS with children” covers adults who have or have had children.", // CG
@@ -2001,7 +2265,74 @@ const i18n = {
   es: {
     nov_ultima: "Última actualización: 05/12/2026", // NOV
     nov_novo: "Novedades:", // NOV
-    nov_lista: "<li>Página inicial: contribución entre generaciones en cuatro países (<a href=\"#contribuicao\">ver</a>).</li><li>Calidad de vida por tipo de familia y por edad (colaboradores).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas las novedades →</a></li>", // NOV
+    nov_lista: "<li>Página inicial: presión entre generaciones, contribuyentes por jubilado de 2024 a 2099 (<a href=\"#pressao\">ver</a>).</li><li>Contribución entre generaciones en cuatro países (<a href=\"#contribuicao\">ver</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas las novedades →</a></li>", // NOV
+    pg_n1_titulo: "Quien cría hijos entrega más. ¿Cuánto vuelve?", // PG
+    pg_pz_pop: "Quiénes son", // PG
+    pg_pz_renda: "Quién gana", // PG
+    pg_pz_consumo: "Con cuánto se quedan", // PG
+    pg_pz_pop_sub: "de las personas", // PG
+    pg_pz_renda_sub: "de la renta del trabajo", // PG
+    pg_pz_consumo_sub: "del consumo, privado y público", // PG
+    pg_n1_frase: "{pais}, {ano}: la URSS con hijos es el <strong>{pop}</strong> de las personas, gana el <strong>{renda}</strong> de la renta del trabajo y se queda con el <strong>{consumo}</strong> del consumo.", // PG
+    pg_n1_cem: "De cada 100 que gana con el trabajo, van a hijos, jóvenes y mayores, en dinero de la familia e impuestos: <strong>{u}</strong> en la URSS con hijos y <strong>{s}</strong> en el adulto sin hijos.", // PG
+    pg_n1_link: "Ver la cuenta completa por país", // PG
+    pg_eyebrow: "Presión entre generaciones", // PG
+    pg_frase: "En cada generación habrá menos contribuyentes por cada jubilado, hasta que no haya más contribuyentes ni jubilados.", // PG
+    pg_pergunta: "¿Quién va a perder: el jubilado, el trabajador o quien está naciendo?", // PG
+    pg_contrib: "Contribuyentes", // PG
+    pg_apos: "Jubilados", // PG
+    pg_por_apos: "Contribuyentes por jubilado", // PG
+    pg_n2_nota: "{pais}, con la fecundidad de hoy ({tfr} hijos por mujer). En millones de personas.", // PG
+    pg_n2_link: "Ver la cuenta completa y la lectura", // PG
+    pg_mi: "{v} M", // PG
+    pg_titulo: "Menos contribuyentes por cada jubilado: la presión sobre quien trabaja aumenta.", // PG
+    pg_esq_t: "Cómo la caída pasa de generación en generación", // PG
+    pg_esq_sub: "Esquema con fecundidad 1,0 y generaciones separadas por 25 años. Cada momento trae una generación menor; el área coloreada muestra su tamaño respecto de la base.", // PG
+    pg_base: "Base inicial", // PG
+    pg_impacto: "Impacto {n}", // PG
+    pg_total: "total {v}", // PG
+    pg_asc1: "Ascendientes por", // PG
+    pg_asc2: "estructurador", // PG
+    pg_idades: "En cada fila, de izquierda a derecha: 0–25, 26–50 y 51–75 años.", // PG
+    pg_seta: "Flechas naranjas: los jóvenes que llegan frente a quienes pasan a jubilados: {lista}.", // PG
+    pg_para: "{a} para {b}", // PG
+    pg_paises_t: "Cuatro países, con la fecundidad de hoy", // PG
+    pg_paises_sub: "Cada fila es una generación y cada columna un ciclo de 25 años. El área del círculo es su tamaño; el anillo discontinuo, el tamaño de esa edad en 2024. El porcentaje es la variación respecto de la generación anterior a la misma edad.", // PG
+    pg_g1: "Mayores de hoy", // PG
+    pg_g2: "Estructuradores de hoy", // PG
+    pg_g3: "Descendientes de hoy", // PG
+    pg_g4: "Nacen hasta 2049", // PG
+    pg_g5: "Nacen hasta 2074", // PG
+    pg_g6: "Nacen hasta 2099", // PG
+    pg_descende: "depende", // PG
+    pg_contribui: "contribuye", // PG
+    pg_aposenta: "jubilado", // PG
+    pg_lin_razao: "Contribuyentes por jubilado", // PG
+    pg_lin_carga: "Parte de la renta del trabajo que va a los jubilados, si siguen recibiendo lo mismo", // PG
+    pg_lin_perda: "Lo que el jubilado pierde de lo que el Estado le entrega, si esa parte no sube", // PG
+    pg_saidas_t: "Las dos salidas", // PG
+    pg_s1_t: "El jubilado sigue recibiendo lo mismo", // PG
+    pg_s1_txt: "de la renta del trabajo de quien contribuye va a los jubilados (2024 → 2049 → 2074).", // PG
+    pg_s2_t: "Quien trabaja sigue entregando la misma parte", // PG
+    pg_s2_txt: "de lo que el Estado entrega a cada jubilado, en 2049 y 2074. En el consumo del jubilado: {c49} y {c74}.", // PG
+    pg_desc_t: "El descendiente de hoy", // PG
+    pg_desc_1: "Cuando trabaje, hacia 2049, la parte de su renta que va a los jubilados pasa de <strong>{c24}</strong> a <strong>{c49}</strong>, si estos siguen recibiendo lo mismo.", // PG
+    pg_desc_2: "Cuando se jubile, hacia 2074, lo que recibe del Estado cambia en <strong>{mesma}</strong> si los hijos entregan la misma parte de la renta que él entregó, y en <strong>{hoje}</strong> si entregan solo la parte de hoy.", // PG
+    pg_desc_3: "Si la fecundidad llega a 2,1 en 25 años, la primera variación pasa a <strong>{rep}</strong>.", // PG
+    pg_futuro: "El futuro de quien nace hoy depende de quienes aún van a nacer.", // PG
+    pg_leit_t: "La lectura · tesis del autor", // PG
+    pg_leit_1: "Presionado a contribuir más, el estructurador protege su propia renta: aplaza o evita los hijos, o se resiste a pagar. La generación siguiente llega más pequeña, y la presión vuelve mayor.", // PG
+    pg_leit_2: "La automatización y el coste creciente por hijo aprietan la renta del estructurador y refuerzan el ciclo.", // PG
+    pg_leit_3: "Producir más no basta: hace falta quien cobre por producir y quien pueda comprar. Con la fecundidad por debajo de 2,1, ambos se reducen en cada generación.", // PG
+    pg_notas: "Cómo leer: lo que la cuenta mide y lo que no", // PG
+    pg_n_nao: "La cuenta no mide si una carga mayor lleva a tener menos hijos o a dejar de pagar. Ese vínculo es la tesis del autor, en la lectura de arriba.", // PG
+    pg_n_quem: "Contribuyentes: Estructuradores (Italia, Corea del Sur y Costa Rica, 23 a 60 años; Japón, 25 a 62). Jubilados: Ascendientes (61 años o más; Japón, 63 o más). Son grupos de edad de las cuentas, no el registro de quién paga o cobra.", // PG
+    pg_n_valores: "Los valores por persona son los de las cuentas de cada país (Italia 2023, Corea del Sur 2024, Japón 2019, Costa Rica 2013) y se mantienen constantes, sin ganancia de productividad.", // PG
+    pg_n_estado: "«Lo que el Estado entrega» es el saldo neto: dinero y servicios recibidos menos lo que el jubilado paga. Quedan fuera la familia, el ahorro y las pensiones privadas. La parte de la renta es una equivalencia, no un tipo legal.", // PG
+    pg_n_pop: "Población: proyección por cohortes de AINU sobre la ONU (WPP 2024), con la fecundidad de 2024 mantenida y la migración de la ONU. Sin migración, los contribuyentes por jubilado en 2074 serían: {lista}.", // PG
+    pg_n_ciclo: "Los ciclos de 25 años siguen a las generaciones de forma aproximada: en 2074, los Descendientes de hoy tendrán unos 50 a 74 años.", // PG
+    pg_n_esq: "El esquema con fecundidad 1,0 es ilustrativo, sin mortalidad ni migración; los totales salen de las generaciones sin redondear.", // PG
+    pg_fontes: "Fuentes: ", // PG
     cg_eyebrow: "Contribución entre generaciones", // CG
     cg_title: "¿Cuál es la contribución de los adultos que crían hijos, de los adultos solos (sin hijos) y de los ascendientes (mayores) al conjunto de la economía al compartir su trabajo con toda la sociedad, en especial con las generaciones futuras? ¿Cuánto contribuye una URSS al desarrollo social y económico de su sociedad y cuánto recibe de retorno por esa inversión?", // CG
     cg_urss: "URSS: Unidad de Reproducción Social Sostenible. En “URSS con hijos” están los adultos que tienen o han tenido hijos.", // CG
@@ -2234,7 +2565,74 @@ const i18n = {
   fr: {
     nov_ultima: "Dernière mise à jour : 05/12/2026", // NOV
     nov_novo: "Nouveau :", // NOV
-    nov_lista: "<li>Page d’accueil : contribution entre générations dans quatre pays (<a href=\"#contribuicao\">voir</a>).</li><li>Qualité de vie par type de famille et par âge (collaborateurs).</li><li class=\"nov-todas\"><a href=\"novidades/\">Toutes les nouveautés →</a></li>", // NOV
+    nov_lista: "<li>Page d’accueil : pression entre générations, cotisants par retraité de 2024 à 2099 (<a href=\"#pressao\">voir</a>).</li><li>Contribution entre générations dans quatre pays (<a href=\"#contribuicao\">voir</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Toutes les nouveautés →</a></li>", // NOV
+    pg_n1_titulo: "Qui élève des enfants donne plus. Combien revient ?", // PG
+    pg_pz_pop: "Qui ils sont", // PG
+    pg_pz_renda: "Qui gagne", // PG
+    pg_pz_consumo: "Ce qui leur reste", // PG
+    pg_pz_pop_sub: "des personnes", // PG
+    pg_pz_renda_sub: "du revenu du travail", // PG
+    pg_pz_consumo_sub: "de la consommation, privée et publique", // PG
+    pg_n1_frase: "{pais}, {ano} : l’URSS avec enfants représente <strong>{pop}</strong> des personnes, gagne <strong>{renda}</strong> du revenu du travail et dispose de <strong>{consumo}</strong> de la consommation.", // PG
+    pg_n1_cem: "Sur 100 gagnés par le travail, vont aux enfants, aux jeunes et aux personnes âgées, en argent familial et en impôts : <strong>{u}</strong> dans l’URSS avec enfants et <strong>{s}</strong> chez l’adulte sans enfants.", // PG
+    pg_n1_link: "Voir le compte complet par pays", // PG
+    pg_eyebrow: "Pression entre générations", // PG
+    pg_frase: "À chaque génération, il y aura moins de cotisants pour chaque retraité, jusqu’à ce qu’il n’y ait plus de cotisants ni de retraités.", // PG
+    pg_pergunta: "Qui va perdre : le retraité, le travailleur ou celui qui naît ?", // PG
+    pg_contrib: "Cotisants", // PG
+    pg_apos: "Retraités", // PG
+    pg_por_apos: "Cotisants par retraité", // PG
+    pg_n2_nota: "{pais}, avec la fécondité d’aujourd’hui ({tfr} enfant par femme). En millions de personnes.", // PG
+    pg_n2_link: "Voir le compte complet et la lecture", // PG
+    pg_mi: "{v} M", // PG
+    pg_titulo: "Moins de cotisants pour chaque retraité : la pression sur ceux qui travaillent augmente.", // PG
+    pg_esq_t: "Comment la baisse passe de génération en génération", // PG
+    pg_esq_sub: "Schéma avec une fécondité de 1,0 et des générations séparées de 25 ans. Chaque moment apporte une génération plus petite ; la surface colorée montre sa taille par rapport à la base.", // PG
+    pg_base: "Base initiale", // PG
+    pg_impacto: "Choc {n}", // PG
+    pg_total: "total {v}", // PG
+    pg_asc1: "Ascendants par", // PG
+    pg_asc2: "structurateur", // PG
+    pg_idades: "Sur chaque ligne, de gauche à droite : 0–25, 26–50 et 51–75 ans.", // PG
+    pg_seta: "Flèches orange : les jeunes qui arrivent face à ceux qui deviennent retraités : {lista}.", // PG
+    pg_para: "{a} pour {b}", // PG
+    pg_paises_t: "Quatre pays, avec la fécondité d’aujourd’hui", // PG
+    pg_paises_sub: "Chaque ligne est une génération et chaque colonne un cycle de 25 ans. La surface du cercle est sa taille ; l’anneau en pointillé, la taille de cet âge en 2024. Le pourcentage est la variation par rapport à la génération précédente au même âge.", // PG
+    pg_g1: "Aînés d’aujourd’hui", // PG
+    pg_g2: "Structurateurs d’aujourd’hui", // PG
+    pg_g3: "Descendants d’aujourd’hui", // PG
+    pg_g4: "Nés d’ici 2049", // PG
+    pg_g5: "Nés d’ici 2074", // PG
+    pg_g6: "Nés d’ici 2099", // PG
+    pg_descende: "à charge", // PG
+    pg_contribui: "cotise", // PG
+    pg_aposenta: "retraité", // PG
+    pg_lin_razao: "Cotisants par retraité", // PG
+    pg_lin_carga: "Part du revenu du travail qui va aux retraités, s’ils continuent à recevoir autant", // PG
+    pg_lin_perda: "Ce que le retraité perd de ce que l’État lui fournit, si cette part n’augmente pas", // PG
+    pg_saidas_t: "Les deux issues", // PG
+    pg_s1_t: "Le retraité continue à recevoir autant", // PG
+    pg_s1_txt: "du revenu du travail des cotisants va aux retraités (2024 → 2049 → 2074).", // PG
+    pg_s2_t: "Ceux qui travaillent continuent à donner la même part", // PG
+    pg_s2_txt: "de ce que l’État fournit à chaque retraité, en 2049 et 2074. Sur la consommation du retraité : {c49} et {c74}.", // PG
+    pg_desc_t: "Le descendant d’aujourd’hui", // PG
+    pg_desc_1: "Quand il travaillera, vers 2049, la part de son revenu qui va aux retraités passe de <strong>{c24}</strong> à <strong>{c49}</strong>, s’ils continuent à recevoir autant.", // PG
+    pg_desc_2: "Quand il prendra sa retraite, vers 2074, ce qu’il reçoit de l’État varie de <strong>{mesma}</strong> si les enfants donnent la même part de revenu que lui, et de <strong>{hoje}</strong> s’ils ne donnent que la part d’aujourd’hui.", // PG
+    pg_desc_3: "Si la fécondité atteint 2,1 en 25 ans, la première variation devient <strong>{rep}</strong>.", // PG
+    pg_futuro: "L’avenir de ceux qui naissent aujourd’hui dépend de ceux qui naîtront encore.", // PG
+    pg_leit_t: "La lecture · thèse de l’auteur", // PG
+    pg_leit_1: "Poussé à contribuer davantage, le structurateur protège son propre revenu : il reporte ou évite les enfants, ou résiste à payer. La génération suivante arrive plus petite, et la pression revient plus forte.", // PG
+    pg_leit_2: "L’automatisation et le coût croissant par enfant compriment le revenu du structurateur et renforcent le cycle.", // PG
+    pg_leit_3: "Produire plus ne suffit pas : il faut des gens payés pour produire et des gens qui peuvent acheter. Avec une fécondité sous 2,1, les deux diminuent à chaque génération.", // PG
+    pg_notas: "Comment lire : ce que le compte mesure et ne mesure pas", // PG
+    pg_n_nao: "Le compte ne mesure pas si une charge plus lourde conduit à avoir moins d’enfants ou à ne plus payer. Ce lien est la thèse de l’auteur, dans la lecture ci-dessus.", // PG
+    pg_n_quem: "Cotisants : Structurateurs (Italie, Corée du Sud et Costa Rica, 23 à 60 ans ; Japon, 25 à 62). Retraités : Ascendants (61 ans ou plus ; Japon, 63 ou plus). Ce sont des groupes d’âge des comptes, non un fichier de ceux qui paient ou reçoivent.", // PG
+    pg_n_valores: "Les valeurs par personne sont celles des comptes de chaque pays (Italie 2023, Corée du Sud 2024, Japon 2019, Costa Rica 2013) et restent constantes, sans gain de productivité.", // PG
+    pg_n_estado: "« Ce que l’État fournit » est le solde net : argent et services reçus moins ce que paie le retraité. La famille, l’épargne et les retraites privées sont exclues. La part du revenu est une équivalence, non un taux légal.", // PG
+    pg_n_pop: "Population : projection par cohortes d’AINU à partir de l’ONU (WPP 2024), fécondité de 2024 maintenue et migration de l’ONU. Sans migration, les cotisants par retraité en 2074 seraient : {lista}.", // PG
+    pg_n_ciclo: "Les cycles de 25 ans suivent les générations de façon approximative : en 2074, les Descendants d’aujourd’hui auront environ 50 à 74 ans.", // PG
+    pg_n_esq: "Le schéma à fécondité 1,0 est illustratif, sans mortalité ni migration ; les totaux viennent des générations non arrondies.", // PG
+    pg_fontes: "Sources : ", // PG
     cg_eyebrow: "Contribution entre générations", // CG
     cg_title: "Quelle est la contribution des adultes qui élèvent des enfants, des adultes seuls (sans enfants) et des ascendants (personnes âgées) à l’ensemble de l’économie lorsqu’ils partagent leur travail avec toute la société, en particulier avec les générations futures ? Combien une URSS contribue-t-elle au développement social et économique de sa société, et combien reçoit-elle en retour de cet investissement ?", // CG
     cg_urss: "URSS : Unité de Reproduction Sociale Durable. « URSS avec enfants » désigne les adultes qui ont ou ont eu des enfants.", // CG
@@ -2467,7 +2865,74 @@ const i18n = {
   ko: {
     nov_ultima: "최종 업데이트: 2026년 12월 5일", // NOV
     nov_novo: "새 소식:", // NOV
-    nov_lista: "<li>첫 화면: 네 나라의 세대 간 기여 (<a href=\"#contribuicao\">보기</a>).</li><li>가족 유형과 연령별로 본 삶의 질 (협력 연구자).</li><li class=\"nov-todas\"><a href=\"novidades/\">모든 새 소식 →</a></li>", // NOV
+    nov_lista: "<li>첫 화면: 세대 간 압력, 2024~2099년 은퇴자 1명당 기여자 (<a href=\"#pressao\">보기</a>).</li><li>네 나라의 세대 간 기여 (<a href=\"#contribuicao\">보기</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">모든 새 소식 →</a></li>", // NOV
+    pg_n1_titulo: "자녀를 기르는 사람이 더 많이 내놓습니다. 얼마가 돌아올까요?", // PG
+    pg_pz_pop: "누가 있나", // PG
+    pg_pz_renda: "누가 버나", // PG
+    pg_pz_consumo: "얼마가 남나", // PG
+    pg_pz_pop_sub: "인구 비중", // PG
+    pg_pz_renda_sub: "노동소득 비중", // PG
+    pg_pz_consumo_sub: "소비 비중(민간+공공)", // PG
+    pg_n1_frase: "{pais}, {ano}: 자녀 있는 URSS는 인구의 <strong>{pop}</strong>이고, 전체 노동소득의 <strong>{renda}</strong>를 벌며, 전체 소비의 <strong>{consumo}</strong>를 씁니다.", // PG
+    pg_n1_cem: "노동으로 번 100 가운데 가족의 돈과 세금으로 자녀·청년·노년에게 가는 몫: 자녀 있는 URSS <strong>{u}</strong>, 자녀 없는 성인 <strong>{s}</strong>.", // PG
+    pg_n1_link: "국가별 전체 계정 보기", // PG
+    pg_eyebrow: "세대 간 압력", // PG
+    pg_frase: "세대가 지날수록 은퇴자 1명당 기여자는 줄어들며, 결국 기여자도 은퇴자도 남지 않게 됩니다.", // PG
+    pg_pergunta: "누가 잃게 될까요: 은퇴자, 일하는 사람, 아니면 지금 태어나는 아이?", // PG
+    pg_contrib: "기여자", // PG
+    pg_apos: "은퇴자", // PG
+    pg_por_apos: "은퇴자 1명당 기여자", // PG
+    pg_n2_nota: "{pais}, 현재 출산율 유지(여성 1명당 {tfr}명). 단위: 백만 명.", // PG
+    pg_n2_link: "전체 계정과 해석 보기", // PG
+    pg_mi: "{v}백만", // PG
+    pg_titulo: "은퇴자 1명당 기여자가 줄어듭니다: 일하는 사람에 대한 압력이 커집니다.", // PG
+    pg_esq_t: "감소가 세대에서 세대로 이어지는 방식", // PG
+    pg_esq_sub: "합계출산율 1.0, 25년 간격의 세대를 나타낸 도식. 시점마다 더 작은 세대가 들어오며, 색칠한 면적은 기준 대비 크기입니다.", // PG
+    pg_base: "기준 시점", // PG
+    pg_impacto: "{n}차 충격", // PG
+    pg_total: "합계 {v}", // PG
+    pg_asc1: "구조 형성 세대", // PG
+    pg_asc2: "1인당 선세대", // PG
+    pg_idades: "각 줄은 왼쪽부터 0–25세, 26–50세, 51–75세입니다.", // PG
+    pg_seta: "주황색 화살표: 은퇴 연령이 되는 사람들 앞에 들어오는 청년 수: {lista}.", // PG
+    pg_para: "{b}명에 {a}명", // PG
+    pg_paises_t: "네 나라, 현재 출산율 유지", // PG
+    pg_paises_sub: "가로줄은 세대, 세로줄은 25년 주기입니다. 원의 면적은 크기, 점선 고리는 2024년 같은 연령대의 크기입니다. 백분율은 같은 연령대의 이전 세대 대비 변화입니다.", // PG
+    pg_g1: "현재의 노년", // PG
+    pg_g2: "현재의 구조 형성 세대", // PG
+    pg_g3: "현재의 후속 세대", // PG
+    pg_g4: "2049년까지 출생", // PG
+    pg_g5: "2074년까지 출생", // PG
+    pg_g6: "2099년까지 출생", // PG
+    pg_descende: "부양받음", // PG
+    pg_contribui: "기여", // PG
+    pg_aposenta: "은퇴", // PG
+    pg_lin_razao: "은퇴자 1명당 기여자", // PG
+    pg_lin_carga: "은퇴자가 같은 수준을 계속 받을 때 은퇴자에게 가는 노동소득의 몫", // PG
+    pg_lin_perda: "그 몫이 늘지 않으면 은퇴자가 국가로부터 받는 것에서 잃는 비율", // PG
+    pg_saidas_t: "두 가지 길", // PG
+    pg_s1_t: "은퇴자가 같은 수준을 계속 받는 경우", // PG
+    pg_s1_txt: "기여자의 노동소득 중 은퇴자에게 가는 몫(2024 → 2049 → 2074).", // PG
+    pg_s2_t: "일하는 사람이 같은 몫만 내는 경우", // PG
+    pg_s2_txt: "2049년과 2074년에 은퇴자 1인이 국가로부터 받는 것의 변화. 은퇴자 소비 기준: {c49}, {c74}.", // PG
+    pg_desc_t: "오늘의 후속 세대", // PG
+    pg_desc_1: "2049년 무렵 일할 때, 은퇴자가 같은 수준을 계속 받는다면 이들의 소득에서 은퇴자에게 가는 몫은 <strong>{c24}</strong>에서 <strong>{c49}</strong>로 커집니다.", // PG
+    pg_desc_2: "2074년 무렵 은퇴할 때, 자녀 세대가 이들이 냈던 것과 같은 몫을 내면 국가로부터 받는 것은 <strong>{mesma}</strong>, 오늘의 몫만 내면 <strong>{hoje}</strong> 변합니다.", // PG
+    pg_desc_3: "합계출산율이 25년 안에 2.1에 이르면 첫 번째 변화는 <strong>{rep}</strong>가 됩니다.", // PG
+    pg_futuro: "오늘 태어나는 아이의 미래는 앞으로 태어날 아이들에게 달려 있습니다.", // PG
+    pg_leit_t: "해석 · 저자의 논지", // PG
+    pg_leit_1: "더 많이 내라는 압력을 받는 구조 형성 세대는 자기 소득을 지킵니다. 자녀를 미루거나 갖지 않거나, 납부에 저항합니다. 다음 세대는 더 작아지고 압력은 더 크게 돌아옵니다.", // PG
+    pg_leit_2: "자동화와 자녀 1인당 비용의 상승은 구조 형성 세대의 소득을 압박하고 이 순환을 강화합니다.", // PG
+    pg_leit_3: "더 많이 생산하는 것으로는 충분하지 않습니다. 생산의 대가를 받는 사람과 살 수 있는 사람이 있어야 합니다. 출산율이 2.1보다 낮으면 둘 다 세대마다 줄어듭니다.", // PG
+    pg_notas: "읽는 법: 이 계정이 측정하는 것과 측정하지 않는 것", // PG
+    pg_n_nao: "이 계정은 부담이 커지면 자녀가 줄거나 납부를 중단하는지를 측정하지 않습니다. 그 연결은 위 해석에 제시한 저자의 논지입니다.", // PG
+    pg_n_quem: "기여자: 구조 형성 세대(이탈리아·한국·코스타리카 23~60세, 일본 25~62세). 은퇴자: 선세대(61세 이상, 일본 63세 이상). 계정의 연령 구분이며 실제 납부·수급 명부가 아닙니다.", // PG
+    pg_n_valores: "1인당 값은 각국 계정(이탈리아 2023, 한국 2024, 일본 2019, 코스타리카 2013)의 값이며 생산성 향상 없이 고정합니다.", // PG
+    pg_n_estado: "‘국가가 주는 것’은 순수지입니다. 받은 현금과 서비스에서 은퇴자가 내는 것을 뺍니다. 가족, 저축, 사적 연금은 제외합니다. 소득의 몫은 환산값이며 법정 요율이 아닙니다.", // PG
+    pg_n_pop: "인구: 유엔(WPP 2024)에 기반한 AINU 코호트 추계. 2024년 출산율을 유지하고 유엔의 이주 추세를 씁니다. 이주가 없으면 2074년 은퇴자 1명당 기여자는: {lista}.", // PG
+    pg_n_ciclo: "25년 주기는 세대를 대략적으로 따라갑니다. 2074년에 오늘의 후속 세대는 약 50~74세가 됩니다.", // PG
+    pg_n_esq: "합계출산율 1.0 도식은 사망과 이주가 없는 예시이며, 합계는 반올림하기 전의 세대 값으로 계산합니다.", // PG
+    pg_fontes: "출처: ", // PG
     cg_eyebrow: "세대 간 기여", // CG
     cg_title: "자녀를 키우는 성인, 자녀가 없는 성인, 그리고 선세대(노인)는 자신의 노동을 사회 전체, 특히 미래 세대와 나눔으로써 경제 전체에 얼마나 기여하는가? URSS는 사회의 사회·경제 발전에 얼마나 기여하며, 그 투자에서 얼마를 돌려받는가?", // CG
     cg_urss: "URSS: 지속가능한 사회적 재생산 단위. ‘자녀 있는 URSS’는 자녀가 있거나 있었던 성인입니다.", // CG
@@ -2700,7 +3165,74 @@ const i18n = {
   it: {
     nov_ultima: "Ultimo aggiornamento: 05/12/2026", // NOV
     nov_novo: "Novità:", // NOV
-    nov_lista: "<li>Pagina iniziale: contributo tra generazioni in quattro paesi (<a href=\"#contribuicao\">vedi</a>).</li><li>Qualità della vita per tipo di famiglia e per età (collaboratori).</li><li class=\"nov-todas\"><a href=\"novidades/\">Tutte le novità →</a></li>", // NOV
+    nov_lista: "<li>Pagina iniziale: pressione tra generazioni, contribuenti per pensionato dal 2024 al 2099 (<a href=\"#pressao\">vedi</a>).</li><li>Contributo tra generazioni in quattro paesi (<a href=\"#contribuicao\">vedi</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Tutte le novità →</a></li>", // NOV
+    pg_n1_titulo: "Chi cresce figli dà di più. Quanto torna?", // PG
+    pg_pz_pop: "Chi sono", // PG
+    pg_pz_renda: "Chi guadagna", // PG
+    pg_pz_consumo: "Con quanto restano", // PG
+    pg_pz_pop_sub: "delle persone", // PG
+    pg_pz_renda_sub: "del reddito da lavoro", // PG
+    pg_pz_consumo_sub: "dei consumi, privati e pubblici", // PG
+    pg_n1_frase: "{pais}, {ano}: la URSS con figli è il <strong>{pop}</strong> delle persone, guadagna il <strong>{renda}</strong> del reddito da lavoro e dispone del <strong>{consumo}</strong> dei consumi.", // PG
+    pg_n1_cem: "Ogni 100 guadagnati col lavoro, vanno a figli, giovani e anziani, in denaro della famiglia e imposte: <strong>{u}</strong> nella URSS con figli e <strong>{s}</strong> nell’adulto senza figli.", // PG
+    pg_n1_link: "Vedere il conto completo per paese", // PG
+    pg_eyebrow: "Pressione tra generazioni", // PG
+    pg_frase: "A ogni generazione ci saranno meno contribuenti per ogni pensionato, fino a non esserci più contribuenti né pensionati.", // PG
+    pg_pergunta: "Chi perderà: il pensionato, il lavoratore o chi sta nascendo?", // PG
+    pg_contrib: "Contribuenti", // PG
+    pg_apos: "Pensionati", // PG
+    pg_por_apos: "Contribuenti per pensionato", // PG
+    pg_n2_nota: "{pais}, con la fecondità di oggi ({tfr} figli per donna). In milioni di persone.", // PG
+    pg_n2_link: "Vedere il conto completo e la lettura", // PG
+    pg_mi: "{v} mln", // PG
+    pg_titulo: "Meno contribuenti per ogni pensionato: aumenta la pressione su chi lavora.", // PG
+    pg_esq_t: "Come il calo passa di generazione in generazione", // PG
+    pg_esq_sub: "Schema con fecondità 1,0 e generazioni distanti 25 anni. Ogni momento porta una generazione più piccola; l’area colorata mostra la dimensione rispetto alla base.", // PG
+    pg_base: "Base iniziale", // PG
+    pg_impacto: "{n}º impatto", // PG
+    pg_total: "totale {v}", // PG
+    pg_asc1: "Ascendenti per", // PG
+    pg_asc2: "strutturatore", // PG
+    pg_idades: "In ogni riga, da sinistra a destra: 0–25, 26–50 e 51–75 anni.", // PG
+    pg_seta: "Frecce arancioni: i giovani che arrivano di fronte a chi diventa pensionato: {lista}.", // PG
+    pg_para: "{a} per {b}", // PG
+    pg_paises_t: "Quattro paesi, con la fecondità di oggi", // PG
+    pg_paises_sub: "Ogni riga è una generazione e ogni colonna un ciclo di 25 anni. L’area del cerchio è la dimensione; l’anello tratteggiato, la dimensione di quell’età nel 2024. La percentuale è la variazione rispetto alla generazione precedente alla stessa età.", // PG
+    pg_g1: "Anziani di oggi", // PG
+    pg_g2: "Strutturatori di oggi", // PG
+    pg_g3: "Discendenti di oggi", // PG
+    pg_g4: "Nati entro il 2049", // PG
+    pg_g5: "Nati entro il 2074", // PG
+    pg_g6: "Nati entro il 2099", // PG
+    pg_descende: "a carico", // PG
+    pg_contribui: "contribuisce", // PG
+    pg_aposenta: "in pensione", // PG
+    pg_lin_razao: "Contribuenti per pensionato", // PG
+    pg_lin_carga: "Quota del reddito da lavoro che va ai pensionati, se continuano a ricevere lo stesso", // PG
+    pg_lin_perda: "Quanto il pensionato perde di ciò che lo Stato gli dà, se quella quota non sale", // PG
+    pg_saidas_t: "Le due uscite", // PG
+    pg_s1_t: "Il pensionato continua a ricevere lo stesso", // PG
+    pg_s1_txt: "del reddito da lavoro di chi contribuisce va ai pensionati (2024 → 2049 → 2074).", // PG
+    pg_s2_t: "Chi lavora continua a dare la stessa quota", // PG
+    pg_s2_txt: "di ciò che lo Stato dà a ogni pensionato, nel 2049 e nel 2074. Sui consumi del pensionato: {c49} e {c74}.", // PG
+    pg_desc_t: "Il discendente di oggi", // PG
+    pg_desc_1: "Quando lavorerà, verso il 2049, la quota del suo reddito che va ai pensionati passa dal <strong>{c24}</strong> al <strong>{c49}</strong>, se questi continuano a ricevere lo stesso.", // PG
+    pg_desc_2: "Quando andrà in pensione, verso il 2074, ciò che riceve dallo Stato varia del <strong>{mesma}</strong> se i figli danno la stessa quota di reddito che ha dato lui, e del <strong>{hoje}</strong> se danno solo la quota di oggi.", // PG
+    pg_desc_3: "Se la fecondità arriva a 2,1 in 25 anni, la prima variazione diventa <strong>{rep}</strong>.", // PG
+    pg_futuro: "Il futuro di chi nasce oggi dipende da chi deve ancora nascere.", // PG
+    pg_leit_t: "La lettura · tesi dell’autore", // PG
+    pg_leit_1: "Spinto a contribuire di più, lo strutturatore protegge il proprio reddito: rinvia o evita i figli, o resiste a pagare. La generazione successiva arriva più piccola, e la pressione torna più forte.", // PG
+    pg_leit_2: "L’automazione e il costo crescente per figlio comprimono il reddito dello strutturatore e rafforzano il ciclo.", // PG
+    pg_leit_3: "Produrre di più non basta: serve chi sia pagato per produrre e chi possa comprare. Con la fecondità sotto 2,1, entrambi diminuiscono a ogni generazione.", // PG
+    pg_notas: "Come leggere: che cosa il conto misura e che cosa no", // PG
+    pg_n_nao: "Il conto non misura se un carico maggiore porta ad avere meno figli o a smettere di pagare. Questo legame è la tesi dell’autore, nella lettura qui sopra.", // PG
+    pg_n_quem: "Contribuenti: Strutturatori (Italia, Corea del Sud e Costa Rica, 23–60 anni; Giappone, 25–62). Pensionati: Ascendenti (61 anni e più; Giappone, 63 e più). Sono fasce d’età dei conti, non l’anagrafe di chi paga o riceve.", // PG
+    pg_n_valores: "I valori per persona sono quelli dei conti di ciascun paese (Italia 2023, Corea del Sud 2024, Giappone 2019, Costa Rica 2013) e restano costanti, senza guadagni di produttività.", // PG
+    pg_n_estado: "«Ciò che lo Stato dà» è il saldo netto: denaro e servizi ricevuti meno quanto il pensionato paga. Restano fuori famiglia, risparmio e previdenza privata. La quota di reddito è un’equivalenza, non un’aliquota di legge.", // PG
+    pg_n_pop: "Popolazione: proiezione per coorti di AINU su dati ONU (WPP 2024), con la fecondità del 2024 mantenuta e la migrazione ONU. Senza migrazione, i contribuenti per pensionato nel 2074 sarebbero: {lista}.", // PG
+    pg_n_ciclo: "I cicli di 25 anni seguono le generazioni in modo approssimato: nel 2074 i Discendenti di oggi avranno circa 50–74 anni.", // PG
+    pg_n_esq: "Lo schema con fecondità 1,0 è illustrativo, senza mortalità né migrazione; i totali derivano dalle generazioni non arrotondate.", // PG
+    pg_fontes: "Fonti: ", // PG
     cg_eyebrow: "Contributo tra generazioni", // CG
     cg_title: "Qual è il contributo degli adulti che crescono figli, degli adulti singoli (senza figli) e degli ascendenti (anziani) all’insieme dell’economia nel condividere il proprio lavoro con tutta la società, in particolare con le generazioni future? Quanto contribuisce una URSS allo sviluppo sociale ed economico della sua società e quanto riceve in ritorno da questo investimento?", // CG
     cg_urss: "URSS: Unità di Riproduzione Sociale Sostenibile. In “URSS con figli” rientrano gli adulti che hanno o hanno avuto figli.", // CG
@@ -2933,7 +3465,74 @@ const i18n = {
   zh: {
     nov_ultima: "最近更新：2026年12月5日", // NOV
     nov_novo: "新增：", // NOV
-    nov_lista: "<li>首页：四个国家的代际贡献（<a href=\"#contribuicao\">查看</a>）。</li><li>按家庭类型和年龄看生活质量（协作者）。</li><li class=\"nov-todas\"><a href=\"novidades/\">全部更新 →</a></li>", // NOV
+    nov_lista: "<li>首页：代际压力，2024至2099年每位退休者对应的缴费者（<a href=\"#pressao\">查看</a>）。</li><li>四个国家的代际贡献（<a href=\"#contribuicao\">查看</a>）。</li><li class=\"nov-todas\"><a href=\"novidades/\">全部更新 →</a></li>", // NOV
+    pg_n1_titulo: "养育子女的人付出更多。能收回多少？", // PG
+    pg_pz_pop: "谁是谁", // PG
+    pg_pz_renda: "谁在挣钱", // PG
+    pg_pz_consumo: "各自留下多少", // PG
+    pg_pz_pop_sub: "占人口", // PG
+    pg_pz_renda_sub: "占劳动收入", // PG
+    pg_pz_consumo_sub: "占消费（私人与公共）", // PG
+    pg_n1_frase: "{pais}，{ano}年：有子女的URSS占人口<strong>{pop}</strong>，挣得全部劳动收入的<strong>{renda}</strong>，使用全部消费的<strong>{consumo}</strong>。", // PG
+    pg_n1_cem: "每100单位劳动收入中，以家庭资金和税收形式给予子女、青年和老年人的部分：有子女的URSS为<strong>{u}</strong>，无子女成年人为<strong>{s}</strong>。", // PG
+    pg_n1_link: "查看各国完整账目", // PG
+    pg_eyebrow: "代际压力", // PG
+    pg_frase: "每一代人中，每位退休者对应的缴费者都会减少，直到既没有缴费者，也没有退休者。", // PG
+    pg_pergunta: "谁将受损：退休者、劳动者，还是正在出生的一代？", // PG
+    pg_contrib: "缴费者", // PG
+    pg_apos: "退休者", // PG
+    pg_por_apos: "每位退休者对应的缴费者", // PG
+    pg_n2_nota: "{pais}，按当前生育率（每名妇女{tfr}个子女）。单位：百万人。", // PG
+    pg_n2_link: "查看完整账目与解读", // PG
+    pg_mi: "{v}百万", // PG
+    pg_titulo: "每位退休者对应的缴费者减少：劳动者承受的压力上升。", // PG
+    pg_esq_t: "下降如何一代一代传递", // PG
+    pg_esq_sub: "示意图：总和生育率1.0，各代相隔25年。每一时点进入更小的一代；着色面积表示其相对于基期的规模。", // PG
+    pg_base: "基期", // PG
+    pg_impacto: "第{n}次冲击", // PG
+    pg_total: "合计{v}", // PG
+    pg_asc1: "每位结构建设者", // PG
+    pg_asc2: "对应的长辈", // PG
+    pg_idades: "每行从左到右：0–25岁、26–50岁、51–75岁。", // PG
+    pg_seta: "橙色箭头：面对进入退休年龄的人群而到来的年轻人：{lista}。", // PG
+    pg_para: "{b}人对应{a}人", // PG
+    pg_paises_t: "四个国家，按当前生育率", // PG
+    pg_paises_sub: "每一行是一代人，每一列是一个25年周期。圆面积表示规模；虚线圆环表示2024年同一年龄段的规模。百分比为相对于上一代同一年龄段的变化。", // PG
+    pg_g1: "今天的老年人", // PG
+    pg_g2: "今天的结构建设者", // PG
+    pg_g3: "今天的后代", // PG
+    pg_g4: "2049年前出生", // PG
+    pg_g5: "2074年前出生", // PG
+    pg_g6: "2099年前出生", // PG
+    pg_descende: "受抚养", // PG
+    pg_contribui: "缴费", // PG
+    pg_aposenta: "退休", // PG
+    pg_lin_razao: "每位退休者对应的缴费者", // PG
+    pg_lin_carga: "若退休者所得不变，劳动收入中给予退休者的份额", // PG
+    pg_lin_perda: "若该份额不提高，退休者从国家所得中损失的比例", // PG
+    pg_saidas_t: "两条出路", // PG
+    pg_s1_t: "退休者所得保持不变", // PG
+    pg_s1_txt: "的缴费者劳动收入给予退休者（2024 → 2049 → 2074）。", // PG
+    pg_s2_t: "劳动者仍只交同样的份额", // PG
+    pg_s2_txt: "为2049年和2074年每位退休者从国家所得的变化。就退休者消费而言：{c49}和{c74}。", // PG
+    pg_desc_t: "今天的后代", // PG
+    pg_desc_1: "约2049年他们工作时，若退休者所得不变，其收入中给予退休者的份额从<strong>{c24}</strong>升至<strong>{c49}</strong>。", // PG
+    pg_desc_2: "约2074年他们退休时，若子女交出与他们当年相同的收入份额，他们从国家所得变化<strong>{mesma}</strong>；若子女只交今天的份额，则变化<strong>{hoje}</strong>。", // PG
+    pg_desc_3: "若生育率在25年内达到2.1，第一项变化变为<strong>{rep}</strong>。", // PG
+    pg_futuro: "今天出生者的未来，取决于尚未出生的人。", // PG
+    pg_leit_t: "解读 · 作者论点", // PG
+    pg_leit_1: "在多缴费的压力下，结构建设者保护自己的收入：推迟或不生育子女，或抵制缴费。下一代更小，压力以更大的规模返回。", // PG
+    pg_leit_2: "自动化和不断上升的单个子女成本挤压结构建设者的收入，强化这一循环。", // PG
+    pg_leit_3: "仅仅多生产是不够的：必须有人因生产而得到报酬，也必须有人买得起。生育率低于2.1时，两者每一代都在缩小。", // PG
+    pg_notas: "如何阅读：本账目衡量什么、不衡量什么", // PG
+    pg_n_nao: "本账目并不衡量负担加重是否导致少生育或停止缴费。这一联系是作者在上述解读中提出的论点。", // PG
+    pg_n_quem: "缴费者：结构建设者（意大利、韩国和哥斯达黎加为23–60岁，日本为25–62岁）。退休者：长辈（61岁及以上，日本63岁及以上）。这是账户的年龄分组，并非实际缴费或领取名册。", // PG
+    pg_n_valores: "人均值取自各国账户（意大利2023，韩国2024，日本2019，哥斯达黎加2013），并保持不变，不计生产率提高。", // PG
+    pg_n_estado: "“国家所得”指净额：所获现金与服务减去退休者缴纳部分。不含家庭、储蓄和私人养老金。收入份额是折算值，并非法定费率。", // PG
+    pg_n_pop: "人口：AINU基于联合国数据（WPP 2024）的队列推算，保持2024年生育率并采用联合国迁移趋势。若无迁移，2074年每位退休者对应的缴费者为：{lista}。", // PG
+    pg_n_ciclo: "25年周期只能大致跟踪各代人：到2074年，今天的后代约为50–74岁。", // PG
+    pg_n_esq: "生育率1.0示意图仅为说明，不含死亡和迁移；合计值按未四舍五入的各代计算。", // PG
+    pg_fontes: "来源：", // PG
     cg_eyebrow: "代际贡献", // CG
     cg_title: "养育子女的成年人、无子女的单身成年人和长辈（老年人），在把自己的劳动分享给全社会、尤其是分享给后代时，对整个经济的贡献有多大？一个URSS对所在社会的社会与经济发展贡献多少，又从这项投资中得到多少回报？", // CG
     cg_urss: "URSS：可持续社会再生产单元。“有子女的URSS”指现在有或曾经有子女的成年人。", // CG
@@ -3166,7 +3765,74 @@ const i18n = {
   ja: {
     nov_ultima: "最終更新：2026年12月5日", // NOV
     nov_novo: "新着：", // NOV
-    nov_lista: "<li>トップページ：4か国の世代間の貢献（<a href=\"#contribuicao\">見る</a>）。</li><li>家族の類型と年齢で見た生活の質（協力者向け）。</li><li class=\"nov-todas\"><a href=\"novidades/\">すべての更新 →</a></li>", // NOV
+    nov_lista: "<li>トップページ：世代間の圧力、2024～2099年の退職者1人当たりの拠出者（<a href=\"#pressao\">見る</a>）。</li><li>4か国の世代間の貢献（<a href=\"#contribuicao\">見る</a>）。</li><li class=\"nov-todas\"><a href=\"novidades/\">すべての更新 →</a></li>", // NOV
+    pg_n1_titulo: "子を育てる人はより多く差し出しています。どれだけ戻るのでしょうか。", // PG
+    pg_pz_pop: "誰がいるか", // PG
+    pg_pz_renda: "誰が稼ぐか", // PG
+    pg_pz_consumo: "手元に残る分", // PG
+    pg_pz_pop_sub: "人口の割合", // PG
+    pg_pz_renda_sub: "労働所得の割合", // PG
+    pg_pz_consumo_sub: "消費（私的・公的）の割合", // PG
+    pg_n1_frase: "{pais}（{ano}年）：子のいるURSSは人口の<strong>{pop}</strong>で、労働所得全体の<strong>{renda}</strong>を稼ぎ、消費全体の<strong>{consumo}</strong>を使います。", // PG
+    pg_n1_cem: "労働で稼ぐ100のうち、家族のお金と税として子・若者・高齢者に渡る分：子のいるURSSは<strong>{u}</strong>、子のいない大人は<strong>{s}</strong>。", // PG
+    pg_n1_link: "国別の詳しい勘定を見る", // PG
+    pg_eyebrow: "世代間の圧力", // PG
+    pg_frase: "世代を重ねるごとに退職者1人当たりの拠出者は減り、やがて拠出者も退職者もいなくなります。", // PG
+    pg_pergunta: "失うのは誰でしょうか：退職者か、働く人か、それとも今生まれてくる世代か。", // PG
+    pg_contrib: "拠出者", // PG
+    pg_apos: "退職者", // PG
+    pg_por_apos: "退職者1人当たりの拠出者", // PG
+    pg_n2_nota: "{pais}、現在の出生率（女性1人当たり{tfr}人）の場合。単位：百万人。", // PG
+    pg_n2_link: "詳しい勘定と読み解きを見る", // PG
+    pg_mi: "{v}百万", // PG
+    pg_titulo: "退職者1人当たりの拠出者が減る：働く人への圧力は高まります。", // PG
+    pg_esq_t: "減少が世代から世代へと伝わる仕組み", // PG
+    pg_esq_sub: "合計特殊出生率1.0、世代の間隔25年の模式図。各時点でより小さい世代が加わり、色の面積は基準に対する大きさを示します。", // PG
+    pg_base: "出発点", // PG
+    pg_impacto: "第{n}の衝撃", // PG
+    pg_total: "合計{v}", // PG
+    pg_asc1: "構築世代1人当たり", // PG
+    pg_asc2: "の上の世代", // PG
+    pg_idades: "各行は左から0～25歳、26～50歳、51～75歳です。", // PG
+    pg_seta: "オレンジの矢印：退職する人々に向き合って加わる若者の数：{lista}。", // PG
+    pg_para: "{b}人に{a}人", // PG
+    pg_paises_t: "4か国、現在の出生率の場合", // PG
+    pg_paises_sub: "横の行は世代、縦の列は25年の周期です。円の面積が大きさ、破線の輪は2024年の同じ年齢層の大きさです。百分率は、同じ年齢の一つ前の世代に対する変化です。", // PG
+    pg_g1: "今の高齢者", // PG
+    pg_g2: "今の構築世代", // PG
+    pg_g3: "今の次世代", // PG
+    pg_g4: "2049年までに誕生", // PG
+    pg_g5: "2074年までに誕生", // PG
+    pg_g6: "2099年までに誕生", // PG
+    pg_descende: "扶養される", // PG
+    pg_contribui: "拠出する", // PG
+    pg_aposenta: "退職", // PG
+    pg_lin_razao: "退職者1人当たりの拠出者", // PG
+    pg_lin_carga: "退職者の受取が変わらない場合に、労働所得のうち退職者に渡る割合", // PG
+    pg_lin_perda: "その割合が上がらない場合に、退職者が国から受け取る分から失う割合", // PG
+    pg_saidas_t: "二つの道", // PG
+    pg_s1_t: "退職者の受取が変わらない場合", // PG
+    pg_s1_txt: "の拠出者の労働所得が退職者に渡ります（2024 → 2049 → 2074）。", // PG
+    pg_s2_t: "働く人が同じ割合だけを出す場合", // PG
+    pg_s2_txt: "は2049年と2074年に退職者1人が国から受け取る分の変化です。退職者の消費では{c49}と{c74}。", // PG
+    pg_desc_t: "今の次世代", // PG
+    pg_desc_1: "2049年ごろ働くとき、退職者の受取が変わらなければ、所得のうち退職者に渡る割合は<strong>{c24}</strong>から<strong>{c49}</strong>になります。", // PG
+    pg_desc_2: "2074年ごろ退職するとき、子の世代が本人と同じ割合を出せば国からの受取は<strong>{mesma}</strong>、今の割合しか出さなければ<strong>{hoje}</strong>の変化になります。", // PG
+    pg_desc_3: "出生率が25年で2.1に達すれば、最初の変化は<strong>{rep}</strong>になります。", // PG
+    pg_futuro: "今生まれる子の未来は、これから生まれる子にかかっています。", // PG
+    pg_leit_t: "読み解き · 著者の主張", // PG
+    pg_leit_1: "より多くの拠出を迫られた構築世代は自分の所得を守ります。子を持つのを遅らせるか避ける、あるいは支払いに抵抗します。次の世代はさらに小さくなり、圧力は大きくなって戻ります。", // PG
+    pg_leit_2: "自動化と子1人当たりの費用の上昇は構築世代の所得を圧迫し、この循環を強めます。", // PG
+    pg_leit_3: "生産を増やすだけでは足りません。生産の対価を受け取る人と、買うことのできる人が必要です。出生率が2.1を下回ると、どちらも世代ごとに縮みます。", // PG
+    pg_notas: "読み方：この勘定が測るものと測らないもの", // PG
+    pg_n_nao: "この勘定は、負担の増加が子の減少や支払いの停止につながるかを測っていません。その結びつきは上の読み解きにある著者の主張です。", // PG
+    pg_n_quem: "拠出者：構築世代（イタリア・韓国・コスタリカは23～60歳、日本は25～62歳）。退職者：上の世代（61歳以上、日本は63歳以上）。勘定の年齢区分であり、実際の納付者・受給者の名簿ではありません。", // PG
+    pg_n_valores: "1人当たりの値は各国の勘定（イタリア2023、韓国2024、日本2019、コスタリカ2013）の値で、生産性の向上を見込まず一定とします。", // PG
+    pg_n_estado: "「国からの受取」は純額です。受け取る現金とサービスから退職者の支払いを引きます。家族、貯蓄、私的年金は含みません。所得の割合は換算値で、法定の料率ではありません。", // PG
+    pg_n_pop: "人口：国連（WPP 2024）に基づくAINUのコーホート推計。2024年の出生率を維持し、国連の人口移動を用います。移動がない場合、2074年の退職者1人当たりの拠出者は：{lista}。", // PG
+    pg_n_ciclo: "25年の周期は世代をおおまかに追います。今の次世代は2074年に約50～74歳です。", // PG
+    pg_n_esq: "出生率1.0の模式図は説明用で、死亡と移動を含みません。合計は丸める前の世代から計算します。", // PG
+    pg_fontes: "出典：", // PG
     cg_eyebrow: "世代間の貢献", // CG
     cg_title: "子を育てる大人、子のいない単身の大人、そして上の世代（高齢者）は、自らの労働を社会全体、とりわけ将来世代と分かち合うことで、経済全体にどれだけ貢献しているのか。URSSは社会の社会的・経済的発展にどれだけ貢献し、その投資からどれだけの見返りを受けているのか。", // CG
     cg_urss: "URSS：持続可能な社会的再生産単位。「子のいるURSS」は子がいる、またはいた大人を指します。", // CG
@@ -3399,7 +4065,74 @@ const i18n = {
   fi: {
     nov_ultima: "Viimeksi päivitetty: 5.12.2026", // NOV
     nov_novo: "Uutta:", // NOV
-    nov_lista: "<li>Etusivu: sukupolvien välinen panos neljässä maassa (<a href=\"#contribuicao\">katso</a>).</li><li>Elämänlaatu perhetyypin ja iän mukaan (yhteistyökumppanit).</li><li class=\"nov-todas\"><a href=\"novidades/\">Kaikki päivitykset →</a></li>", // NOV
+    nov_lista: "<li>Etusivu: sukupolvien välinen paine, maksajia eläkeläistä kohti 2024–2099 (<a href=\"#pressao\">katso</a>).</li><li>Sukupolvien välinen panos neljässä maassa (<a href=\"#contribuicao\">katso</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Kaikki päivitykset →</a></li>", // NOV
+    pg_n1_titulo: "Lapsia kasvattavat antavat enemmän. Paljonko palaa takaisin?", // PG
+    pg_pz_pop: "Keitä he ovat", // PG
+    pg_pz_renda: "Kuka ansaitsee", // PG
+    pg_pz_consumo: "Paljonko jää käyttöön", // PG
+    pg_pz_pop_sub: "ihmisistä", // PG
+    pg_pz_renda_sub: "työtuloista", // PG
+    pg_pz_consumo_sub: "kulutuksesta, yksityisestä ja julkisesta", // PG
+    pg_n1_frase: "{pais}, {ano}: URSS, jossa on lapsia, on <strong>{pop}</strong> ihmisistä, ansaitsee <strong>{renda}</strong> kaikista työtuloista ja saa käyttöönsä <strong>{consumo}</strong> kulutuksesta.", // PG
+    pg_n1_cem: "Jokaisesta työllä ansaitusta 100:sta lapsille, nuorille ja iäkkäille menee perheen rahana ja veroina: <strong>{u}</strong> URSS:ssa, jossa on lapsia, ja <strong>{s}</strong> lapsettomalla aikuisella.", // PG
+    pg_n1_link: "Katso koko laskelma maittain", // PG
+    pg_eyebrow: "Sukupolvien välinen paine", // PG
+    pg_frase: "Jokaisen sukupolven myötä maksajia on vähemmän eläkeläistä kohti, kunnes ei ole enää maksajia eikä eläkeläisiä.", // PG
+    pg_pergunta: "Kuka häviää: eläkeläinen, työntekijä vai nyt syntyvä?", // PG
+    pg_contrib: "Maksajat", // PG
+    pg_apos: "Eläkeläiset", // PG
+    pg_por_apos: "Maksajia eläkeläistä kohti", // PG
+    pg_n2_nota: "{pais}, nykyisellä hedelmällisyydellä ({tfr} lasta naista kohti). Miljoonia ihmisiä.", // PG
+    pg_n2_link: "Katso koko laskelma ja tulkinta", // PG
+    pg_mi: "{v} milj.", // PG
+    pg_titulo: "Vähemmän maksajia eläkeläistä kohti: paine työtä tekeviin kasvaa.", // PG
+    pg_esq_t: "Miten lasku siirtyy sukupolvelta toiselle", // PG
+    pg_esq_sub: "Kaavio hedelmällisyydellä 1,0 ja 25 vuoden sukupolviväleillä. Jokaisena hetkenä mukaan tulee pienempi sukupolvi; väritetty ala näyttää koon suhteessa lähtötasoon.", // PG
+    pg_base: "Lähtötaso", // PG
+    pg_impacto: "{n}. isku", // PG
+    pg_total: "yhteensä {v}", // PG
+    pg_asc1: "Edeltäjiä", // PG
+    pg_asc2: "rakentajaa kohti", // PG
+    pg_idades: "Joka rivillä vasemmalta oikealle: 0–25-, 26–50- ja 51–75-vuotiaat.", // PG
+    pg_seta: "Oranssit nuolet: eläkkeelle siirtyvien eteen tulevat nuoret: {lista}.", // PG
+    pg_para: "{a} / {b}", // PG
+    pg_paises_t: "Neljä maata nykyisellä hedelmällisyydellä", // PG
+    pg_paises_sub: "Jokainen rivi on sukupolvi ja jokainen sarake 25 vuoden jakso. Ympyrän ala on koko; katkoviivarengas on saman ikäryhmän koko vuonna 2024. Prosentti on muutos edelliseen sukupolveen samassa iässä.", // PG
+    pg_g1: "Nykyiset iäkkäät", // PG
+    pg_g2: "Nykyiset rakentajat", // PG
+    pg_g3: "Nykyiset jälkeläiset", // PG
+    pg_g4: "Syntyvät vuoteen 2049", // PG
+    pg_g5: "Syntyvät vuoteen 2074", // PG
+    pg_g6: "Syntyvät vuoteen 2099", // PG
+    pg_descende: "huollettava", // PG
+    pg_contribui: "maksaa", // PG
+    pg_aposenta: "eläkkeellä", // PG
+    pg_lin_razao: "Maksajia eläkeläistä kohti", // PG
+    pg_lin_carga: "Työtuloista eläkeläisille menevä osuus, jos he saavat edelleen saman", // PG
+    pg_lin_perda: "Mitä eläkeläinen menettää valtiolta saamastaan, jos osuus ei nouse", // PG
+    pg_saidas_t: "Kaksi tietä", // PG
+    pg_s1_t: "Eläkeläinen saa edelleen saman", // PG
+    pg_s1_txt: "maksajien työtuloista menee eläkeläisille (2024 → 2049 → 2074).", // PG
+    pg_s2_t: "Työntekijät antavat edelleen saman osuuden", // PG
+    pg_s2_txt: "on muutos siinä, mitä valtio antaa eläkeläistä kohti vuosina 2049 ja 2074. Eläkeläisen kulutuksessa: {c49} ja {c74}.", // PG
+    pg_desc_t: "Nykyinen jälkeläinen", // PG
+    pg_desc_1: "Kun hän on töissä noin vuonna 2049, hänen tuloistaan eläkeläisille menevä osuus nousee <strong>{c24}</strong> → <strong>{c49}</strong>, jos eläkeläiset saavat edelleen saman.", // PG
+    pg_desc_2: "Kun hän jää eläkkeelle noin vuonna 2074, valtiolta saatu muuttuu <strong>{mesma}</strong>, jos lapset antavat saman tulo-osuuden kuin hän antoi, ja <strong>{hoje}</strong>, jos he antavat vain nykyisen osuuden.", // PG
+    pg_desc_3: "Jos hedelmällisyys nousee 2,1:een 25 vuodessa, ensimmäinen muutos on <strong>{rep}</strong>.", // PG
+    pg_futuro: "Tänään syntyvien tulevaisuus riippuu niistä, jotka eivät vielä ole syntyneet.", // PG
+    pg_leit_t: "Tulkinta · kirjoittajan väite", // PG
+    pg_leit_1: "Kun rakentajaa painostetaan maksamaan enemmän, hän suojaa omia tulojaan: lykkää tai välttää lapsia tai vastustaa maksamista. Seuraava sukupolvi on pienempi, ja paine palaa suurempana.", // PG
+    pg_leit_2: "Automaatio ja lasta kohti kasvavat kustannukset kiristävät rakentajan tuloja ja vahvistavat kierrettä.", // PG
+    pg_leit_3: "Pelkkä tuotannon lisääminen ei riitä: tarvitaan niitä, jotka saavat palkkaa tuottamisesta, ja niitä, jotka voivat ostaa. Kun hedelmällisyys on alle 2,1, kumpikin kutistuu joka sukupolvessa.", // PG
+    pg_notas: "Lukuohje: mitä laskelma mittaa ja mitä ei", // PG
+    pg_n_nao: "Laskelma ei mittaa, johtaako suurempi taakka vähempiin lapsiin tai maksamatta jättämiseen. Tämä yhteys on kirjoittajan väite yllä olevassa tulkinnassa.", // PG
+    pg_n_quem: "Maksajat: rakentajat (Italia, Etelä-Korea ja Costa Rica 23–60; Japani 25–62). Eläkeläiset: edeltäjät (61+; Japani 63+). Ne ovat tilien ikäryhmiä, eivät rekisteri maksajista tai saajista.", // PG
+    pg_n_valores: "Henkeä kohti lasketut arvot ovat kunkin maan tileistä (Italia 2023, Etelä-Korea 2024, Japani 2019, Costa Rica 2013), ja ne pidetään vakioina ilman tuottavuuden kasvua.", // PG
+    pg_n_estado: "”Valtion antama” on nettosaldo: saatu raha ja palvelut miinus eläkeläisen maksut. Perhe, säästöt ja yksityiset eläkkeet jäävät pois. Tulo-osuus on vastaavuus, ei lakisääteinen maksuprosentti.", // PG
+    pg_n_pop: "Väestö: AINUn kohorttiennuste YK:n aineistosta (WPP 2024), vuoden 2024 hedelmällisyys pidettynä ja YK:n muuttoliike. Ilman muuttoliikettä maksajia eläkeläistä kohti olisi 2074: {lista}.", // PG
+    pg_n_ciclo: "25 vuoden jaksot seuraavat sukupolvia likimäärin: vuonna 2074 nykyiset jälkeläiset ovat noin 50–74-vuotiaita.", // PG
+    pg_n_esq: "Hedelmällisyyden 1,0 kaavio on havainnollinen, ilman kuolleisuutta ja muuttoliikettä; summat lasketaan pyöristämättömistä sukupolvista.", // PG
+    pg_fontes: "Lähteet: ", // PG
     cg_eyebrow: "Sukupolvien välinen panos", // CG
     cg_title: "Kuinka suuri on lapsia kasvattavien aikuisten, yksin elävien (lapsettomien) aikuisten ja edeltävien sukupolvien (iäkkäiden) panos koko talouteen, kun he jakavat työnsä koko yhteiskunnan, erityisesti tulevien sukupolvien, kanssa? Kuinka paljon URSS edistää yhteiskuntansa sosiaalista ja taloudellista kehitystä, ja kuinka paljon se saa tuosta sijoituksesta takaisin?", // CG
     cg_urss: "URSS: kestävän sosiaalisen uusintamisen yksikkö. ”URSS, jossa on lapsia” kattaa aikuiset, joilla on tai on ollut lapsia.", // CG
@@ -3765,13 +4498,7 @@ function renderCoortes(lang) {
 
   const abas = document.getElementById('cg-tabs');
   abas.setAttribute('aria-label', t.cg_tabs);
-  abas.innerHTML = D.paises.map(p => '<button type="button" class="cg-tab" role="tab" data-iso="' + p.iso + '" aria-selected="' + (p.iso === P.iso) + '">' + esc(pais(p)) + '</button>').join('');
-  abas.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
-    cgPais = b.dataset.iso;
-    renderCoortes(document.documentElement.lang);
-    const atual = document.querySelector('#cg-tabs [data-iso="' + cgPais + '"]');
-    if (atual) atual.focus({preventScroll: true});
-  }));
+  abasPais(abas, D.paises, P.iso, pais);
   document.getElementById('cg-ano').textContent = fill(t.cg_ano, {ano: P.ano});
 
   const nomes = {D: t.cg_d, U: t.cg_u, S: t.cg_s, A: t.cg_a};
@@ -3836,6 +4563,178 @@ function renderCoortes(lang) {
   document.getElementById('cg-fontes').innerHTML = esc(t.cg_fontes) + fontes.map(f => '<a href="' + f[1] + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a>').join(' · ');
 }
 
+// Abas de país: uma escolha vale para as duas notícias e para as duas seções
+function abasPais(el, paises, atual, nomear) {
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  el.innerHTML = paises.map(p => '<button type="button" class="cg-tab" role="tab" data-iso="' + p.iso + '" aria-selected="' + (p.iso === atual) + '">' + esc(nomear(p)) + '</button>').join('');
+  el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => selecionarPais(b.dataset.iso, el.id)));
+}
+function selecionarPais(iso, origem) {
+  const seletor = '#' + origem + ' [data-iso="' + iso + '"]';
+  const antes = document.querySelector(seletor).getBoundingClientRect().top;
+  cgPais = iso;
+  const lang = document.documentElement.lang;
+  renderCoortes(lang);
+  renderPressao(lang);
+  const botao = document.querySelector(seletor);
+  // a página não "pula" quando um bloco acima muda de altura
+  window.scrollBy({top: botao.getBoundingClientRect().top - antes, behavior: 'instant'});
+  botao.focus({preventScroll: true});
+}
+
+// Notícias do topo e seção "Pressão entre gerações": valores nos JSON #pg-data (scripts/gerar_pressao_landing.py) e #cg-data
+const PG_COR = {D: '#1baf7a', U: '#2a78d6', S: '#eda100', A: '#4a3aa7'};
+const PG_GER = ['#2a78d6', '#639922', '#ba7517', '#7f77dd', '#d85a30', '#888780'];
+const PG_ESQ = ['#888780', '#378add', '#639922', '#ba7517', '#7f77dd', '#d85a30', '#1d9e75'];
+let pgEstreito = null;
+function renderPressao(lang) {
+  const bruto = document.getElementById('pg-data');
+  const brutoCg = document.getElementById('cg-data');
+  if (!bruto || !brutoCg) return;
+  const D = JSON.parse(bruto.textContent), C = JSON.parse(brutoCg.textContent);
+  const t = i18n[lang] || i18n['en'];
+  const P = D.paises.find(p => p.iso === cgPais) || D.paises[0];
+  const Q = C.paises.find(p => p.iso === P.iso);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
+  const dec = (v, c) => v.toLocaleString(lang, {minimumFractionDigits: c, maximumFractionDigits: c});
+  const int = v => Math.round(v).toLocaleString(lang);
+  const pct = (v, c) => new Intl.NumberFormat(lang, {style: 'percent', maximumFractionDigits: c || 0}).format(v / 100);
+  const sinal = v => new Intl.NumberFormat(lang, {style: 'percent', maximumFractionDigits: 0, signDisplay: 'exceptZero'}).format(v / 100);
+  const parte = v => pct(v, v < 10 ? 1 : 0);
+  const mi = v => fill(t.pg_mi, {v: dec(v, v < 10 ? 2 : 1)});
+  let reg = null;
+  try { reg = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {}
+  const iso2 = iso => C.paises.find(p => p.iso === iso).iso2;
+  const pais = p => { try { return (reg && reg.of(iso2(p.iso))) || p.iso; } catch (e) { return p.iso; } };
+
+  ['n1-tabs', 'n2-tabs', 'pg-tabs'].forEach(id => {
+    const el = document.getElementById(id);
+    el.setAttribute('aria-label', t.cg_tabs);
+    abasPais(el, D.paises, P.iso, pais);
+  });
+
+  // notícia 1: três pizzas (quem são, quem ganha, com quanto ficam)
+  const grupos = [['D', t.cg_d], ['U', t.cg_u], ['S', t.cg_s], ['A', t.cg_a]];
+  const medidas = [['pop_pct', t.pg_pz_pop, t.pg_pz_pop_sub], ['renda_pct', t.pg_pz_renda, t.pg_pz_renda_sub], ['consumo_pct', t.pg_pz_consumo, t.pg_pz_consumo_sub]];
+  const pizza = (chave, titulo) => {
+    const total = grupos.reduce((s, g) => s + Q.posicoes[g[0]][chave], 0);
+    let ang = -Math.PI / 2, fatias = '', rotulo = '';
+    const ponto = (a, r) => (50 + r * Math.cos(a)).toFixed(2) + ' ' + (50 + r * Math.sin(a)).toFixed(2);
+    grupos.forEach(g => {
+      const v = Q.posicoes[g[0]][chave], passo = 2 * Math.PI * v / total, fim = ang + passo;
+      fatias += '<path d="M50 50L' + ponto(ang, 49) + 'A49 49 0 ' + (passo > Math.PI ? 1 : 0) + ' 1 ' + ponto(fim, 49) + 'Z" fill="' + PG_COR[g[0]] + '" stroke="#fff" stroke-width="1.5"><title>' + esc(g[1]) + ': ' + parte(v) + '</title></path>';
+      if (g[0] === 'U') { const xy = ponto(ang + passo / 2, 27).split(' '); rotulo = '<text x="' + xy[0] + '" y="' + (+xy[1] + 5) + '" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">' + parte(v) + '</text>'; }
+      ang = fim;
+    });
+    return '<svg class="pizza" viewBox="0 0 100 100" role="img" aria-label="' + esc(titulo) + '">' + fatias + rotulo + '</svg>';
+  };
+  let h = '<table class="news-tab"><colgroup><col class="news-nome"><col><col><col></colgroup><thead><tr><td></td>'
+    + medidas.map(m => '<th scope="col">' + esc(m[1]) + '<small>' + esc(m[2]) + '</small>' + pizza(m[0], m[1]) + '</th>').join('') + '</tr></thead><tbody>';
+  grupos.forEach(g => {
+    h += '<tr' + (g[0] === 'U' ? ' class="news-forte"' : '') + '><th scope="row"><i style="background:' + PG_COR[g[0]] + '"></i>' + esc(g[1]) + (g[0] === 'U' || g[0] === 'S' ? '*' : '') + '</th>'
+      + medidas.map(m => '<td>' + parte(Q.posicoes[g[0]][m[0]]) + '</td>').join('') + '</tr>';
+  });
+  h += '</tbody></table>'
+    + '<p class="news-text">' + fill(t.pg_n1_frase, {pais: esc(pais(P)), ano: Q.ano, pop: parte(Q.posicoes.U.pop_pct), renda: parte(Q.posicoes.U.renda_pct), consumo: parte(Q.posicoes.U.consumo_pct)}) + '</p>'
+    + '<p class="news-text">' + fill(t.pg_n1_cem, {u: dec(Q.adulto.U.de_cada_100, 0), s: dec(Q.adulto.S.de_cada_100, 0)}) + '</p>'
+    + '<p class="news-sim">* ' + esc(t.cg_divisao) + '</p>';
+  document.getElementById('n1-body').innerHTML = h;
+
+  // notícia 2: contribuintes e aposentados a cada ciclo
+  const maior = Math.max.apply(null, P.hoje.map(x => Math.max(x.E, x.A)));
+  const bola = (v, cor) => { const d = Math.round((window.innerWidth < 640 ? 44 : 54) * Math.sqrt(v / maior)); return '<td class="bola-cel"><span class="bola" style="width:' + d + 'px;height:' + d + 'px;background:' + cor + '"></span>' + esc(mi(v)) + '</td>'; };
+  h = '<table class="news-tab"><colgroup><col class="news-nome"><col><col><col><col></colgroup><thead><tr><td></td>' + D.anos.map(a => '<th scope="col">' + a + '</th>').join('') + '</tr></thead><tbody>'
+    + '<tr><th scope="row"><i style="background:' + PG_COR.U + '"></i>' + esc(t.pg_contrib) + '</th>' + P.hoje.map(x => bola(x.E, PG_COR.U)).join('') + '</tr>'
+    + '<tr><th scope="row"><i style="background:' + PG_COR.A + '"></i>' + esc(t.pg_apos) + '</th>' + P.hoje.map(x => bola(x.A, PG_COR.A)).join('') + '</tr>'
+    + '<tr class="news-razao news-forte"><th scope="row">' + esc(t.pg_por_apos) + '</th>' + P.hoje.map(x => '<td>' + dec(x.e_por_a, 2) + '</td>').join('') + '</tr></tbody></table>'
+    + '<p class="news-sim">' + esc(fill(t.pg_n2_nota, {pais: pais(P), tfr: dec(P.tfr, 2)})) + '</p>';
+  document.getElementById('n2-body').innerHTML = h;
+
+  // seção: esquema com fecundidade 1,0
+  const caixa = document.getElementById('pg-esquema');
+  pgEstreito = (caixa.clientWidth || window.innerWidth) < 520;
+  const n = pgEstreito;
+  const M = D.esquema.momentos;
+  const g = n ? {W: 360, r: 22, x0: 106, sx: 28, kx: 56, y0: 30, dy: 64} : {W: 680, r: 40, x0: 150, sx: 52, kx: 104, y0: 82, dy: 100};
+  const X = (r, k) => g.x0 + g.sx * r + g.kx * k, Y = r => g.y0 + g.dy * r;
+  const seta = (x1, y1, x2, y2, cor, w, m) => {
+    const d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+    return '<line x1="' + (x1 + ux * (g.r + 2)) + '" y1="' + (y1 + uy * (g.r + 2)) + '" x2="' + (x2 - ux * (g.r + 3)) + '" y2="' + (y2 - uy * (g.r + 3)) + '" stroke="' + cor + '" stroke-width="' + w + '" marker-end="url(#' + m + ')"/>';
+  };
+  let s = '<svg viewBox="0 0 ' + g.W + ' ' + (Y(M.length - 1) + g.r + 8) + '" role="img" aria-label="' + esc(t.pg_esq_t) + '">'
+    + '<defs><marker id="pg-ger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#6b7280" stroke-width="1.5"/></marker>'
+    + '<marker id="pg-lar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ef7d1a"/></marker></defs>';
+  if (!n) s += '<text class="s" x="676" y="16" text-anchor="end">' + esc(t.pg_asc1) + '</text><text class="s" x="676" y="31" text-anchor="end">' + esc(t.pg_asc2) + '</text>';
+  M.forEach((m, r) => {
+    const nome = r ? fill(t.pg_impacto, {n: r}) : t.pg_base;
+    const razao = dec(m.asc_por_estr, 1) + ' : 1';
+    s += '<text class="h" x="2" y="' + (Y(r) - (n ? 8 : 4)) + '">' + esc(nome) + '</text><text class="s" x="2" y="' + (Y(r) + (n ? 7 : 14)) + '">' + esc(fill(t.pg_total, {v: int(m.total)})) + '</text>'
+      + (n ? '<text class="h" x="2" y="' + (Y(r) + 23) + '">' + razao + '</text>' : '<text class="h" x="676" y="' + (Y(r) + 5) + '" text-anchor="end">' + razao + '</text>');
+    m.coortes.forEach((v, k) => {
+      const ger = r + 2 - k, x = X(r, k), y = Y(r);
+      if (r < M.length - 1 && k < 2) s += seta(x, y, X(r + 1, k + 1), Y(r + 1), '#6b7280', 1.2, 'pg-ger');
+      s += '<circle cx="' + x + '" cy="' + y + '" r="' + g.r + '" fill="none" stroke="' + PG_ESQ[ger] + '" stroke-width="1.5"' + (r === M.length - 1 ? ' stroke-dasharray="5 3"' : '') + '/>'
+        + '<circle cx="' + x + '" cy="' + y + '" r="' + ((g.r - 1) * Math.sqrt(v / M[0].coortes[0])) + '" fill="' + PG_ESQ[ger] + '" fill-opacity=".28"/>'
+        + '<text class="s" x="' + x + '" y="' + (y - (n ? 5 : 9)) + '" text-anchor="middle">G' + ger + (n ? '' : ' · ' + ['0–25', '26–50', '51–75'][k]) + '</text>'
+        + '<text class="h" x="' + x + '" y="' + (y + (n ? 10 : 12)) + '" text-anchor="middle">' + int(v) + '</text>';
+    });
+    if (r > 0) s += seta(X(r, 0), Y(r), X(r - 1, 1), Y(r - 1), '#ef7d1a', n ? 3 : 4, 'pg-lar');
+  });
+  caixa.innerHTML = s + '</svg>';
+  const lista = M.slice(1).map((m, i) => fill(t.pg_para, {a: int(m.coortes[0]), b: int(M[i].coortes[1])})).join(', ');
+  document.getElementById('pg-seta').innerHTML = (n ? esc(t.pg_asc1 + ' ' + t.pg_asc2) + ': ' + M.map(m => dec(m.asc_por_estr, 1)).join(' · ') + '. ' : '')
+    + esc(t.pg_idades) + '<br><i></i>' + esc(fill(t.pg_seta, {lista: lista}));
+
+  // seção: gerações do país (linhas) por ciclo (colunas)
+  const teto = Math.max.apply(null, [].concat.apply([], P.hoje.map(x => [x.D, x.E, x.A])));
+  const q = n ? {W: 360, R: 24, x: i => 48 + 88 * i, y: i => 64 + 108 * i, alto: 64 + 108 * 5 + 62} : {W: 680, R: 30, x: i => 176 + 135 * i, y: i => 78 + 68 * i, alto: 78 + 68 * 5 + 38};
+  const ETAPA = [t.pg_descende, t.pg_contribui, t.pg_aposenta];
+  const raio = v => q.R * Math.sqrt(v / teto);
+  s = '<svg viewBox="0 0 ' + q.W + ' ' + q.alto + '" role="img" aria-label="' + esc(pais(P) + ': ' + t.pg_paises_t) + '">';
+  D.anos.forEach((a, i) => { s += '<text class="h" x="' + (q.x(i) + (n ? 0 : 20)) + '" y="' + (n ? 12 : 24) + '" text-anchor="middle">' + a + '</text>'; });
+  for (let ger = 0; ger < 6; ger++) {
+    const cols = [0, 1, 2, 3].filter(i => ger - i >= 0 && ger - i <= 2), y = q.y(ger);
+    const larg = q.x(cols[cols.length - 1]) - q.x(cols[0]);
+    s += n ? '<rect x="' + (q.x(cols[0]) - 43) + '" y="' + (y - 27) + '" width="' + (larg + 86) + '" height="85" rx="8"'
+           : '<rect x="' + (q.x(cols[0]) - 36) + '" y="' + (y - 32) + '" width="' + (135 * cols.length - 4) + '" height="64" rx="8"';
+    s += ' fill="' + PG_GER[ger] + '" fill-opacity="' + (ger === 2 ? .18 : .07) + '" stroke="' + PG_GER[ger] + '" stroke-opacity="' + (ger === 2 ? .9 : 0) + '"/>';
+    if (n) s += '<text class="h" x="' + (ger < 3 ? 6 : 354) + '" y="' + (y - 32) + '" text-anchor="' + (ger < 3 ? 'start' : 'end') + '">' + esc('G' + (ger + 1) + ' · ' + t['pg_g' + (ger + 1)]) + '</text>';
+    else s += '<text class="h" x="4" y="' + (y - 5) + '">G' + (ger + 1) + '</text><text class="s" x="4" y="' + (y + 13) + '">' + esc(t['pg_g' + (ger + 1)]) + '</text>';
+    cols.forEach(i => {
+      const e = 2 - (ger - i), chave = ['D', 'E', 'A'][e], v = P.hoje[i][chave], x = q.x(i);
+      if (i > 0) s += '<circle cx="' + x + '" cy="' + y + '" r="' + raio(P.hoje[0][chave]) + '" fill="none" stroke="#6b7280" stroke-width="1" stroke-dasharray="3 3"/>';
+      s += '<circle cx="' + x + '" cy="' + y + '" r="' + raio(v) + '" fill="' + PG_GER[ger] + '" fill-opacity=".45" stroke="' + PG_GER[ger] + '" stroke-width="2"/>';
+      const mud = i > 0 ? sinal(100 * (v / P.hoje[i - 1][chave] - 1)) : '';
+      if (n) s += '<text x="' + x + '" y="' + (y + 38) + '" text-anchor="middle">' + esc(mi(v)) + '</text><text class="s" x="' + x + '" y="' + (y + 52) + '" text-anchor="middle">' + esc(ETAPA[e] + (mud ? ' ' + mud : '')) + '</text>';
+      else s += '<text x="' + (x + 34) + '" y="' + (y - 9) + '">' + esc(mi(v)) + '</text><text class="s" x="' + (x + 34) + '" y="' + (y + 6) + '">' + esc(ETAPA[e]) + '</text>'
+        + (mud ? '<text class="s" x="' + (x + 34) + '" y="' + (y + 21) + '">' + mud + '</text>' : '');
+    });
+  }
+  document.getElementById('pg-geracoes').innerHTML = s + '</svg>';
+
+  const H = P.hoje;
+  document.getElementById('pg-tabela').innerHTML = '<table class="pg-tabela"><thead><tr><th>' + esc(pais(P)) + '</th>' + D.anos.map(a => '<th scope="col">' + a + '</th>').join('') + '</tr></thead><tbody>'
+    + '<tr><th scope="row">' + esc(t.pg_lin_razao) + '</th>' + H.map(x => '<td>' + dec(x.e_por_a, 2) + '</td>').join('') + '</tr>'
+    + '<tr><th scope="row">' + esc(t.pg_lin_carga) + '</th>' + H.map(x => '<td>' + pct(x.carga_pct) + '</td>').join('') + '</tr>'
+    + '<tr><th scope="row">' + esc(t.pg_lin_perda) + '</th>' + H.map((x, i) => '<td>' + (i ? sinal(-x.perda_saldo_pct) : '—') + '</td>').join('') + '</tr></tbody></table>';
+
+  document.getElementById('pg-saidas').innerHTML = '<div class="cg-card"><h4>' + esc(t.pg_s1_t) + '</h4><span class="cg-num">' + [0, 1, 2].map(i => pct(H[i].carga_pct)).join(' → ') + '</span>' + esc(t.pg_s1_txt) + '</div>'
+    + '<div class="cg-card"><h4>' + esc(t.pg_s2_t) + '</h4><span class="cg-num">' + sinal(-H[1].perda_saldo_pct) + ' · ' + sinal(-H[2].perda_saldo_pct) + '</span>'
+    + esc(fill(t.pg_s2_txt, {c49: sinal(-H[1].perda_consumo_pct), c74: sinal(-H[2].perda_consumo_pct)})) + '</div>';
+  const d = P.descendente;
+  document.getElementById('pg-desc').innerHTML = '<h3>' + esc(t.pg_desc_t) + ' · ' + esc(pais(P)) + '</h3><p>' + fill(t.pg_desc_1, {c24: pct(d.carga_hoje_pct), c49: pct(d.carga_2049_pct)}) + '</p><p>'
+    + fill(t.pg_desc_2, {mesma: sinal(d.mesma_parte_pct), hoje: sinal(d.parte_de_hoje_pct)}) + '</p><p>' + fill(t.pg_desc_3, {rep: sinal(d.reposicao_pct)}) + '</p><p class="pg-futuro">' + esc(t.pg_futuro) + '</p>';
+
+  document.getElementById('pg-n-pop').textContent = fill(t.pg_n_pop, {lista: D.paises.map(p => pais(p) + ' ' + dec(p.sem_migracao[2].e_por_a, 2)).join('; ')});
+  const fontes = [['UN World Population Prospects 2024', 'https://population.un.org/wpp/']].concat(C.fontes[lang] || C.fontes.en);
+  document.getElementById('pg-fontes').innerHTML = esc(t.pg_fontes) + fontes.map(f => '<a href="' + f[1] + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a>').join(' · ');
+}
+window.addEventListener('resize', () => {
+  const caixa = document.getElementById('pg-esquema');
+  if (caixa && pgEstreito !== null && ((caixa.clientWidth || window.innerWidth) < 520) !== pgEstreito) renderPressao(document.documentElement.lang);
+});
+
 function setLang(lang) {
   document.documentElement.lang = lang;
   const t = i18n[lang] || i18n['en'];
@@ -3850,6 +4749,7 @@ function setLang(lang) {
   renderRank(lang);
   renderCurvaJ(lang);
   renderCoortes(lang);
+  renderPressao(lang);
   localStorage.setItem('ainu_lang', lang);
 }
 
@@ -3867,9 +4767,11 @@ function setLang(lang) {
   document.getElementById('langSelect').value = lang;
   setLang(lang);
   // link direto para a seção (usado nas novidades): rola depois que a página termina de montar os gráficos
-  if (location.hash === '#contribuicao') {
-    window.addEventListener('load', () => setTimeout(() => document.getElementById('contribuicao').scrollIntoView({behavior: 'instant'}), 60));
+  if (location.hash === '#contribuicao' || location.hash === '#pressao') {
+    window.addEventListener('load', () => setTimeout(() => document.querySelector(location.hash).scrollIntoView({behavior: 'instant'}), 60));
   }
+  // a correção de rolagem ao trocar de país é feita em selecionarPais
+  document.documentElement.style.overflowAnchor = 'none';
 })();
 // Painéis que abrem após o clique (um por grupo)
 document.querySelectorAll('[data-panel]').forEach(btn => {
