@@ -65,6 +65,22 @@ TEXTOS = {
               "horas": "Horas sem remuneração com os filhos", "idosos": "Cuidado de idosos e dependentes", "base": "**Base restituível B**",
               "pct": "**B em % da renda do casal**", "n": "Entre os casais com filhos: filhos por casal", "com": "Entre os casais com filhos: dinheiro e horas com os filhos, % da renda"},
         "zero_saldo": "0 em saldo",
+        "g_titulo": "As mesmas horas, a dois preços",
+        "g_intro": ("O custo de contratar o cuidado é o mínimo. A segunda conta usa o salário-hora de quem faz o trabalho, mulher e homem, "
+                    "nunca abaixo daquele mínimo. O dinheiro dos pais aos filhos é o mesmo nas duas."),
+        "g_simulacao": "simulação",
+        "g": {"horas": "Horas sem remuneração por ano, no casal", "parte": "Parte da mulher nas horas", "w_c": "Hora pela contratação",
+              "w_p": "Hora própria, mulher / homem", "v_c": "Valor das horas, pela contratação", "v_p": "Valor das horas, pelo salário próprio",
+              "p_c": "B em % da renda, pela contratação", "p_p": "B em % da renda, pelo salário próprio",
+              "s_c": "**Simetria por mês, pela contratação**", "s_p": "**Simetria por mês, pelo salário próprio**"},
+        "filhos_idosos": "{a}% (filhos); {b}% (idosos)",
+        "g_notas": ("**Horas:** Itália, observadas (ISTAT, 2014), filhos e idosos. Coreia do Sul, derivadas: o saldo das contas de tempo em won dividido por ₩ 12.180; inclui trabalho doméstico. "
+                    "**Japão e Costa Rica, simulação:** as fontes lidas não dão as horas por casal; usam-se as horas italianas por criança vezes a fecundidade do país, só filhos.\n\n"
+                    "**Hora pela contratação:** Itália, mínimo contratual da babá (2026); Coreia do Sul, tarifa do serviço público de cuidado infantil (2025); Japão, salário de cuidadores infantis; "
+                    "Costa Rica, mínimo do serviço doméstico (2013) por 208 horas ao mês. **Hora própria:** Itália, ISTAT 2022; Coreia do Sul, junho de 2024; Japão, ganho mensal regular de 2025 por 165 horas; "
+                    "Costa Rica, renda anual do trabalho do adulto por 2.000 horas, igual para os dois.\n\n"
+                    "**Parte da mulher:** Itália, horas de 2014; Coreia do Sul, horas a mais com criança pequena (2024); Japão, cuidado de filhos (2021); Costa Rica, cuidado de menores de 12 (2022, imprensa)."),
+        "g_frase": "**Na Itália, pelo salário-hora próprio, o valor de simetria do casal passa de {c} para {p} por mês.**",
         "h5": "5. O valor de simetria: o que se deve restituir ao casal",
         "formula": r"\text{Simetria}_{casal} = 0{,}75 \times \left[G_{filhos} + V(T_{filhos}) + V(T_{idosos\ dependentes})\right]",
         "s": {"ano": "**Restituição por ano (ρ = 0,75)**", "faixa": "Faixa (ρ de 0,65 a 0,85)", "mes": "**Por mês**", "tot": "Em 23 anos, sem desconto",
@@ -77,7 +93,7 @@ TEXTOS = {
         "metodo": ("- **Recebe:** dinheiro e serviços do Estado, dinheiro da família e cuidado sem pagamento. **Entrega:** tributos, dinheiro à família e cuidado.\n"
                    "- **Simulado:** parcela dos adultos que teve filho (Itália 77%, Japão 72%, Coreia do Sul 87%, Costa Rica 86%), com a mesma renda, tributos e recebimentos por pessoa. "
                    "A transferência privada aos Descendentes e a transferência pública à família são atribuídas aos adultos com filhos.\n"
-                   "- **Horas:** Itália, ISTAT (horas de 2014) a € 7,45 por hora; Coreia do Sul, saldo das contas de tempo de 2024. Japão e Costa Rica: n/d.\n"
+                   "- **Horas:** Itália, ISTAT (horas de 2014) a € 7,45 por hora; Coreia do Sul, saldo das contas de tempo de 2024. Japão e Costa Rica: n/d (na comparação a dois preços, simuladas).\n"
                    "- A renda de ativos não entra. Os anos diferem entre países e da ficha econômica da URSS (Itália 2008). Não comparar níveis entre moedas.\n"
                    "- A taxa de fecundidade da Costa Rica (1,12) vem do INEC via imprensa; a ONU estima 1,31 para 2025."),
         "fontes": "Fontes: ",
@@ -123,6 +139,22 @@ TEXTOS = {
               "horas": "Unpaid hours with the children", "idosos": "Care of older people and dependants", "base": "**Base to be restored, B**",
               "pct": "**B as % of the couple's income**", "n": "Among couples with children: children per couple", "com": "Among couples with children: money and hours for the children, % of income"},
         "zero_saldo": "0 in net",
+        "g_titulo": "The same hours at two prices",
+        "g_intro": ("The cost of hiring the care is the minimum. The second account uses the hourly pay of whoever does the work, woman and man, "
+                    "never below that minimum. The parents' money to children is the same in both."),
+        "g_simulacao": "simulation",
+        "g": {"horas": "Unpaid hours per couple per year", "parte": "Woman's share of the hours", "w_c": "Hour at hiring cost",
+              "w_p": "Own hour, woman / man", "v_c": "Value of the hours, at hiring cost", "v_p": "Value of the hours, at own pay",
+              "p_c": "B as % of income, at hiring cost", "p_p": "B as % of income, at own pay",
+              "s_c": "**Symmetry per month, at hiring cost**", "s_p": "**Symmetry per month, at own pay**"},
+        "filhos_idosos": "{a}% (children); {b}% (elderly)",
+        "g_notas": ("**Hours:** Italy, observed (ISTAT, 2014), children and older people. South Korea, derived: the net won balance of the time accounts divided by ₩12,180; it includes housework. "
+                    "**Japan and Costa Rica, simulation:** the sources read give no hours per couple; Italian hours per child times the country's fertility rate are used, children only.\n\n"
+                    "**Hour at hiring cost:** Italy, contract minimum for a babysitter (2026); South Korea, public childcare service fee (2025); Japan, childcare workers' pay; "
+                    "Costa Rica, domestic service minimum (2013) over 208 hours a month. **Own hour:** Italy, ISTAT 2022; South Korea, June 2024; Japan, 2025 monthly scheduled earnings over 165 hours; "
+                    "Costa Rica, adult annual labour income over 2,000 hours, the same for both.\n\n"
+                    "**Woman's share:** Italy, 2014 hours; South Korea, extra hours with a young child (2024); Japan, childcare (2021); Costa Rica, care of children under 12 (2022, press)."),
+        "g_frase": "**In Italy, at own hourly pay, the couple's symmetry value goes from {c} to {p} a month.**",
         "h5": "5. The symmetry value: what should be restored to the couple",
         "formula": r"\text{Symmetry}_{couple} = 0.75 \times \left[G_{children} + V(T_{children}) + V(T_{dependent\ elderly})\right]",
         "s": {"ano": "**Restitution per year (ρ = 0.75)**", "faixa": "Range (ρ from 0.65 to 0.85)", "mes": "**Per month**", "tot": "Over 23 years, undiscounted",
@@ -135,7 +167,7 @@ TEXTOS = {
         "metodo": ("- **Receives:** State cash and services, family money and unpaid care. **Gives:** taxes, money to family and care.\n"
                    "- **Simulated:** share of adults who had a child (Italy 77%, Japan 72%, South Korea 87%, Costa Rica 86%), with the same income, taxes and receipts per person. "
                    "Private transfers to Descendants and the public family transfer are assigned to adults with children.\n"
-                   "- **Hours:** Italy, ISTAT (2014 hours) at €7.45 per hour; South Korea, net balance of the 2024 time accounts. Japan and Costa Rica: n/a.\n"
+                   "- **Hours:** Italy, ISTAT (2014 hours) at €7.45 per hour; South Korea, net balance of the 2024 time accounts. Japan and Costa Rica: n/a (simulated in the two-price comparison).\n"
                    "- Asset income is not included. Years differ across countries and from the URSS economic sheet (Italy 2008). Do not compare levels across currencies.\n"
                    "- Costa Rica's fertility rate (1.12) comes from INEC via the press; the UN estimates 1.31 for 2025."),
         "fontes": "Sources: ",
@@ -188,7 +220,7 @@ def tabela(cabecalho, linhas) -> str:
 
 @st.cache_data(show_spinner=False)
 def _contas(iso: str):
-    return C.por_pessoa(iso), C.casal(iso), C.quem_poe(iso), C.razoes(iso), C.restituicao_total(iso)
+    return C.por_pessoa(iso), C.casal(iso), C.quem_poe(iso), C.razoes(iso), C.restituicao_total(iso), C.casal_salario_proprio(iso)
 
 
 CONTAS = {iso: _contas(iso) for iso in C.PAISES}
@@ -310,6 +342,39 @@ def linha_casal(chave_linha: str, i: str) -> str:
 
 st.markdown(tabela([L["comp"]] + NOMES, [[rotulo] + [linha_casal(k, i) for i in C.PAISES] for k, rotulo in L["c"].items()]))
 st.caption(f"¹ {L['so_dinheiro']}.")
+
+
+def hora(i: str, v: float) -> str:
+    q = num(v, 2 if i == "ITA" else 0)
+    return f"{SIMBOLO[i]} {q}".replace(" ", "\u00a0") if PT else f"{SIMBOLO[i]}{q}"
+
+
+def linha_precos(k: str, i: str) -> str:
+    g = CONTAS[i][5]
+    if k == "horas":
+        return f"{num(g['horas'], 0)} h"
+    if k == "parte":
+        f = [num(100 * x, 0) for x in g["parte_mulher"]]
+        return L["filhos_idosos"].format(a=f[0], b=f[1]) if len(f) == 2 else f"{f[0]}%"
+    if k == "w_c":
+        return hora(i, g["salario"]["contratacao"])
+    if k == "w_p":
+        return f"{hora(i, g['salario']['mulher'])} / {hora(i, g['salario']['homem'])}"
+    conta = g["contratacao" if k.endswith("_c") else "proprio"]
+    if k.startswith("v_"):
+        return da_unidade(i, conta["valor"])
+    if k.startswith("p_"):
+        return f"{num(conta['pct'], 1)}%"
+    return da_unidade(i, conta["simetria_mes"])
+
+
+st.markdown(f"#### {L['g_titulo']}")
+st.markdown(L["g_intro"])
+cabecalho = [n + (f" ({L['g_simulacao']})" if CONTAS[i][5]["origem"] == "emprestadas" else "") for n, i in zip(NOMES, C.PAISES)]
+st.markdown(tabela([L["comp"]] + cabecalho, [[rotulo] + [linha_precos(k, i) for i in C.PAISES] for k, rotulo in L["g"].items()]))
+gi = CONTAS["ITA"][5]
+st.markdown(L["g_frase"].format(c=da_unidade("ITA", gi["contratacao"]["simetria_mes"]), p=da_unidade("ITA", gi["proprio"]["simetria_mes"])))
+st.caption(L["g_notas"])
 
 # ---------------------------------------------------------------- 5. simetria
 st.subheader(L["h5"])

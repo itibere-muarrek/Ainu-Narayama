@@ -27,6 +27,19 @@ Posições: Descendente; adulto em URSS com filhos; adulto sem filhos; Ascendent
 - **Quem põe nos Descendentes:** dinheiro da família, tributos (na proporção do que cada posição paga) e, onde medido, cuidado.
 - **Horas:** Itália, ISTAT, *I tempi della vita quotidiana* (2019), horas de 2014 em famílias conviventes (crianças 5,7 bilhões; adultos e dependentes 815 milhões), a € 7,45 por hora (2026). Coreia do Sul, saldo das contas de tempo de 2024, em won.
 
+## Horas a dois preços
+
+Segunda comparação do casal (`casal_salario_proprio`): as mesmas horas valoradas (a) pelo custo de contratar o cuidado e (b) pelo salário-hora próprio da mulher e do homem, nunca abaixo de (a). O dinheiro dos pais é o mesmo nas duas.
+
+| País | Horas por casal | Parte da mulher | Contratação | Salário próprio (mulher / homem) |
+|---|---|---|---|---|
+| Itália | 580, observadas (ISTAT, 2014): filhos 545, idosos e dependentes 35 | 70,8% filhos; 57,4% adultos | € 7,45, mínimo contratual da babá (CCNL, 2026) | € 15,90 / € 16,80, ISTAT, [struttura delle retribuzioni 2022](https://www.istat.it/comunicato-stampa/la-struttura-delle-retribuzioni-in-italia-anno-2022/), unidades com 10 ou mais empregados |
+| Coreia do Sul | 810, derivadas: saldo em won / ₩ 12.180; inclui trabalho doméstico | 72% (horas a mais com pré-escolar, 2024) | ₩ 12.180, serviço público de cuidado infantil (2025) | ₩ 20.363 / ₩ 28.734, Ministério do Emprego e Trabalho, junho de 2024, lido na [Asiae](https://www.asiae.co.kr/en/article/2025042915200220229) |
+| Japão | 545, simulação: horas italianas por criança x fecundidade; só filhos | 79% (cuidado de filhos, 2021) | ¥ 1.309, cuidadores infantis | ¥ 285.900 / ¥ 373.400 por mês (2025, [JIL](https://www.jil.go.jp/english/estatis/esaikin/2026/documents/e202603.pdf)) por 165 horas |
+| Costa Rica | 535, simulação, como no Japão | 62% (menores de 12, 2022, imprensa) | ₡ 148.992,22 por mês, serviço doméstico, [Decreto 37397-MTSS](https://salasegunda.poder-judicial.go.cr/images/documentos/revistas/revista10/15-fijacion_salarios_37397.pdf), por 208 horas | renda anual do trabalho do adulto (NTA 2013) por 2.000 horas, igual para os dois |
+
+As divisões por 165, 208 e 2.000 horas são suposições. Os salários da Itália (2022), da Coreia do Sul (2024) e do Japão (2025) são de anos diferentes dos perfis de dinheiro da Itália (2023) e do Japão (2019). O salário sul-coreano por sexo foi lido só na imprensa.
+
 ## Suposições e limites
 
 - A divisão dos Estruturadores entre com e sem filhos é simulada: Itália 77%, Japão 72%, Coreia do Sul 87%, Costa Rica 86% (coorte que teve filho; para a Costa Rica, mediana latino-americana da coorte de mulheres de 1975, Rosero-Bixby, Castro-Martín e Martín-García, *Demographic Research* 20(9), 2009). Renda, tributos e recebimentos por pessoa são iguais nas duas partes.

@@ -65,6 +65,30 @@ def test_narayama_invertido():
     assert [_f(r[i]["saldo_negativo_u_s"], 1) for i in C.PAISES] == ["1.5", "2.2", "1.4", "2.5"]
 
 
+# país: (horas por casal, valor das horas, B % renda, simetria por ano, simetria por mês) pela contratação e pelo salário próprio
+PRECOS = {
+    "ITA": ("580", ("4.318", "23.5", "11.013", "0.918"), ("9.371", "31.6", "14.803", "1.234")),
+    "KOR": ("810", ("9.866", "31.2", "18.036", "1.503"), ("18.393", "42.3", "24.431", "2.036")),
+    "JPN": ("545", ("0.713", "20.1", "1.374", "0.115"), ("1.005", "23.3", "1.593", "0.133")),
+    "CRI": ("535", ("0.383", "24.0", "1.887", "0.157"), ("1.352", "33.3", "2.613", "0.218")),
+}
+
+
+def test_horas_a_dois_precos():
+    for iso, (horas, contratacao, proprio) in PRECOS.items():
+        g = C.casal_salario_proprio(iso)
+        assert f"{g['horas']:.0f}" == horas, (iso, g["horas"])
+        for chave, esperado in (("contratacao", contratacao), ("proprio", proprio)):
+            x = g[chave]
+            obtido = (f"{x['valor']:.3f}", f"{x['pct']:.1f}", f"{x['simetria']:.3f}", f"{x['simetria_mes']:.3f}")
+            assert obtido == esperado, (iso, chave, obtido)
+        assert g["proprio"]["valor"] >= g["contratacao"]["valor"]
+    # pela contratação, Itália e Coreia repetem o valor de simetria da tabela principal
+    for iso in C.COM_HORAS:
+        assert abs(C.casal_salario_proprio(iso)["contratacao"]["simetria"] - C.casal(iso)["simetria"]) < 1e-6
+    assert [C.casal_salario_proprio(i)["origem"] for i in C.PAISES] == ["observadas", "derivadas", "emprestadas", "emprestadas"]
+
+
 def test_lacunas_ficam_vazias():
     for iso in ("JPN", "CRI"):
         c = C.casal(iso)

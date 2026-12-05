@@ -72,6 +72,87 @@ def anos_de_trabalho_adulto(iso: str) -> float:
     return float((c - y)[: IDADE_FILHO + 1].sum() / _media(y, pop, *IDADE_TRABALHO))
 
 
+# ---------------------------------------------------------------------------
+# Contas por ano de cada unidade e ficha do idoso avulso (dinheiro: moeda e ano do perfil NTA).
+# ---------------------------------------------------------------------------
+IDADE_IDOSO = 65
+MOEDA = {"ITA": ("€", 1.0), "JPN": ("¥", 1.0), "KOR": ("₩", 1e3), "CRI": ("₡", 1e3)}     # (símbolo, fator do perfil para a moeda)
+
+# Parte do consumo das crianças paga pelos pais: Coreia 48% (2022, medida sobre o déficit) e Costa Rica 61,4% (2013).
+# Itália e Japão não têm medição: faixa entre as duas (simulada).
+PARCELA_PRIVADA = {"ITA": (0.48, 0.614), "JPN": (0.48, 0.614), "KOR": (0.48, 0.48), "CRI": (0.614, 0.614)}
+PARCELA_SIMULADA = ("ITA", "JPN")
+
+# Gasto observado com filhos, por mês, na moeda local. Itália: por filho (2017–2020, preços de 2021).
+# Japão: 21.727.154 / 216 meses, primeiro filho, 0 a 18 anos, sem poupança e seguros (2024). Coreia: por domicílio com criança pequena (2024).
+OBSERVADO_MES = {"ITA": 640.0, "JPN": 21_727_154 / 216, "KOR": 1_116_000.0}
+
+# Horas por ano sem pagamento (homem, mulher). Itália, Coreia e Japão: a mais com filhos; Costa Rica: cuidado de menores de 12 (imprensa).
+HORAS_FILHOS = {"ITA": (213, 584), "KOR": (450, 1180), "JPN": (395, 1460), "CRI": (380, 620)}
+HORAS_APROXIMADAS = ("CRI",)
+VALOR_HORA = {"ITA": 7.45, "KOR": 12_180.0, "JPN": 1_309.0}      # custo de contratação, na moeda local (Itália 2026, Coreia 2025)
+
+# Quem tem 65 anos ou mais e vive só: pessoas (Japão, Costa Rica) ou domicílios (Coreia). None = não disponível.
+VIVEM_SOS = {
+    "ITA": None,
+    "JPN": {"numero": 8_730_000, "unidade": "pessoas", "parte": 21.7, "mulheres": 64.1, "ano": 2022},
+    "KOR": {"numero": 2_456_000, "unidade": "domicilios", "parte": None, "mulheres": None, "ano": 2025},
+    "CRI": {"numero": 124_530, "unidade": "pessoas", "parte": 15.6, "mulheres": "2/3", "ano": 2024},
+}
+
+FONTES_CONTAS = {
+    "gasto_filho_ita": ("Banca d'Italia, Relazione annuale 2021 (AGI, 2022)",
+                        "https://www.agi.it/economia/news/2022-05-31/bankitalia-mantenere-un-figlio-costa-640-euro-al-mese-16935297/"),
+    "gasto_filho_jpn": ("NCCHD, 子育て費用 (2025)", "https://www.ncchd.go.jp/press/2025/1016.pdf"),
+    "gasto_filho_kor": ("2024년 전국보육실태조사 (Etoday, 2025)", "https://www.etoday.co.kr/news/view/2471950"),
+    "tempo_ita": FONTES["tempo_ita"],
+    "tempo_jpn": FONTES["tempo_jpn"],
+    "tempo_kor": FONTES["tempo_kor"],
+    "tempo_cri": ("INEC, ENUT 2022 (Delfino, 2023)",
+                  "https://delfino.cr/2023/06/inec-mujeres-dedican-mas-del-doble-del-tiempo-que-los-hombres-al-trabajo-domestico-no-remunerado"),
+    "sos_jpn": ("MHLW, 2022年国民生活基礎調査", "https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa22/dl/05.pdf"),
+    "sos_kor": ("2025 인구주택총조사 (YTN, 2026)", "https://www.ytn.co.kr/_ln/0102_202607281324445082"),
+    "sos_cri": ("ENAHO 2024 (La Nación)",
+                "https://www.nacion.com/el-pais/el-42-de-los-hogares-unipersonales-en-costa-rica/6MHEY46V6NCJZFHJZIWJJOGGGQ/story/"),
+}
+
+
+def contas_unidades(iso: str) -> dict:
+    """
+    Por ano, na moeda local: o que fatura um adulto avulso e uma dupla sem filhos, e o que a URSS com 1, 2 e 3 filhos
+    fatura, põe nos filhos (consumo NTA médio de 0 a 25 anos x parte paga pelos pais) e conserva. Pares = (menor, maior).
+    O que fica inclui o consumo dos próprios adultos, tributos e poupança.
+    """
+    c, y, pop = _base(iso)
+    f = MOEDA[iso][1]
+    adulto = _media(y, pop, *IDADE_ADULTO) * f
+    consumo_filho = _media(c, pop, 0, IDADE_FILHO) * f
+    baixo, alto = (consumo_filho * p for p in PARCELA_PRIVADA[iso])
+    dupla = 2 * adulto
+    filhos = []
+    for n in (1, 2, 3):
+        investe, fica = (n * baixo, n * alto), (dupla - n * alto, dupla - n * baixo)
+        filhos.append({"n": n, "investe": investe, "fica": fica, "parte": tuple(100 * v / dupla for v in investe),
+                       "fica_adulto": tuple(v / 2 for v in fica)})
+    horas = HORAS_FILHOS.get(iso)
+    taxa = VALOR_HORA.get(iso)
+    return {"ano": perfil(iso, "C")[0], "avulso": adulto, "dupla": dupla, "por_filho": (baixo, alto),
+            "por_filho_mes": (baixo / 12, alto / 12), "observado_mes": OBSERVADO_MES.get(iso), "filhos": filhos,
+            "horas": horas, "horas_valor": sum(horas) * taxa if horas and taxa else None}
+
+
+def idoso_avulso(iso: str) -> dict:
+    """Média de uma pessoa de 65 anos ou mais, por ano, na moeda local (o perfil NTA não separa quem vive só)."""
+    c, y, pop = _base(iso)
+    f = MOEDA[iso][1]
+    fim = len(y) - 1
+    renda, consumo = _media(y, pop, IDADE_IDOSO, fim) * f, _media(c, pop, IDADE_IDOSO, fim) * f
+    deficit = consumo - renda
+    return {"ano": perfil(iso, "C")[0], "renda": renda, "consumo": consumo, "deficit": deficit,
+            "coberto": 100 * renda / consumo, "deficit_por_renda_adulto": deficit / contas_unidades(iso)["avulso"],
+            "vivem_sos": VIVEM_SOS[iso]}
+
+
 def ficha(iso: str) -> dict:
     j, a = empregos_por_filho(iso), anos_de_trabalho_adulto(iso)
     return {

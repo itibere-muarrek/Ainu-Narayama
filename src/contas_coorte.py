@@ -29,6 +29,24 @@ ANOS_FORMACAO = 23
 W_ITA = 7.45                                 # EUR por hora (CCNL 2026, trabalho doméstico e de cuidado)
 H_CRIANCA, H_ADULTO = 5.7e9, 0.815e9         # horas por ano de cuidado em famílias conviventes, ISTAT, 2014
 COM_HORAS = ("ITA", "KOR")
+
+# Salário-hora na moeda local: custo de contratação do cuidado e salário próprio da mulher e do homem.
+# ITA: mínimo contratual da babá (CCNL, 2026) e salário-hora bruto (ISTAT, 2022, unidades com 10 ou mais empregados).
+# KOR: tarifa do serviço público de cuidado infantil (2025) e salário-hora total (Ministério do Emprego e Trabalho, junho de 2024).
+# JPN: salário-hora de cuidadores infantis e ganho mensal regular de 2025 dividido por HORAS_MES_JPN (suposição).
+# CRI: mínimo mensal do serviço doméstico (1º semestre de 2013) por HORAS_MES_CRI; o próprio é a renda NTA do adulto por HORAS_ANO_CRI,
+#      igual para os dois (a fonte não separa por sexo). As três divisões por horas são suposições.
+HORAS_MES_JPN, HORAS_MES_CRI, HORAS_ANO_CRI = 165, 208, 2000
+SALARIO_HORA = {
+    "ITA": {"contratacao": W_ITA, "mulher": 15.9, "homem": 16.8},
+    "KOR": {"contratacao": 12_180.0, "mulher": 20_363.0, "homem": 28_734.0},
+    "JPN": {"contratacao": 1_309.0, "mulher": 285_900 / HORAS_MES_JPN, "homem": 373_400 / HORAS_MES_JPN},
+    "CRI": {"contratacao": 148_992.22 / HORAS_MES_CRI, "mulher": None, "homem": None},
+}
+# Parte feminina das horas: ITA, ISTAT 2014 (crianças; adultos e dependentes). KOR, KOSTAT 2024, horas a mais com pré-escolar.
+# JPN, cuidado de filhos, 2021. CRI, cuidado de menores de 12, ENUT 2022 (imprensa).
+PARTE_MULHER = {"ITA": (0.708, 0.574), "KOR": (0.72,), "JPN": (0.79,), "CRI": (0.62,)}
+ORIGEM_HORAS = {"ITA": "observadas", "KOR": "derivadas", "JPN": "emprestadas", "CRI": "emprestadas"}
 # unidade em que os valores por pessoa e por casal são devolvidos (na moeda local)
 UNIDADE = {"ITA": 1e3, "KOR": 1e6, "JPN": 1e6, "CRI": 1e6}
 _ESCALA = {"bilhoes": 1e9, "trilhoes": 1e12}
@@ -44,6 +62,14 @@ FONTES = {  # (nome em português, nome em inglês, endereço)
             "CCP-UCR, Cuentas Nacionales de Transferencias 2013 (derived aggregates only)", "https://ccp.ucr.ac.cr/"),
     "horas_ita": ("ISTAT (2019), I tempi della vita quotidiana, cap. 1.3 (horas de 2014)", "ISTAT (2019), I tempi della vita quotidiana, ch. 1.3 (2014 hours)",
                   "https://www.istat.it/it/files/2019/05/ebook-I-tempi-della-vita-quotidiana.pdf"),
+    "salario_ita": ("ISTAT, La struttura delle retribuzioni in Italia, 2022", "ISTAT, La struttura delle retribuzioni in Italia, 2022",
+                    "https://www.istat.it/comunicato-stampa/la-struttura-delle-retribuzioni-in-italia-anno-2022/"),
+    "salario_kor": ("Ministério do Emprego e Trabalho da Coreia, junho de 2024 (Asiae, 2025)", "Korea Ministry of Employment and Labor, June 2024 (Asiae, 2025)",
+                    "https://www.asiae.co.kr/en/article/2025042915200220229"),
+    "salario_jpn": ("Basic Survey on Wage Structure 2025 (JIL, 2026)", "Basic Survey on Wage Structure 2025 (JIL, 2026)",
+                    "https://www.jil.go.jp/english/estatis/esaikin/2026/documents/e202603.pdf"),
+    "salario_cri": ("Decreto 37397-MTSS, salários mínimos, 1º semestre de 2013", "Decree 37397-MTSS, minimum wages, first half of 2013",
+                    "https://salasegunda.poder-judicial.go.cr/images/documentos/revistas/revista10/15-fijacion_salarios_37397.pdf"),
 }
 
 
@@ -166,6 +192,36 @@ def casal(iso: str) -> dict:
                 rho_hoje=None if hoje is None else hoje / base_b,
                 simetria=RHO * base_b, simetria_min=RHO_MIN * base_b, simetria_max=RHO_MAX * base_b,
                 simetria_mes=RHO * base_b / 12, simetria_23_anos=RHO * base_b * ANOS_FORMACAO)
+
+
+def casal_salario_proprio(iso: str) -> dict:
+    """
+    As horas sem remuneração do casal a dois preços: custo de contratação e salário-hora próprio da mulher e do homem
+    (nunca abaixo do custo de contratação). Horas por casal e por ano; valores na UNIDADE do país.
+    Origem das horas: ITA observadas; KOR derivadas (saldo em won / tarifa de contratação, inclui trabalho doméstico);
+    JPN e CRI emprestadas da Itália (horas por criança x fecundidade do país): simulação.
+    """
+    c = casal(iso)
+    w = dict(SALARIO_HORA[iso])
+    if w["mulher"] is None:
+        w["mulher"] = w["homem"] = por_pessoa(iso)["U"]["yl"] * UNIDADE[iso] / HORAS_ANO_CRI
+    if iso == "ITA":
+        horas = (c["h_filhos"], c["h_idosos"])
+    elif iso == "KOR":
+        horas = (c["horas"] * UNIDADE[iso] / w["contratacao"],)
+    else:
+        horas = (casal("ITA")["h_filhos"] / TFT["ITA"] * TFT[iso],)
+    piso = w["contratacao"]
+    v_contratacao = sum(horas) * piso / UNIDADE[iso]
+    v_proprio = sum(t * (f * max(piso, w["mulher"]) + (1 - f) * max(piso, w["homem"]))
+                    for t, f in zip(horas, PARTE_MULHER[iso])) / UNIDADE[iso]
+
+    def conta(valor: float) -> dict:
+        b = c["din"] + valor
+        return dict(valor=valor, base=b, pct=100 * b / c["renda"], simetria=RHO * b, simetria_mes=RHO * b / 12)
+
+    return dict(horas=sum(horas), origem=ORIGEM_HORAS[iso], parte_mulher=PARTE_MULHER[iso], salario=w,
+                contratacao=conta(v_contratacao), proprio=conta(v_proprio))
 
 
 def restituicao_total(iso: str) -> float:

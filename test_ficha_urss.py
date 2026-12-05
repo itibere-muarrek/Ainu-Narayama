@@ -28,6 +28,47 @@ def test_lacunas_ficam_vazias():
     assert U.ficha("CRI")["tempo_filhos"] is None
 
 
+# país: (avulso, investido por filho, fica com 3 filhos, parte com 1 filho) na unidade do perfil NTA (JPN e ITA: faixa)
+CONTAS = {
+    "ITA": (23736, (7840, 10029), (17384, 23950), (17, 21)),
+    "JPN": (4397779, (1243364, 1590470), (4024149, 5065466), (14, 18)),
+    "KOR": (39305, (16192, 16192), (30033, 30033), (21, 21)),
+    "CRI": (5077, (2176, 2176), (3627, 3627), (21, 21)),
+}
+# país: (renda, consumo, déficit do idoso, % coberta, déficit / renda de um adulto)
+IDOSO = {
+    "ITA": (1551, 20743, 19193, "7.5", "0.81"),
+    "JPN": (498014, 3798703, 3300689, "13.1", "0.75"),
+    "KOR": (7487, 26545, 19058, "28.2", "0.48"),
+    "CRI": (668, 4429, 3761, "15.1", "0.74"),
+}
+
+
+def test_contas_das_unidades():
+    for iso, (avulso, filho, fica3, parte1) in CONTAS.items():
+        c, f = U.contas_unidades(iso), U.MOEDA[iso][1]
+        assert round(c["avulso"] / f) == avulso and abs(c["dupla"] - 2 * c["avulso"]) < 1e-6, iso
+        assert tuple(round(v / f) for v in c["por_filho"]) == filho, (iso, c["por_filho"])
+        assert tuple(round(v / f) for v in c["filhos"][2]["fica"]) == fica3, (iso, c["filhos"][2]["fica"])
+        assert tuple(round(v) for v in c["filhos"][0]["parte"]) == parte1, (iso, c["filhos"][0]["parte"])
+        for x in c["filhos"]:                                         # o que fica mais o que vai aos filhos fecha a renda da dupla
+            assert abs(x["fica"][0] + x["investe"][1] - c["dupla"]) < 1e-6
+            assert abs(x["fica"][1] + x["investe"][0] - c["dupla"]) < 1e-6
+
+
+def test_idoso_avulso():
+    for iso, (renda, consumo, deficit, coberto, razao) in IDOSO.items():
+        a, f = U.idoso_avulso(iso), U.MOEDA[iso][1]
+        assert (round(a["renda"] / f), round(a["consumo"] / f), round(a["deficit"] / f)) == (renda, consumo, deficit), (iso, a)
+        assert f"{a['coberto']:.1f}" == coberto and f"{a['deficit_por_renda_adulto']:.2f}" == razao, (iso, a)
+
+
+def test_lacunas_das_contas():
+    assert U.idoso_avulso("ITA")["vivem_sos"] is None
+    assert U.contas_unidades("CRI")["horas_valor"] is None and U.contas_unidades("CRI")["observado_mes"] is None
+    assert round(U.contas_unidades("ITA")["horas_valor"]) == 5938      # (213 + 584) h x 7,45
+
+
 if __name__ == "__main__":
     for nome, fn in list(globals().items()):
         if nome.startswith("test_") and callable(fn):
