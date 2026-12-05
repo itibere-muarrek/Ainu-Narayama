@@ -1,0 +1,212 @@
+"""
+Contas por coorte e por casal para Itália, Coreia do Sul, Japão e Costa Rica: o que cada posição do ciclo recebe, entrega e conserva,
+o investimento do casal com a fecundidade de cada país, o valor de simetria e as razões do Narayama Invertido.
+
+Leitura complementar (não integra o working paper). Base: data/contas_coorte/base.json (gerado por scripts/gerar_contas_coorte.py;
+fontes em docs/contas_coorte_fonte.md). Posições: D = Descendente; U = adulto em URSS com filhos; S = adulto sem filhos; A = Ascendente.
+
+Suposições (o que não é observado):
+- U e S dividem os Estruturadores pela parcela que teve filho (PARCELA_COM_FILHOS), com a mesma renda, tributos e recebimentos por pessoa.
+- A transferência privada para os Descendentes e a transferência pública à família são atribuídas a U.
+- Itália: horas de cuidado (ISTAT, 2014) valoradas a W_ITA. Coreia: saldo das contas de tempo do KOSIS (2024). Japão e Costa Rica: sem horas.
+- A Coreia publica as transferências em saldo; o que a fonte não separa fica como None (não disponível).
+"""
+
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent / "data" / "contas_coorte" / "base.json"
+
+PAISES = ["ITA", "KOR", "JPN", "CRI"]
+POSICOES = ["D", "U", "S", "A"]
+TFT = {"ITA": 1.14, "KOR": 0.80, "JPN": 1.14, "CRI": 1.12}                    # 2025
+PARCELA_COM_FILHOS = {"ITA": 0.77, "KOR": 0.87, "JPN": 0.72, "CRI": 0.86}     # coorte que teve filho (simulado)
+RHO, RHO_MIN, RHO_MAX = 0.75, 0.65, 0.85
+ANOS_FORMACAO = 23
+W_ITA = 7.45                                 # EUR por hora (CCNL 2026, trabalho doméstico e de cuidado)
+H_CRIANCA, H_ADULTO = 5.7e9, 0.815e9         # horas por ano de cuidado em famílias conviventes, ISTAT, 2014
+COM_HORAS = ("ITA", "KOR")
+# unidade em que os valores por pessoa e por casal são devolvidos (na moeda local)
+UNIDADE = {"ITA": 1e3, "KOR": 1e6, "JPN": 1e6, "CRI": 1e6}
+_ESCALA = {"bilhoes": 1e9, "trilhoes": 1e12}
+
+FONTES = {  # (nome em português, nome em inglês, endereço)
+    "ITA": ("European National Transfer Accounts 2.0.1, Itália 2023 (Hammer et al., 2026; CC BY 4.0)",
+            "European National Transfer Accounts 2.0.1, Italy 2023 (Hammer et al., 2026; CC BY 4.0)", "https://doi.org/10.5281/zenodo.24141615"),
+    "KOR": ("KOSIS, contas de transferências e de transferências de tempo, 2024", "KOSIS, transfer accounts and time transfer accounts, 2024",
+            "https://kosis.kr/eng/"),
+    "JPN": ("IPSS (2025), The Japanese NTA Data Fiscal Year 2019, Version 3.0", "IPSS (2025), The Japanese NTA Data Fiscal Year 2019, Version 3.0",
+            "https://www.ipss.go.jp/projects/NTA/index.html"),
+    "CRI": ("CCP-UCR, Cuentas Nacionales de Transferencias 2013 (somente agregados derivados)",
+            "CCP-UCR, Cuentas Nacionales de Transferencias 2013 (derived aggregates only)", "https://ccp.ucr.ac.cr/"),
+    "horas_ita": ("ISTAT (2019), I tempi della vita quotidiana, cap. 1.3 (horas de 2014)", "ISTAT (2019), I tempi della vita quotidiana, ch. 1.3 (2014 hours)",
+                  "https://www.istat.it/it/files/2019/05/ebook-I-tempi-della-vita-quotidiana.pdf"),
+}
+
+
+@lru_cache(maxsize=1)
+def base() -> dict:
+    return json.loads(BASE.read_text(encoding="utf-8"))
+
+
+def cortes(iso: str) -> tuple:
+    """(última idade dos Descendentes, primeira idade dos Ascendentes)."""
+    return tuple(base()["cortes"][iso])
+
+
+def totais(iso: str) -> dict:
+    """Totais anuais por posição, na escala da fonte (bilhões ou trilhões); população em milhares. None = não disponível."""
+    x = base()["paises"][iso]
+    s = PARCELA_COM_FILHOS[iso]
+    pop, tf = x["pop_mil"], x["familia_privada_saldo"]
+
+    def dividir(g):
+        return {"D": g["D"], "U": g["E"] * s, "S": g["E"] * (1 - s), "A": g["A"]}
+
+    t = {"pop": dividir(pop), "yl": dividir(x["renda_trabalho"]), "serv": dividir(x["servicos"])}
+    if iso == "KOR":
+        # dinheiro: só pensões e proteção social dos Ascendentes são mostradas; os tributos já estão no saldo
+        t["din"] = {"D": None, "U": None, "S": None, "A": x["pensoes_protecao_social"]["A"]}
+        t["imp"] = {p: None for p in POSICOES}
+        t["estado"] = dividir(x["estado_saldo"])
+        dos_pais, aos_asc = tf["D"], tf["A"]      # recebido pelos Descendentes; saldo recebido pelos Ascendentes
+        t["fam"] = {"D": dos_pais, "U": -dos_pais - aos_asc * s, "S": -aos_asc * (1 - s), "A": aos_asc}
+    else:
+        din = {p: v for p, v in dividir({g: x["pensoes"][g] + x["outras_transferencias"][g] for g in "DEA"}).items()}
+        fp = x["familia_publica"]
+        if fp:                                    # transferência pública à família: toda aos adultos com filhos
+            din = {"D": din["D"] + fp["D"], "U": din["U"] + fp["E"], "S": din["S"], "A": din["A"] + fp["A"]}
+        t["din"] = din
+        t["imp"] = dividir(x["tributos"])
+        t["estado"] = {p: din[p] + t["serv"][p] - t["imp"][p] for p in POSICOES}
+        t["fam"] = {"D": tf["D"], "U": -max(0.0, -tf["E"]), "S": 0.0, "A": -max(0.0, -tf["A"])}
+
+    rec = {p: 0.0 for p in POSICOES}              # cuidado não remunerado recebido
+    dado = {p: 0.0 for p in POSICOES}             # cuidado não remunerado dado
+    if iso == "ITA":
+        esc = _ESCALA[x["escala"]]
+        crianca, adulto = H_CRIANCA * W_ITA / esc, H_ADULTO * W_ITA / esc
+        n_adultos = sum(t["pop"][p] for p in "USA")
+        rec["D"], rec["A"] = crianca, adulto
+        dado = {"D": 0.0, "U": crianca + adulto * t["pop"]["U"] / n_adultos,
+                "S": adulto * t["pop"]["S"] / n_adultos, "A": adulto * t["pop"]["A"] / n_adultos}
+    elif iso == "KOR":
+        tempo = x["tempo_saldo_dado"]
+        rec["D"] = -tempo["D"]
+        dado["U"], dado["A"] = tempo["E"], tempo["A"]       # o que os Estruturadores dão vai todo à URSS
+    elif iso not in COM_HORAS:
+        rec = {p: None for p in POSICOES}
+        dado = {p: None for p in POSICOES}
+    t["sp_rec"], t["sp_da"] = rec, dado
+    return t
+
+
+def _por_cabeca(iso: str, total: float, pop_mil: float) -> float:
+    """Total na escala da fonte e população em milhares -> valor por pessoa na UNIDADE do país."""
+    return total * _ESCALA[base()["paises"][iso]["escala"]] / (pop_mil * 1e3) / UNIDADE[iso]
+
+
+def por_pessoa(iso: str) -> dict:
+    """Por posição, por pessoa e por ano, na UNIDADE do país (ITA mil EUR; KOR, JPN, CRI milhões da moeda local)."""
+    t = totais(iso)
+    saida = {}
+    for p in POSICOES:
+        n = t["pop"][p]
+
+        def v(chave, p=p, n=n):
+            return None if t[chave][p] is None else _por_cabeca(iso, t[chave][p], n)
+
+        din, serv, estado, fam = v("din"), v("serv"), v("estado"), v("fam")
+        sp_rec, sp_da, imp, yl = v("sp_rec"), v("sp_da"), v("imp"), v("yl")
+        fam_rec, fam_da = max(0.0, fam), max(0.0, -fam)
+        recebe = (din or 0.0) + serv + fam_rec + (sp_rec or 0.0)
+        entrega = None if imp is None else imp + fam_da + (sp_da or 0.0)
+        saldo = estado + fam + (sp_rec or 0.0) - (sp_da or 0.0)
+        saida[p] = dict(yl=yl, din=din, serv=serv, fam_rec=fam_rec, sp_rec=sp_rec, recebe=recebe, imp=imp, fam_da=fam_da,
+                        sp_da=sp_da, entrega=entrega, estado=estado, saldo=saldo, conserva=yl + saldo)
+    return saida
+
+
+def casal(iso: str) -> dict:
+    """Casal de dois Estruturadores médios com a TFT de 2025, por ano, na UNIDADE do país. None = não disponível."""
+    x = base()["paises"][iso]
+    t = totais(iso)
+    esc = _ESCALA[x["escala"]]
+    jovens = x["pop_mil"]["D"]
+    estruturadores = x["pop_mil"]["E"]
+    renda = t["yl"]["U"] + t["yl"]["S"]
+    if iso != "KOR":
+        renda += t["din"]["U"] + t["din"]["S"]
+    renda = 2 * _por_cabeca(iso, renda, estruturadores)
+    tf = x["familia_privada_saldo"]
+    dinheiro_pais = tf["D"] if iso == "KOR" else max(0.0, -tf["E"])
+    din = _por_cabeca(iso, dinheiro_pais, jovens) * TFT[iso]
+
+    horas = idosos = h_filhos = h_idosos = None
+    if iso == "ITA":
+        n_adultos = sum(t["pop"][p] for p in "USA")
+        h_filhos = H_CRIANCA / (jovens * 1e3) * TFT[iso]
+        h_idosos = 2 * H_ADULTO / (n_adultos * 1e3)
+        horas, idosos = h_filhos * W_ITA / UNIDADE[iso], h_idosos * W_ITA / UNIDADE[iso]
+    elif iso == "KOR":
+        horas = _por_cabeca(iso, x["tempo_saldo_dado"]["E"], jovens) * TFT[iso]
+        idosos = 0.0                              # os Ascendentes dão mais tempo do que recebem
+    hoje = None
+    if x.get("familia_publica"):
+        hoje = _por_cabeca(iso, x["familia_publica"]["E"], jovens) * TFT[iso]
+
+    base_b = din + (horas or 0.0) + (idosos or 0.0)
+    filhos_por_casal = max(1.0, TFT[iso] / PARCELA_COM_FILHOS[iso])
+    com_filho = filhos_por_casal / TFT[iso] * (din + (horas or 0.0))
+    return dict(renda=renda, din=din, horas=horas, idosos=idosos, h_filhos=h_filhos, h_idosos=h_idosos, base=base_b,
+                so_dinheiro=iso not in COM_HORAS, filhos_por_casal=filhos_por_casal, com_filho=com_filho, hoje=hoje,
+                rho_hoje=None if hoje is None else hoje / base_b,
+                simetria=RHO * base_b, simetria_min=RHO_MIN * base_b, simetria_max=RHO_MAX * base_b,
+                simetria_mes=RHO * base_b / 12, simetria_23_anos=RHO * base_b * ANOS_FORMACAO)
+
+
+def restituicao_total(iso: str) -> float:
+    """RHO x (dinheiro dos pais aos Descendentes + cuidado dado pela URSS), total do país por ano, na moeda local."""
+    x = base()["paises"][iso]
+    tf = x["familia_privada_saldo"]
+    dinheiro = tf["D"] if iso == "KOR" else max(0.0, -tf["E"])
+    horas = totais(iso)["sp_da"]["U"] or 0.0
+    return RHO * (dinheiro + horas) * _ESCALA[x["escala"]]
+
+
+def quem_poe(iso: str) -> dict:
+    """Parcela (%) de cada posição no que é posto nos Descendentes: dinheiro da família, tributos e, onde medido, cuidado."""
+    x = base()["paises"][iso]
+    t = totais(iso)
+    s = PARCELA_COM_FILHOS[iso]
+    tf = x["familia_privada_saldo"]
+    if iso == "KOR":
+        publico = x["estado_saldo"]["D"]          # saldo público recebido pelos Descendentes
+        v = {"D": 0.0, "U": tf["D"] + publico * s + t["sp_da"]["U"], "S": publico * (1 - s), "A": t["sp_da"]["A"]}
+    else:
+        tributos = x["tributos"]
+        total = sum(tributos.values())
+        recebido = x["estado_recebido"]["D"]      # o que os Descendentes recebem do Estado, financiado na proporção dos tributos
+        v = {p: recebido * t["imp"][p] / total for p in POSICOES}
+        v["U"] += max(0.0, -tf["E"])
+        v["A"] += max(0.0, -tf["A"])
+        if iso == "ITA":
+            v["U"] += t["sp_rec"]["D"]
+    soma = sum(v.values())
+    return {p: 100 * v[p] / soma for p in POSICOES}
+
+
+def razoes(iso: str) -> dict:
+    """Quatro razões por pessoa. None quando a fonte não permite a conta."""
+    p = por_pessoa(iso)
+    kor = iso == "KOR"
+    estado_bruto = None if kor else (p["A"]["din"] + p["A"]["serv"]) / (p["D"]["din"] + p["D"]["serv"])
+    return dict(
+        estado_recebido_a_d=estado_bruto,
+        estado_saldo_a_d=p["A"]["estado"] / p["D"]["estado"],
+        recebido_total_a_d=None if kor else p["A"]["recebe"] / p["D"]["recebe"],
+        saldo_negativo_u_s=p["U"]["saldo"] / p["S"]["saldo"],
+    )
