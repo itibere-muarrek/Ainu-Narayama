@@ -29,7 +29,7 @@ from src.config import COMPOSICAO_PERFIL_POR_PAIS, cortes_por_composicao
 from src.i18n import nome_pais
 from src.nta_derivados import cfcc_por_coorte, perfil
 
-HOJE = date(2026, 12, 3)
+HOJE = date(2026, 12, 5)
 PAGINA = RAIZ / "landing" / "ainu-systems" / "perfis-nta"
 PAISES = ["ARG", "AUS", "BRA", "CHL", "CHN", "CRI", "DEU", "FRA", "IDN", "IND", "ITA", "JPN", "KOR", "MEX", "NGA", "POL", "RUS", "SWE", "THA", "USA", "ZAF"]
 FONTE_NACIONAL = {"JPN": "IPSS (2019, v3.0)", "KOR": "KOSIS (2024)"}

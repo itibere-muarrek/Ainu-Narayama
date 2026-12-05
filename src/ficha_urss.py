@@ -21,7 +21,7 @@ IDADE_TRABALHO = (26, 64)             # adulto de referência do "ano de trabalh
 IDADE_ADULTO = (35, 64)               # adulto sem filhos (mesma faixa do gasto italiano)
 
 # Japão: ICIO 2019 (OCDE) + ILOSTAT, calculado fora do repositório; razao_desc = consumo de uma criança (0 a 22) / média, NTA 2019 x população da ONU em 2019.
-JPN = {"pc_medio_usd": 26921.0, "inten": 11.345, "razao_desc": 0.8703}
+JPN = {"pc_medio_usd": 26921.0, "inten": 11.345, "razao_desc": 0.8660}
 
 # Gasto mensal do domicílio em euros (ISTAT, 2025). Sem filhos: pessoa de referência de 35 a 64 anos.
 GASTO = {"ITA": {"moeda": "€", "avulso": 2223, "dupla": 3187, "filhos": (3431, 3618, 3633)}}

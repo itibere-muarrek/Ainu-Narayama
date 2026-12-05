@@ -57,6 +57,7 @@ def data_fmt(lang: str, site: str) -> str:
 ITENS = {
     "ainu-systems": {
         "pt": [
+            "Japão: o perfil NTA de 2019 (consumo e renda do trabalho) passa a vir da planilha oficial do IPSS, versão 3.0: participação no consumo de 17,9 / 41,8 / 40,3 % e janela de superávit dos 25 aos 61 anos; <a href=\"perfis-nta/?lang=pt\">Perfis NTA</a>, PDFs, Diretório e ficha da URSS atualizados (empregos por um filho: 0,26, era 0,27). O N* e o Paper 3 não mudam.",
             "No app (colaboradores): ficha econômica da URSS em Contas por Nascimentos, com unidades sem filhos e com filhos em blocos separados, para Itália, Japão, Coreia do Sul e Costa Rica: empregos por ano, anos de trabalho adulto, gasto do domicílio e trabalho sem remuneração de homem e mulher; n/d onde não há dado. Leitura complementar, fora do working paper.",
             "URSS: a tipologia padrão, adaptada e recombinada substitui a condição Ativa, Cumprida ou Inativa; página inicial com o mote e o custo concentrado, benefício socializado, e leitura complementar no <a href=\"metodo-paper3/?lang=pt#urss-complemento-pt\">método do Paper 3</a> e nos <a href=\"perfis-nta/?lang=pt\">Perfis NTA</a>. Os papers publicados não mudam.",
             "No app (colaboradores): comparação com e sem migração na Simulação e na Condição média, razão Ascendentes por Descendente, premissas da contração geracional, glossários ampliados, matriz de diagnóstico no Diretório, fundamento do Dividendo e leitura da curva em J.",
@@ -79,6 +80,7 @@ ITENS = {
             "A simulação por coorte inclui Costa Rica e Paraguai.",
         ],
         "en": [
+            "Japan: the 2019 NTA profile (consumption and labor income) now comes from the official IPSS spreadsheet, version 3.0: consumption shares of 17.9 / 41.8 / 40.3% and a surplus window from age 25 to 61; <a href=\"perfis-nta/?lang=en\">NTA profiles</a>, PDFs, Directory and URSS sheet updated (jobs per one child: 0.26, was 0.27). N* and Paper 3 are unchanged.",
             "In the app (collaborators): URSS economic sheet in Accounts by Births, with units without children and with children in separate blocks, for Italy, Japan, South Korea and Costa Rica: jobs per year, years of adult work, household spending and unpaid work of men and women; n/a where there is no data. Complementary reading, not part of the working paper.",
             "URSS: the standard, adapted and recombined typology replaces the Active, Fulfilled or Inactive condition; home page with the motto and concentrated cost, socialized benefit, and further reading on the <a href=\"metodo-paper3/?lang=en#urss-complemento-en\">Paper 3 method</a> and <a href=\"perfis-nta/?lang=en\">NTA profiles</a> pages. The published papers are unchanged.",
             "In the app (collaborators): comparison with and without migration in the Simulation and Average condition pages, Ascendants-per-Descendant ratio, premises of generational contraction, expanded glossaries, diagnostic matrix in the Directory, basis of the Dividend and a reading of the J-curve.",
@@ -145,7 +147,7 @@ ITENS = {
 # datas dos commits que publicaram cada item). A lista completa vai para ainu.systems/novidades/ (só PT e EN, como as
 # demais subpáginas); a landing mostra apenas o RESUMO abaixo (2 linhas) e o link para essa página.
 DATAS_AINU = [
-    date(2026, 12, 5),
+    date(2026, 12, 5), date(2026, 12, 5),
     date(2026, 12, 3), date(2026, 12, 3),
     date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 18), date(2026, 11, 17), date(2026, 11, 17), date(2026, 11, 15), date(2026, 11, 14),
     date(2026, 11, 12), date(2026, 11, 11), date(2026, 11, 11), date(2026, 11, 11), date(2026, 11, 11),
@@ -156,24 +158,24 @@ assert len(DATAS_AINU) == len(ITENS["ainu-systems"]["pt"]) == len(ITENS["ainu-sy
 # RESUMO: o que aparece sob o logo da landing (2 itens curtos); links relativos à landing
 RESUMO = {
     "ainu-systems": {
-        "pt": ["URSS: ficha econômica com unidades sem filhos e com filhos (colaboradores).",
-               "URSS: tipologia padrão, adaptada e recombinada (<a href=\"metodo-paper3/?lang=pt#urss-complemento-pt\">leitura complementar</a>)."],
-        "en": ["URSS: economic sheet with units without and with children (collaborators).",
-               "URSS: standard, adapted and recombined typology (<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">further reading</a>)."],
-        "es": ["URSS: ficha económica con unidades sin hijos y con hijos (colaboradores).",
-               "URSS: tipología estándar, adaptada y recombinada (<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">lectura complementaria</a>)."],
-        "fr": ["URSS : fiche économique avec unités sans enfants et avec enfants (collaborateurs).",
-               "URSS : typologie standard, adaptée et recomposée (<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">lecture complémentaire</a>)."],
-        "ko": ["URSS: 자녀 없는 단위와 자녀 있는 단위의 경제 시트 (협력 연구자).",
-               "URSS: 표준형·적응형·재결합형 유형 (<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">보충 읽기</a>)."],
-        "it": ["URSS: scheda economica con unità senza figli e con figli (collaboratori).",
-               "URSS: tipologia standard, adattata e ricombinata (<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">lettura complementare</a>)."],
-        "zh": ["URSS：无子女单位与有子女单位的经济表（协作者）。",
-               "URSS：标准型、适应型和重组型分类（<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">补充阅读</a>）。"],
-        "ja": ["URSS：子どものいない単位と子どものいる単位の経済シート（協力者向け）。",
-               "URSS：標準型・適応型・再結合型の類型（<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">補足解説</a>）。"],
-        "fi": ["URSS: talouskortti lapsettomille ja lapsellisille yksiköille (yhteistyökumppanit).",
-               "URSS: vakiomuotoinen, mukautettu ja uudelleen yhdistynyt tyyppi (<a href=\"metodo-paper3/?lang=en#urss-complemento-en\">lisälukemista</a>)."],
+        "pt": ["Japão: perfil NTA pela planilha oficial do IPSS (<a href=\"perfis-nta/?lang=pt\">Perfis NTA</a>).",
+               "URSS: ficha econômica com unidades sem filhos e com filhos (colaboradores)."],
+        "en": ["Japan: NTA profile from the official IPSS spreadsheet (<a href=\"perfis-nta/?lang=en\">NTA profiles</a>).",
+               "URSS: economic sheet with units without and with children (collaborators)."],
+        "es": ["Japón: perfil NTA de la hoja de cálculo oficial del IPSS (<a href=\"perfis-nta/?lang=en\">perfiles NTA</a>).",
+               "URSS: ficha económica con unidades sin hijos y con hijos (colaboradores)."],
+        "fr": ["Japon : profil NTA issu du tableur officiel de l’IPSS (<a href=\"perfis-nta/?lang=en\">profils NTA</a>).",
+               "URSS : fiche économique avec unités sans enfants et avec enfants (collaborateurs)."],
+        "ko": ["일본: IPSS 공식 자료표에 따른 NTA 프로필 (<a href=\"perfis-nta/?lang=en\">NTA 프로필</a>).",
+               "URSS: 자녀 없는 단위와 자녀 있는 단위의 경제 시트 (협력 연구자)."],
+        "it": ["Giappone: profilo NTA dal foglio di calcolo ufficiale dell’IPSS (<a href=\"perfis-nta/?lang=en\">profili NTA</a>).",
+               "URSS: scheda economica con unità senza figli e con figli (collaboratori)."],
+        "zh": ["日本：NTA年龄分布改用IPSS官方数据表（<a href=\"perfis-nta/?lang=en\">NTA年龄分布</a>）。",
+               "URSS：无子女单位与有子女单位的经济表（协作者）。"],
+        "ja": ["日本：NTAプロファイルをIPSSの公式データ表に更新（<a href=\"perfis-nta/?lang=en\">NTAプロファイル</a>）。",
+               "URSS：子どものいない単位と子どものいる単位の経済シート（協力者向け）。"],
+        "fi": ["Japani: NTA-profiili IPSS:n virallisesta taulukosta (<a href=\"perfis-nta/?lang=en\">NTA-profiilit</a>).",
+               "URSS: talouskortti lapsettomille ja lapsellisille yksiköille (yhteistyökumppanit)."],
     },
 }
 VER_TODAS = {  # link para a lista completa, só no ainu.systems

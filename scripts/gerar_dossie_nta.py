@@ -71,7 +71,7 @@ def png(svg_bytes: bytes, destino: Path, dpi: int = 170) -> None:
 
 TEXTO = {
     "pt": {
-        "t": "Perfis NTA por idade de 21 países", "sub": "Apresentação dos dados ampliados · AINU.Systems · 18 de novembro de 2026",
+        "t": "Perfis NTA por idade de 21 países", "sub": "Apresentação dos dados ampliados · AINU.Systems · 18 de novembro de 2026 · Japão revisto em 5 de dezembro de 2026",
         "resumo_h": "O que foi acrescentado",
         "resumo": ["Perfis por idade de consumo (C), renda do trabalho (YL) e, quando existe, poupança (S) de <b>21 países</b>: os 11 que já estavam no repositório e <b>10 novos</b> do portal National Transfer Accounts (Rússia, Suécia, Tailândia, Austrália, Polônia, África do Sul, Indonésia, Alemanha, Chile e Costa Rica), no último ano de cada um.",
                    "Para cada país, estimamos a <b>parcela de cada coorte</b> (Descendentes, Estruturadores e Ascendentes) no consumo total e a <b>janela do ciclo de vida</b> em que a renda do trabalho supera o consumo, comparada aos cortes etários que o AINU.Systems usa.",
@@ -91,7 +91,7 @@ TEXTO = {
         "rod": "Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente)",
     },
     "en": {
-        "t": "NTA age profiles of 21 countries", "sub": "Presentation of the expanded data · AINU.Systems · 18 November 2026",
+        "t": "NTA age profiles of 21 countries", "sub": "Presentation of the expanded data · AINU.Systems · 18 November 2026 · Japan revised 5 December 2026",
         "resumo_h": "What was added",
         "resumo": ["Age profiles of consumption (C), labor income (YL) and, where available, saving (S) for <b>21 countries</b>: the 11 already in the repository and <b>10 new</b> ones from the National Transfer Accounts portal (Russia, Sweden, Thailand, Australia, Poland, South Africa, Indonesia, Germany, Chile and Costa Rica), in each country's latest year.",
                    "For each country we estimate <b>each cohort's share</b> (Descendants, Structurers and Ascendants) of total consumption and the <b>life-cycle window</b> in which labor income exceeds consumption, compared with the age cut-offs AINU.Systems uses.",

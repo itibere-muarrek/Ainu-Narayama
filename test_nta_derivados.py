@@ -47,9 +47,9 @@ def test_perfil_do_japao_2019_do_ipss():
     ano_c, c = perfil("JPN", "C")
     ano_y, yl = perfil("JPN", "YL")
     assert ano_c == ano_y == 2019 and len(c) == len(yl) == 101
-    assert abs(c[40] - 2427200) < 1 and abs(yl[40] - 4199700) < 1       # 242,72 e 419,97 (10 mil ienes) da tabela do IPSS
+    assert abs(c[40] - 2438231) < 1 and abs(yl[40] - 4203005) < 1       # planilha oficial v3.00 do IPSS (243,82 e 420,30 em 10 mil ienes)
     sup = [i for i in range(101) if c[i] - yl[i] < 0]
-    assert (sup[0], sup[-1]) == (24, 61), (sup[0], sup[-1])
+    assert (sup[0], sup[-1]) == (25, 61), (sup[0], sup[-1])
     r = cfcc_por_coorte("JPN")
     assert abs(sum(r["pct"]) - 100) < 1e-6 and r["ano_perfil"] == 2019
 
