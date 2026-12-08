@@ -28,12 +28,13 @@ def test_lacunas_ficam_vazias():
     assert U.ficha("CRI")["tempo_filhos"] is None
 
 
-# país: (avulso, investido por filho, fica com 3 filhos, parte com 1 filho) na unidade do perfil NTA (JPN e ITA: faixa)
+# país: (avulso, investido por filho, fica com 3 filhos, parte com 1 filho) na unidade do perfil NTA.
+# Recalculado em 08/12/2026 com a parte da família medida (antes: 48% e a faixa simulada de 48% a 61,4%).
 CONTAS = {
-    "ITA": (23736, (7840, 10029), (17384, 23950), (17, 21)),
-    "JPN": (4397779, (1243364, 1590470), (4024149, 5065466), (14, 18)),
-    "KOR": (39305, (16192, 16192), (30033, 30033), (21, 21)),
-    "CRI": (5077, (2176, 2176), (3627, 3627), (21, 21)),
+    "ITA": (23736, (9421, 9421), (19208, 19208), (20, 20)),
+    "JPN": (4397779, (1057582, 1057582), (5622814, 5622814), (12, 12)),
+    "KOR": (39305, (17243, 17243), (26880, 26880), (22, 22)),
+    "CRI": (5077, (2175, 2175), (3629, 3629), (21, 21)),
 }
 # país: (renda, consumo, déficit do idoso, % coberta, déficit / renda de um adulto)
 IDOSO = {
@@ -54,6 +55,13 @@ def test_contas_das_unidades():
         for x in c["filhos"]:                                         # o que fica mais o que vai aos filhos fecha a renda da dupla
             assert abs(x["fica"][0] + x["investe"][1] - c["dupla"]) < 1e-6
             assert abs(x["fica"][1] + x["investe"][0] - c["dupla"]) < 1e-6
+
+
+def test_parte_da_familia_medida():
+    from src.contas_coorte import parte_familia
+
+    for iso, esperado in (("ITA", "57.7"), ("JPN", "40.8"), ("KOR", "51.1"), ("CRI", "61.4")):
+        assert f"{100 * parte_familia(iso):.1f}" == esperado, (iso, parte_familia(iso))
 
 
 def test_idoso_avulso():

@@ -124,6 +124,30 @@ def test_ficha_publica():
     assert all(v["horas"] is None for v in C.ficha_publica("JPN")["fluxos"])
 
 
+def test_quem_paga_o_consumo_dos_descendentes():
+    esperado = {"ITA": (57.7, 34.5, 5.6, 2.3), "JPN": (40.8, 41.6, 17.0, 0.6), "KOR": (51.1, 39.0, 4.7, 5.1), "CRI": (61.4, 26.3, 9.2, 3.1)}
+    for iso, v in esperado.items():
+        q = C.quem_paga(iso)
+        assert tuple(round(x, 1) for x in q) == v, (iso, q)
+        assert abs(sum(q) - 100) < 1e-6 and min(q) >= 0
+        assert abs(q[0] / 100 - C.parte_familia(iso)) < 1e-12  # mesma parcela usada na ficha da URSS
+
+
+def test_quem_paga_na_pagina_inicial():
+    import json
+    import re
+    from pathlib import Path
+
+    s = (Path(__file__).resolve().parent / "landing" / "ainu-systems" / "index.html").read_text(encoding="utf-8")
+    dados = json.loads(re.search(r'<script type="application/json" id="cg-data">(.*?)</script>', s, flags=re.S).group(1))
+    assert len(dados["paises"]) == 4
+    for p in dados["paises"]:
+        assert all(abs(a - b) < 1e-3 for a, b in zip(p["quem_paga"], C.quem_paga(p["iso"]))), p["iso"]
+    assert 'id="cg-quem"' in s
+    for chave in ("t", "sub", "fam", "est", "yl", "out", "linha", "tabela", "nota"):
+        assert len(re.findall(rf"^\s*cg_q_{chave}: ", s, flags=re.M)) == 9, chave
+
+
 if __name__ == "__main__":
     for nome, fn in list(globals().items()):
         if nome.startswith("test_") and callable(fn):

@@ -21,7 +21,7 @@ PAGINAS = {
 }
 
 # data por site: cada um só muda de data quando muda de fato
-DATA_SITE = {"ainu-systems": date(2026, 12, 5), "narayama-live": date(2026, 12, 3)}
+DATA_SITE = {"ainu-systems": date(2026, 12, 8), "narayama-live": date(2026, 12, 3)}
 IDIOMAS = ["pt", "en", "es", "fr", "ko", "it", "zh", "ja", "fi"]
 
 # --------------------------------------------------------------------------- textos fixos
@@ -57,6 +57,9 @@ def data_fmt(lang: str, site: str) -> str:
 ITENS = {
     "ainu-systems": {
         "pt": [
+            "Página inicial: quadro <a href=\"?lang=pt#cg-quem\">Quem paga o consumo dos Descendentes</a> (família, Estado já descontados os tributos, trabalho próprio, ativos e outros), para Itália, Coreia do Sul, Japão e Costa Rica; os anos das contas diferem entre os países. Leitura complementar, fora do working paper.",
+            "No app (colaboradores): na Condição média, razão de suporte econômica (renda do trabalho ÷ consumo, perfis NTA constantes) em 21 países, Tendência e Meta, em 2024, 2050 e 2099. Cenário condicional, não previsão.",
+            "No app (colaboradores): na ficha econômica da URSS, a parte do consumo dos filhos paga pela família passa a ser a medida nas contas de transferências (Itália 57,7%, Japão 40,8%, Coreia do Sul 51,1%, Costa Rica 61,4%); parte da renda do casal para um filho: 20%, 12%, 22% e 21%. Leitura complementar, fora do working paper.",
             "Página inicial: duas leituras ao lado do N* e seção <a href=\"?lang=pt#pressao\">Pressão entre gerações</a>: três gráficos em pizza (quem são, quem ganha com o trabalho e com quanto ficam no consumo), contribuintes por aposentado de 2024 a 2099 com a fecundidade de hoje, esquema de gerações com fecundidade 1,0, parte da renda do trabalho que vai aos aposentados, as duas saídas e o descendente de hoje, para Itália, Coreia do Sul, Japão e Costa Rica; a leitura é tese do autor; a divisão com e sem filhos é simulada. Leitura complementar, fora do working paper.",
             "Página inicial: seção <a href=\"?lang=pt#contribuicao\">Contribuição entre gerações</a>, com Descendentes, URSS com filhos, adultos sem filhos e Ascendentes: renda do trabalho, consumo, Estado, empregos estimados, quem entrega a quem (dinheiro, impostos e cuidado sem pagamento), conta por adulto e retorno de simetria do casal, para Itália, Coreia do Sul, Japão e Costa Rica; n/d onde não há dado; a divisão com e sem filhos é simulada. Leitura complementar, fora do working paper.",
             "No app (colaboradores): página Qualidade de Vida: Itália 2024 (Eurostat) por tipo de domicílio, com renda, pobreza, superlotação, dificuldade para fechar o mês e privação; Japão 2024 (MHLW), o dinheiro de cada domicílio; e, pela OCDE, superlotação por idade e pobreza infantil (valores medidos nos gráficos; o Japão não está no de superlotação). Leitura complementar, fora do working paper.",
@@ -85,6 +88,9 @@ ITENS = {
             "A simulação por coorte inclui Costa Rica e Paraguai.",
         ],
         "en": [
+            "Home page: <a href=\"?lang=en#cg-quem\">Who pays for the Descendants' consumption</a> chart (family, State net of taxes, own work, assets and other), for Italy, South Korea, Japan and Costa Rica; account years differ between countries. Complementary reading, not part of the working paper.",
+            "In the app (collaborators): in Average condition, the economic support ratio (labour income ÷ consumption, constant NTA profiles) for 21 countries, Trend and Target, in 2024, 2050 and 2099. A conditional scenario, not a forecast.",
+            "In the app (collaborators): in the URSS economic sheet, the share of children's consumption paid by the family is now the one measured in the transfer accounts (Italy 57.7%, Japan 40.8%, South Korea 51.1%, Costa Rica 61.4%); share of the couple's income for one child: 20%, 12%, 22% and 21%. Complementary reading, not part of the working paper.",
             "Home page: two readings beside N* and a new <a href=\"?lang=en#pressao\">Pressure between generations</a> section: three pie charts (who they are, who earns from work and what they end up with in consumption), contributors per retiree from 2024 to 2099 at today's fertility, a scheme of generations at fertility 1.0, the share of labour income going to retirees, the two ways out and today's descendant, for Italy, South Korea, Japan and Costa Rica; the reading is the author's thesis; the split with and without children is simulated. Complementary reading, not part of the working paper.",
             "Home page: <a href=\"?lang=en#contribuicao\">Contribution between generations</a> section, with Descendants, URSS with children, adults without children and Ascendants: labour income, consumption, the State, estimated jobs, who gives to whom (money, taxes and unpaid care), account per adult and the couple's symmetry return, for Italy, South Korea, Japan and Costa Rica; n/a where there is no data; the split with and without children is simulated. Complementary reading, not part of the working paper.",
             "In the app (collaborators): Quality of Life page: Italy 2024 (Eurostat) by household type, with income, poverty, overcrowding, making ends meet and deprivation; Japan 2024 (MHLW), each household's money; and, from the OECD, overcrowding by age and child poverty (values measured from the charts; Japan is not in the overcrowding one). Complementary reading, not part of the working paper.",
@@ -157,6 +163,7 @@ ITENS = {
 # datas dos commits que publicaram cada item). A lista completa vai para ainu.systems/novidades/ (só PT e EN, como as
 # demais subpáginas); a landing mostra apenas o RESUMO abaixo (2 linhas) e o link para essa página.
 DATAS_AINU = [
+    date(2026, 12, 8), date(2026, 12, 8), date(2026, 12, 8),
     date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5),
     date(2026, 12, 3), date(2026, 12, 3),
     date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 22), date(2026, 11, 18), date(2026, 11, 17), date(2026, 11, 17), date(2026, 11, 15), date(2026, 11, 14),
@@ -168,24 +175,24 @@ assert len(DATAS_AINU) == len(ITENS["ainu-systems"]["pt"]) == len(ITENS["ainu-sy
 # RESUMO: o que aparece sob o logo da landing (2 itens curtos); links relativos à landing
 RESUMO = {
     "ainu-systems": {
-        "pt": ["Página inicial: pressão entre gerações, contribuintes por aposentado de 2024 a 2099 (<a href=\"#pressao\">ver</a>).",
-               "Contribuição entre gerações em quatro países (<a href=\"#contribuicao\">ver</a>)."],
-        "en": ["Home page: pressure between generations, contributors per retiree from 2024 to 2099 (<a href=\"#pressao\">see</a>).",
-               "Contribution between generations in four countries (<a href=\"#contribuicao\">see</a>)."],
-        "es": ["Página inicial: presión entre generaciones, contribuyentes por jubilado de 2024 a 2099 (<a href=\"#pressao\">ver</a>).",
-               "Contribución entre generaciones en cuatro países (<a href=\"#contribuicao\">ver</a>)."],
-        "fr": ["Page d’accueil : pression entre générations, cotisants par retraité de 2024 à 2099 (<a href=\"#pressao\">voir</a>).",
-               "Contribution entre générations dans quatre pays (<a href=\"#contribuicao\">voir</a>)."],
-        "ko": ["첫 화면: 세대 간 압력, 2024~2099년 은퇴자 1명당 기여자 (<a href=\"#pressao\">보기</a>).",
-               "네 나라의 세대 간 기여 (<a href=\"#contribuicao\">보기</a>)."],
-        "it": ["Pagina iniziale: pressione tra generazioni, contribuenti per pensionato dal 2024 al 2099 (<a href=\"#pressao\">vedi</a>).",
-               "Contributo tra generazioni in quattro paesi (<a href=\"#contribuicao\">vedi</a>)."],
-        "zh": ["首页：代际压力，2024至2099年每位退休者对应的缴费者（<a href=\"#pressao\">查看</a>）。",
-               "四个国家的代际贡献（<a href=\"#contribuicao\">查看</a>）。"],
-        "ja": ["トップページ：世代間の圧力、2024～2099年の退職者1人当たりの拠出者（<a href=\"#pressao\">見る</a>）。",
-               "4か国の世代間の貢献（<a href=\"#contribuicao\">見る</a>）。"],
-        "fi": ["Etusivu: sukupolvien välinen paine, maksajia eläkeläistä kohti 2024–2099 (<a href=\"#pressao\">katso</a>).",
-               "Sukupolvien välinen panos neljässä maassa (<a href=\"#contribuicao\">katso</a>)."],
+        "pt": ["Página inicial: quem paga o consumo dos Descendentes em quatro países (<a href=\"#cg-quem\">ver</a>).",
+               "No app (colaboradores): razão de suporte em 21 países, Tendência e Meta."],
+        "en": ["Home page: who pays for the Descendants' consumption in four countries (<a href=\"#cg-quem\">see</a>).",
+               "In the app (collaborators): support ratio for 21 countries, Trend and Target."],
+        "es": ["Página inicial: quién paga el consumo de los Descendientes en cuatro países (<a href=\"#cg-quem\">ver</a>).",
+               "En la app (colaboradores): razón de apoyo en 21 países, Tendencia y Meta."],
+        "fr": ["Page d’accueil : qui paie la consommation des Descendants dans quatre pays (<a href=\"#cg-quem\">voir</a>).",
+               "Dans l’application (collaborateurs) : ratio de soutien dans 21 pays, Tendance et Cible."],
+        "ko": ["첫 화면: 네 나라 후속 세대의 소비를 누가 부담하는가 (<a href=\"#cg-quem\">보기</a>).",
+               "앱(협력 연구자): 21개국의 경제적 지지비, 추세와 목표."],
+        "it": ["Pagina iniziale: chi paga i consumi dei Discendenti in quattro paesi (<a href=\"#cg-quem\">vedi</a>).",
+               "Nell’app (collaboratori): rapporto di sostegno in 21 paesi, Tendenza e Obiettivo."],
+        "zh": ["首页：四个国家后代的消费由谁买单（<a href=\"#cg-quem\">查看</a>）。",
+               "应用内（协作者）：21国经济支持比，趋势与目标。"],
+        "ja": ["トップページ：4か国で次世代の消費を誰が払うのか（<a href=\"#cg-quem\">見る</a>）。",
+               "アプリ（協力者向け）：21か国の経済的サポート比率、トレンドと目標。"],
+        "fi": ["Etusivu: kuka maksaa jälkeläisten kulutuksen neljässä maassa (<a href=\"#cg-quem\">katso</a>).",
+               "Sovelluksessa (yhteistyökumppanit): tukisuhde 21 maassa, Trendi ja Tavoite."],
     },
 }
 VER_TODAS = {  # link para a lista completa, só no ainu.systems

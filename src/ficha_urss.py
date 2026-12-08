@@ -78,10 +78,8 @@ def anos_de_trabalho_adulto(iso: str) -> float:
 IDADE_IDOSO = 65
 MOEDA = {"ITA": ("€", 1.0), "JPN": ("¥", 1.0), "KOR": ("₩", 1e3), "CRI": ("₡", 1e3)}     # (símbolo, fator do perfil para a moeda)
 
-# Parte do consumo das crianças paga pelos pais: Coreia 48% (2022, medida sobre o déficit) e Costa Rica 61,4% (2013).
-# Itália e Japão não têm medição: faixa entre as duas (simulada).
-PARCELA_PRIVADA = {"ITA": (0.48, 0.614), "JPN": (0.48, 0.614), "KOR": (0.48, 0.48), "CRI": (0.614, 0.614)}
-PARCELA_SIMULADA = ("ITA", "JPN")
+# A parte do consumo das crianças paga pela família é a medida na base das Contas por Coorte (src/contas_coorte.parte_familia):
+# Itália 57,7% (2023), Japão 40,8% (2019, 0 a 24 anos), Coreia do Sul 51,1% (2024) e Costa Rica 61,4% (2013).
 
 # Gasto observado com filhos, por mês, na moeda local. Itália: por filho (2017–2020, preços de 2021).
 # Japão: 21.727.154 / 216 meses, primeiro filho, 0 a 18 anos, sem poupança e seguros (2024). Coreia: por domicílio com criança pequena (2024).
@@ -120,14 +118,18 @@ FONTES_CONTAS = {
 def contas_unidades(iso: str) -> dict:
     """
     Por ano, na moeda local: o que fatura um adulto avulso e uma dupla sem filhos, e o que a URSS com 1, 2 e 3 filhos
-    fatura, põe nos filhos (consumo NTA médio de 0 a 25 anos x parte paga pelos pais) e conserva. Pares = (menor, maior).
+    fatura, põe nos filhos (consumo NTA médio de 0 a 25 anos x parte paga pela família) e conserva. Pares = (menor, maior),
+    iguais desde que a parte da família passou a ser medida nos quatro países.
     O que fica inclui o consumo dos próprios adultos, tributos e poupança.
     """
     c, y, pop = _base(iso)
     f = MOEDA[iso][1]
     adulto = _media(y, pop, *IDADE_ADULTO) * f
     consumo_filho = _media(c, pop, 0, IDADE_FILHO) * f
-    baixo, alto = (consumo_filho * p for p in PARCELA_PRIVADA[iso])
+    from src.contas_coorte import parte_familia      # importação aqui: contas_coorte também importa este módulo
+
+    parte = parte_familia(iso)
+    baixo = alto = consumo_filho * parte
     dupla = 2 * adulto
     filhos = []
     for n in (1, 2, 3):

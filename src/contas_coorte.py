@@ -86,6 +86,24 @@ def cortes(iso: str) -> tuple:
     return tuple(base()["cortes"][iso])
 
 
+def parte_familia(iso: str) -> float:
+    """Parte (0 a 1) do consumo dos Descendentes paga por transferências privadas da família, medida na própria base."""
+    x = base()["paises"][iso]
+    return x["familia_privada_saldo"]["D"] / x["consumo"]["D"]
+
+
+def quem_paga(iso: str) -> list:
+    """
+    De cada 100 consumidos pelos Descendentes (privado e público): [família, Estado líquido de tributos, trabalho próprio, ativos e outros].
+    A última parcela é o que falta para fechar 100. Na Coreia do Sul o Estado vem do saldo publicado (não há bruto por faixa).
+    """
+    x = base()["paises"][iso]
+    c = x["consumo"]["D"]
+    estado = x["estado_saldo"]["D"] if iso == "KOR" else x["estado_recebido"]["D"] - x["tributos"]["D"]
+    fam, yl = x["familia_privada_saldo"]["D"], x["renda_trabalho"]["D"]
+    return [100 * v / c for v in (fam, estado, yl, c - fam - estado - yl)]
+
+
 def totais(iso: str) -> dict:
     """Totais anuais por posição, na escala da fonte (bilhões ou trilhões); população em milhares. None = não disponível."""
     x = base()["paises"][iso]

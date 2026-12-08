@@ -1,7 +1,7 @@
 """
 Seção "Contribuição entre gerações" da página inicial do ainu.systems: três posições do ciclo (com os Estruturadores divididos em
 URSS com filhos e adultos sem filhos), setas com o que cada uma entrega aos Descendentes e aos Ascendentes, a conta por adulto e o
-casal com a fecundidade de cada país.
+casal com a fecundidade de cada país. Inclui o quadro "Quem paga o consumo dos Descendentes", com os quatro países juntos.
 
 O desenho (CSS, HTML e o renderizador em JavaScript) fica no próprio landing/ainu-systems/index.html. Este script só alimenta:
 
@@ -45,7 +45,8 @@ def dados() -> dict:
         )
         d, a = C.cortes(iso)
         paises.append(dict(iso=iso, iso2=ISO2[iso], ano=f["ano"], moeda=f["moeda"], corte_d=d, corte_a=a,
-                           com_filhos=f["parcela_com_filhos"], posicoes=f["posicoes"], fluxos=f["fluxos"], adulto=f["adulto"], casal=casal))
+                           com_filhos=f["parcela_com_filhos"], posicoes=f["posicoes"], fluxos=f["fluxos"], adulto=f["adulto"], casal=casal,
+                           quem_paga=C.quem_paga(iso)))
     return {"rho": C.RHO, "paises": paises}
 
 
@@ -389,10 +390,115 @@ DIVISAO = {"pt": "divisão com e sem filhos simulada", "en": "split with and wit
            "fi": "jako lapsellisiin ja lapsettomiin simuloitu"}
 
 
+# quadro "Quem paga o consumo dos Descendentes" (2026-12-08): uma lista por chave, na ordem de IDIOMAS
+QUEM = {
+    't': [
+        'Quem paga o consumo dos Descendentes',
+        "Who pays for the Descendants' consumption",
+        'Quién paga el consumo de los Descendientes',
+        'Qui paie la consommation des Descendants',
+        '후속 세대의 소비는 누가 부담하는가',
+        'Chi paga i consumi dei Discendenti',
+        '谁为后代的消费买单',
+        '次世代の消費は誰が払うのか',
+        'Kuka maksaa jälkeläisten kulutuksen',
+    ],
+    'sub': [
+        'De cada 100 consumidos, incluídos a escola e a saúde públicas',
+        'Of every 100 consumed, public school and health included',
+        'De cada 100 consumidos, incluidas la escuela y la salud públicas',
+        'Sur 100 consommés, école et santé publiques comprises',
+        '소비 100 가운데 (공교육과 공공보건 포함)',
+        'Su 100 consumati, scuola e sanità pubbliche comprese',
+        '每消费100中（含公立教育和公共卫生）',
+        '消費100のうち（公立の学校と保健を含む）',
+        'Jokaisesta kulutetusta 100:sta, julkinen koulu ja terveys mukana',
+    ],
+    'fam': [
+        'Família',
+        'Family',
+        'Familia',
+        'Famille',
+        '가족',
+        'Famiglia',
+        '家庭',
+        '家族',
+        'Perhe',
+    ],
+    'est': [
+        'Estado, já descontados os tributos',
+        'State, net of taxes',
+        'Estado, ya descontados los impuestos',
+        'État, impôts déjà déduits',
+        '국가 (세금을 뺀 순액)',
+        'Stato, al netto delle imposte',
+        '国家（扣除税收后）',
+        '国（税を差し引いた後）',
+        'Valtio, verot vähennettynä',
+    ],
+    'yl': [
+        'Trabalho próprio',
+        'Own work',
+        'Trabajo propio',
+        'Travail propre',
+        '본인의 노동',
+        'Lavoro proprio',
+        '本人劳动',
+        '本人の労働',
+        'Oma työ',
+    ],
+    'out': [
+        'Ativos e outros',
+        'Assets and other',
+        'Activos y otros',
+        'Actifs et autres',
+        '자산 및 기타',
+        'Attività e altro',
+        '资产及其他',
+        '資産その他',
+        'Varat ja muut',
+    ],
+    'linha': [
+        '{ano}, 0 a {x} anos',
+        '{ano}, ages 0 to {x}',
+        '{ano}, 0 a {x} años',
+        '{ano}, 0 à {x} ans',
+        '{ano}년, 0~{x}세',
+        '{ano}, da 0 a {x} anni',
+        '{ano}年，0–{x}岁',
+        '{ano}年、0～{x}歳',
+        '{ano}, 0–{x}-vuotiaat',
+    ],
+    'tabela': [
+        'Ver em tabela',
+        'View as a table',
+        'Ver como tabla',
+        'Voir en tableau',
+        '표로 보기',
+        'Vedi in tabella',
+        '以表格查看',
+        '表で見る',
+        'Näytä taulukkona',
+    ],
+    'nota': [
+        'Os anos das contas e a faixa de idade mudam entre os países: compare as proporções com essa ressalva. Família: transferências privadas líquidas. Estado: o que a faixa recebe em dinheiro e serviços menos os tributos atribuídos a ela (Coreia do Sul: saldo publicado). Ativos e outros: o que falta para fechar 100. Somas podem não fechar por arredondamento. Fontes em “Como ler”, abaixo.',
+        'Account years and age groups differ between countries: compare the proportions with that caveat. Family: net private transfers. State: what the age group receives in cash and services minus the taxes assigned to it (South Korea: published balance). Assets and other: what remains to make 100. Sums may not add up because of rounding. Sources under “How to read”, below.',
+        'Los años de las cuentas y los grupos de edad cambian entre países: compare las proporciones con esa salvedad. Familia: transferencias privadas netas. Estado: lo que el grupo recibe en dinero y servicios menos los impuestos que se le atribuyen (Corea del Sur: saldo publicado). Activos y otros: lo que falta para llegar a 100. Las sumas pueden no cerrar por redondeo. Fuentes en “Cómo leer”, más abajo.',
+        'Les années des comptes et les tranches d’âge diffèrent selon les pays : comparez les proportions avec cette réserve. Famille : transferts privés nets. État : ce que la tranche reçoit en argent et services moins les impôts qui lui sont attribués (Corée du Sud : solde publié). Actifs et autres : le reste pour arriver à 100. Les sommes peuvent différer à cause des arrondis. Sources dans « Comment lire », ci-dessous.',
+        '계정 연도와 연령 구분이 나라마다 다르므로 비율 비교에는 이 점을 감안해야 합니다. 가족: 사적 이전 순액. 국가: 해당 연령이 현금과 서비스로 받는 것에서 그 연령에 배분된 세금을 뺀 값(한국은 발표된 순액). 자산 및 기타: 100을 채우는 나머지. 반올림 때문에 합이 맞지 않을 수 있습니다. 출처는 아래 ‘읽는 법’을 참조하세요.',
+        'Gli anni dei conti e le fasce d’età cambiano tra i paesi: si confrontino le proporzioni con questa riserva. Famiglia: trasferimenti privati netti. Stato: ciò che la fascia riceve in denaro e servizi meno le imposte a essa attribuite (Corea del Sud: saldo pubblicato). Attività e altro: il resto per arrivare a 100. Le somme possono non tornare per gli arrotondamenti. Fonti in “Come leggere”, qui sotto.',
+        '各国账户年份和年龄分组不同：比较比例时请注意这一点。家庭：私人转移净额。国家：该年龄段获得的现金和服务减去分配给它的税收（韩国：已公布的差额）。资产及其他：凑足100的余数。因四舍五入，合计可能不为100。来源见下方“阅读说明”。',
+        '勘定の年と年齢区分は国により異なるため、比率の比較にはその点に注意してください。家族：私的移転の純額。国：その年齢層が現金とサービスで受け取る分から、割り当てられた税を引いた値（韓国は公表された差額）。資産その他：100になるまでの残り。四捨五入のため合計が合わないことがあります。出典は下の「読み方」にあります。',
+        'Tilien vuodet ja ikäryhmät vaihtelevat maittain: vertaa osuuksia tämä huomioon ottaen. Perhe: yksityiset nettotulonsiirrot. Valtio: se, mitä ikäryhmä saa rahana ja palveluina, vähennettynä sille kohdistetuilla veroilla (Etelä-Korea: julkaistu saldo). Varat ja muut: se, mikä puuttuu sadasta. Summat eivät pyöristysten vuoksi aina täsmää. Lähteet kohdassa ”Lukuohje” alempana.',
+    ],
+}
+
+
 def chaves(lang: str) -> dict:
     valores = TEXTOS[lang]
     assert len(valores) == len(CHAVES), (lang, len(valores), len(CHAVES))
-    return {**{f"cg_{k}": v for k, v in zip(CHAVES, valores)}, "cg_adulto_h0": SEM_HORAS[lang], "cg_divisao": DIVISAO[lang]}
+    return {**{f"cg_{k}": v for k, v in zip(CHAVES, valores)}, "cg_adulto_h0": SEM_HORAS[lang], "cg_divisao": DIVISAO[lang],
+            **{f"cg_q_{k}": v[IDIOMAS.index(lang)] for k, v in QUEM.items()}}
 
 
 def fontes_html() -> dict:

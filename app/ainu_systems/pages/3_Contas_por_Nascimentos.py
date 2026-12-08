@@ -174,8 +174,9 @@ TEXTOS_CONTAS = {
         "conf": "**Conferência, por filho e por mês:** nesta conta, {calc}. Gasto observado: {obs}.",
         "conf_obs": {"ITA": "{v} por filho (Banca d'Italia, 2017–2020)", "JPN": "{v}, primeiro filho (NCCHD, 2024)",
                      "KOR": "{v} por domicílio com criança pequena (pesquisa de creches, 2024)"},
-        "notas": ("**Vai para os filhos:** consumo médio NTA de 0 a 25 anos vezes a parte paga pelos pais. Coreia do Sul: 48% (2022, medida sobre o déficit das crianças). "
-                  "Costa Rica: 61,4% (2013). Itália e Japão não têm medição: usa-se a faixa de 48% a 61,4% (simulada). Dois e três filhos são múltiplos. "
+        "notas": ("**Vai para os filhos:** consumo médio NTA de 0 a 25 anos vezes a parte do consumo das crianças paga pela família, medida nas contas de transferências: "
+                  "Itália 57,7% (2023, aplicada ao perfil de 2008), Japão 40,8% (2019, medida de 0 a 24 anos), Coreia do Sul 51,1% (2024, saldo das transferências) "
+                  "e Costa Rica 61,4% (2013). Dois e três filhos são múltiplos. "
                   "**Fica para os adultos:** o que sobra depois dos filhos; inclui o consumo dos próprios adultos, tributos e poupança."),
         "idoso": "Idoso avulso (65 anos ou mais), por ano",
         "idoso_intro": "Média de uma pessoa de 65 anos ou mais. A fonte não separa quem vive só de quem vive acompanhado.",
@@ -210,8 +211,9 @@ TEXTOS_CONTAS = {
         "conf": "**Check, per child per month:** in this account, {calc}. Observed spending: {obs}.",
         "conf_obs": {"ITA": "{v} per child (Banca d'Italia, 2017–2020)", "JPN": "{v}, first child (NCCHD, 2024)",
                      "KOR": "{v} per household with a young child (childcare survey, 2024)"},
-        "notas": ("**Goes to the children:** average NTA consumption from age 0 to 25 times the share paid by parents. South Korea: 48% (2022, measured on the children's deficit). "
-                  "Costa Rica: 61.4% (2013). Italy and Japan have no measurement: the 48% to 61.4% range is used (simulated). Two and three children are multiples. "
+        "notas": ("**Goes to the children:** average NTA consumption from age 0 to 25 times the share of children's consumption paid by the family, measured in the transfer accounts: "
+                  "Italy 57.7% (2023, applied to the 2008 profile), Japan 40.8% (2019, measured for ages 0 to 24), South Korea 51.1% (2024, net transfers) "
+                  "and Costa Rica 61.4% (2013). Two and three children are multiples. "
                   "**Stays with the adults:** what is left after the children; it includes the adults' own consumption, taxes and saving."),
         "idoso": "Older person living alone (65 and over), per year",
         "idoso_intro": "Average for a person aged 65 or over. The source does not separate those who live alone from those who do not.",

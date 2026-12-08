@@ -80,6 +80,29 @@ def test_tabela_do_modelo_abstrato():
         assert "| 0% | 57% | 74% | 95% |" in texto, lg
 
 
+def test_razao_de_suporte():
+    from src.condicao_media import contagem_suporte, razao_suporte
+
+    sr = razao_suporte(["ITA", "KOR", "CRI", "PRY"]).set_index("pais")
+    assert list(sr.index) == ["ITA", "KOR", "CRI"]  # PRY não tem perfil NTA: fica de fora
+    # mesmos valores de scripts/validar_razao_suporte_lee_mason.py (perfil próprio constante)
+    esperado = {"ITA": (0.713, 0.581, 0.559, 0.556, 0.601), "KOR": (0.853, 0.707, 0.652, 0.581, 0.625),
+                "CRI": (0.737, 0.682, 0.654, 0.526, 0.578)}
+    for iso, v in esperado.items():
+        r = sr.loc[iso]
+        obtido = (r.sr_2024, r.sr_2050_t, r.sr_2050_m, r.sr_2099_t, r.sr_2099_m)
+        assert all(abs(a - b) < 0.0006 for a, b in zip(obtido, v)), (iso, obtido)
+    assert contagem_suporte(sr.reset_index()) == {"total": 3, "antes": 3, "depois": 3, "hoje": 3}
+    # contagens citadas no texto da página para os 21 países
+    assert contagem_suporte(razao_suporte()) == {"total": 21, "antes": 20, "depois": 18, "hoje": 20}
+
+
+def test_cuidadores_por_80_mais_nos_30_paises():
+    r = resumo_2099(tabela_condicao())
+    assert len(r) == 30 and r[["e80_2024", "e80_2099_meta", "e80_2099_tendencia"]].notna().all().all()
+    assert (r.e80_2099_tendencia < r.e80_2024).all()
+
+
 if __name__ == "__main__":
     for nome, fn in list(globals().items()):
         if nome.startswith("test_") and callable(fn):

@@ -17,7 +17,8 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
 
 from src.auth import exigir_login
-from src.condicao_media import contagem_migracao, resumo_2099, resumo_migracao, tabela_condicao
+from src.condicao_media import (contagem_migracao, contagem_suporte, razao_suporte, resumo_2099, resumo_migracao,
+                                tabela_condicao)
 from src.config import CORES_5_ZONAS, LIMIARES_5_ZONAS_NORMALIZADOS, PAISES
 from src.i18n import nome_pais, nome_zona, seletor_idioma
 from src.i18n_condicao import tcm
@@ -195,6 +196,30 @@ for _, r in rm.sort_values("n_2024", ascending=False).iterrows():
     linha[f"Estruturadores 2099/2024 · {tend} · {sem}"] = num(r["e_var_sem"], 0) + "%"
     tab_mig.append(linha)
 st.dataframe(pd.DataFrame(tab_mig), use_container_width=True, hide_index=True)
+
+# ---------------------------------------------------------------------------
+# 5. Razão de suporte econômica (só países com perfil NTA)
+# ---------------------------------------------------------------------------
+@st.cache_data(show_spinner=False)
+def _suporte(alvo_: float, rampa_: int) -> pd.DataFrame:
+    return razao_suporte(alvo=alvo_, anos_rampa=rampa_)
+
+
+st.subheader("5. " + tcm("cm_sr_titulo", lang))
+st.markdown(tcm("cm_sr_texto", lang))
+sr = _suporte(round(alvo, 4), int(rampa))
+st.markdown(tcm("cm_sr_contagem", lang, **contagem_suporte(sr)))
+tab_sr = []
+for _, r in sr.assign(nome=[nome_pais(p, lang) for p in sr.pais]).sort_values("nome").iterrows():
+    linha = {tcm("cm_col_pais", lang): r["nome"] + (" *" if r["pais"] in PAISES_PAPER3 else ""),
+             tcm("cm_sr_col_perfil", lang): str(int(r["ano_perfil"])), "2024": num(r["sr_2024"], 3)}
+    for ano in (2050, 2099):
+        linha[f"{ano} · {tend}"] = num(r[f"sr_{ano}_t"], 3)
+        linha[f"{ano} · {meta_}"] = num(r[f"sr_{ano}_m"], 3)
+    tab_sr.append(linha)
+st.dataframe(pd.DataFrame(tab_sr), use_container_width=True, hide_index=True)
+st.markdown(tcm("cm_sr_ler", lang))
+st.caption(tcm("cm_sr_fonte", lang))
 
 st.subheader(tcm("cm_ler_titulo", lang))
 st.markdown(tcm("cm_ler", lang))

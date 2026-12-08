@@ -76,7 +76,7 @@ TX: dict[str, dict[str, str]] = {
             "- **2,1 é referência de reposição.** Para países com TFT acima dela (por exemplo Nigéria, Paraguai) a Meta é uma "
             "redução; a leitura é de convergência ao equilíbrio dos dois lados.\n"
             "- **E/80+ cai nos dois cenários**, porque os idosos de 2099 já nasceram; a Meta apenas evita a queda mais funda.\n"
-            "- Limitações: um único conjunto de hipóteses (rampa e horizonte), migração e mortalidade da ONU, sem NTA nem economia."
+            "- Limitações: um único conjunto de hipóteses (rampa e horizonte), migração e mortalidade da ONU, as seções 1 a 4 não usam NTA nem economia."
         ),
         "en": (
             "- **Stabilising is not restoring.** If A/E stops rising after two cycles but stays above its 2024 value, replacement "
@@ -84,7 +84,7 @@ TX: dict[str, dict[str, str]] = {
             "- **2.1 is a replacement reference.** For countries above it (e.g. Nigeria, Paraguay) the Target is a decrease; the "
             "reading is convergence to equilibrium from both sides.\n"
             "- **E/80+ falls in both scenarios**, because the 2099 elderly are already born; the Target only avoids the deeper fall.\n"
-            "- Limitations: one set of assumptions (ramp and horizon), UN migration and mortality, no NTA and no economics."
+            "- Limitations: one set of assumptions (ramp and horizon), UN migration and mortality, sections 1 to 4 use no NTA and no economics."
         ),
     },
     "cm_fonte": {
@@ -105,6 +105,11 @@ for _chave, _traducoes in TRAD.items():
 from src.i18n_urss import CONDICAO  # noqa: E402
 
 TX.update(CONDICAO)
+
+# razão de suporte econômica (2026-12-08), já nos 9 idiomas
+from src.i18n_suporte import SUPORTE  # noqa: E402
+
+TX.update(SUPORTE)
 
 
 def tcm(chave: str, lang: str, **fmt) -> str:

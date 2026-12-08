@@ -21,9 +21,11 @@ import numpy as np
 import pandas as pd
 
 from src.config import COMPOSICAO_PERFIL_POR_PAIS, PAISES, cortes_por_composicao
+from src.nta_derivados import NOME_NTA, perfil
 from src.projecao import ANO_BASE, n_estrela_serie, projetar, trajetoria_tfr
 
 ANOS_CICLO = (2024, 2049, 2074, 2099)
+ANOS_SUPORTE = (2024, 2050, 2099)
 
 
 def _linhas(pais: str, cenario: str, res, serie_n: dict) -> list[dict]:
@@ -114,4 +116,39 @@ def contagem_migracao(rm: pd.DataFrame, piso: float = 0.90) -> dict:
         "a24": int((rm.n_2024 < piso).sum()),
         "a74c": int((rm.n_2074_t_com < piso).sum()),
         "a74s": int((rm.n_2074_t_sem < piso).sum()),
+    }
+
+
+def razao_suporte(paises: list[str] | None = None, alvo: float = 2.1, anos_rampa: int = 25, migracao: str = "un") -> pd.DataFrame:
+    """
+    Razão de suporte econômica: renda do trabalho agregada / consumo agregado = soma YL(a)·P(a) / soma C(a)·P(a), com o perfil
+    NTA do próprio país mantido constante (definição de Lee e Mason, 2010). Uma linha por país com perfil NTA no repositório:
+    valor em 2024 e, na Tendência e na Meta, em 2050 e 2099. Validação: scripts/validar_razao_suporte_lee_mason.py.
+    """
+    linhas = []
+    for p in paises or list(PAISES.keys()):
+        if p not in NOME_NTA:
+            continue
+        ano_perfil, c = perfil(p, "C")
+        _, y = perfil(p, "YL")
+        tend = projetar(p, migracao=migracao)
+        meta = projetar(p, trajetoria_tfr(p, alvo, anos_rampa), migracao=migracao)
+
+        def sr(res, ano):
+            pop = res.pop.sum(axis=0)[:, ano - ANO_BASE]
+            return float((y * pop).sum() / (c * pop).sum())
+
+        linhas.append({"pais": p, "ano_perfil": int(ano_perfil), "sr_2024": sr(tend, 2024),
+                       "sr_2050_t": sr(tend, 2050), "sr_2050_m": sr(meta, 2050),
+                       "sr_2099_t": sr(tend, 2099), "sr_2099_m": sr(meta, 2099)})
+    return pd.DataFrame(linhas)
+
+
+def contagem_suporte(sr: pd.DataFrame) -> dict:
+    """Contagens exibidas na página: em quantos países a Meta fica abaixo da Tendência em 2050, acima em 2099 e abaixo de 2024."""
+    return {
+        "total": int(len(sr)),
+        "antes": int((sr.sr_2050_m < sr.sr_2050_t).sum()),
+        "depois": int((sr.sr_2099_m > sr.sr_2099_t).sum()),
+        "hoje": int((sr.sr_2099_m < sr.sr_2024).sum()),
     }

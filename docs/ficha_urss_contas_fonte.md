@@ -5,7 +5,7 @@ Leitura complementar: não integra o working paper. Aba "Ficha econômica da URS
 ## Unidades
 
 - **Ganha com o trabalho:** renda média NTA do trabalho de um adulto de 35 a 64 anos; dupla = 2. A NTA não separa quem tem filhos.
-- **Vai para os filhos:** consumo NTA médio de 0 a 25 anos x parte paga pelos pais. Coreia do Sul 48% (2022, medida sobre o déficit); Costa Rica 61,4% (2013); Itália e Japão, faixa de 48% a 61,4% (simulada). Dois e três filhos são múltiplos.
+- **Vai para os filhos:** consumo NTA médio de 0 a 25 anos x parte do consumo das crianças paga pela família, calculada de `data/contas_coorte/base.json` (`src/contas_coorte.parte_familia`): Itália 57,7% (2023, aplicada ao perfil de 2008), Japão 40,8% (2019, 0 a 24 anos), Coreia do Sul 51,1% (2024, saldo), Costa Rica 61,4% (2013). Até 08/12/2026 usava-se 48% (Coreia) e a faixa simulada de 48% a 61,4% (Itália e Japão). Dois e três filhos são múltiplos.
 - **Fica para os adultos:** o que sobra; inclui consumo próprio, tributos e poupança.
 - **Conferência por filho e por mês:** Itália, € 640 ([Banca d'Italia, 2017–2020, via AGI](https://www.agi.it/economia/news/2022-05-31/bankitalia-mantenere-un-figlio-costa-640-euro-al-mese-16935297/), preços de 2021); Japão, ¥ 21.727.154 / 216 meses, primeiro filho, sem poupança e seguros ([NCCHD](https://www.ncchd.go.jp/press/2025/1016.pdf), 2024); Coreia do Sul, ₩ 1.116.000 por domicílio com criança pequena ([pesquisa de creches 2024, via Etoday](https://www.etoday.co.kr/news/view/2471950)); Costa Rica, n/d.
 

@@ -63,7 +63,7 @@ _LANG: dict[str, dict[str, str]] = {
             "- **2,1 es una referencia de reemplazo.** Para los países por encima (por ejemplo Nigeria, Paraguay) la Meta es una "
             "reducción; la lectura es de convergencia al equilibrio desde ambos lados.\n"
             "- **E/80+ cae en los dos escenarios**, porque las personas mayores de 2099 ya nacieron; la Meta solo evita la caída más profunda.\n"
-            "- Limitaciones: un único conjunto de supuestos (rampa y horizonte), migración y mortalidad de la ONU, sin NTA ni economía."
+            "- Limitaciones: un único conjunto de supuestos (rampa y horizonte), migración y mortalidad de la ONU, las secciones 1 a 4 no usan NTA ni economía."
         ),
         "cm_fonte": "Fuente: UN World Population Prospects 2024 (variante media); motor `src/projecao.py`; hipótesis H8 del plan del Paper 3.",
         "cm_p3": "países del Paper 3",
@@ -115,7 +115,7 @@ _LANG: dict[str, dict[str, str]] = {
             "- **2,1 est une référence de remplacement.** Pour les pays au-dessus (par exemple Nigéria, Paraguay), la Cible est une "
             "baisse ; la lecture est celle d'une convergence vers l'équilibre des deux côtés.\n"
             "- **E/80+ baisse dans les deux scénarios**, parce que les personnes âgées de 2099 sont déjà nées ; la Cible évite seulement la baisse la plus forte.\n"
-            "- Limites : un seul jeu d'hypothèses (rampe et horizon), migration et mortalité de l'ONU, sans NTA ni économie."
+            "- Limites : un seul jeu d'hypothèses (rampe et horizon), migration et mortalité de l'ONU, les sections 1 à 4 n'utilisent ni NTA ni économie."
         ),
         "cm_fonte": "Source : UN World Population Prospects 2024 (variante moyenne) ; moteur `src/projecao.py` ; hypothèse H8 du plan du Paper 3.",
         "cm_p3": "pays du Paper 3",
@@ -166,7 +166,7 @@ _LANG: dict[str, dict[str, str]] = {
             "- **2,1 è un riferimento di sostituzione.** Per i paesi sopra tale valore (ad esempio Nigeria, Paraguay) l'Obiettivo è "
             "una riduzione; la lettura è di convergenza all'equilibrio da entrambi i lati.\n"
             "- **E/80+ scende in entrambi gli scenari**, perché gli anziani del 2099 sono già nati; l'Obiettivo evita soltanto il calo più profondo.\n"
-            "- Limiti: un solo insieme di ipotesi (rampa e orizzonte), migrazione e mortalità dell'ONU, senza NTA né economia."
+            "- Limiti: un solo insieme di ipotesi (rampa e orizzonte), migrazione e mortalità dell'ONU, le sezioni da 1 a 4 non usano NTA né economia."
         ),
         "cm_fonte": "Fonte: UN World Population Prospects 2024 (variante media); motore `src/projecao.py`; ipotesi H8 del piano del Paper 3.",
         "cm_p3": "paesi del Paper 3",
@@ -217,7 +217,7 @@ _LANG: dict[str, dict[str, str]] = {
             "- **2,1 on korvaavuustason viitearvo.** Sen yläpuolella oleville maille (esim. Nigeria, Paraguay) Tavoite on lasku; "
             "tulkinta on lähentyminen tasapainoon molemmilta puolilta.\n"
             "- **E/80+ laskee molemmissa skenaarioissa**, koska vuoden 2099 vanhukset ovat jo syntyneet; Tavoite vain välttää syvimmän laskun.\n"
-            "- Rajoitukset: yksi oletusjoukko (kasvu- ja aikahorisontti), YK:n muuttoliike ja kuolleisuus, ei NTA:ta eikä taloutta."
+            "- Rajoitukset: yksi oletusjoukko (kasvu- ja aikahorisontti), YK:n muuttoliike ja kuolleisuus, osiot 1–4 eivät käytä NTA:ta eivätkä taloutta."
         ),
         "cm_fonte": "Lähde: UN World Population Prospects 2024 (keskimmäinen variantti); moottori `src/projecao.py`; Paper 3 -suunnitelman hypoteesi H8.",
         "cm_p3": "Paper 3:n maat",
@@ -267,7 +267,7 @@ _LANG: dict[str, dict[str, str]] = {
             "- **2.1 は置換水準の目安です。** これを上回る国(例:ナイジェリア、パラグアイ)では目標は引き下げであり、両側から"
             "均衡へ収れんするという読み方になります。\n"
             "- **E/80+ は両シナリオで低下します。** 2099年の高齢者はすでに生まれているためで、目標シナリオは最も深い低下を避けるにとどまります。\n"
-            "- 限界:仮定は1組のみ(移行期間と期間)、移民と死亡率は国連の推計、NTA と経済は含みません。"
+            "- 限界:仮定は1組のみ(移行期間と期間)、移民と死亡率は国連の推計、セクション1〜4は NTA と経済を含みません。"
         ),
         "cm_fonte": "出典:UN World Population Prospects 2024(中位推計)、エンジン `src/projecao.py`、Paper 3 計画の仮説 H8。",
         "cm_p3": "Paper 3 の対象国",
@@ -317,7 +317,7 @@ _LANG: dict[str, dict[str, str]] = {
             "- **2.1은 대체 수준의 기준입니다.** 이보다 높은 국가(예: 나이지리아, 파라과이)에서는 목표가 감소를 뜻하며, 양쪽에서 "
             "균형으로 수렴한다고 읽습니다.\n"
             "- **E/80+는 두 시나리오 모두에서 하락합니다.** 2099년의 고령자는 이미 태어났기 때문이며, 목표 시나리오는 가장 큰 하락을 피하게 할 뿐입니다.\n"
-            "- 한계: 가정은 한 묶음뿐(이행 기간과 기간), 이민과 사망률은 유엔 추계, NTA와 경제는 포함하지 않습니다."
+            "- 한계: 가정은 한 묶음뿐(이행 기간과 기간), 이민과 사망률은 유엔 추계, 1~4절은 NTA와 경제를 포함하지 않습니다."
         ),
         "cm_fonte": "출처: UN World Population Prospects 2024(중위 추계), 엔진 `src/projecao.py`, Paper 3 계획의 가설 H8.",
         "cm_p3": "Paper 3 대상 국가",
@@ -363,7 +363,7 @@ _LANG: dict[str, dict[str, str]] = {
             "- **稳定不等于恢复。** 如果 A/E 在两个周期后停止上升,但仍高于2024年的值,则更替水平只是把结构稳定在更老龄化的水平,并不会回到过去。\n"
             "- **2.1 是更替水平的参照值。** 对高于该值的国家(例如尼日利亚、巴拉圭),目标情景意味着下降;应理解为从两侧向均衡收敛。\n"
             "- **E/80+ 在两种情景下都会下降**,因为2099年的老年人已经出生;目标情景只是避免更深的下降。\n"
-            "- 局限:只有一组假设(过渡期与期限),迁移和死亡率取自联合国,不含 NTA 和经济。"
+            "- 局限:只有一组假设(过渡期与期限),迁移和死亡率取自联合国,第1至4节不含 NTA 和经济。"
         ),
         "cm_fonte": "来源:UN World Population Prospects 2024(中方案);引擎 `src/projecao.py`;Paper 3 计划中的假设 H8。",
         "cm_p3": "Paper 3 的国家",

@@ -952,6 +952,23 @@
     .cg-notas a { color: var(--sky); }
     .cg-notas p { margin: 0.55rem 0 0; }
     .cg-asterisco { font-size: 0.74rem; color: var(--ink-soft); margin: 0.6rem 0 0; }
+    #cg-quem { scroll-margin-top: 4.5rem; }
+    .cg-q-leg { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.76rem; color: var(--ink-soft); margin: 0 0 0.7rem; }
+    .cg-q-leg i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -0.1rem; }
+    .cg-q-linha { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.8rem; align-items: center; margin: 0.5rem 0; }
+    .cg-q-nome { text-align: right; font-size: 0.9rem; color: var(--ink); line-height: 1.3; }
+    .cg-q-nome small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--ink-soft); }
+    .cg-q-barra { display: flex; gap: 2px; height: 2.1rem; }
+    .cg-q-seg { flex-basis: 0; min-width: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+    .cg-q-seg:last-child { border-radius: 0 4px 4px 0; }
+    .cg-q-0 { background: #2a78d6; color: var(--white); }
+    .cg-q-1 { background: #1baf7a; }
+    .cg-q-2 { background: #eda100; }
+    .cg-q-3 { background: #b9c2cc; }
+    .cg-q-tab { border-collapse: collapse; margin-top: 0.5rem; width: 100%; }
+    .cg-q-tab th, .cg-q-tab td { border-bottom: 1px solid var(--divider); padding: 0.3rem 0.5rem; text-align: right; font-weight: 400; }
+    .cg-q-tab th:first-child { text-align: left; }
+    .cg-q-tab thead th { font-weight: 600; color: var(--ink); }
     @media (max-width: 760px) {
       .cg-cab { display: none; }
       .cg-boxes { grid-template-columns: 1fr; row-gap: 0.7rem; }
@@ -960,6 +977,10 @@
       .cg-linha { grid-template-columns: 1fr; }
       .cg-seta { grid-column: 1 / -1 !important; }
       .cg-trio { grid-template-columns: 1fr; }
+      .cg-q-linha { grid-template-columns: 1fr; gap: 0.2rem; }
+      .cg-q-nome { text-align: left; }
+      .cg-q-tab { font-size: 0.7rem; }
+      .cg-q-tab th, .cg-q-tab td { padding: 0.25rem 0.2rem; }
     }
     /* CG-CSS-END */
   /* RANK-CSS-BEGIN */
@@ -1247,9 +1268,9 @@
     <!-- NOV-ANCHOR -->
     <!-- NOV-BEGIN -->
     <div class="novidades">
-      <p class="nov-data" data-i18n="nov_ultima">Última atualização: 05/12/2026</p>
+      <p class="nov-data" data-i18n="nov_ultima">Última atualização: 08/12/2026</p>
       <p class="nov-rotulo" data-i18n="nov_novo">Novo:</p>
-      <ul class="nov-lista" data-i18n="nov_lista"><li>Página inicial: pressão entre gerações, contribuintes por aposentado de 2024 a 2099 (<a href="#pressao">ver</a>).</li><li>Contribuição entre gerações em quatro países (<a href="#contribuicao">ver</a>).</li><li class="nov-todas"><a href="novidades/">Todas as novidades →</a></li></ul>
+      <ul class="nov-lista" data-i18n="nov_lista"><li>Página inicial: quem paga o consumo dos Descendentes em quatro países (<a href="#cg-quem">ver</a>).</li><li>No app (colaboradores): razão de suporte em 21 países, Tendência e Meta.</li><li class="nov-todas"><a href="novidades/">Todas as novidades →</a></li></ul>
     </div>
     <!-- NOV-END -->
     <div class="hero-grid">
@@ -1328,6 +1349,7 @@
   <div class="cg-tabs" id="cg-tabs" role="tablist"></div>
   <p class="cg-ano" id="cg-ano"></p>
   <div id="cg-body"></div>
+  <div id="cg-quem"></div>
   <div class="cg-mais">
     <h3 class="cg-h3" data-i18n="cg_mais"></h3>
     <div class="cg-trio">
@@ -1348,7 +1370,7 @@
     <p id="cg-fontes"></p>
   </details>
     <!-- CG-DATA-BEGIN -->
-    <script type="application/json" id="cg-data">{"rho":0.75,"paises":[{"iso":"ITA","iso2":"IT","ano":2023,"moeda":"EUR","corte_d":22,"corte_a":61,"com_filhos":0.77,"posicoes":{"D":{"pessoas":11924600.0,"pop_pct":20.2167,"renda":13228200000.0,"renda_pct":1.34163,"consumo_pct":17.0426,"recebe_estado":114840000000.0,"paga_estado":32653000000.0,"saldo_estado":82186900000.0,"empregos":2120580.0,"empregos_por_pessoa":0.177832},"U":{"pessoas":22686500.0,"pop_pct":38.462,"renda":652753000000.0,"renda_pct":66.2035,"consumo_pct":37.3941,"recebe_estado":169851000000.0,"paga_estado":421538000000.0,"saldo_estado":-251687000000.0,"empregos":4652880.0,"empregos_por_pessoa":0.205095},"S":{"pessoas":6776480.0,"pop_pct":11.4886,"renda":194978000000.0,"renda_pct":19.7751,"consumo_pct":11.1697,"recebe_estado":43456000000.0,"paga_estado":125914000000.0,"saldo_estado":-82458000000.0,"empregos":1389820.0,"empregos_por_pessoa":0.205095},"A":{"pessoas":17596600.0,"pop_pct":29.8327,"renda":125020000000.0,"renda_pct":12.6798,"consumo_pct":34.3937,"recebe_estado":477454000000.0,"paga_estado":241505000000.0,"saldo_estado":235949000000.0,"empregos":4279550.0,"empregos_por_pessoa":0.243203}},"fluxos":[{"de":"U","para":"D","familia":108430000000.0,"imposto":58920100000.0,"cuidado":42465000000.0,"horas":5700000000.0},{"de":"S","para":"D","familia":0.0,"imposto":17599500000.0,"cuidado":0.0,"horas":0.0},{"de":"A","para":"D","familia":29534600000.0,"imposto":33756200000.0,"cuidado":0.0,"horas":0.0},{"de":"U","para":"A","familia":0.0,"imposto":244964000000.0,"cuidado":2927070000.0,"horas":392895000.0},{"de":"S","para":"A","familia":0.0,"imposto":73171200000.0,"cuidado":874320000.0,"horas":117358000.0}],"adulto":{"U":{"dinheiro":18174.4,"de_cada_100":63.1654,"cuidado":2000.84,"horas":268.569},"S":{"dinheiro":13395.0,"de_cada_100":46.5542,"cuidado":129.023,"horas":17.3185}},"casal":{"tft":1.14,"renda":62526.4,"total":14683.6,"dinheiro":10365.9,"cuidado":4317.71,"horas":579.559,"pct":23.4839,"hoje":2329.6,"retorno":11012.7,"retorno_mes":917.727}},{"iso":"KOR","iso2":"KR","ano":2024,"moeda":"KRW","corte_d":22,"corte_a":61,"com_filhos":0.87,"posicoes":{"D":{"pessoas":9329590.0,"pop_pct":18.0395,"renda":15368000000000.0,"renda_pct":1.19162,"consumo_pct":21.4309,"recebe_estado":null,"paga_estado":null,"saldo_estado":126299000000000.0,"empregos":2914020.0,"empregos_por_pessoa":0.312342},"U":{"pessoas":25234400.0,"pop_pct":48.7928,"renda":972238000000000.0,"renda_pct":75.3862,"consumo_pct":47.539,"recebe_estado":null,"paga_estado":null,"saldo_estado":-217990000000000.0,"empregos":6464030.0,"empregos_por_pessoa":0.256159},"S":{"pessoas":3770660.0,"pop_pct":7.29087,"renda":145277000000000.0,"renda_pct":11.2646,"consumo_pct":7.10353,"recebe_estado":null,"paga_estado":null,"saldo_estado":-32573200000000.0,"empregos":965889.0,"empregos_por_pessoa":0.256159},"A":{"pessoas":13382900.0,"pop_pct":25.8769,"renda":156794000000000.0,"renda_pct":12.1576,"consumo_pct":23.9266,"recebe_estado":null,"paga_estado":null,"saldo_estado":124264000000000.0,"empregos":3253380.0,"empregos_por_pessoa":0.2431}},"fluxos":[{"de":"U","para":"D","familia":165388000000000.0,"imposto":109880000000000.0,"cuidado":115058000000000.0,"horas":9446470000.0},{"de":"S","para":"D","familia":0.0,"imposto":16418900000000.0,"cuidado":0.0,"horas":0.0},{"de":"A","para":"D","familia":0.0,"imposto":0.0,"cuidado":12833000000000.0,"horas":1053610000.0},{"de":"U","para":"A","familia":19401900000000.0,"imposto":108110000000000.0,"cuidado":0.0,"horas":0.0},{"de":"S","para":"A","familia":2899130000000.0,"imposto":16154300000000.0,"cuidado":0.0,"horas":0.0}],"adulto":{"U":{"dinheiro":15961500.0,"de_cada_100":41.4281,"cuidado":4559560.0,"horas":374.348},"S":{"dinheiro":9407450.0,"de_cada_100":24.417,"cuidado":0.0,"horas":0.0}},"casal":{"tft":0.8,"renda":77056400.0,"total":24047900.0,"dinheiro":14181800.0,"cuidado":9866080.0,"horas":810.023,"pct":31.2081,"hoje":null,"retorno":18035900.0,"retorno_mes":1502990.0}},{"iso":"JPN","iso2":"JP","ano":2019,"moeda":"JPY","corte_d":24,"corte_a":63,"com_filhos":0.72,"posicoes":{"D":{"pessoas":27419000.0,"pop_pct":21.7328,"renda":11992300000000.0,"renda_pct":4.05954,"consumo_pct":18.8382,"recebe_estado":35319900000000.0,"paga_estado":5953280000000.0,"saldo_estado":29366600000000.0,"empregos":7258910.0,"empregos_por_pessoa":0.26474},"U":{"pessoas":43053100.0,"pop_pct":34.1247,"renda":184495000000000.0,"renda_pct":62.4542,"consumo_pct":30.7404,"recebe_estado":36187200000000.0,"paga_estado":95768100000000.0,"saldo_estado":-59580800000000.0,"empregos":11845100.0,"empregos_por_pessoa":0.275128},"S":{"pessoas":16742900.0,"pop_pct":13.2707,"renda":71748200000000.0,"renda_pct":24.2878,"consumo_pct":11.9546,"recebe_estado":13376600000000.0,"paga_estado":37243100000000.0,"saldo_estado":-23866600000000.0,"empregos":4606440.0,"empregos_por_pessoa":0.275128},"A":{"pessoas":38949000.0,"pop_pct":30.8717,"renda":27173000000000.0,"renda_pct":9.19844,"consumo_pct":38.4668,"recebe_estado":108341000000000.0,"paga_estado":54461800000000.0,"saldo_estado":53878900000000.0,"empregos":14822400.0,"empregos_por_pessoa":0.380558}},"fluxos":[{"de":"U","para":"D","familia":26915900000000.0,"imposto":17487400000000.0,"cuidado":null,"horas":null},{"de":"S","para":"D","familia":0.0,"imposto":6800640000000.0,"cuidado":null,"horas":null},{"de":"A","para":"D","familia":2890890000000.0,"imposto":9944800000000.0,"cuidado":null,"horas":null},{"de":"U","para":"A","familia":0.0,"imposto":53641000000000.0,"cuidado":null,"horas":null},{"de":"S","para":"A","familia":0.0,"imposto":20860400000000.0,"cuidado":null,"horas":null}],"adulto":{"U":{"dinheiro":2277290.0,"de_cada_100":53.1418,"cuidado":null,"horas":null},"S":{"dinheiro":1652110.0,"de_cada_100":38.5529,"cuidado":null,"horas":null}},"casal":{"tft":1.14,"renda":9114830.0,"total":1119080.0,"dinheiro":1119080.0,"cuidado":null,"horas":null,"pct":12.2776,"hoje":74436.4,"retorno":839311.0,"retorno_mes":69942.6}},{"iso":"CRI","iso2":"CR","ano":2013,"moeda":"CRC","corte_d":22,"corte_a":61,"com_filhos":0.86,"posicoes":{"D":{"pessoas":1756050.0,"pop_pct":37.2348,"renda":545420000000.0,"renda_pct":4.04976,"consumo_pct":31.4906,"recebe_estado":2193390000000.0,"paga_estado":635192000000.0,"saldo_estado":1558190000000.0,"empregos":355266.0,"empregos_por_pessoa":0.202309},"U":{"pessoas":2097210.0,"pop_pct":44.4688,"renda":10591200000000.0,"renda_pct":78.6401,"consumo_pct":48.313,"recebe_estado":1939610000000.0,"paga_estado":4213410000000.0,"saldo_estado":-2273800000000.0,"empregos":545051.0,"empregos_por_pessoa":0.259893},"S":{"pessoas":341407.0,"pop_pct":7.2391,"renda":1724150000000.0,"renda_pct":12.8019,"consumo_pct":7.86491,"recebe_estado":315750000000.0,"paga_estado":685904000000.0,"saldo_estado":-370154000000.0,"empregos":88729.3,"empregos_por_pessoa":0.259893},"A":{"pessoas":521479.0,"pop_pct":11.0573,"renda":607171000000.0,"renda_pct":4.50827,"consumo_pct":12.3315,"recebe_estado":1826580000000.0,"paga_estado":564844000000.0,"saldo_estado":1261740000000.0,"empregos":139120.0,"empregos_por_pessoa":0.266779}},"fluxos":[{"de":"U","para":"D","familia":3343750000000.0,"imposto":1515180000000.0,"cuidado":null,"horas":null},{"de":"S","para":"D","familia":0.0,"imposto":246658000000.0,"cuidado":null,"horas":null},{"de":"A","para":"D","familia":255247000000.0,"imposto":203123000000.0,"cuidado":null,"horas":null},{"de":"U","para":"A","familia":0.0,"imposto":1261790000000.0,"cuidado":null,"horas":null},{"de":"S","para":"A","familia":0.0,"imposto":205408000000.0,"cuidado":null,"horas":null}],"adulto":{"U":{"dinheiro":2918500.0,"de_cada_100":57.7907,"cuidado":null,"horas":null},"S":{"dinheiro":1324130.0,"de_cada_100":26.2196,"cuidado":null,"horas":null}},"casal":{"tft":1.12,"renda":10462800.0,"total":2132630.0,"dinheiro":2132630.0,"cuidado":null,"horas":null,"pct":20.383,"hoje":null,"retorno":1599470.0,"retorno_mes":133289.0}}],"fontes":{"pt":[["European National Transfer Accounts 2.0.1, Itália 2023 (Hammer et al., 2026; CC BY 4.0)","https://doi.org/10.5281/zenodo.24141615"],["KOSIS, contas de transferências e de transferências de tempo, 2024","https://kosis.kr/eng/"],["IPSS (2025), The Japanese NTA Data Fiscal Year 2019, Version 3.0","https://www.ipss.go.jp/projects/NTA/index.html"],["CCP-UCR, Cuentas Nacionales de Transferencias 2013 (somente agregados derivados)","https://ccp.ucr.ac.cr/"],["ISTAT (2019), I tempi della vita quotidiana, cap. 1.3 (horas de 2014)","https://www.istat.it/it/files/2019/05/ebook-I-tempi-della-vita-quotidiana.pdf"],["docs/contas_coorte_fonte.md","https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/contas_coorte_fonte.md"]],"en":[["European National Transfer Accounts 2.0.1, Italy 2023 (Hammer et al., 2026; CC BY 4.0)","https://doi.org/10.5281/zenodo.24141615"],["KOSIS, transfer accounts and time transfer accounts, 2024","https://kosis.kr/eng/"],["IPSS (2025), The Japanese NTA Data Fiscal Year 2019, Version 3.0","https://www.ipss.go.jp/projects/NTA/index.html"],["CCP-UCR, Cuentas Nacionales de Transferencias 2013 (derived aggregates only)","https://ccp.ucr.ac.cr/"],["ISTAT (2019), I tempi della vita quotidiana, ch. 1.3 (2014 hours)","https://www.istat.it/it/files/2019/05/ebook-I-tempi-della-vita-quotidiana.pdf"],["docs/contas_coorte_fonte.md","https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/contas_coorte_fonte.md"]]}}</script>
+    <script type="application/json" id="cg-data">{"rho":0.75,"paises":[{"iso":"ITA","iso2":"IT","ano":2023,"moeda":"EUR","corte_d":22,"corte_a":61,"com_filhos":0.77,"posicoes":{"D":{"pessoas":11924600.0,"pop_pct":20.2167,"renda":13228200000.0,"renda_pct":1.34163,"consumo_pct":17.0426,"recebe_estado":114840000000.0,"paga_estado":32653000000.0,"saldo_estado":82186900000.0,"empregos":2120580.0,"empregos_por_pessoa":0.177832},"U":{"pessoas":22686500.0,"pop_pct":38.462,"renda":652753000000.0,"renda_pct":66.2035,"consumo_pct":37.3941,"recebe_estado":169851000000.0,"paga_estado":421538000000.0,"saldo_estado":-251687000000.0,"empregos":4652880.0,"empregos_por_pessoa":0.205095},"S":{"pessoas":6776480.0,"pop_pct":11.4886,"renda":194978000000.0,"renda_pct":19.7751,"consumo_pct":11.1697,"recebe_estado":43456000000.0,"paga_estado":125914000000.0,"saldo_estado":-82458000000.0,"empregos":1389820.0,"empregos_por_pessoa":0.205095},"A":{"pessoas":17596600.0,"pop_pct":29.8327,"renda":125020000000.0,"renda_pct":12.6798,"consumo_pct":34.3937,"recebe_estado":477454000000.0,"paga_estado":241505000000.0,"saldo_estado":235949000000.0,"empregos":4279550.0,"empregos_por_pessoa":0.243203}},"fluxos":[{"de":"U","para":"D","familia":108430000000.0,"imposto":58920100000.0,"cuidado":42465000000.0,"horas":5700000000.0},{"de":"S","para":"D","familia":0.0,"imposto":17599500000.0,"cuidado":0.0,"horas":0.0},{"de":"A","para":"D","familia":29534600000.0,"imposto":33756200000.0,"cuidado":0.0,"horas":0.0},{"de":"U","para":"A","familia":0.0,"imposto":244964000000.0,"cuidado":2927070000.0,"horas":392895000.0},{"de":"S","para":"A","familia":0.0,"imposto":73171200000.0,"cuidado":874320000.0,"horas":117358000.0}],"adulto":{"U":{"dinheiro":18174.4,"de_cada_100":63.1654,"cuidado":2000.84,"horas":268.569},"S":{"dinheiro":13395.0,"de_cada_100":46.5542,"cuidado":129.023,"horas":17.3185}},"casal":{"tft":1.14,"renda":62526.4,"total":14683.6,"dinheiro":10365.9,"cuidado":4317.71,"horas":579.559,"pct":23.4839,"hoje":2329.6,"retorno":11012.7,"retorno_mes":917.727},"quem_paga":[57.6769,34.514,5.5551,2.25402]},{"iso":"KOR","iso2":"KR","ano":2024,"moeda":"KRW","corte_d":22,"corte_a":61,"com_filhos":0.87,"posicoes":{"D":{"pessoas":9329590.0,"pop_pct":18.0395,"renda":15368000000000.0,"renda_pct":1.19162,"consumo_pct":21.4309,"recebe_estado":null,"paga_estado":null,"saldo_estado":126299000000000.0,"empregos":2914020.0,"empregos_por_pessoa":0.312342},"U":{"pessoas":25234400.0,"pop_pct":48.7928,"renda":972238000000000.0,"renda_pct":75.3862,"consumo_pct":47.539,"recebe_estado":null,"paga_estado":null,"saldo_estado":-217990000000000.0,"empregos":6464030.0,"empregos_por_pessoa":0.256159},"S":{"pessoas":3770660.0,"pop_pct":7.29087,"renda":145277000000000.0,"renda_pct":11.2646,"consumo_pct":7.10353,"recebe_estado":null,"paga_estado":null,"saldo_estado":-32573200000000.0,"empregos":965889.0,"empregos_por_pessoa":0.256159},"A":{"pessoas":13382900.0,"pop_pct":25.8769,"renda":156794000000000.0,"renda_pct":12.1576,"consumo_pct":23.9266,"recebe_estado":null,"paga_estado":null,"saldo_estado":124264000000000.0,"empregos":3253380.0,"empregos_por_pessoa":0.2431}},"fluxos":[{"de":"U","para":"D","familia":165388000000000.0,"imposto":109880000000000.0,"cuidado":115058000000000.0,"horas":9446470000.0},{"de":"S","para":"D","familia":0.0,"imposto":16418900000000.0,"cuidado":0.0,"horas":0.0},{"de":"A","para":"D","familia":0.0,"imposto":0.0,"cuidado":12833000000000.0,"horas":1053610000.0},{"de":"U","para":"A","familia":19401900000000.0,"imposto":108110000000000.0,"cuidado":0.0,"horas":0.0},{"de":"S","para":"A","familia":2899130000000.0,"imposto":16154300000000.0,"cuidado":0.0,"horas":0.0}],"adulto":{"U":{"dinheiro":15961500.0,"de_cada_100":41.4281,"cuidado":4559560.0,"horas":374.348},"S":{"dinheiro":9407450.0,"de_cada_100":24.417,"cuidado":0.0,"horas":0.0}},"casal":{"tft":0.8,"renda":77056400.0,"total":24047900.0,"dinheiro":14181800.0,"cuidado":9866080.0,"horas":810.023,"pct":31.2081,"hoje":null,"retorno":18035900.0,"retorno_mes":1502990.0},"quem_paga":[51.1148,39.0339,4.74963,5.10165]},{"iso":"JPN","iso2":"JP","ano":2019,"moeda":"JPY","corte_d":24,"corte_a":63,"com_filhos":0.72,"posicoes":{"D":{"pessoas":27419000.0,"pop_pct":21.7328,"renda":11992300000000.0,"renda_pct":4.05954,"consumo_pct":18.8382,"recebe_estado":35319900000000.0,"paga_estado":5953280000000.0,"saldo_estado":29366600000000.0,"empregos":7258910.0,"empregos_por_pessoa":0.26474},"U":{"pessoas":43053100.0,"pop_pct":34.1247,"renda":184495000000000.0,"renda_pct":62.4542,"consumo_pct":30.7404,"recebe_estado":36187200000000.0,"paga_estado":95768100000000.0,"saldo_estado":-59580800000000.0,"empregos":11845100.0,"empregos_por_pessoa":0.275128},"S":{"pessoas":16742900.0,"pop_pct":13.2707,"renda":71748200000000.0,"renda_pct":24.2878,"consumo_pct":11.9546,"recebe_estado":13376600000000.0,"paga_estado":37243100000000.0,"saldo_estado":-23866600000000.0,"empregos":4606440.0,"empregos_por_pessoa":0.275128},"A":{"pessoas":38949000.0,"pop_pct":30.8717,"renda":27173000000000.0,"renda_pct":9.19844,"consumo_pct":38.4668,"recebe_estado":108341000000000.0,"paga_estado":54461800000000.0,"saldo_estado":53878900000000.0,"empregos":14822400.0,"empregos_por_pessoa":0.380558}},"fluxos":[{"de":"U","para":"D","familia":26915900000000.0,"imposto":17487400000000.0,"cuidado":null,"horas":null},{"de":"S","para":"D","familia":0.0,"imposto":6800640000000.0,"cuidado":null,"horas":null},{"de":"A","para":"D","familia":2890890000000.0,"imposto":9944800000000.0,"cuidado":null,"horas":null},{"de":"U","para":"A","familia":0.0,"imposto":53641000000000.0,"cuidado":null,"horas":null},{"de":"S","para":"A","familia":0.0,"imposto":20860400000000.0,"cuidado":null,"horas":null}],"adulto":{"U":{"dinheiro":2277290.0,"de_cada_100":53.1418,"cuidado":null,"horas":null},"S":{"dinheiro":1652110.0,"de_cada_100":38.5529,"cuidado":null,"horas":null}},"casal":{"tft":1.14,"renda":9114830.0,"total":1119080.0,"dinheiro":1119080.0,"cuidado":null,"horas":null,"pct":12.2776,"hoje":74436.4,"retorno":839311.0,"retorno_mes":69942.6},"quem_paga":[40.8279,41.5589,16.9711,0.642055]},{"iso":"CRI","iso2":"CR","ano":2013,"moeda":"CRC","corte_d":22,"corte_a":61,"com_filhos":0.86,"posicoes":{"D":{"pessoas":1756050.0,"pop_pct":37.2348,"renda":545420000000.0,"renda_pct":4.04976,"consumo_pct":31.4906,"recebe_estado":2193390000000.0,"paga_estado":635192000000.0,"saldo_estado":1558190000000.0,"empregos":355266.0,"empregos_por_pessoa":0.202309},"U":{"pessoas":2097210.0,"pop_pct":44.4688,"renda":10591200000000.0,"renda_pct":78.6401,"consumo_pct":48.313,"recebe_estado":1939610000000.0,"paga_estado":4213410000000.0,"saldo_estado":-2273800000000.0,"empregos":545051.0,"empregos_por_pessoa":0.259893},"S":{"pessoas":341407.0,"pop_pct":7.2391,"renda":1724150000000.0,"renda_pct":12.8019,"consumo_pct":7.86491,"recebe_estado":315750000000.0,"paga_estado":685904000000.0,"saldo_estado":-370154000000.0,"empregos":88729.3,"empregos_por_pessoa":0.259893},"A":{"pessoas":521479.0,"pop_pct":11.0573,"renda":607171000000.0,"renda_pct":4.50827,"consumo_pct":12.3315,"recebe_estado":1826580000000.0,"paga_estado":564844000000.0,"saldo_estado":1261740000000.0,"empregos":139120.0,"empregos_por_pessoa":0.266779}},"fluxos":[{"de":"U","para":"D","familia":3343750000000.0,"imposto":1515180000000.0,"cuidado":null,"horas":null},{"de":"S","para":"D","familia":0.0,"imposto":246658000000.0,"cuidado":null,"horas":null},{"de":"A","para":"D","familia":255247000000.0,"imposto":203123000000.0,"cuidado":null,"horas":null},{"de":"U","para":"A","familia":0.0,"imposto":1261790000000.0,"cuidado":null,"horas":null},{"de":"S","para":"A","familia":0.0,"imposto":205408000000.0,"cuidado":null,"horas":null}],"adulto":{"U":{"dinheiro":2918500.0,"de_cada_100":57.7907,"cuidado":null,"horas":null},"S":{"dinheiro":1324130.0,"de_cada_100":26.2196,"cuidado":null,"horas":null}},"casal":{"tft":1.12,"renda":10462800.0,"total":2132630.0,"dinheiro":2132630.0,"cuidado":null,"horas":null,"pct":20.383,"hoje":null,"retorno":1599470.0,"retorno_mes":133289.0},"quem_paga":[61.3745,26.3155,9.2113,3.09867]}],"fontes":{"pt":[["European National Transfer Accounts 2.0.1, Itália 2023 (Hammer et al., 2026; CC BY 4.0)","https://doi.org/10.5281/zenodo.24141615"],["KOSIS, contas de transferências e de transferências de tempo, 2024","https://kosis.kr/eng/"],["IPSS (2025), The Japanese NTA Data Fiscal Year 2019, Version 3.0","https://www.ipss.go.jp/projects/NTA/index.html"],["CCP-UCR, Cuentas Nacionales de Transferencias 2013 (somente agregados derivados)","https://ccp.ucr.ac.cr/"],["ISTAT (2019), I tempi della vita quotidiana, cap. 1.3 (horas de 2014)","https://www.istat.it/it/files/2019/05/ebook-I-tempi-della-vita-quotidiana.pdf"],["docs/contas_coorte_fonte.md","https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/contas_coorte_fonte.md"]],"en":[["European National Transfer Accounts 2.0.1, Italy 2023 (Hammer et al., 2026; CC BY 4.0)","https://doi.org/10.5281/zenodo.24141615"],["KOSIS, transfer accounts and time transfer accounts, 2024","https://kosis.kr/eng/"],["IPSS (2025), The Japanese NTA Data Fiscal Year 2019, Version 3.0","https://www.ipss.go.jp/projects/NTA/index.html"],["CCP-UCR, Cuentas Nacionales de Transferencias 2013 (derived aggregates only)","https://ccp.ucr.ac.cr/"],["ISTAT (2019), I tempi della vita quotidiana, ch. 1.3 (2014 hours)","https://www.istat.it/it/files/2019/05/ebook-I-tempi-della-vita-quotidiana.pdf"],["docs/contas_coorte_fonte.md","https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/contas_coorte_fonte.md"]]}}</script>
     <!-- CG-DATA-END -->
 </section>
 <!-- CG-HTML-END -->
@@ -1663,9 +1685,9 @@
 <script>
 const i18n = {
   pt: {
-    nov_ultima: "Última atualização: 05/12/2026", // NOV
+    nov_ultima: "Última atualização: 08/12/2026", // NOV
     nov_novo: "Novo:", // NOV
-    nov_lista: "<li>Página inicial: pressão entre gerações, contribuintes por aposentado de 2024 a 2099 (<a href=\"#pressao\">ver</a>).</li><li>Contribuição entre gerações em quatro países (<a href=\"#contribuicao\">ver</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas as novidades →</a></li>", // NOV
+    nov_lista: "<li>Página inicial: quem paga o consumo dos Descendentes em quatro países (<a href=\"#cg-quem\">ver</a>).</li><li>No app (colaboradores): razão de suporte em 21 países, Tendência e Meta.</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas as novidades →</a></li>", // NOV
     pg_n1_titulo: "Quem cria filhos entrega mais. Quanto volta?", // PG
     pg_pz_pop: "Quem são", // PG
     pg_pz_renda: "Quem ganha", // PG
@@ -1796,6 +1818,15 @@ const i18n = {
     cg_fontes: "Fontes: ", // CG
     cg_adulto_h0: "Além disso, em cuidado sem pagamento: <strong>{hu} horas</strong> (≈ {vu}) por adulto da URSS com filhos. Ao adulto sem filhos, nas contas deste país, não é atribuída nenhuma hora (simulado).", // CG
     cg_divisao: "divisão com e sem filhos simulada", // CG
+    cg_q_t: "Quem paga o consumo dos Descendentes", // CG
+    cg_q_sub: "De cada 100 consumidos, incluídos a escola e a saúde públicas", // CG
+    cg_q_fam: "Família", // CG
+    cg_q_est: "Estado, já descontados os tributos", // CG
+    cg_q_yl: "Trabalho próprio", // CG
+    cg_q_out: "Ativos e outros", // CG
+    cg_q_linha: "{ano}, 0 a {x} anos", // CG
+    cg_q_tabela: "Ver em tabela", // CG
+    cg_q_nota: "Os anos das contas e a faixa de idade mudam entre os países: compare as proporções com essa ressalva. Família: transferências privadas líquidas. Estado: o que a faixa recebe em dinheiro e serviços menos os tributos atribuídos a ela (Coreia do Sul: saldo publicado). Ativos e outros: o que falta para fechar 100. Somas podem não fechar por arredondamento. Fontes em “Como ler”, abaixo.", // CG
     thirty_title: "N* em 30 segundos", // RANK
     thirty_1: "<strong>O que mede:</strong> se uma sociedade renova suas gerações. Combina a razão entre quem forma o futuro e quem já cumpriu o ciclo, os nascimentos frente às mortes e a variação da fecundidade em 25 anos.", // RANK
     thirty_2: "<strong>Como ler:</strong> não é “quanto maior, melhor”. A faixa de equilíbrio vai de 0,90 a 1,40; abaixo, a base geracional encolhe; acima, cresce além do que a sociedade consegue absorver.", // RANK
@@ -1963,9 +1994,9 @@ const i18n = {
     zones_eyebrow: "Os Cinco Regimes Geracionais",
   },
   en: {
-    nov_ultima: "Last updated: 5 Dec 2026", // NOV
+    nov_ultima: "Last updated: 8 Dec 2026", // NOV
     nov_novo: "New:", // NOV
-    nov_lista: "<li>Home page: pressure between generations, contributors per retiree from 2024 to 2099 (<a href=\"#pressao\">see</a>).</li><li>Contribution between generations in four countries (<a href=\"#contribuicao\">see</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">All updates →</a></li>", // NOV
+    nov_lista: "<li>Home page: who pays for the Descendants' consumption in four countries (<a href=\"#cg-quem\">see</a>).</li><li>In the app (collaborators): support ratio for 21 countries, Trend and Target.</li><li class=\"nov-todas\"><a href=\"novidades/\">All updates →</a></li>", // NOV
     pg_n1_titulo: "Those who raise children give more. How much comes back?", // PG
     pg_pz_pop: "Who they are", // PG
     pg_pz_renda: "Who earns", // PG
@@ -2096,6 +2127,15 @@ const i18n = {
     cg_fontes: "Sources: ", // CG
     cg_adulto_h0: "On top of that, in unpaid care: <strong>{hu} hours</strong> (≈ {vu}) per adult in the URSS with children. In this country's accounts, no hours are assigned to the adult without children (simulated).", // CG
     cg_divisao: "split with and without children is simulated", // CG
+    cg_q_t: "Who pays for the Descendants' consumption", // CG
+    cg_q_sub: "Of every 100 consumed, public school and health included", // CG
+    cg_q_fam: "Family", // CG
+    cg_q_est: "State, net of taxes", // CG
+    cg_q_yl: "Own work", // CG
+    cg_q_out: "Assets and other", // CG
+    cg_q_linha: "{ano}, ages 0 to {x}", // CG
+    cg_q_tabela: "View as a table", // CG
+    cg_q_nota: "Account years and age groups differ between countries: compare the proportions with that caveat. Family: net private transfers. State: what the age group receives in cash and services minus the taxes assigned to it (South Korea: published balance). Assets and other: what remains to make 100. Sums may not add up because of rounding. Sources under “How to read”, below.", // CG
     thirty_title: "N* in 30 seconds", // RANK
     thirty_1: "<strong>What it measures:</strong> whether a society renews its generations. It combines the ratio between those who shape the future and those who have completed the cycle, births relative to deaths, and the change in fertility over 25 years.", // RANK
     thirty_2: "<strong>How to read it:</strong> not “higher is better”. The equilibrium band runs from 0.90 to 1.40; below it, the generational base shrinks; above it, it grows beyond what society can absorb.", // RANK
@@ -2263,9 +2303,9 @@ const i18n = {
     zones_eyebrow: "The Five Generational Regimes",
   },
   es: {
-    nov_ultima: "Última actualización: 05/12/2026", // NOV
+    nov_ultima: "Última actualización: 08/12/2026", // NOV
     nov_novo: "Novedades:", // NOV
-    nov_lista: "<li>Página inicial: presión entre generaciones, contribuyentes por jubilado de 2024 a 2099 (<a href=\"#pressao\">ver</a>).</li><li>Contribución entre generaciones en cuatro países (<a href=\"#contribuicao\">ver</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas las novedades →</a></li>", // NOV
+    nov_lista: "<li>Página inicial: quién paga el consumo de los Descendientes en cuatro países (<a href=\"#cg-quem\">ver</a>).</li><li>En la app (colaboradores): razón de apoyo en 21 países, Tendencia y Meta.</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas las novedades →</a></li>", // NOV
     pg_n1_titulo: "Quien cría hijos entrega más. ¿Cuánto vuelve?", // PG
     pg_pz_pop: "Quiénes son", // PG
     pg_pz_renda: "Quién gana", // PG
@@ -2396,6 +2436,15 @@ const i18n = {
     cg_fontes: "Fuentes: ", // CG
     cg_adulto_h0: "Además, en cuidado no remunerado: <strong>{hu} horas</strong> (≈ {vu}) por adulto de la URSS con hijos. Al adulto sin hijos, en las cuentas de este país, no se le atribuye ninguna hora (simulado).", // CG
     cg_divisao: "división con y sin hijos simulada", // CG
+    cg_q_t: "Quién paga el consumo de los Descendientes", // CG
+    cg_q_sub: "De cada 100 consumidos, incluidas la escuela y la salud públicas", // CG
+    cg_q_fam: "Familia", // CG
+    cg_q_est: "Estado, ya descontados los impuestos", // CG
+    cg_q_yl: "Trabajo propio", // CG
+    cg_q_out: "Activos y otros", // CG
+    cg_q_linha: "{ano}, 0 a {x} años", // CG
+    cg_q_tabela: "Ver como tabla", // CG
+    cg_q_nota: "Los años de las cuentas y los grupos de edad cambian entre países: compare las proporciones con esa salvedad. Familia: transferencias privadas netas. Estado: lo que el grupo recibe en dinero y servicios menos los impuestos que se le atribuyen (Corea del Sur: saldo publicado). Activos y otros: lo que falta para llegar a 100. Las sumas pueden no cerrar por redondeo. Fuentes en “Cómo leer”, más abajo.", // CG
     thirty_title: "N* en 30 segundos", // RANK
     thirty_1: "<strong>Qué mide:</strong> si una sociedad renueva sus generaciones. Combina la razón entre quienes forman el futuro y quienes ya cumplieron el ciclo, los nacimientos frente a las muertes y la variación de la fecundidad en 25 años.", // RANK
     thirty_2: "<strong>Cómo leerlo:</strong> no es «cuanto más alto, mejor». La franja de equilibrio va de 0,90 a 1,40; por debajo, la base generacional se reduce; por encima, crece más allá de lo que la sociedad puede absorber.", // RANK
@@ -2563,9 +2612,9 @@ const i18n = {
     zones_eyebrow: "Los Cinco Regímenes Generacionales",
   },
   fr: {
-    nov_ultima: "Dernière mise à jour : 05/12/2026", // NOV
+    nov_ultima: "Dernière mise à jour : 08/12/2026", // NOV
     nov_novo: "Nouveau :", // NOV
-    nov_lista: "<li>Page d’accueil : pression entre générations, cotisants par retraité de 2024 à 2099 (<a href=\"#pressao\">voir</a>).</li><li>Contribution entre générations dans quatre pays (<a href=\"#contribuicao\">voir</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Toutes les nouveautés →</a></li>", // NOV
+    nov_lista: "<li>Page d’accueil : qui paie la consommation des Descendants dans quatre pays (<a href=\"#cg-quem\">voir</a>).</li><li>Dans l’application (collaborateurs) : ratio de soutien dans 21 pays, Tendance et Cible.</li><li class=\"nov-todas\"><a href=\"novidades/\">Toutes les nouveautés →</a></li>", // NOV
     pg_n1_titulo: "Qui élève des enfants donne plus. Combien revient ?", // PG
     pg_pz_pop: "Qui ils sont", // PG
     pg_pz_renda: "Qui gagne", // PG
@@ -2696,6 +2745,15 @@ const i18n = {
     cg_fontes: "Sources : ", // CG
     cg_adulto_h0: "En plus, en soins non rémunérés : <strong>{hu} heures</strong> (≈ {vu}) par adulte de l’URSS avec enfants. Dans les comptes de ce pays, aucune heure n’est attribuée à l’adulte sans enfants (simulé).", // CG
     cg_divisao: "répartition avec et sans enfants simulée", // CG
+    cg_q_t: "Qui paie la consommation des Descendants", // CG
+    cg_q_sub: "Sur 100 consommés, école et santé publiques comprises", // CG
+    cg_q_fam: "Famille", // CG
+    cg_q_est: "État, impôts déjà déduits", // CG
+    cg_q_yl: "Travail propre", // CG
+    cg_q_out: "Actifs et autres", // CG
+    cg_q_linha: "{ano}, 0 à {x} ans", // CG
+    cg_q_tabela: "Voir en tableau", // CG
+    cg_q_nota: "Les années des comptes et les tranches d’âge diffèrent selon les pays : comparez les proportions avec cette réserve. Famille : transferts privés nets. État : ce que la tranche reçoit en argent et services moins les impôts qui lui sont attribués (Corée du Sud : solde publié). Actifs et autres : le reste pour arriver à 100. Les sommes peuvent différer à cause des arrondis. Sources dans « Comment lire », ci-dessous.", // CG
     thirty_title: "N* en 30 secondes", // RANK
     thirty_1: "<strong>Ce qu’il mesure :</strong> si une société renouvelle ses générations. Il combine le rapport entre ceux qui forment l’avenir et ceux qui ont achevé leur cycle, les naissances rapportées aux décès et l’évolution de la fécondité sur 25 ans.", // RANK
     thirty_2: "<strong>Comment le lire :</strong> ce n’est pas « plus c’est haut, mieux c’est ». La zone d’équilibre va de 0,90 à 1,40 ; en dessous, la base générationnelle se réduit ; au-dessus, elle croît au-delà de ce que la société peut absorber.", // RANK
@@ -2863,9 +2921,9 @@ const i18n = {
     zones_eyebrow: "Les Cinq Régimes Générationnels",
   },
   ko: {
-    nov_ultima: "최종 업데이트: 2026년 12월 5일", // NOV
+    nov_ultima: "최종 업데이트: 2026년 12월 8일", // NOV
     nov_novo: "새 소식:", // NOV
-    nov_lista: "<li>첫 화면: 세대 간 압력, 2024~2099년 은퇴자 1명당 기여자 (<a href=\"#pressao\">보기</a>).</li><li>네 나라의 세대 간 기여 (<a href=\"#contribuicao\">보기</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">모든 새 소식 →</a></li>", // NOV
+    nov_lista: "<li>첫 화면: 네 나라 후속 세대의 소비를 누가 부담하는가 (<a href=\"#cg-quem\">보기</a>).</li><li>앱(협력 연구자): 21개국의 경제적 지지비, 추세와 목표.</li><li class=\"nov-todas\"><a href=\"novidades/\">모든 새 소식 →</a></li>", // NOV
     pg_n1_titulo: "자녀를 기르는 사람이 더 많이 내놓습니다. 얼마가 돌아올까요?", // PG
     pg_pz_pop: "누가 있나", // PG
     pg_pz_renda: "누가 버나", // PG
@@ -2996,6 +3054,15 @@ const i18n = {
     cg_fontes: "출처: ", // CG
     cg_adulto_h0: "여기에 무급 돌봄이 더해집니다: 자녀 있는 URSS 성인 1인당 <strong>{hu}시간</strong> (≈ {vu}). 이 나라의 계정에서 자녀 없는 성인에게 귀속되는 시간은 없습니다(모의 추정).", // CG
     cg_divisao: "자녀 유무 구분은 모의 추정", // CG
+    cg_q_t: "후속 세대의 소비는 누가 부담하는가", // CG
+    cg_q_sub: "소비 100 가운데 (공교육과 공공보건 포함)", // CG
+    cg_q_fam: "가족", // CG
+    cg_q_est: "국가 (세금을 뺀 순액)", // CG
+    cg_q_yl: "본인의 노동", // CG
+    cg_q_out: "자산 및 기타", // CG
+    cg_q_linha: "{ano}년, 0~{x}세", // CG
+    cg_q_tabela: "표로 보기", // CG
+    cg_q_nota: "계정 연도와 연령 구분이 나라마다 다르므로 비율 비교에는 이 점을 감안해야 합니다. 가족: 사적 이전 순액. 국가: 해당 연령이 현금과 서비스로 받는 것에서 그 연령에 배분된 세금을 뺀 값(한국은 발표된 순액). 자산 및 기타: 100을 채우는 나머지. 반올림 때문에 합이 맞지 않을 수 있습니다. 출처는 아래 ‘읽는 법’을 참조하세요.", // CG
     thirty_title: "30초로 보는 N*", // RANK
     thirty_1: "<strong>무엇을 측정하나:</strong> 사회가 세대를 갱신하고 있는지입니다. 미래를 만드는 층과 이미 주기를 마친 층의 비율, 사망 대비 출생, 25년간의 출산율 변화를 결합합니다.", // RANK
     thirty_2: "<strong>읽는 법:</strong> “높을수록 좋다”가 아닙니다. 균형 구간은 0.90~1.40이며, 그보다 낮으면 세대의 기반이 줄어들고 높으면 사회가 감당할 수 있는 범위를 넘어 늘어납니다.", // RANK
@@ -3163,9 +3230,9 @@ const i18n = {
     zones_eyebrow: "다섯 가지 세대적 체제",
   },
   it: {
-    nov_ultima: "Ultimo aggiornamento: 05/12/2026", // NOV
+    nov_ultima: "Ultimo aggiornamento: 08/12/2026", // NOV
     nov_novo: "Novità:", // NOV
-    nov_lista: "<li>Pagina iniziale: pressione tra generazioni, contribuenti per pensionato dal 2024 al 2099 (<a href=\"#pressao\">vedi</a>).</li><li>Contributo tra generazioni in quattro paesi (<a href=\"#contribuicao\">vedi</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Tutte le novità →</a></li>", // NOV
+    nov_lista: "<li>Pagina iniziale: chi paga i consumi dei Discendenti in quattro paesi (<a href=\"#cg-quem\">vedi</a>).</li><li>Nell’app (collaboratori): rapporto di sostegno in 21 paesi, Tendenza e Obiettivo.</li><li class=\"nov-todas\"><a href=\"novidades/\">Tutte le novità →</a></li>", // NOV
     pg_n1_titulo: "Chi cresce figli dà di più. Quanto torna?", // PG
     pg_pz_pop: "Chi sono", // PG
     pg_pz_renda: "Chi guadagna", // PG
@@ -3296,6 +3363,15 @@ const i18n = {
     cg_fontes: "Fonti: ", // CG
     cg_adulto_h0: "Inoltre, in cura non retribuita: <strong>{hu} ore</strong> (≈ {vu}) per adulto della URSS con figli. Nei conti di questo paese all’adulto senza figli non è attribuita alcuna ora (simulato).", // CG
     cg_divisao: "divisione con e senza figli simulata", // CG
+    cg_q_t: "Chi paga i consumi dei Discendenti", // CG
+    cg_q_sub: "Su 100 consumati, scuola e sanità pubbliche comprese", // CG
+    cg_q_fam: "Famiglia", // CG
+    cg_q_est: "Stato, al netto delle imposte", // CG
+    cg_q_yl: "Lavoro proprio", // CG
+    cg_q_out: "Attività e altro", // CG
+    cg_q_linha: "{ano}, da 0 a {x} anni", // CG
+    cg_q_tabela: "Vedi in tabella", // CG
+    cg_q_nota: "Gli anni dei conti e le fasce d’età cambiano tra i paesi: si confrontino le proporzioni con questa riserva. Famiglia: trasferimenti privati netti. Stato: ciò che la fascia riceve in denaro e servizi meno le imposte a essa attribuite (Corea del Sud: saldo pubblicato). Attività e altro: il resto per arrivare a 100. Le somme possono non tornare per gli arrotondamenti. Fonti in “Come leggere”, qui sotto.", // CG
     thirty_title: "N* in 30 secondi", // RANK
     thirty_1: "<strong>Cosa misura:</strong> se una società rinnova le proprie generazioni. Combina il rapporto tra chi forma il futuro e chi ha già concluso il ciclo, le nascite rispetto ai decessi e la variazione della fecondità in 25 anni.", // RANK
     thirty_2: "<strong>Come leggerlo:</strong> non è «più alto, meglio è». La fascia di equilibrio va da 0,90 a 1,40; al di sotto, la base generazionale si restringe; al di sopra, cresce oltre ciò che la società riesce ad assorbire.", // RANK
@@ -3463,9 +3539,9 @@ const i18n = {
     zones_eyebrow: "I Cinque Regimi Generazionali",
   },
   zh: {
-    nov_ultima: "最近更新：2026年12月5日", // NOV
+    nov_ultima: "最近更新：2026年12月8日", // NOV
     nov_novo: "新增：", // NOV
-    nov_lista: "<li>首页：代际压力，2024至2099年每位退休者对应的缴费者（<a href=\"#pressao\">查看</a>）。</li><li>四个国家的代际贡献（<a href=\"#contribuicao\">查看</a>）。</li><li class=\"nov-todas\"><a href=\"novidades/\">全部更新 →</a></li>", // NOV
+    nov_lista: "<li>首页：四个国家后代的消费由谁买单（<a href=\"#cg-quem\">查看</a>）。</li><li>应用内（协作者）：21国经济支持比，趋势与目标。</li><li class=\"nov-todas\"><a href=\"novidades/\">全部更新 →</a></li>", // NOV
     pg_n1_titulo: "养育子女的人付出更多。能收回多少？", // PG
     pg_pz_pop: "谁是谁", // PG
     pg_pz_renda: "谁在挣钱", // PG
@@ -3596,6 +3672,15 @@ const i18n = {
     cg_fontes: "来源：", // CG
     cg_adulto_h0: "此外还有无偿照料：有子女的URSS成年人人均<strong>{hu}小时</strong>（≈ {vu}）。在该国账户中，无子女成年人未分配任何时间（模拟）。", // CG
     cg_divisao: "有无子女的划分为模拟", // CG
+    cg_q_t: "谁为后代的消费买单", // CG
+    cg_q_sub: "每消费100中（含公立教育和公共卫生）", // CG
+    cg_q_fam: "家庭", // CG
+    cg_q_est: "国家（扣除税收后）", // CG
+    cg_q_yl: "本人劳动", // CG
+    cg_q_out: "资产及其他", // CG
+    cg_q_linha: "{ano}年，0–{x}岁", // CG
+    cg_q_tabela: "以表格查看", // CG
+    cg_q_nota: "各国账户年份和年龄分组不同：比较比例时请注意这一点。家庭：私人转移净额。国家：该年龄段获得的现金和服务减去分配给它的税收（韩国：已公布的差额）。资产及其他：凑足100的余数。因四舍五入，合计可能不为100。来源见下方“阅读说明”。", // CG
     thirty_title: "30秒了解N*", // RANK
     thirty_1: "<strong>衡量什么：</strong>一个社会能否更新自己的世代。它综合了塑造未来的人群与已完成生命周期的人群之比、出生与死亡之比，以及25年间生育率的变化。", // RANK
     thirty_2: "<strong>如何解读：</strong>并非“越高越好”。均衡区间为0.90至1.40；低于该区间，世代基础萎缩；高于该区间，增长超出社会的承载能力。", // RANK
@@ -3763,9 +3848,9 @@ const i18n = {
     zones_eyebrow: "五大代际区间",
   },
   ja: {
-    nov_ultima: "最終更新：2026年12月5日", // NOV
+    nov_ultima: "最終更新：2026年12月8日", // NOV
     nov_novo: "新着：", // NOV
-    nov_lista: "<li>トップページ：世代間の圧力、2024～2099年の退職者1人当たりの拠出者（<a href=\"#pressao\">見る</a>）。</li><li>4か国の世代間の貢献（<a href=\"#contribuicao\">見る</a>）。</li><li class=\"nov-todas\"><a href=\"novidades/\">すべての更新 →</a></li>", // NOV
+    nov_lista: "<li>トップページ：4か国で次世代の消費を誰が払うのか（<a href=\"#cg-quem\">見る</a>）。</li><li>アプリ（協力者向け）：21か国の経済的サポート比率、トレンドと目標。</li><li class=\"nov-todas\"><a href=\"novidades/\">すべての更新 →</a></li>", // NOV
     pg_n1_titulo: "子を育てる人はより多く差し出しています。どれだけ戻るのでしょうか。", // PG
     pg_pz_pop: "誰がいるか", // PG
     pg_pz_renda: "誰が稼ぐか", // PG
@@ -3896,6 +3981,15 @@ const i18n = {
     cg_fontes: "出典：", // CG
     cg_adulto_h0: "さらに無償ケア：子のいるURSSの大人1人当たり<strong>{hu}時間</strong>（≈ {vu}）。この国の勘定では、子のいない大人に時間は割り当てていません（シミュレーション）。", // CG
     cg_divisao: "子の有無の区分はシミュレーション", // CG
+    cg_q_t: "次世代の消費は誰が払うのか", // CG
+    cg_q_sub: "消費100のうち（公立の学校と保健を含む）", // CG
+    cg_q_fam: "家族", // CG
+    cg_q_est: "国（税を差し引いた後）", // CG
+    cg_q_yl: "本人の労働", // CG
+    cg_q_out: "資産その他", // CG
+    cg_q_linha: "{ano}年、0～{x}歳", // CG
+    cg_q_tabela: "表で見る", // CG
+    cg_q_nota: "勘定の年と年齢区分は国により異なるため、比率の比較にはその点に注意してください。家族：私的移転の純額。国：その年齢層が現金とサービスで受け取る分から、割り当てられた税を引いた値（韓国は公表された差額）。資産その他：100になるまでの残り。四捨五入のため合計が合わないことがあります。出典は下の「読み方」にあります。", // CG
     thirty_title: "30秒でわかるN*", // RANK
     thirty_1: "<strong>何を測るか：</strong>社会が世代を更新できているかどうか。未来を担う層とすでに周期を終えた層の比、死亡に対する出生、25年間の出生力の変化を組み合わせています。", // RANK
     thirty_2: "<strong>読み方：</strong>「高いほど良い」ではありません。均衡の範囲は0.90〜1.40で、それより低いと世代の基盤が縮み、高いと社会が吸収できる範囲を超えて増えます。", // RANK
@@ -4063,9 +4157,9 @@ const i18n = {
     zones_eyebrow: "5つの世代的体制",
   },
   fi: {
-    nov_ultima: "Viimeksi päivitetty: 5.12.2026", // NOV
+    nov_ultima: "Viimeksi päivitetty: 8.12.2026", // NOV
     nov_novo: "Uutta:", // NOV
-    nov_lista: "<li>Etusivu: sukupolvien välinen paine, maksajia eläkeläistä kohti 2024–2099 (<a href=\"#pressao\">katso</a>).</li><li>Sukupolvien välinen panos neljässä maassa (<a href=\"#contribuicao\">katso</a>).</li><li class=\"nov-todas\"><a href=\"novidades/\">Kaikki päivitykset →</a></li>", // NOV
+    nov_lista: "<li>Etusivu: kuka maksaa jälkeläisten kulutuksen neljässä maassa (<a href=\"#cg-quem\">katso</a>).</li><li>Sovelluksessa (yhteistyökumppanit): tukisuhde 21 maassa, Trendi ja Tavoite.</li><li class=\"nov-todas\"><a href=\"novidades/\">Kaikki päivitykset →</a></li>", // NOV
     pg_n1_titulo: "Lapsia kasvattavat antavat enemmän. Paljonko palaa takaisin?", // PG
     pg_pz_pop: "Keitä he ovat", // PG
     pg_pz_renda: "Kuka ansaitsee", // PG
@@ -4196,6 +4290,15 @@ const i18n = {
     cg_fontes: "Lähteet: ", // CG
     cg_adulto_h0: "Lisäksi palkatonta hoivaa: <strong>{hu} tuntia</strong> (≈ {vu}) aikuista kohti URSS:ssa, jossa on lapsia. Tämän maan tileissä lapsettomalle aikuiselle ei kohdisteta tunteja (simuloitu).", // CG
     cg_divisao: "jako lapsellisiin ja lapsettomiin simuloitu", // CG
+    cg_q_t: "Kuka maksaa jälkeläisten kulutuksen", // CG
+    cg_q_sub: "Jokaisesta kulutetusta 100:sta, julkinen koulu ja terveys mukana", // CG
+    cg_q_fam: "Perhe", // CG
+    cg_q_est: "Valtio, verot vähennettynä", // CG
+    cg_q_yl: "Oma työ", // CG
+    cg_q_out: "Varat ja muut", // CG
+    cg_q_linha: "{ano}, 0–{x}-vuotiaat", // CG
+    cg_q_tabela: "Näytä taulukkona", // CG
+    cg_q_nota: "Tilien vuodet ja ikäryhmät vaihtelevat maittain: vertaa osuuksia tämä huomioon ottaen. Perhe: yksityiset nettotulonsiirrot. Valtio: se, mitä ikäryhmä saa rahana ja palveluina, vähennettynä sille kohdistetuilla veroilla (Etelä-Korea: julkaistu saldo). Varat ja muut: se, mikä puuttuu sadasta. Summat eivät pyöristysten vuoksi aina täsmää. Lähteet kohdassa ”Lukuohje” alempana.", // CG
     thirty_title: "N* 30 sekunnissa", // RANK
     thirty_1: "<strong>Mitä se mittaa:</strong> uudistaako yhteiskunta sukupolviaan. Se yhdistää tulevaisuutta rakentavien ja kiertonsa jo päättäneiden suhteen, syntyvyyden suhteessa kuolemiin ja hedelmällisyyden muutoksen 25 vuoden ajalta.", // RANK
     thirty_2: "<strong>Miten lukea:</strong> ei ole kyse siitä, että suurempi on parempi. Tasapainoalue on 0,90–1,40; sen alapuolella sukupolvien perusta kapenee, yläpuolella se kasvaa yli sen, mitä yhteiskunta pystyy omaksumaan.", // RANK
@@ -4559,8 +4662,35 @@ function renderCoortes(lang) {
     + esc(fill(t.cg_casal_ret_sub, {r: dec(D.rho, 2)})) + '<br>' + esc(fill(t.cg_casal_mes, {v: moeda(c.retorno_mes)})) + '</div></div>';
   corpo.innerHTML = h;
 
+  renderQuemPaga(D, t, P.iso, pais, {esc, fill, dec});
+
   const fontes = D.fontes[lang] || D.fontes.en;
   document.getElementById('cg-fontes').innerHTML = esc(t.cg_fontes) + fontes.map(f => '<a href="' + f[1] + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a>').join(' · ');
+}
+
+// "Quem paga o consumo dos Descendentes": os quatro países juntos; o país da aba fica em negrito
+function renderQuemPaga(D, t, atual, pais, f) {
+  const el = document.getElementById('cg-quem');
+  if (!el) return;
+  const {esc, fill, dec} = f;
+  const nomes = [t.cg_q_fam, t.cg_q_est, t.cg_q_yl, t.cg_q_out];
+  let h = '<h3 class="cg-h3">' + esc(t.cg_q_t) + '</h3><p class="cg-leg">' + esc(t.cg_q_sub) + '</p><div class="cg-q-leg" aria-hidden="true">'
+    + nomes.map((n, i) => '<span><i class="cg-q-' + i + '"></i>' + esc(n) + '</span>').join('') + '</div>';
+  D.paises.forEach(p => {
+    const rotulo = pais(p) + ': ' + p.quem_paga.map((v, i) => nomes[i] + ' ' + dec(v, 1)).join('; ');
+    const nome = p.iso === atual ? '<b>' + esc(pais(p)) + '</b>' : esc(pais(p));
+    h += '<div class="cg-q-linha"><div class="cg-q-nome">' + nome + '<small>' + esc(fill(t.cg_q_linha, {ano: p.ano, x: p.corte_d})) + '</small></div>'
+      + '<div class="cg-q-barra" role="img" aria-label="' + esc(rotulo) + '">'
+      + p.quem_paga.map((v, i) => '<div class="cg-q-seg cg-q-' + i + '" style="flex-grow:' + v + '" title="' + esc(nomes[i] + ': ' + dec(v, 1)) + '">' + (v >= 9 ? dec(v, 1) : '') + '</div>').join('')
+      + '</div></div>';
+  });
+  h += '<details class="cg-notas"><summary>' + esc(t.cg_q_tabela) + '</summary><table class="cg-q-tab"><thead><tr><th></th>'
+    + nomes.map(n => '<th scope="col">' + esc(n) + '</th>').join('') + '</tr></thead><tbody>'
+    + D.paises.map(p => '<tr><th scope="row">' + esc(pais(p)) + '</th>' + p.quem_paga.map(v => '<td>' + dec(v, 1) + '</td>').join('') + '</tr>').join('')
+    + '</tbody></table></details><p class="cg-asterisco">' + esc(t.cg_q_nota) + '</p>';
+  const aberto = el.querySelector('details') && el.querySelector('details').open;
+  el.innerHTML = h;
+  if (aberto) el.querySelector('details').open = true;
 }
 
 // Abas de país: uma escolha vale para as duas notícias e para as duas seções
@@ -4767,7 +4897,7 @@ function setLang(lang) {
   document.getElementById('langSelect').value = lang;
   setLang(lang);
   // link direto para a seção (usado nas novidades): rola depois que a página termina de montar os gráficos
-  if (location.hash === '#contribuicao' || location.hash === '#pressao') {
+  if (location.hash === '#contribuicao' || location.hash === '#pressao' || location.hash === '#cg-quem') {
     window.addEventListener('load', () => setTimeout(() => document.querySelector(location.hash).scrollIntoView({behavior: 'instant'}), 60));
   }
   // a correção de rolagem ao trocar de país é feita em selecionarPais
