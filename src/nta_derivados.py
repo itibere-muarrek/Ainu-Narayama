@@ -74,3 +74,31 @@ def cfcc_por_coorte(iso: str, ano_pop: int = 2025):
     pop = projetar(iso).pop.sum(axis=0)[:, ano_pop - ANO_BASE]
     pesos = np.array([(c[: bm + 1] * pop[: bm + 1]).sum(), (c[bm + 1: tm] * pop[bm + 1: tm]).sum(), (c[tm:101] * pop[tm:101]).sum()])
     return {"pct": [float(100 * x / pesos.sum()) for x in pesos], "ano_perfil": ano_perfil, "ano_pop": ano_pop, "cortes": (bm, tm)}
+
+
+# Fator_Alocativo (Seção V.III-bis): NTA(0-25) / NTA(65+), faixas etárias FIXAS (não a composição de perfil do
+# país, ao contrário de cfcc_por_coorte acima) — decisão de 09/12/2026, integrando ao N* os perfis NTA coletados
+# desde 18/11/2026 (ver docs/definitions.md, seção 5, pela nota datada). Cobre só os países com perfil NTA
+# (ver NOME_NTA); os demais ficam com farol "s/d", documentado como lacuna.
+#
+# Proxy adotado: NTA(0-25)/(65+) = déficit do ciclo de vida (LCD = C − YL, consumo menos renda do trabalho,
+# mesma grandeza já usada em cfcc_por_coorte e em src.emprego_paper3) ponderado pela população de cada idade e
+# somado na faixa. Não separa a parte pública da privada, nem transferência de realocação por ativos — mesma
+# simplificação ("sem sofisticação excessiva") já adotada no CFCc e no Paper 3.
+FAROL_IDADE_JOVEM_ATE = 25
+FAROL_IDADE_IDOSO_DESDE = 65
+
+
+def fluxo_etario_farol(iso: str, ano_pop: int = 2024):
+    """(NTA(0-25), NTA(65+)) — ver Fator_Alocativo acima —, ou None se o país não tiver perfil NTA (C e YL)."""
+    pc = perfil(iso, "C")
+    py = perfil(iso, "YL")
+    if pc is None or py is None:
+        return None
+    _, c = pc
+    _, y = py
+    lcd = c - y
+    pop = projetar(iso).pop.sum(axis=0)[:, ano_pop - ANO_BASE]
+    nta_jovem = float((lcd[: FAROL_IDADE_JOVEM_ATE + 1] * pop[: FAROL_IDADE_JOVEM_ATE + 1]).sum())
+    nta_idoso = float((lcd[FAROL_IDADE_IDOSO_DESDE:101] * pop[FAROL_IDADE_IDOSO_DESDE:101]).sum())
+    return nta_jovem, nta_idoso

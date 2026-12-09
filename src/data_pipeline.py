@@ -9,8 +9,11 @@ docs/definitions.md, seção 6.
 Pop_Base/Pop_Topo: cada país usa o corte etário da média ponderada de sua composição de perfis
 (src.config.COMPOSICAO_PERFIL_POR_PAIS), já agregada em data/raw/un_wpp.csv por scripts/build_un_wpp_raw.py.
 
-A zona (`status`) é classificada com src.indices.classificar_zona_5 a partir do N_Base (a raiz é monotônica). Fator_Alocativo e
-farol ficam vazios: dependem de National Transfer Accounts ainda não integradas.
+A zona (`status`) é classificada com src.indices.classificar_zona_5 a partir do N_Base (a raiz é monotônica).
+
+Fator_Alocativo/farol (integrado em 09/12/2026, ver docs/definitions.md seção 5): NTA(0-25)/NTA(65+), calculado
+pelos perfis NTA por idade (src.nta_derivados.fluxo_etario_farol) só para os países com perfil C e YL coletado
+(21 de 30 — ver src.nta_derivados.NOME_NTA); os demais ficam com farol None ("s/d"), lacuna documentada.
 
 Fonte de dados: UN World Population Prospects 2024 (population.un.org/wpp), variante média, idade simples.
 """
@@ -30,12 +33,15 @@ from src.config import (
 )
 from src.data_loader import carregar_dados_un
 from src.indices import (
+    calcular_fator_alocativo,
     calcular_fator_geracional,
     calcular_n_base,
     calcular_ngii_obs,
+    classificar_farol_alocativo,
     classificar_zona_5,
     normalizar_n_base,
 )
+from src.nta_derivados import fluxo_etario_farol
 
 CICLO_GERACIONAL_ANOS = 25
 
@@ -86,8 +92,9 @@ def executar_pipeline_completo(ano: int, caminho_un: Optional[Path] = None) -> p
         ambos os anos), colunas: codigo, n_base, n_estrela, farol,
         ngii_obs, fator_geracional, fator_alocativo, status, populacao
         (valor publicado = N*_Obs, PQDF-N*) e, como referência, os
-        cenários unitários n_estrela_mig/ine/pol/sub. `farol` e `fator_alocativo` ficam
-        None nesta fase. Também grava o resultado em
+        cenários unitários n_estrela_mig/ine/pol/sub. `farol` e `fator_alocativo`
+        ficam None para os países sem perfil NTA (ver docstring do
+        módulo). Também grava o resultado em
         data/processed/n_index_{ano}.csv.
     """
     caminho_un = caminho_un or (DATA_RAW_DIR / "un_wpp.csv")
@@ -104,7 +111,14 @@ def executar_pipeline_completo(ano: int, caminho_un: Optional[Path] = None) -> p
         linha = df_ano.loc[codigo]
 
         linha_n = _linha_n(linha, df_base.loc[codigo, "tfr"], codigo)
-        resultados.append({**linha_n, "farol": None, "fator_alocativo": None, "populacao": round(linha["pop_total"], 3)})
+
+        fluxo = fluxo_etario_farol(codigo, ano_pop=ano)  # None para os países sem perfil NTA (C e YL) — farol "s/d"
+        fator_alocativo = calcular_fator_alocativo(*fluxo) if fluxo is not None else None
+        farol = classificar_farol_alocativo(fator_alocativo)
+
+        resultados.append(
+            {**linha_n, "farol": farol, "fator_alocativo": _arred(fator_alocativo), "populacao": round(linha["pop_total"], 3)}
+        )
 
     ordem = ["codigo", "n_base", "n_estrela", "farol", "ngii_obs", "fator_geracional", "fator_alocativo", "status", "populacao"]
     resultado_df = pd.DataFrame(resultados).sort_values("codigo").reset_index(drop=True)

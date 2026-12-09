@@ -212,6 +212,8 @@ if {"status", "n_estrela", "codigo", "nome", "populacao"}.issubset(df.columns):
                 f'<div style="font-size:0.6em;font-style:italic;opacity:0.75;">({_exemplo_tag})</div>'
                 if _eh_exemplo else ""
             )
+            _farol = getattr(_linha, "farol", None)
+            _farol_txt = _farol if isinstance(_farol, str) and _farol else _sd
             _cards.append(
                 f'<div style="background:{_cor};border:2px solid #1a1a1a;'
                 f'border-radius:6px;padding:8px;margin-bottom:6px;'
@@ -220,7 +222,7 @@ if {"status", "n_estrela", "codigo", "nome", "populacao"}.issubset(df.columns):
                 f'<div style="font-weight:700;font-size:0.8em;">{_linha.nome_exibicao} ({_ddi})</div>'
                 f"{_selo_exemplo}"
                 f'<div style="font-weight:700;font-size:1.2em;">{_linha.n_estrela:.2f}'
-                f'<span style="font-size:0.55em;font-weight:400;"> ({_sd})</span></div>'
+                f'<span style="font-size:0.55em;font-weight:400;"> ({_farol_txt})</span></div>'
                 f'<div style="font-size:0.72em;">{_atual_label}: {_pop_atual}</div>'
                 f'<div style="font-size:0.72em;">{_ano_eq_txt}: {_pop_tendencia} → {_pop_eq}</div>'
                 f'<div style="display:flex;justify-content:space-between;font-size:0.55em;opacity:0.75;">'

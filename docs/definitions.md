@@ -48,10 +48,24 @@ Acima de 1: a fecundidade melhorou frente à geração anterior; abaixo de 1: pi
 Fator_Alocativo = NTA(0–25) / NTA(65+)       farol: (+) > 1,05 · (n) 0,95–1,05 · (−) < 0,95
 ```
 
-Não faz parte do N_Base: é reportado à parte. **Pendente**: depende de National Transfer Accounts integradas aos 28 países;
-até lá o farol aparece como "s/d" e nenhum valor provisório é publicado. Os perfis NTA de 11 países já levantados para o
-Diretório (`data/diretorio/`) ainda não alimentam o Fator_Alocativo. Implementação pronta em `calcular_fator_alocativo`
-e `classificar_farol_alocativo`.
+Não faz parte do N_Base: é reportado à parte.
+
+**Integrado em 09/12/2026, para 21 dos 30 países** (os com perfil NTA por idade simples já coletado — ver
+`src.nta_derivados.NOME_NTA`). Os outros 9 (COD, EGY, ETH, GBR, IRN, MAR, PRY, SAU, VNM) ficam com farol `None`
+("s/d") — lacuna documentada, não um valor estimado.
+
+Proxy adotado para NTA(0–25) e NTA(65+) (decisão do autor, mesma simplificação "sem sofisticação excessiva" já
+usada no CFCc e no Paper 3): o déficit do ciclo de vida por idade, LCD(a) = C(a) − YL(a) (consumo menos renda do
+trabalho), ponderado pela população de cada idade e somado nas faixas etárias **fixas** 0–25 e 65+ (não a
+composição de perfil do país, ao contrário de Pop_Base/Pop_Topo — seção 2). Não separa a parte pública da
+privada, nem transferência de realocação por ativos.
+
+Exemplo (Brasil, 2024): Fator_Alocativo = 2,12 → farol `+`. Países envelhecidos como Japão (0,45), Alemanha
+(0,56) e Itália (0,65) saem `−`; países de população jovem como Nigéria (28,1) e Indonésia (7,2) saem `+`, valores
+altos esperados dado o grande desequilíbrio demográfico entre as duas faixas nesses países.
+
+Implementação: `src.nta_derivados.fluxo_etario_farol` (NTA(0–25), NTA(65+)) alimenta `calcular_fator_alocativo` e
+`classificar_farol_alocativo` (`src/indices.py`), chamados em `src.data_pipeline.executar_pipeline_completo`.
 
 ## 6. PQDF-N\* (qualidade, decomposição e falseabilidade)
 

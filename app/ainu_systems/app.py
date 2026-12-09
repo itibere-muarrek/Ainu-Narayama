@@ -264,9 +264,13 @@ else:
 # Trocado de Fator_Alocativo pra Fator_Geracional em 2026-07-21: o
 # usuário reportou o gráfico "não carregando" — não era bug de
 # renderização, era fator_alocativo com 0/30 países preenchidos (NTA
-# ainda não integrado, ver farol_gap_caption). Fator_Geracional é o
-# outro componente real do N_Base (N_Base = NGII_Obs × Fator_Geracional),
-# sempre disponível pros 30 países — ver src/indices.py:calcular_n_base.
+# ainda não integrado na época). Fator_Geracional é o outro componente
+# real do N_Base (N_Base = NGII_Obs × Fator_Geracional), sempre
+# disponível pros 30 países — ver src/indices.py:calcular_n_base.
+# Desde 09/12/2026 o Fator_Alocativo já está preenchido para 21/30
+# países (ver farol_gap_caption e docs/definitions.md, seção 5); o
+# eixo deste gráfico não foi revertido de propósito, pra não reabrir
+# o problema de 2026-07-21 pros 9 países que ainda ficam sem o dado.
 
 st.header(t("scatter_header", lang))
 st.caption(t("scatter_caption_leitura", lang))
@@ -379,6 +383,8 @@ if not df.empty and {"status", "n_estrela", "codigo", "nome", "populacao"}.issub
             _fator_ger = getattr(_linha, "fator_geracional", None)
             _fator_aloc = getattr(_linha, "fator_alocativo", None)
             _fator_aloc_txt = f"{_fator_aloc:.4f}" if pd.notna(_fator_aloc) else _sd
+            _farol = getattr(_linha, "farol", None)
+            _farol_txt = _farol if isinstance(_farol, str) and _farol else _sd
             _tooltip = (
                 f"N_Base: {_n_base:.4f} | NGII_Obs: {_ngii_obs:.4f} | "
                 f"Fator_Geracional: {_fator_ger:.4f} | "
@@ -392,7 +398,7 @@ if not df.empty and {"status", "n_estrela", "codigo", "nome", "populacao"}.issub
                 f'text-align:center;font-family:monospace;color:#1a1a1a;cursor:help;">'
                 f'<div style="font-weight:700;font-size:0.8em;">{_linha.nome_exibicao} ({_ddi})</div>'
                 f'<div style="font-weight:700;font-size:1.2em;">{_linha.n_estrela:.2f}'
-                f'<span style="font-size:0.55em;font-weight:400;"> ({_sd})</span></div>'
+                f'<span style="font-size:0.55em;font-weight:400;"> ({_farol_txt})</span></div>'
                 f'<div style="font-size:0.72em;">{_atual_label}: {_pop_atual}</div>'
                 f'<div style="font-size:0.72em;">{_ano_eq_txt}: {_pop_tendencia} → {_pop_eq}</div>'
                 f'<div style="display:flex;justify-content:space-between;font-size:0.55em;opacity:0.75;">'
