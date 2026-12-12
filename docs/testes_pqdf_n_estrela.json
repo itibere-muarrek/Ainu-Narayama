@@ -1,12 +1,12 @@
 {
-  "data": "2026-11-11",
+  "data": "2026-12-11",
   "ano_referencia": 2024,
   "aviso": "Sensibilidades de F4 e leitura de F5 definidas junto com a execução, não pré-registradas: valem como diagnóstico, não como confirmação nem refutação formal. Resultados de F1–F9 não executados constam como tal.",
   "F1": {
     "teste": "Reprodutibilidade",
     "criterio": "diferença numérica > 1e-8 ou artefato não reconstruível",
     "dif_max_duas_execucoes": 0.0,
-    "dif_max_recalculo_independente_vs_csv": 4.680353175989804e-05,
+    "dif_max_recalculo_independente_vs_csv": 4.8864171159124226e-05,
     "tolerancia_do_csv": "5e-5 (o CSV publica 4 casas decimais)",
     "resultado": "passa",
     "limite": "Parte da tabela data/raw/un_wpp.csv (derivada do WPP 2024); não refaz o download dos arquivos de ~200 MB da ONU."
@@ -17,14 +17,13 @@
     "sensibilidades": {
       "cortes etários -1 ano": {
         "spearman": 0.9991,
-        "concordancia_de_zonas": 0.7333,
+        "concordancia_de_zonas": 0.7667,
         "paises_que_mudam_de_zona": [
           "BRA",
           "CHN",
           "FRA",
           "IRN",
           "MAR",
-          "MEX",
           "POL",
           "ZAF"
         ]
@@ -38,8 +37,8 @@
         ]
       },
       "cenário migratorio (N*_mig)": {
-        "spearman": 0.9952,
-        "concordancia_de_zonas": 0.6333,
+        "spearman": 0.9972,
+        "concordancia_de_zonas": 0.6667,
         "paises_que_mudam_de_zona": [
           "BRA",
           "CHN",
@@ -48,7 +47,6 @@
           "GBR",
           "IRN",
           "MAR",
-          "MEX",
           "POL",
           "SWE",
           "ZAF"
@@ -56,7 +54,7 @@
       },
       "cenário inercia (N*_ine)": {
         "spearman": 0.9938,
-        "concordancia_de_zonas": 0.7,
+        "concordancia_de_zonas": 0.7333,
         "paises_que_mudam_de_zona": [
           "BRA",
           "CHN",
@@ -64,35 +62,20 @@
           "FRA",
           "IRN",
           "MAR",
-          "MEX",
           "POL",
           "ZAF"
         ]
       },
       "cenário politicas (N*_pol)": {
         "spearman": 0.9973,
-        "concordancia_de_zonas": 0.7667,
+        "concordancia_de_zonas": 0.8,
         "paises_que_mudam_de_zona": [
           "BRA",
           "CHN",
           "CRI",
           "FRA",
           "IRN",
-          "MAR",
-          "MEX"
-        ]
-      },
-      "cenário subregistro (N*_sub)": {
-        "spearman": 0.9958,
-        "concordancia_de_zonas": 0.7667,
-        "paises_que_mudam_de_zona": [
-          "BRA",
-          "CRI",
-          "FRA",
-          "IRN",
-          "MAR",
-          "MEX",
-          "ZAF"
+          "MAR"
         ]
       }
     },
@@ -101,10 +84,9 @@
       "cortes etários +1 ano": true,
       "cenário migratorio (N*_mig)": false,
       "cenário inercia (N*_ine)": false,
-      "cenário politicas (N*_pol)": false,
-      "cenário subregistro (N*_sub)": false
+      "cenário politicas (N*_pol)": true
     },
-    "resultado": "falha em: cortes etários -1 ano; cenário migratorio (N*_mig); cenário inercia (N*_ine); cenário politicas (N*_pol); cenário subregistro (N*_sub)",
+    "resultado": "falha em: cortes etários -1 ano; cenário migratorio (N*_mig); cenário inercia (N*_ine)",
     "decisao_prevista_pelo_protocolo": "Publicar zonas como provisórias."
   },
   "F5": {
@@ -112,20 +94,16 @@
     "criterio": "mudanças extensas de zona, ou ajuste de inércia redundante com Pop_Base/Pop_Topo (o protocolo não fixa limiar numérico)",
     "por_ajuste_isolado": {
       "migratorio": {
-        "paises_que_mudam_de_zona": 11,
+        "paises_que_mudam_de_zona": 10,
         "reducao_mediana_do_N*_%": 5.66
       },
       "inercia": {
-        "paises_que_mudam_de_zona": 9,
+        "paises_que_mudam_de_zona": 8,
         "reducao_mediana_do_N*_%": 6.72
       },
       "politicas": {
-        "paises_que_mudam_de_zona": 7,
+        "paises_que_mudam_de_zona": 6,
         "reducao_mediana_do_N*_%": 3.05
-      },
-      "subregistro": {
-        "paises_que_mudam_de_zona": 7,
-        "reducao_mediana_do_N*_%": 3.56
       }
     },
     "resultado": "indeterminado",

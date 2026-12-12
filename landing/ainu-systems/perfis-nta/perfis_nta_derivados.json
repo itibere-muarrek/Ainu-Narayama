@@ -119,7 +119,7 @@
    "ano_poupanca": 2013,
    "fonte": "Portal NTA",
    "equipe": "P. Jiménez-Fontana",
-   "composicao_perfis": "C50/D50",
+   "composicao_perfis": "C30/D70",
    "corte_descendentes_ate": 22,
    "corte_ascendentes_desde": 61,
    "cfcc_pct": [
@@ -295,21 +295,21 @@
    "ano_poupanca": 2004,
    "fonte": "Portal NTA",
    "equipe": null,
-   "composicao_perfis": "B40/C60",
-   "corte_descendentes_ate": 20,
-   "corte_ascendentes_desde": 58,
+   "composicao_perfis": "B10/C60/D30",
+   "corte_descendentes_ate": 21,
+   "corte_ascendentes_desde": 60,
    "cfcc_pct": [
-    26.0,
-    58.0,
-    16.0
+    27.9,
+    58.3,
+    13.7
    ],
    "ano_populacao": 2025,
    "superavit": [
     45,
     46
    ],
-   "inicio_menos_corte_desc": 25,
-   "fim_menos_corte_asc": -12
+   "inicio_menos_corte_desc": 24,
+   "fim_menos_corte_asc": -14
   },
   {
    "iso": "NGA",

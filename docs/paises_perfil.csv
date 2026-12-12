@@ -10,7 +10,7 @@ SAU,Arábia Saudita,Oriente Médio,B70/C30,2.80,2
 MAR,Marrocos,África do Norte,B100,2.50,2
 EGY,Egito,África do Norte,B80/C20,3.00,2
 THA,Tailândia,Ásia Sudeste,B80/C20,1.60,3
-MEX,México,América do Norte,B40/C60,1.74,3
+MEX,México,América do Norte,B10/C60/D30,1.74,3
 POL,Polônia,Europa Oriental,B30/C70,1.30,3
 BRA,Brasil,América do Sul,B30/C40/D30,1.60,2
 USA,Estados Unidos,América do Norte,C20/D80,1.85,3
@@ -27,5 +27,5 @@ DEU,Alemanha,Europa Ocidental,C20/D80,1.34,1
 ITA,Itália,Europa Ocidental,C30/D70,1.24,1
 KOR,Coreia do Sul,Ásia Oriental,C30/D70,0.72,1
 RUS,Rússia,Eurásia,C30/D70,1.61,1
-CRI,Costa Rica,América do Norte,C50/D50,1.32,3
+CRI,Costa Rica,América do Norte,C30/D70,1.32,3
 PRY,Paraguai,América do Sul,B100,2.42,3

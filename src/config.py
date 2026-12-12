@@ -188,7 +188,8 @@ COMPOSICAO_PERFIL_POR_PAIS = {
     "SAU": {"B": 0.70, "C": 0.30},
     "MAR": {"B": 1.00},
     "THA": {"B": 0.80, "C": 0.20},
-    "MEX": {"B": 0.40, "C": 0.60},
+    # MEX: 2026-12-11, autor: B10/C60/D30 (cortes 20/58 -> 21/60; o N* muda).
+    "MEX": {"B": 0.10, "C": 0.60, "D": 0.30},
     "EGY": {"B": 0.80, "C": 0.20},
     "POL": {"B": 0.30, "C": 0.70},
     "BRA": {"B": 0.30, "C": 0.40, "D": 0.30},
@@ -210,10 +211,11 @@ COMPOSICAO_PERFIL_POR_PAIS = {
     "RUS": {"C": 0.30, "D": 0.70},
     # Acrescentados em 2026-11-10 a pedido do autor (contato com pesquisadores dos dois países). NÃO fazem parte dos 28
     # países do Anexo 5 da tese. PRY: perfil único pela faixa de TFR da Tabela 14 (WPP 2024: 2,42 -> B).
-    # CRI: 2026-11-10 entrou como C100 (WPP 2024: 1,32 -> C); em 2026-11-11 o autor trocou para C50/D50 (julgamento dele: INEC
+    # CRI: 2026-11-10 entrou como C100 (WPP 2024: 1,32 -> C); em 2026-11-11 o autor trocou para C50/D50 e em 2026-12-11 para C30/D70 (julgamento dele: INEC
     # ~1,2 já na faixa D, CEPAL/ONU 1,32 na fronteira, ocupação 65+ baixa; ver docs/privado/Perfil_CRI_base_de_dados.md).
     # Qualquer mistura entre C70/D30 e C30/D70 dá os mesmos cortes (22/61). Composição fixa no tempo.
-    "CRI": {"C": 0.50, "D": 0.50},
+    # 2026-12-11: autor fixou CRI em C30/D70 (cortes 22/61 iguais; N* não muda).
+    "CRI": {"C": 0.30, "D": 0.70},
     "PRY": {"B": 1.00},
 }
 
@@ -321,42 +323,44 @@ PAISES = {
 }
 
 # ---------------------------------------------------------------------------
-# Ajustes dos cenários PQDF-N* (4 ajustes multiplicativos)
+# Ajustes dos cenários PQDF-N* (3 ajustes multiplicativos: migração, inércia e políticas)
 # ---------------------------------------------------------------------------
 # Valores por país fornecidos pelo autor, sem fonte automatizável. NÃO entram no valor publicado (N*_Obs): servem só aos
-# cenários unitários (n_estrela_mig/ine/pol/sub) — ver docs/definitions.md, seção 6.
+# cenários unitários (n_estrela_mig/ine/pol) — ver docs/definitions.md, seção 6.
+# O ajuste de sub-registro foi aposentado do pipeline em 11/12/2026 (decisão do autor): os nascimentos vêm das estimativas da ONU (WPP);
+# a correção de completude do registro (PQDF-N*, camada B: B_corr = B_reg / c_B) fica para análises com dado nacional (INEC, SINASC).
 
 # CRI e PRY (acrescentados em 2026-11-10) NÃO têm ajustes: os valores são fornecidos pelo autor e não há fonte
-# automatizável; sem eles os cenários unitários (n_estrela_mig/ine/pol/sub) ficam vazios, e o N*_Obs publicado não muda.
+# automatizável; sem eles os cenários unitários (n_estrela_mig/ine/pol) ficam vazios, e o N*_Obs publicado não muda.
 AJUSTES_FALSEABILIDADE_POR_PAIS = {
-    "SAU": {"migratorio": 0.22, "inercia": 0.12, "politicas": 0.12, "subregistro": 0.06},
-    "ETH": {"migratorio": 0.11, "inercia": 0.18, "politicas": 0.07, "subregistro": 0.17},
-    "COD": {"migratorio": 0.10, "inercia": 0.16, "politicas": 0.05, "subregistro": 0.23},
-    "NGA": {"migratorio": 0.09, "inercia": 0.15, "politicas": 0.06, "subregistro": 0.19},
-    "EGY": {"migratorio": 0.08, "inercia": 0.14, "politicas": 0.09, "subregistro": 0.11},
-    "MEX": {"migratorio": 0.14, "inercia": 0.11, "politicas": 0.06, "subregistro": 0.08},
-    "MAR": {"migratorio": 0.11, "inercia": 0.12, "politicas": 0.07, "subregistro": 0.09},
-    "IRN": {"migratorio": 0.09, "inercia": 0.13, "politicas": 0.10, "subregistro": 0.08},
-    "ZAF": {"migratorio": 0.15, "inercia": 0.11, "politicas": 0.07, "subregistro": 0.12},
-    "IND": {"migratorio": 0.06, "inercia": 0.18, "politicas": 0.08, "subregistro": 0.10},
-    "IDN": {"migratorio": 0.07, "inercia": 0.16, "politicas": 0.07, "subregistro": 0.09},
-    "VNM": {"migratorio": 0.06, "inercia": 0.15, "politicas": 0.08, "subregistro": 0.07},
-    "BRA": {"migratorio": 0.12, "inercia": 0.15, "politicas": 0.06, "subregistro": 0.04},
-    "ARG": {"migratorio": 0.10, "inercia": 0.12, "politicas": 0.05, "subregistro": 0.04},
-    "AUS": {"migratorio": 0.25, "inercia": 0.06, "politicas": 0.04, "subregistro": 0.03},
-    "CHL": {"migratorio": 0.13, "inercia": 0.10, "politicas": 0.07, "subregistro": 0.05},
-    "USA": {"migratorio": 0.18, "inercia": 0.08, "politicas": 0.04, "subregistro": 0.03},
-    "GBR": {"migratorio": 0.17, "inercia": 0.08, "politicas": 0.06, "subregistro": 0.04},
-    "SWE": {"migratorio": 0.22, "inercia": 0.07, "politicas": 0.05, "subregistro": 0.03},
-    "FRA": {"migratorio": 0.15, "inercia": 0.09, "politicas": 0.08, "subregistro": 0.04},
-    "CHN": {"migratorio": 0.09, "inercia": 0.14, "politicas": 0.12, "subregistro": 0.06},
-    "RUS": {"migratorio": 0.12, "inercia": 0.14, "politicas": 0.06, "subregistro": 0.09},
-    "THA": {"migratorio": 0.10, "inercia": 0.13, "politicas": 0.08, "subregistro": 0.07},
-    "POL": {"migratorio": 0.08, "inercia": 0.12, "politicas": 0.05, "subregistro": 0.06},
-    "DEU": {"migratorio": 0.14, "inercia": 0.12, "politicas": 0.05, "subregistro": 0.06},
-    "KOR": {"migratorio": 0.07, "inercia": 0.16, "politicas": 0.05, "subregistro": 0.13},
-    "ITA": {"migratorio": 0.11, "inercia": 0.15, "politicas": 0.06, "subregistro": 0.07},
-    "JPN": {"migratorio": 0.08, "inercia": 0.18, "politicas": 0.04, "subregistro": 0.13},
+    "SAU": {"migratorio": 0.22, "inercia": 0.12, "politicas": 0.12},
+    "ETH": {"migratorio": 0.11, "inercia": 0.18, "politicas": 0.07},
+    "COD": {"migratorio": 0.10, "inercia": 0.16, "politicas": 0.05},
+    "NGA": {"migratorio": 0.09, "inercia": 0.15, "politicas": 0.06},
+    "EGY": {"migratorio": 0.08, "inercia": 0.14, "politicas": 0.09},
+    "MEX": {"migratorio": 0.14, "inercia": 0.11, "politicas": 0.06},
+    "MAR": {"migratorio": 0.11, "inercia": 0.12, "politicas": 0.07},
+    "IRN": {"migratorio": 0.09, "inercia": 0.13, "politicas": 0.10},
+    "ZAF": {"migratorio": 0.15, "inercia": 0.11, "politicas": 0.07},
+    "IND": {"migratorio": 0.06, "inercia": 0.18, "politicas": 0.08},
+    "IDN": {"migratorio": 0.07, "inercia": 0.16, "politicas": 0.07},
+    "VNM": {"migratorio": 0.06, "inercia": 0.15, "politicas": 0.08},
+    "BRA": {"migratorio": 0.12, "inercia": 0.15, "politicas": 0.06},
+    "ARG": {"migratorio": 0.10, "inercia": 0.12, "politicas": 0.05},
+    "AUS": {"migratorio": 0.25, "inercia": 0.06, "politicas": 0.04},
+    "CHL": {"migratorio": 0.13, "inercia": 0.10, "politicas": 0.07},
+    "USA": {"migratorio": 0.18, "inercia": 0.08, "politicas": 0.04},
+    "GBR": {"migratorio": 0.17, "inercia": 0.08, "politicas": 0.06},
+    "SWE": {"migratorio": 0.22, "inercia": 0.07, "politicas": 0.05},
+    "FRA": {"migratorio": 0.15, "inercia": 0.09, "politicas": 0.08},
+    "CHN": {"migratorio": 0.09, "inercia": 0.14, "politicas": 0.12},
+    "RUS": {"migratorio": 0.12, "inercia": 0.14, "politicas": 0.06},
+    "THA": {"migratorio": 0.10, "inercia": 0.13, "politicas": 0.08},
+    "POL": {"migratorio": 0.08, "inercia": 0.12, "politicas": 0.05},
+    "DEU": {"migratorio": 0.14, "inercia": 0.12, "politicas": 0.05},
+    "KOR": {"migratorio": 0.07, "inercia": 0.16, "politicas": 0.05},
+    "ITA": {"migratorio": 0.11, "inercia": 0.15, "politicas": 0.06},
+    "JPN": {"migratorio": 0.08, "inercia": 0.18, "politicas": 0.04},
 }
 
 for _codigo, _ajustes in AJUSTES_FALSEABILIDADE_POR_PAIS.items():
@@ -364,9 +368,9 @@ for _codigo, _ajustes in AJUSTES_FALSEABILIDADE_POR_PAIS.items():
 del _codigo, _ajustes
 
 # PQDF-N* (EcoPol V1_1, Anexo 9, camada A): o N* publicado é o N*_Obs, calculado das fontes oficiais sem
-# nenhum ajuste contrafactual: N*_Obs = √(NGII_Obs × F_Geracional). Os 4 ajustes acima entram só como CENÁRIOS
+# nenhum ajuste contrafactual: N*_Obs = √(NGII_Obs × F_Geracional). Os 3 ajustes acima entram só como CENÁRIOS
 # separados: N*_k = √(NGII_Obs × (1−a_k) × F_Geracional).
-CENARIOS_PQDF = {"mig": "migratorio", "ine": "inercia", "pol": "politicas", "sub": "subregistro"}
+CENARIOS_PQDF = {"mig": "migratorio", "ine": "inercia", "pol": "politicas"}
 
 # ---------------------------------------------------------------------------
 # Plataformas (Anexo 14 — Glossário Técnico, "AINU")

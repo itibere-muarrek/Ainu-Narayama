@@ -7,7 +7,7 @@ pública e minimalista está em app/narayama_live/app.py (12 países).
 Dados:
 - data/processed/n_index_2024.csv: snapshot 2024, uma linha por país: codigo, n_base, n_estrela, farol, ngii_obs,
   fator_geracional, fator_alocativo, status, populacao (valores observados, N*_Obs) e, como referência, os cenários
-  n_estrela_mig/ine/pol/sub.
+  n_estrela_mig/ine/pol.
 - data/processed/n_index_historico.csv: série histórica (codigo, ano, n_base, n_estrela).
 Nome/perfil/região dos países vêm de src.config.PAISES; a TFR 2024 vem de docs/paises_perfil.csv.
 

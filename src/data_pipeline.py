@@ -3,7 +3,7 @@ Orquestração do cálculo de N* para os 30 países.
 
 Lê data/raw/un_wpp.csv (via src.data_loader) e grava data/processed/n_index_{ano}.csv. Valor publicado = N*_Obs (PQDF-N*,
 camada A): NGII_Obs = (Pop_Base/Pop_Topo) × (Nascimentos/Mortes), N_Base = NGII_Obs × Fator_Geracional, N* = √N_Base, sem
-nenhum ajuste. Junto vêm, só como referência, os cenários unitários (n_estrela_mig/ine/pol/sub) — ver
+nenhum ajuste. Junto vêm, só como referência, os cenários unitários (n_estrela_mig/ine/pol) — ver
 docs/definitions.md, seção 6.
 
 Pop_Base/Pop_Topo: cada país usa o corte etário da média ponderada de sua composição de perfis
@@ -52,7 +52,7 @@ def _arred(v):
 
 def _linha_n(linha, tfr_ano_base, codigo: str) -> dict:
     """Cadeia do N* de um país/ano. Valor publicado = N*_Obs (PQDF-N*, camada A, sem ajustes);
-    n_estrela_<mig|ine|pol|sub> = cenários unitários."""
+    n_estrela_<mig|ine|pol> = cenários unitários."""
     ngii_obs = calcular_ngii_obs(
         pop_base=linha["pop_base"], pop_topo=linha["pop_topo"], nascimentos=linha["nascimentos"], mortes=linha["mortes"]
     )
@@ -92,7 +92,7 @@ def executar_pipeline_completo(ano: int, caminho_un: Optional[Path] = None) -> p
         ambos os anos), colunas: codigo, n_base, n_estrela, farol,
         ngii_obs, fator_geracional, fator_alocativo, status, populacao
         (valor publicado = N*_Obs, PQDF-N*) e, como referência, os
-        cenários unitários n_estrela_mig/ine/pol/sub. `farol` e `fator_alocativo`
+        cenários unitários n_estrela_mig/ine/pol. `farol` e `fator_alocativo`
         ficam None para os países sem perfil NTA (ver docstring do
         módulo). Também grava o resultado em
         data/processed/n_index_{ano}.csv.

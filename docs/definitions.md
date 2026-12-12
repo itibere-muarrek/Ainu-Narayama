@@ -13,7 +13,7 @@ N*  (N*_Obs)  = √N_Base
 ```
 
 O valor publicado é sempre o **N\*_Obs**: calculado direto das fontes oficiais, sem hipóteses contrafactuais
-(PQDF-N\*, camada A). Os quatro ajustes do protocolo entram **só como cenários separados** (seção 6).
+(PQDF-N\*, camada A). Os três ajustes do protocolo (migração, inércia e políticas) entram **só como cenários separados** (seção 6).
 
 Exemplo (Brasil, 2024, UN WPP 2024): NGII_Obs = 2,9493; Fator_Geracional = 0,6913; N_Base = 2,0387; **N\*_Obs = 1,4278**.
 
@@ -72,16 +72,15 @@ Implementação: `src.nta_derivados.fluxo_etario_farol` (NTA(0–25), NTA(65+)) 
 Camadas do protocolo (EcoPol V1_1, Anexo 9):
 
 - **A — Observada:** NGII_Obs, N_Base e N\*_Obs, das fontes oficiais. É o valor publicado.
-- **B — Corrigida:** correção documentada de completude registral. Não implementada (exige fonte e coeficiente por país).
-- **C — Decomposta:** cenários separados para migração, inércia, políticas e conjuntura. Implementados como cenários
-  unitários `N*_k = √(NGII_Obs × (1 − a_k) × Fator_Geracional)` (colunas `n_estrela_mig/ine/pol/sub`), com os valores de
+- **B — Corrigida:** correção documentada de completude registral (`B_corr = B_reg / c_B`). Fora do pipeline da ONU, cujos nascimentos já são estimativas; reservada a análises com dado nacional (INEC, SINASC). Não implementada.
+- **C — Decomposta:** cenários separados para migração, inércia e políticas. Implementados como cenários
+  unitários `N*_k = √(NGII_Obs × (1 − a_k) × Fator_Geracional)` (colunas `n_estrela_mig/ine/pol`), com os valores de
   `AJUSTES_FALSEABILIDADE_POR_PAIS` em `src/config.py`. Esses valores são **dados pelo autor**, sem fonte automatizável;
   não são estimativas.
 - **D — Estrutural:** exige evidência de nível A ou B. Não reportada.
 - **E — Falsificável:** testes F1–F9. Execução e limites em [`testes_pqdf_n_estrela.md`](testes_pqdf_n_estrela.md).
 
-Observação de método: no texto, o ajuste de sub-registro corrige o numerador (`B_corr = B_reg / c_B`); o código ainda o
-trata como desconto multiplicativo no cenário `sub`. A diferença fica registrada até o ajuste ser reestimado.
+Observação de método: o sub-registro não é ajuste do pipeline. Pelo texto, ele corrige o numerador (`B_corr = B_reg / c_B`) e só se aplica a dado nacional de nascimentos.
 
 ## 7. Zonas
 
@@ -110,7 +109,7 @@ mas a zona de vários países muda com pequenas escolhas metodológicas.
 ## 9. Diferenças conhecidas entre código e texto
 
 1. O N\*_Estrutural e a camada B do PQDF-N\* não estão implementados.
-2. O ajuste de sub-registro (seção 6) e o proxy de migração (estoque de imigrantes, não nascimentos de mães imigrantes) diferem da definição do texto.
+2. O proxy de migração (estoque de imigrantes, não nascimentos de mães imigrantes) difere da definição do texto.
 3. Testes F2, F3, F6, F7, F8 e F9 não foram executados; F5 é indeterminado. Ver o arquivo de testes.
 4. O Fator_Alocativo e o farol não têm dado.
 5. A composição de perfis é escolha do autor e fica fixa na simulação, mesmo quando a TFR muda muito.

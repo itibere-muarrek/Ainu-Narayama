@@ -47,7 +47,7 @@ As divisões por 165, 208 e 2.000 horas são suposições. Os salários da Itál
 - Japão e Costa Rica não têm horas: os valores do casal e os saldos desses países são só em dinheiro e serviços.
 - A Coreia do Sul publica as transferências em saldo; várias parcelas ficam como não disponíveis.
 - Os anos diferem entre países e diferem da ficha econômica da URSS, que usa a NTA da Itália de 2008. Valores em moeda local nominal: não comparar níveis entre países.
-- A taxa de fecundidade da Costa Rica (1,12, INEC, via imprensa) ainda não foi conferida na publicação do INEC; a estimativa da ONU para 2025 é 1,31.
+- A taxa de fecundidade da Costa Rica de 2025 (1,12) foi conferida na publicação do INEC, "Indicadores demográficos 2025" (novembro de 2026, Cuadro 1: 1,77 em 2015; 1,22 em 2023; 1,12 em 2025); a estimativa da ONU para 2025 é 1,31. Parte da imprensa atribui o 1,12 a 2024, o que a tabela do INEC não confirma.
 
 ## Seção "Contribuição entre gerações" na página inicial
 

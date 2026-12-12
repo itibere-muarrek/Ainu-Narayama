@@ -130,7 +130,7 @@ GLOSSARIO = [
     ("Dividendo Intergeracional", "Retorno parcial aos Estruturadores pelo investimento na formação de novas gerações. Não é salário, restituição integral dos gastos nem assistência convencional. Proposta do Narayama; aqui só simulado em custo.", "Protocolo v2.3"),
     ("IFVI (Incentivos Fiscais à Valorização Intergeracional)", "Benefícios tributários a agentes que ofereçam bens, serviços e infraestruturas que reduzam os custos e ampliem a sustentabilidade das URSS. Distinto do AFI e do Dividendo.", "Protocolo v2.3 (seção C de Prompt 4)"),
     ("N* (Índice de Narayama Sistêmico)", "N* = raiz quadrada de N_Base, com N_Base = NGII_Obs × Fator_Geracional. Zonas: PEC < 0,71; Tensão Acelerada 0,71–0,90; PEA 0,90–1,40; Tensão Populacional 1,40–2,00; PEEC ≥ 2,00.", "EcoPol V1_1, seções V.II e 9-A.3"),
-    ("PQDF-N*", "Protocolo de Qualidade, Decomposição e Falseabilidade do N*: o N*_Obs é sempre publicado; ajustes de migração, inércia, políticas e sub-registro são cenários separados (N*_k).", "EcoPol V1_1, Anexo 9"),
+    ("PQDF-N*", "Protocolo de Qualidade, Decomposição e Falseabilidade do N*: o N*_Obs é sempre publicado; ajustes de migração, inércia e políticas são cenários separados (N*_k).", "EcoPol V1_1, Anexo 9"),
 ]
 
 NATUREZAS = {

@@ -12,7 +12,7 @@ name: Atualizar dados (bot agendado)
 # falseabilidade — ver docstring do script), a série histórica
 # quinquenal (scripts/build_historico_raw.py, 2026-07-15) e P_2.1/P_eq
 # (scripts/build_convergencia_raw.py, 2026-07-16 — ver
-# docs/definitions.md, seção 8-B). IHME (sub-registro) e políticas
+# docs/definitions.md, seção 8-B). Políticas
 # natalistas continuam fora de escopo (não automatizáveis sem
 # conta/pesquisa qualitativa — ver docs/definitions.md, seção 6).
 

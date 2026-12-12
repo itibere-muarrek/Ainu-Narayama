@@ -48,7 +48,7 @@ antes de implementar:
 |---|---|---|
 | Pop_Base/Pop_Topo/Nasc/Mortes/TFR | UN World Population Prospects | ✅ `scripts/build_un_wpp_raw.py` |
 | Migratório (falseabilidade, proxy) | UN International Migrant Stock 2024 | ✅ `scripts/build_migracao_raw.py` |
-| Sub-registro/Mortalidade (falseabilidade) | IHME GBD | ❌ exige criar conta em `ghdx.healthdata.org`, sem API pública confirmada |
+| Mortalidade (falseabilidade) | IHME GBD | ❌ exige criar conta em `ghdx.healthdata.org`, sem API pública confirmada |
 | Políticas Natalistas Temporárias (falseabilidade) | — | ❌ não é dado estruturado, exige pesquisa qualitativa por país |
 | Fator_Alocativo (NTA) | NTA Project | ❌ fora de escopo desta fase (ver docs/definitions.md, seção 5) |
 

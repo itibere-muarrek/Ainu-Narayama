@@ -10,7 +10,7 @@ Anexo 9 — PQDF-N\*). Definições: [`docs/definitions.md`](docs/definitions.md
 
 - **N\*_Obs** (valor observado, das fontes oficiais, sem ajustes): `N*_Obs = √(NGII_Obs × Fator_Geracional)`, com
   `NGII_Obs = (Pop_Base / Pop_Topo) × (Nascimentos / Mortes)`.
-- **Cenários** separados (migração, inércia, políticas, sub-registro), só como referência.
+- **Cenários** separados (migração, inércia e políticas), só como referência.
 - **Zonas provisórias**: o teste F4 do protocolo mostra ordenação estável, mas zona sensível a escolhas metodológicas
   ([`docs/testes_pqdf_n_estrela.md`](docs/testes_pqdf_n_estrela.md)).
 - **Farol / Fator_Alocativo**: pendentes (dependem de National Transfer Accounts). Nenhum valor provisório é publicado.

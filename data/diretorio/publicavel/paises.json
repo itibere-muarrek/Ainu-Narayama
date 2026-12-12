@@ -1454,12 +1454,12 @@
   "iso": "MEX",
   "nome": "México",
   "coortes": {
-   "composicao_perfis": "B40 C60",
-   "descendentes": "0–20",
-   "estruturadores": "21–57",
-   "ascendentes": "58+",
+   "composicao_perfis": "B10 C60 D30",
+   "descendentes": "0–21",
+   "estruturadores": "22–59",
+   "ascendentes": "60+",
    "ano_referencia": 2025,
-   "fonte": "P1_Coortes_Narayama"
+   "fonte": "src/config.py (composição de perfis, decisão do autor)"
   },
   "cobertura": {
    "classe_provisoria": {
@@ -1495,40 +1495,42 @@
     "natureza": "OBS"
    },
    "pop_2025_pct": {
-    "texto": "34 / 51 / 14",
+    "texto": "36 / 52 / 13",
     "valor": [
-     34.0,
-     51.0,
-     14.0
+     36.0,
+     52.0,
+     13.0
     ],
     "natureza": "DER"
    },
    "asc_estr_2025": {
-    "texto": "0.28",
-    "valor": 0.28,
+    "texto": "0.24",
+    "valor": 0.24,
     "natureza": "DER"
    },
    "asc_estr_2075_tft_constante": {
-    "texto": "0.77",
-    "valor": 0.77,
-    "natureza": "PROJ"
+    "texto": "—",
+    "valor": null,
+    "lacuna": true,
+    "natureza": "PROJ",
+    "nota": "cenário de TFT constante da planilha não reproduzido no repositório; a recalcular"
    },
    "asc_estr_2075_wpp": {
-    "texto": "0.82",
-    "valor": 0.82,
+    "texto": "0.73",
+    "valor": 0.73,
     "natureza": "PROJ"
    },
    "dependencia_2025_2075_wpp": {
-    "texto": "0.95 → 1.29",
+    "texto": "0.94 → 1.21",
     "valor": [
-     0.95,
-     1.29
+     0.94,
+     1.21
     ],
     "natureza": "PROJ"
    },
    "estruturadores_2075_rel": {
-    "texto": "94",
-    "valor": 94.0,
+    "texto": "97",
+    "valor": 97.0,
     "natureza": "PROJ"
    },
    "descendentes_2075_rel": {
@@ -1537,35 +1539,45 @@
     "natureza": "PROJ"
    },
    "carga_estr_2075_wpp": {
-    "texto": "71",
-    "valor": 71.0,
-    "natureza": "PROJ"
+    "texto": "—",
+    "valor": null,
+    "lacuna": true,
+    "natureza": "PROJ",
+    "nota": "definição de carga por Estruturador da planilha não reproduzida no repositório; a recalcular"
    },
    "carga_estr_2075_tft_constante": {
-    "texto": "79",
-    "valor": 79.0,
-    "natureza": "PROJ"
+    "texto": "—",
+    "valor": null,
+    "lacuna": true,
+    "natureza": "PROJ",
+    "nota": "definição de carga por Estruturador da planilha não reproduzida no repositório; a recalcular"
    },
    "carga_estr_2075_rapida": {
-    "texto": "90",
-    "valor": 90.0,
-    "natureza": "PROJ"
+    "texto": "—",
+    "valor": null,
+    "lacuna": true,
+    "natureza": "PROJ",
+    "nota": "definição de carga por Estruturador da planilha não reproduzida no repositório; a recalcular"
    }
   },
   "consumo": {
    "cfcc_total_pct_desc_estr_asc": {
-    "texto": "25.3 / 59.6 / 15.1",
+    "texto": "27.9 / 58.3 / 13.7",
     "valor": [
-     25.3,
-     59.6,
-     15.1
+     27.9,
+     58.3,
+     13.7
     ],
-    "natureza": "EST"
+    "natureza": "EST",
+    "fonte": "NTA 2014 (ntaccounts.org) × população da ONU de 2025; cortes de src/config.py",
+    "nota": "método do repositório (src/nta_derivados.py); a ficha anterior usava pesos da NTA de 2010 e cortes anteriores (16.7 / 50.6 / 32.7)"
    },
    "desc_privado_pesos_nta": {
-    "texto": "28.2",
-    "valor": 28.2,
-    "natureza": "EST"
+    "texto": "—",
+    "valor": null,
+    "lacuna": true,
+    "natureza": "EST",
+    "nota": "exige separar consumo privado e público da NTA, o que os perfis do repositório não trazem; a recalcular"
    },
    "desc_privado_microdados_ancorados": {
     "texto": "21.5",

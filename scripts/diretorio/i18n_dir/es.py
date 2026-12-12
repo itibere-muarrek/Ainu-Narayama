@@ -96,6 +96,6 @@ D = {
         "Dividendo Intergeracional": ("Dividendo Intergeneracional", "Retorno parcial a los Estruturadores por la inversión en formar nuevas generaciones. No es salario, reembolso íntegro del gasto ni asistencia convencional. Propuesta de Narayama; aquí solo se simula su costo."),
         "IFVI (Incentivos Fiscais à Valorização Intergeracional)": ("IFVI (Incentivos Fiscales a la Valorización Intergeneracional)", "Beneficios tributarios a agentes que ofrezcan bienes, servicios e infraestructuras que reduzcan los costos y amplíen la sostenibilidad de las URSS. Distinto del AFI y del Dividendo."),
         "N* (Índice de Narayama Sistêmico)": ("N* (Índice de Narayama Sistémico)", "N* = raíz cuadrada de N_Base, con N_Base = NGII_Obs × Factor Generacional. Zonas: PEC < 0,71; Tensión Acelerada 0,71–0,90; PEA 0,90–1,40; Tensión Poblacional 1,40–2,00; PEEC ≥ 2,00."),
-        "PQDF-N*": ("PQDF-N*", "Protocolo de Calidad, Descomposición y Falsabilidad del N*: el N* observado (N*_Obs) se publica siempre; los ajustes por migración, inercia, políticas y subregistro son escenarios separados (N*_k)."),
+        "PQDF-N*": ("PQDF-N*", "Protocolo de Calidad, Descomposición y Falsabilidad del N*: el N* observado (N*_Obs) se publica siempre; los ajustes por migración, inercia y políticas son escenarios separados (N*_k)."),
     },
 }
