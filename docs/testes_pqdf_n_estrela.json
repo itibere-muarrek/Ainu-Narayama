@@ -1,7 +1,7 @@
 {
   "data": "2026-12-11",
   "ano_referencia": 2024,
-  "aviso": "Sensibilidades de F4 e leitura de F5 definidas junto com a execução, não pré-registradas: valem como diagnóstico, não como confirmação nem refutação formal. Resultados de F1–F9 não executados constam como tal.",
+  "aviso": "Sensibilidades, especificações e limiares (aprovados em 11/12/2026) definidos no mesmo dia da execução, não pré-registrados: valem como diagnóstico, não como confirmação nem refutação formal. Os testes não executados constam como tal.",
   "F1": {
     "teste": "Reprodutibilidade",
     "criterio": "diferença numérica > 1e-8 ou artefato não reconstruível",
@@ -89,32 +89,304 @@
     "resultado": "falha em: cortes etários -1 ano; cenário migratorio (N*_mig); cenário inercia (N*_ine)",
     "decisao_prevista_pelo_protocolo": "Publicar zonas como provisórias."
   },
+  "F2": {
+    "teste": "Validade convergente",
+    "criterio": "sinal instável ou intervalo compatível apenas com efeito contrário na maioria das especificações",
+    "alvo_e_benchmarks": "N*_Obs de 2024 × TFR 2024, NRR 2024, razão de dependência dos idosos 2024 e variação da população 2024→2049 (UN WPP 2024, variante média)",
+    "por_medida": {
+      "TFR": {
+        "sinal_esperado_do_N*": "positivo",
+        "especificacoes": {
+          "30 países": {
+            "rho": 0.923,
+            "ic95": [
+              0.817,
+              0.964
+            ],
+            "n": 30,
+            "esperado": "converge"
+          },
+          "sem os 5 de maior N*": {
+            "rho": 0.876,
+            "ic95": [
+              0.718,
+              0.944
+            ],
+            "n": 25,
+            "esperado": "converge"
+          },
+          "só países com perfil NTA": {
+            "rho": 0.902,
+            "ic95": [
+              0.73,
+              0.961
+            ],
+            "n": 24,
+            "esperado": "converge"
+          }
+        },
+        "veredito": "converge"
+      },
+      "NRR": {
+        "sinal_esperado_do_N*": "positivo",
+        "especificacoes": {
+          "30 países": {
+            "rho": 0.925,
+            "ic95": [
+              0.808,
+              0.965
+            ],
+            "n": 30,
+            "esperado": "converge"
+          },
+          "sem os 5 de maior N*": {
+            "rho": 0.878,
+            "ic95": [
+              0.703,
+              0.945
+            ],
+            "n": 25,
+            "esperado": "converge"
+          },
+          "só países com perfil NTA": {
+            "rho": 0.902,
+            "ic95": [
+              0.728,
+              0.97
+            ],
+            "n": 24,
+            "esperado": "converge"
+          }
+        },
+        "veredito": "converge"
+      },
+      "crescimento_2024_2049": {
+        "sinal_esperado_do_N*": "positivo",
+        "especificacoes": {
+          "30 países": {
+            "rho": 0.931,
+            "ic95": [
+              0.814,
+              0.969
+            ],
+            "n": 30,
+            "esperado": "converge"
+          },
+          "sem os 5 de maior N*": {
+            "rho": 0.882,
+            "ic95": [
+              0.709,
+              0.946
+            ],
+            "n": 25,
+            "esperado": "converge"
+          },
+          "só países com perfil NTA": {
+            "rho": 0.923,
+            "ic95": [
+              0.791,
+              0.971
+            ],
+            "n": 24,
+            "esperado": "converge"
+          }
+        },
+        "veredito": "converge"
+      },
+      "OADR": {
+        "sinal_esperado_do_N*": "negativo",
+        "especificacoes": {
+          "30 países": {
+            "rho": -0.904,
+            "ic95": [
+              -0.962,
+              -0.759
+            ],
+            "n": 30,
+            "esperado": "converge"
+          },
+          "sem os 5 de maior N*": {
+            "rho": -0.84,
+            "ic95": [
+              -0.941,
+              -0.613
+            ],
+            "n": 25,
+            "esperado": "converge"
+          },
+          "só países com perfil NTA": {
+            "rho": -0.862,
+            "ic95": [
+              -0.954,
+              -0.637
+            ],
+            "n": 24,
+            "esperado": "converge"
+          }
+        },
+        "veredito": "converge"
+      }
+    },
+    "resultado": "passa",
+    "limite": "Especificação e execução no mesmo dia (11/12/2026); associação em parte mecânica (N* e as medidas partilham nascimentos, óbitos e estrutura etária)."
+  },
   "F5": {
     "teste": "Migração e inércia",
-    "criterio": "mudanças extensas de zona, ou ajuste de inércia redundante com Pop_Base/Pop_Topo (o protocolo não fixa limiar numérico)",
+    "criterio": "mudanças extensas de zona (limiar aprovado: 3 ou mais países por ajuste), ou ajuste de inércia redundante com Pop_Base/Pop_Topo",
+    "limiar_extensas_paises": 3,
     "por_ajuste_isolado": {
       "migratorio": {
         "paises_que_mudam_de_zona": 10,
+        "extensas_pelo_limiar": true,
         "reducao_mediana_do_N*_%": 5.66
       },
       "inercia": {
         "paises_que_mudam_de_zona": 8,
+        "extensas_pelo_limiar": true,
         "reducao_mediana_do_N*_%": 6.72
       },
       "politicas": {
         "paises_que_mudam_de_zona": 6,
+        "extensas_pelo_limiar": true,
         "reducao_mediana_do_N*_%": 3.05
       }
     },
-    "resultado": "indeterminado",
-    "motivo": "O limiar de 'extensas' não está definido e o teste de redundância da inércia exige o estimador do ajuste (modelo com e sem o tamanho da coorte reprodutiva), que o repositório não tem: os ajustes são valores dados pelo autor, não estimados."
+    "inercia_vs_estrutura_etaria": {
+      "spearman": 0.155,
+      "r2_linear": 0.061,
+      "n": 28,
+      "leitura": "exploratória, sem veredito: os ajustes são valores dados pelo autor, não estimados; o R² mede quanto da variação entre países desses valores acompanha log(Pop_Base/Pop_Topo)."
+    },
+    "resultado": "acionado pela parte de zonas: migratorio, inercia, politicas mudam a zona de 3 ou mais países",
+    "decisao_prevista_pelo_protocolo": "Separar cenário; impedir incorporação automática. É o tratamento já adotado: os três ajustes são cenários, e o N* publicado é o N*_Obs."
+  },
+  "F7": {
+    "teste": "NTAI/Farol",
+    "criterio": "coeficiente sem direção estável e sem ganho preditivo em validação",
+    "por_versao_do_fator_alocativo": {
+      "fa_proxy": {
+        "n": 21,
+        "coef_posto": -0.013,
+        "ic95": [
+          -0.465,
+          0.286
+        ],
+        "sinal_positivo_em_loo": 0.238,
+        "rmse_loo_base": 2.807,
+        "rmse_loo_ampliado": 3.007,
+        "direcao_estavel": false,
+        "ganho_preditivo": false,
+        "falha": true
+      },
+      "fa_liquido": {
+        "n": 20,
+        "coef_posto": 0.191,
+        "ic95": [
+          -0.091,
+          0.418
+        ],
+        "sinal_positivo_em_loo": 1.0,
+        "rmse_loo_base": 2.89,
+        "rmse_loo_ampliado": 2.816,
+        "direcao_estavel": false,
+        "ganho_preditivo": true,
+        "falha": false
+      },
+      "fa_beneficios": {
+        "n": 20,
+        "coef_posto": 0.041,
+        "ic95": [
+          -0.35,
+          0.304
+        ],
+        "sinal_positivo_em_loo": 0.9,
+        "rmse_loo_base": 2.89,
+        "rmse_loo_ampliado": 3.066,
+        "direcao_estavel": false,
+        "ganho_preditivo": false,
+        "falha": true
+      }
+    },
+    "resultado": "falha em: fa_proxy, fa_beneficios; não falha em: fa_liquido",
+    "leitura_prudente": "Pelo critério literal só o Fator_Alocativo líquido não falha, e por margem estreita: o IC95% do coeficiente inclui o zero e o ganho de RMSE de validação é de menos de 0,1 posto; não é evidência de que o Farol acrescente informação ao N*, apenas de que, nessa versão, o teste não o descarta.",
+    "farol_proxy_vs_liquido": {
+      "paises_com_ambos": 20,
+      "mesmo_farol": 12,
+      "proxy_mais_e_liquido_menos": [
+        "ARG",
+        "BRA",
+        "CHL",
+        "CHN",
+        "CRI",
+        "KOR"
+      ]
+    },
+    "limite": "Perfis NTA de anos diferentes (de 1997 a 2017) com a população de 2024; n pequeno; o Fator_Alocativo líquido tem denominador próximo de zero em alguns países (África do Sul, Indonésia): por isso o teste usa postos. Os dois Faróis divergem: nenhum é publicado no lugar do outro sem decisão do autor."
+  },
+  "F8": {
+    "teste": "IES/EIS (parcial: só o EIS)",
+    "criterio": "sinais contraditórios persistentes, alta redundância ou ausência de validade discriminante",
+    "n_paises_com_EIS": 23,
+    "correlacao_de_postos_entre_componentes": {
+      "I_HC/C65 × L": 0.127,
+      "I_HC/C65 × 1/(1+λ)": -0.552,
+      "L × 1/(1+λ)": -0.02
+    },
+    "eis_vs_n_estrela_spearman": 0.579,
+    "eis_vs_crescimento_2024_2049_spearman": 0.529,
+    "distribuicao_por_regime": {
+      "Equilíbrio sustentável": 15,
+      "Tensão moderada": 5,
+      "Alerta crítico": 3
+    },
+    "resultado": "indeterminado: o IES não existe; no EIS, não há redundância forte entre componentes (Spearman em módulo ≥ 0,8) e os regimes do EIS na tese não discriminam os países (15 de 23 caem em 'Equilíbrio sustentável')",
+    "limite": "Limiares 0,12 / 0,08 / 0,04 não calibrados para a escala de λ adotada (produtividade industrial relativa); I_HC sem as horas parentais (CHR); NGA sem L."
+  },
+  "F10": {
+    "teste": "Elasticidade do capital humano por criança em TFR muito baixa",
+    "criterio": "limiares do texto: ≤ −0,5 com IC que inclui −0,9 → refutada; > −0,5 com IC que exclui −0,9 → corroborada; demais → indeterminado",
+    "todos": {
+      "n": 24,
+      "elasticidade": -0.68,
+      "ep": 0.161,
+      "ic95": [
+        -1.014,
+        -0.347
+      ]
+    },
+    "tfr_igual_ou_acima_de_1,5": {
+      "n": 19,
+      "elasticidade": -0.716,
+      "ep": 0.202,
+      "ic95": [
+        -1.143,
+        -0.29
+      ]
+    },
+    "tfr_abaixo_de_1,5_por_5_anos": {
+      "n": 5,
+      "elasticidade": -2.628,
+      "ep": 2.479,
+      "ic95": [
+        -10.516,
+        5.259
+      ]
+    },
+    "paises_do_subconjunto_baixo": [
+      "DEU",
+      "ITA",
+      "JPN",
+      "KOR",
+      "POL"
+    ],
+    "referencia_lee_mason_2010": -0.9,
+    "resultado": "refutada pela regra literal (elasticidade ≤ −0,5 com IC que inclui −0,9)",
+    "leitura_prudente": "o subconjunto tem 5 países e o IC95% vai de -10,5 a 5,3: inclui também valores acima de −0,5 e a variação da TFR dentro do subconjunto é pequena; o teste praticamente não tem poder para distinguir as duas leituras.",
+    "limite": "Seção transversal de perfis de anos distintos (2004–2018); gasto sem as horas parentais; descritivo, sem causalidade."
   },
   "nao_executados": {
-    "F2": "Validade convergente: exige especificações pré-registradas e medidas demográficas externas definidas; não há registro prévio.",
-    "F3": "Valor incremental: exige variável-alvo e previsão fora da amostra com benchmarks (TFR, razão de dependência); não definidos.",
+    "F3": "Valor incremental: rodado de forma exploratória em 14/11/2026, fora deste script (Seção 9-B do EcoPol); aqui não é reexecutado porque o alvo disponível (projeção da ONU) não é desfecho observado.",
     "F6": "Políticas e conjuntura: exige desenho de efeito causal (diferença-em-diferenças etc.) por política; não há estimativas.",
-    "F7": "NTAI/Farol: o Farol depende do Fator_Alocativo (NTA), ainda não integrado.",
-    "F8": "IES/EIS: o índice não está implementado neste repositório.",
     "F9": "Replicação externa: precisa de equipe independente; não é executável pelo autor nem por este sistema."
   }
 }

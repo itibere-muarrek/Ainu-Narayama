@@ -33,8 +33,13 @@ data/processed/*
 !data/raw/un_wpp_historico.csv
 !data/raw/convergencia_un.csv
 !data/raw/nta_perfis_C_YL_S.csv
+!data/raw/nta_transferencias_ihc.csv
+!data/raw/wdi_glocalizacao.csv
+!data/raw/un_indicadores_testes.csv
+!data/raw/un_projecao_testes.csv
 !data/processed/n_index_2024.csv
 !data/processed/n_index_historico.csv
+!data/processed/indices_sistemicos_2024.csv
 !data/processed/projecao_inputs.npz
 
 # IDE

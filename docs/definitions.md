@@ -67,6 +67,19 @@ altos esperados dado o grande desequilíbrio demográfico entre as duas faixas n
 Implementação: `src.nta_derivados.fluxo_etario_farol` (NTA(0–25), NTA(65+)) alimenta `calcular_fator_alocativo` e
 `classificar_farol_alocativo` (`src/indices.py`), chamados em `src.data_pipeline.executar_pipeline_completo`.
 
+**Versão líquida (11/12/2026, fora do N* e do farol publicados).** Com as transferências públicas por idade do NTA
+(`data/raw/nta_transferencias_ihc.csv`, 20 países), o Fator_Alocativo líquido é Σ₀₋₂₅ (TGI − TGO)·pop ÷ Σ₆₅₊ (TGI − TGO)·pop,
+população da ONU de 2024 (`src/nta_transferencias.py`; saída em `data/processed/indices_sistemicos_2024.csv`). Ele discorda do
+proxy: em 6 países (ARG, BRA, CHL, CHN, CRI, KOR) o proxy dá `+` e o líquido, `−`, e 12 dos 20 ficam `−` com os mesmos limiares.
+Nenhum substitui o outro sem decisão do autor. Detalhes e limites: [`indices_sistemicos.md`](indices_sistemicos.md).
+
+## 5-bis. Fator L, λ e EIS (11/12/2026)
+
+L = 1 − importações/PIB (limitado a [0, 1]); λ, "Proxy de Produtividade Industrial" = (valor adicionado da indústria, % do PIB) ÷
+(emprego na indústria, % do emprego), adimensional (WDI, `src/glocalizacao.py`); EIS = [I_HC(0–25) ÷ C(65+)] × L × 1/(1+λ), com I_HC =
+gasto público e privado em educação e saúde (NTA), sem as horas parentais. 23 países; limiares dos regimes não calibrados. Fonte, formas
+canônicas adotadas e limites: [`indices_sistemicos.md`](indices_sistemicos.md) e [`nta_transferencias_fonte.md`](nta_transferencias_fonte.md).
+
 ## 6. PQDF-N\* (qualidade, decomposição e falseabilidade)
 
 Camadas do protocolo (EcoPol V1_1, Anexo 9):
@@ -110,8 +123,10 @@ mas a zona de vários países muda com pequenas escolhas metodológicas.
 
 1. O N\*_Estrutural e a camada B do PQDF-N\* não estão implementados.
 2. O proxy de migração (estoque de imigrantes, não nascimentos de mães imigrantes) difere da definição do texto.
-3. Testes F2, F3, F6, F7, F8 e F9 não foram executados; F5 é indeterminado. Ver o arquivo de testes.
-4. O Fator_Alocativo e o farol não têm dado.
+3. Testes F6 e F9 não foram executados e o F3 só de forma exploratória (14/11/2026, fora do script); F8 é parcial (só o EIS, sem o IES); F2, F5, F7 e F10 foram executados em 11/12/2026 com
+   especificações e limiares definidos no mesmo dia, sem pré-registro externo. Ver [`testes_pqdf_n_estrela.md`](testes_pqdf_n_estrela.md).
+4. O Fator_Alocativo e o farol têm dado para 21 dos 30 países (proxy do déficit do ciclo de vida); a versão líquida cobre 20 e o EIS, 23.
+   O IES não está implementado.
 5. A composição de perfis é escolha do autor e fica fixa na simulação, mesmo quando a TFR muda muito.
 
 ## 10. Referências

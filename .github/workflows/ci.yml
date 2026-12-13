@@ -76,7 +76,7 @@ jobs:
           print('Checagem de regressão (convergência): OK')
           "
 
-      - name: Testes PQDF-N* (F1 reprodutibilidade; F4 informativo)
+      - name: Testes PQDF-N* (F1 reprodutibilidade; F2–F10 informativos)
         run: |
           python scripts/testes_pqdf.py > /dev/null
           python -c "
@@ -85,6 +85,9 @@ jobs:
           assert r['F1']['resultado'] == 'passa', 'F1 (reprodutibilidade) falhou'
           print('F1:', r['F1']['resultado'], '| F4:', r['F4']['resultado'])
           "
+
+      - name: Testes dos índices sistêmicos (Fator_Alocativo líquido, L, λ, EIS) e dos testes F2–F10
+        run: python test_indices_sistemicos.py
 
       - name: Rodar teste de cálculo (Brasil, informativo)
         run: python test_calculo_brasil.py
