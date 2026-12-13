@@ -26,7 +26,7 @@ automação do setor, que a Tabela 7.1 usa como justificativa. A tese precisa re
 | NGII | N\*_Obs do AINU (`data/processed/n_index_2024.csv`) | já no repositório | 30 países | — |
 | L e λ do país | AINU (`data/processed/indices_sistemicos_2024.csv`), Banco Mundial | já no repositório | 29 e 30 países | CC BY 4.0 |
 | NSII | Worldwide Governance Indicators, Banco Mundial (fonte 3): efetividade do governo, Estado de direito, qualidade regulatória, nota 0–100 | API, automático | 30 países, 2018–2025 | CC BY 4.0 |
-| NCII | World Values Survey, onda 7 (2017–2022) | manual, com cadastro (seção 4) | países que participaram da onda 7 | termos do WVS: só os agregados vão para o repositório |
+| NCII | World Values Survey, onda 7 (2017–2022), completado pelo European Values Study, rodada 5 (2017–2021, GESIS ZA7503) para França, Itália, Polônia e Suécia | manual, com cadastro (seção 4) | 25 dos 30 países; faltam Congo, Costa Rica, Paraguai, Arábia Saudita e África do Sul | termos do WVS e do EVS: só os agregados vão para o repositório |
 | L setorial, comércio bilateral | OCDE, TiVA edição 2026 (Principal Indicators, levels) | API SDMX, automático | cerca de 80 economias, 45 setores, até 2024 | CC BY 4.0 |
 | λ setorial, participação do trabalho | OCDE, TiM edição 2025 (Trade in Employment) | API SDMX, automático | cerca de 80 economias, 45 setores | CC BY 4.0 |
 
@@ -42,7 +42,7 @@ estão todos cobertos.
 | `wgi.csv` | `scripts/ivat/coletar_wgi.py` | codigo, indicador (GOV_WGI_GE.SC, RL.SC, RQ.SC), ano, valor (0–100) |
 | `oecd_setores.csv` | `scripts/ivat/coletar_oecd.py` | codigo, setor (ISIC rev. 4), medida, unidade, mult, ano, valor |
 | `oecd_bilateral.csv` | `scripts/ivat/coletar_oecd.py` | codigo (importador, 21 países NTA), parceiro (exportador), setor, ano (último), imgr_musd |
-| `wvs_ncii.csv` | `scripts/ivat/processar_wvs.py` (manual) | codigo, ano_pesquisa, n, confianca_interpessoal, confianca_instituicoes, ncii |
+| `wvs_ncii.csv` | `scripts/ivat/processar_wvs.py` (manual) | codigo, fonte (WVS7 ou EVS5), ano_pesquisa, n, confianca_interpessoal, confianca_instituicoes, ncii |
 
 Medidas da OCDE (parceiro = mundo, milhões de US$ correntes salvo indicação):
 
@@ -85,8 +85,15 @@ Medidas da OCDE (parceiro = mundo, milhões de US$ correntes salvo indicação):
    Wave 7**, formato CSV.
 2. Conferir no codebook da versão baixada os números das perguntas: Q57 (confiança interpessoal), Q69 polícia, Q70
    tribunais, Q71 governo, Q73 parlamento. Se mudarem, ajustar `VARIAVEIS` em `scripts/ivat/processar_wvs.py`.
-3. Rodar `python scripts/ivat/processar_wvs.py CAMINHO_DO_CSV` e depois `python scripts/ivat/montar_paineis.py`.
-4. O arquivo bruto do WVS **não** vai para o repositório; só `data/ivat/raw/wvs_ncii.csv`.
+3. Para França, Itália, Polônia e Suécia, que não estão no WVS 7: na GESIS (login gratuito), estudo **ZA7503**
+   ("EVS Trend File 1981-2017"), baixar o arquivo **Stata (.dta)**. O script usa só a rodada 5 (2017–2021); as
+   variáveis são as do questionário integrado (A165, E069_06, E069_17, E069_11, E069_07), com a mesma codificação.
+4. Rodar `python scripts/ivat/processar_wvs.py CAMINHO_DO_CSV_WVS --evs CAMINHO_DO_DTA_EVS` e depois
+   `python scripts/ivat/montar_paineis.py`. Nos países presentes nas duas pesquisas vale o WVS 7; o EVS aparece só como
+   conferência (13/12/2026: Reino Unido 0,46 e 0,46; Rússia 0,36 e 0,38; Alemanha 0,54 e 0,48).
+5. Os arquivos brutos do WVS e do EVS **não** vão para o repositório; só `data/ivat/raw/wvs_ncii.csv`.
+6. Costa Rica, África do Sul, Congo, Paraguai e Arábia Saudita não estão em nenhuma das duas rodadas. Candidata para a
+   Costa Rica: Latinobarómetro (mesmas perguntas de confiança, escala parecida).
 
 Proposta de NCII (13/12/2026, para o autor confirmar): média entre a proporção que confia na maioria das pessoas e a
 proporção média que confia "muito" ou "bastante" na polícia, nos tribunais, no governo e no parlamento.
