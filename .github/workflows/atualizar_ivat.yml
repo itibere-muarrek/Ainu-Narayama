@@ -6,7 +6,7 @@ name: "Robô dia 6: base do IVAT"
 #
 # 1. Coleta: WGI do Banco Mundial (NSII) e OCDE TiVA 2026 + TiM 2025 (setores e comércio bilateral).
 # 2. Vigia (scripts/robo_vigia_fontes.py --grupo dia6): atualização do WGI e edição nova do TiVA/TiM; lembrete do WVS.
-# 3. Monta os painéis (data/ivat/processed/) e roda o teste da base.
+# 3. Monta os painéis (data/ivat/processed/), calcula o IES e a matriz IVAT (src/ivat.py) e roda os testes.
 # 4. Se algo mudou: abre um Pull Request = pedido de autorização. Merge = autorizado, fechar = recusado.
 # 5. Sempre: abre a issue "Relatório do robô" do mês (fecha a do mês anterior).
 # Horário: 03:00 UTC = 00:00 em Brasília. O GitHub pode atrasar tarefas agendadas em algumas horas.
@@ -55,16 +55,21 @@ jobs:
       - name: Montar os painéis
         run: python scripts/ivat/montar_paineis.py
 
+      - name: Calcular o IES e a matriz IVAT
+        run: python -m src.ivat
+
       - name: Os dados mudaram?
         id: dados
         run: |
           if git diff --quiet -- $DADOS; then echo "mudou=false" >> "$GITHUB_OUTPUT"; else echo "mudou=true" >> "$GITHUB_OUTPUT"; fi
 
-      - name: Teste da base do IVAT
+      - name: Testes da base do IVAT e do cálculo do IES/IVAT
         id: testes
         if: steps.dados.outputs.mudou == 'true'
         continue-on-error: true
-        run: python test_ivat_base.py
+        run: |
+          python test_ivat_base.py
+          python test_ivat.py
 
       - name: Resumo do impacto no NSII
         id: resumo

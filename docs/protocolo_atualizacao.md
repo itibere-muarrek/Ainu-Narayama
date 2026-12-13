@@ -39,6 +39,8 @@ Quando os dados mudam, o robô recalcula:
   testes PQDF-N\* e o teste do ranking.
 - **Dia 2:** índices sistêmicos (`data/processed/indices_sistemicos_2024.csv`, `docs/indices_sistemicos.md`),
   testes PQDF-N\* e o teste dos índices.
+- **Dia 6:** painéis da base do IVAT, IES por país e por setor, matriz IVAT e cenários do τ
+  (`data/ivat/processed/`, `docs/ivat_dicionario.md`) e os testes da base e do cálculo.
 
 O robô **não** regera a projeção por coorte (`projecao_inputs.npz`, que precisa do cache da ONU), a curva J, as
 coortes, a pressão entre gerações nem o instantâneo do narayama.live. Isso é feito à mão quando a mudança for 🔴.

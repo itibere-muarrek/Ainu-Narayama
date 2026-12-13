@@ -160,6 +160,16 @@ def main() -> None:
     print(f"[ok] ivat_matriz.csv: {len(m)} pares A/B × setor")
     print(f"[ok] ivat_cobertura.csv: {len(c)} linhas país × setor")
 
+    # cenários (src/ivat_cenarios.py)
+    from src import ivat_cenarios as cen
+    n_estrela = pd.read_csv(RAIZ / "data" / "processed" / "n_index_2024.csv").set_index("codigo")["n_estrela"]
+    ies_c = cen.ies_cenarios(p, n_estrela, ies_s[["codigo", "setor", "tipo", "L_setor", "lambda_setor"]])
+    tau_c = cen.tau_cenarios(m, ies_s, list(GRUPOS_7_1))
+    ies_c.to_csv(OUT / "ies_cenarios.csv", **kw)
+    tau_c.to_csv(OUT / "tau_cenarios.csv", **kw)
+    print(f"[ok] ies_cenarios.csv: {len(ies_c)} linhas (6 variantes da fórmula)")
+    print(f"[ok] tau_cenarios.csv: {len(tau_c)} linhas ({tau_c.groupby(['gap', 'alpha', 'teto', 'convergencia']).ngroups} cenários do τ)")
+
 
 if __name__ == "__main__":
     main()

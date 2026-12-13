@@ -65,7 +65,43 @@ def test_matriz():
     assert c.cobertura.dropna().between(0, 1).all()
 
 
+def test_regra_tau():
+    from src import ivat_cenarios as cen
+    assert np.isclose(cen.gap_simetrico(0.55, 0.34), 0.21 / 0.89)
+    assert cen.gap_simetrico(0.3, 0.3) == 0
+    tr = cen.trajetoria_tau(np.array([0.1]), np.array([0.2]), alpha=1.0, teto=None, c=0.0, periodos=(0, 1, 2))
+    assert np.isclose(tr[1][0], 0.12) and np.isclose(tr[2][0], 0.144)
+    # teto limita τ(0) e cada passo
+    tr = cen.trajetoria_tau(np.array([0.8, -0.8]), np.array([0.5, 0.5]), alpha=1.0, teto=0.5, c=0.0, periodos=(0, 5))
+    assert np.allclose(tr[0], [0.5, -0.5]) and np.allclose(tr[5], [0.5, -0.5])
+    # convergência total (c = 1): gap some depois do 1º passo
+    tr = cen.trajetoria_tau(np.array([0.1]), np.array([0.2]), alpha=1.0, teto=None, c=1.0, periodos=(1, 5))
+    assert np.isclose(tr[1][0], 0.12) and np.isclose(tr[5][0], 0.12)
+    # NGII com teto 1 e N*/(1+N*)
+    assert cen.escala_ngii(np.array([0.5, 3.0]), None, "ngii_teto1").tolist() == [0.5, 1.0]
+    assert np.isclose(cen.escala_ngii(None, 1.0, "nstar_norm"), 0.5)
+
+
+def test_cenarios():
+    from src import ivat_cenarios as cen
+    c = pd.read_csv(OUT / "ies_cenarios.csv")
+    assert c.groupby(["escala_ngii", "fator_lambda"]).ngroups == 6
+    base = c[(c.escala_ngii == "ngii_norm") & (c.fator_lambda == "com")].set_index(["codigo", "setor"]).ies_setor
+    s = pd.read_csv(OUT / "ies_setor.csv").set_index(["codigo", "setor"]).ies_setor
+    assert np.allclose(base.reindex(s.index), s, rtol=0, atol=1e-4, equal_nan=True), "variante-base deve reproduzir ies_setor.csv"
+    sem = c[(c.escala_ngii == "ngii_norm") & (c.fator_lambda == "sem")].set_index(["codigo", "setor"]).ies_setor
+    par = pd.concat([sem.rename("sem"), base.rename("com")], axis=1).dropna()
+    assert (par["sem"] >= par["com"] - 1e-9).all(), "sem 1/(1+λ) o IES não pode cair"
+
+    t = pd.read_csv(OUT / "tau_cenarios.csv", dtype={"teto": str})
+    assert t.groupby(["gap", "alpha", "teto", "convergencia"]).ngroups == 72
+    assert set(t["T"]) == set(cen.PERIODOS)
+    for teto in ("1.0", "0.5", "0.25"):
+        v = t[t.teto == teto][["tau_ponderado", "tau_mediana"]].abs().max().max()
+        assert v <= float(teto) + 1e-9, f"τ acima do teto {teto}"
+
+
 if __name__ == "__main__":
-    for f in (test_formulas, test_ies_pais, test_ies_setor, test_matriz):
+    for f in (test_formulas, test_ies_pais, test_ies_setor, test_matriz, test_regra_tau, test_cenarios):
         f()
         print(f"[ok] {f.__name__}")

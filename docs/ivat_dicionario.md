@@ -113,7 +113,7 @@ proporção média que confia "muito" ou "bastante" na polícia, nos tribunais, 
 ## 6. Cálculo do IES e do IVAT (fase 2)
 
 `python -m src.ivat` lê `data/ivat/processed/painel_pais.csv`, `painel_setor.csv` e `data/ivat/raw/oecd_bilateral.csv`
-e grava quatro arquivos em `data/ivat/processed/`. Teste: `python test_ivat.py` (também no CI).
+e grava seis arquivos em `data/ivat/processed/` (os dois de cenários na seção 6.5). Teste: `python test_ivat.py` (também no CI).
 
 ### 6.1 Fórmulas
 
@@ -167,12 +167,54 @@ do TiM = valu_empn × empn), não pela média dos IES. O λ do grupo só é calc
 - L_setor = 0 (Suécia, B05_06: sem produção doméstica) dá IES = 0; o IVAT com esse país como parceiro fica n/d.
 - O NCII de China e Vietnã (ressalva) eleva o núcleo desses países e reduz o IVAT de quem importa deles.
 
-### 6.5 Pendências
+### 6.5 Cenários (decisão do autor de 13/12/2026, `src/ivat_cenarios.py`)
 
-1. **Definição de IES_gap** na regra τ(T+1) = τ(T) × [1 + α · IES_gap]: a tese não define o gap. Candidata:
-   IES_gap = IVAT(A/B, X), ou seja, IES(A, X)/IES(B, X) − 1. Com α = 1, τ cresce sem limite enquanto o gap for
-   positivo; a regra precisa de teto ou de gap que caia com o tempo. Por isso o τ ainda não é calculado em série.
+O autor pediu cenários com opções em três frentes: a fórmula do IES setorial, o α e o limite da regra do τ, e a
+convergência do IES no tempo. O IES_gap entra em duas definições.
+
+**Fórmula do IES setorial** (`ies_cenarios.csv`, país × setor × variante): 6 variantes.
+
+| escala_ngii | Fórmula | fator_lambda |
+|---|---|---|
+| ngii_norm (base) | NGII / (1 + NGII) | com: × 1/(1 + λ(A, X)) (base) |
+| nstar_norm | N\*_Obs / (1 + N\*_Obs) | sem: fórmula V.V aplicada ao setor |
+| ngii_teto1 | min(NGII, 1) | |
+
+**Regra do τ** (`tau_cenarios.csv`), sobre a fórmula-base e os 7 grupos da Tabela 7.1:
+
+| Parâmetro | Opções |
+|---|---|
+| τ(0) | IVAT(A/B, X) da fórmula-base, limitado ao teto |
+| τ(T+1) | τ(T) × [1 + α · gap(T)], limitado a [−teto, teto] a cada passo |
+| gap = simetrico | (IES_A − IES_B) / (IES_A + IES_B), entre −1 e 1 |
+| gap = meta | IES_meta(X) − IES_A, com IES_meta = mediana do IES do setor entre os países com IES |
+| α | 1,0 (tese), 0,5, 0,25 |
+| teto | sem, 100%, 50%, 25% |
+| convergência c | gap(T) = gap(0) × (1 − c)^T, c = 0 (IES estáticos), 0,10, 0,25 |
+| T | 0, 1, 2, 5, 10 (períodos de ajuste) |
+
+São 72 cenários (2 gaps × 3 α × 4 tetos × 3 convergências). Colunas: codigo (país A), setor (grupo), gap, alpha,
+teto, convergencia, T, tau_ponderado (média sobre os parceiros B, ponderada pelas importações de A vindas de B em
+2024; só para os importadores com NTA), tau_mediana (sem ponderação), n_parceiros.
+
+O que os cenários mostram (13/12/2026):
+
+- **Sem teto e sem convergência, o τ explode** com gap simétrico: Brasil, Eletrônicos, α = 1: τ ponderado de −32% em
+  T = 0 a +615% em T = 10. Com convergência de 25% ao período, chega a +53%; com teto de 100%, a +16%.
+- **A regra é multiplicativa:** quando o τ é negativo (desconto) e o gap também, o desconto **encolhe** em direção a
+  zero; quando os dois são positivos, a sobretaxa cresce. Com gap "meta" o sinal do gap não depende do parceiro, e
+  um τ negativo pode ficar ainda mais negativo (Nigéria, Eletrônicos, sem teto: −96% para −171% em T = 10).
+- **O gap "meta" é pequeno** (unidades de IES, de 0,01 a 0,1) e move o τ devagar. O Brasil coincide com a mediana em
+  Eletrônicos (0,065), então o τ dele fica parado nesse grupo.
+- **Fórmula:** sem o fator 1/(1 + λ), o IES setorial sobe 2 a 4 vezes (Brasil, Eletrônicos: 0,065 para 0,236) e fica
+  mais perto da escala dos valores ilustrativos da Tabela 7.1. As três escalas do NGII mudam pouco o resultado.
+
+### 6.6 Pendências
+
+1. Escolher, entre os cenários, o desenho da regra do τ (gap, α, teto e convergência) que entra na tese.
 2. Latinobarómetro para o NCII de Costa Rica e Paraguai.
 3. Ampliar o pipeline do N\* para os principais exportadores fora dos 30 (cobertura da seção 6.4).
-4. O robô do dia 6 monta os painéis, mas não roda `src/ivat.py`; o IES e o IVAT são recalculados à mão.
-5. Registrar na tese a mudança da fórmula do IES setorial (seção 6.1).
+4. Registrar na tese a mudança da fórmula do IES setorial (seção 6.1).
+
+O robô do dia 6 recalcula o IES, o IVAT e os cenários (`python -m src.ivat`) depois de montar os painéis, e roda
+`test_ivat.py` junto com `test_ivat_base.py` (decisão do autor de 13/12/2026).
