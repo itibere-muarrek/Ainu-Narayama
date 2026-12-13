@@ -104,7 +104,32 @@ def test_cenarios():
         assert v <= float(teto) + 1e-9, f"τ acima do teto {teto}"
 
 
+def test_automacao():
+    from src import ivat_automacao as aut
+    a = pd.read_csv(OUT / "automacao_medidas.csv")
+    assert a.s_L.dropna().between(0, 1, inclusive="right").all(), "parte do trabalho fora de (0, 1]"
+    v = a.dropna(subset=["s_L"])
+    assert np.allclose(1 / (1 + v.lambda_capital), v.s_L, atol=1e-3), "com λ_capital, 1/(1+λ) deve ser s_L"
+    if not aut.IFR.exists():
+        assert a.lambda_robos.isna().all(), "sem o arquivo da IFR, λ_robos deve ficar n/d"
+    d = pd.read_csv(OUT / "ivat_automacao.csv")
+    assert set(d.medida) == set(aut.MEDIDAS)
+    k = d.dropna(subset=["ivat_total", "fator_glocalizacao", "fator_social", "fator_automacao"])
+    prod = (1 + k.fator_glocalizacao) * (1 + k.fator_social) * (1 + k.fator_automacao)
+    assert np.allclose(prod, 1 + k.ivat_total, rtol=1e-3), "a decomposição deve reproduzir o IVAT"
+    # a medida "relativo" reproduz a matriz IVAT da fórmula-base
+    m = pd.read_csv(OUT / "ivat_matriz.csv").set_index(["pais_a", "pais_b", "setor"]).ivat
+    r = k[k.medida == "relativo"].set_index(["pais_a", "pais_b", "setor"]).ivat_total
+    j = pd.concat([r.rename("r"), m.rename("m")], axis=1, join="inner").dropna()
+    j = j[j.m > -0.99]
+    assert np.allclose(1 + j.r, 1 + j.m, rtol=2e-3)
+    p = pd.read_csv(OUT / "ivat_peso_fatores.csv")
+    soma = p[["fator_glocalizacao", "fator_social", "fator_automacao"]].sum(axis=1)
+    assert np.allclose(soma, 1, atol=0.02), "os pesos dos três fatores somam 1"
+
+
 if __name__ == "__main__":
-    for f in (test_formulas, test_ies_pais, test_ies_setor, test_matriz, test_regra_tau, test_cenarios):
+    for f in (test_formulas, test_ies_pais, test_ies_setor, test_matriz, test_regra_tau, test_cenarios,
+              test_automacao):
         f()
         print(f"[ok] {f.__name__}")

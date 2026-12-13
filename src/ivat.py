@@ -170,6 +170,23 @@ def main() -> None:
     print(f"[ok] ies_cenarios.csv: {len(ies_c)} linhas (6 variantes da fórmula)")
     print(f"[ok] tau_cenarios.csv: {len(tau_c)} linhas ({tau_c.groupby(['gap', 'alpha', 'teto', 'convergencia']).ngroups} cenários do τ)")
 
+    # IVAT de automação: três medidas comparáveis entre países e decomposição (src/ivat_automacao.py)
+    from src import ivat_automacao as aut
+    b_aut = aut.lambdas(aut.base_setorial(s, GRUPOS_7_1, ANO_SETOR), aut.ler_robos())
+    nuc = ies_p.set_index("codigo")["nucleo"]
+    pares = m[["pais_a", "pais_b", "setor", "imgr_a_de_b_musd"]]
+    dec_g = aut.decompor(b_aut, nuc, pares[pares.setor.isin(list(GRUPOS_7_1))])
+    dec_45 = aut.decompor(b_aut, nuc, pares[~pares.setor.isin(list(GRUPOS_7_1))])
+    pesos = pd.concat([aut.peso_dos_fatores(dec_g).assign(setores="tabela_7_1"),
+                       aut.peso_dos_fatores(dec_45).assign(setores="ocde_45")], ignore_index=True)
+    cols_b = ["codigo", "setor", "L_setor", "s_L", "va_trab", "lambda_relativo", "lambda_capital", "lambda_va_usd",
+              "lambda_robos"]
+    b_aut[cols_b].round(4).sort_values(["codigo", "setor"]).to_csv(OUT / "automacao_medidas.csv", **kw)
+    dec_g.to_csv(OUT / "ivat_automacao.csv", **kw)
+    pesos.to_csv(OUT / "ivat_peso_fatores.csv", **kw)
+    print(f"[ok] ivat_automacao.csv: {len(dec_g)} linhas (grupos da Tabela 7.1 × 4 medidas)")
+    print(pesos.to_string(index=False))
+
 
 if __name__ == "__main__":
     main()

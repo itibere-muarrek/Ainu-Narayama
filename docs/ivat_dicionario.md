@@ -235,3 +235,97 @@ no glossário (IES), "Ainda não implementado no AINU" trocado pela data e cober
 
 O robô do dia 6 recalcula o IES, o IVAT e os cenários (`python -m src.ivat`) depois de montar os painéis, e roda
 `test_ivat.py` junto com `test_ivat_base.py` (decisão do autor de 13/12/2026).
+
+## 7. IVAT de automação e interpretação (13/12/2026, `src/ivat_automacao.py`)
+
+O IVAT busca a **isometria competitiva entre automação e trabalho** (Cap. 11.1). Como a decisão política depende da
+leitura dos números, o IVAT é decomposto em três fatores, e a parte de automação é medida de três formas comparáveis
+entre países.
+
+### 7.1 Decomposição
+
+1 + IVAT(A/B, X) = [L(A,X) / L(B,X)] × [núcleo(A) / núcleo(B)] × [(1 + λ(B,X)) / (1 + λ(A,X))]
+
+| Fator | Mede | Coluna |
+|---|---|---|
+| L(A,X) / L(B,X) − 1 | glocalização: quanto do uso do setor cada país produz internamente | fator_glocalizacao |
+| núcleo(A) / núcleo(B) − 1 | pilares sociais: NGII normalizado, NCII e NSII | fator_social |
+| (1 + λ(B,X)) / (1 + λ(A,X)) − 1 | **automação × trabalho** (o "IVAT de automação") | fator_automacao |
+
+Os três fatores multiplicados reproduzem o IVAT total.
+
+### 7.2 Medidas de automação (λ)
+
+| Medida | λ(A, X) | Comparável entre países? | O que capta |
+|---|---|---|---|
+| relativo (atual) | VA por trabalhador do setor ÷ VA por trabalhador da economia do próprio país | não | dualismo interno: país com média baixa tem λ alto em todo setor moderno |
+| capital | (1 − s_L) / s_L, s_L = remuneração do trabalho ÷ VA do setor; então 1/(1+λ) = s_L | sim | quanto do valor produzido não volta ao trabalho, por automação **ou** por trabalho barato |
+| va_usd | VA por trabalhador em US$ ÷ mediana do setor entre os países | sim | nível de produtividade, misturado com salários e preços (separa ricos de pobres) |
+| robos | densidade de robôs ÷ mediana, só indústria de transformação | sim | automação direta; a tese prefere esta versão (Cap. 10.2) |
+
+Com a medida "capital", o IVAT de automação é s_L(A) / s_L(B) − 1: é positivo quando o parceiro B paga ao trabalho uma
+parte menor do valor que produz no setor.
+
+### 7.3 Resultado
+
+Parte da variação de ln(1 + IVAT) explicada por cada fator (`ivat_peso_fatores.csv`):
+
+| Setores | Medida | Glocalização | Social | Automação |
+|---|---|---|---|---|
+| 7 grupos da Tabela 7.1 | relativo | 76% | 5% | 19% |
+| | capital | 60% | 8% | 32% |
+| | va_usd | 55% | 0% | 45% |
+| 45 setores da OCDE | relativo | 50% | 6% | 45% |
+| | capital | 42% | 10% | 48% |
+| | va_usd | 55% | 2% | 43% |
+
+As três medidas discordam entre si: correlação de Spearman de 0,38 (relativo × capital), 0,25 (relativo × va_usd) e
+−0,03 (capital × va_usd). Exemplos do Brasil (IVAT de automação):
+
+| Setor × parceiro | relativo | capital | va_usd |
+|---|---|---|---|
+| Eletrônicos × China | −40% | −17% | −15% |
+| Eletrônicos × Índia | +232% | +77% | +19% |
+| Eletrônicos × EUA | −13% | −21% | +259% |
+| Autopeças × China | −3% | +116% | +11% |
+| Vestuário × Vietnã | +31% | −19% | 0% |
+
+### 7.4 Interpretação para a decisão política
+
+1. **O IVAT da fórmula-base é sobretudo um instrumento de glocalização.** Nos grupos da Tabela 7.1, 55% a 76% da
+   variação vem do L setorial, isto é, de quanto cada país depende de importação no setor, e não da automação. Um
+   IVAT positivo pode significar apenas que B importa mais do que A naquele setor.
+2. **O fator social pesa pouco** (0% a 10%): NGII, NCII e NSII mudam o nível do IES, mas quase não mudam a razão
+   entre países dentro do setor.
+3. **O λ atual não serve para isometria entre países.** Ele trata a Índia como muito automatizada em eletrônicos
+   porque a média da economia indiana é baixa, e trata a China como menos automatizada que o Brasil.
+4. **"va_usd" mede riqueza, não automação.** O IVAT de automação fica alto contra EUA e Alemanha em quase todos os
+   setores; na prática seria uma tarifa sobre países ricos.
+5. **"capital" é a medida mais próxima da preocupação da tese** (o valor que não volta ao trabalho e à reprodução
+   social), mas não distingue automação de trabalho barato: Egito, Tailândia e Índia pagam a menor parte ao trabalho
+   em eletrônicos. Na linguagem da Tabela 7.1, ela capta a "competição predatória com baixo custo social" junto com a
+   automação.
+6. **Só a densidade de robôs mede automação diretamente**, e ainda não há dado (seção 7.5).
+7. **Recomendação de leitura:** publicar o IVAT de automação separado do IVAT total, sempre com a medida declarada, e
+   não ler o IVAT total como medida de automação.
+
+Cautelas dos dados: a parte do trabalho do TiM (LABR/VALU) fica em torno de 20% a 30% da economia, abaixo da parte do
+trabalho das contas nacionais (perto de 50% nos países ricos), provavelmente por diferença de conceito; por isso só a
+razão entre países é usada. Dez setores com parte do trabalho acima de 100% (erros da fonte, ex.: Costa Rica C29) ficam
+de fora. O VA por trabalhador de Marrocos tem valores muito baixos em alguns setores (C19, C26).
+
+### 7.5 Arquivos e pendências
+
+| Arquivo | Conteúdo |
+|---|---|
+| `automacao_medidas.csv` | país × setor (45 + 7 grupos): L_setor, s_L, va_trab (US$), λ das quatro medidas |
+| `ivat_automacao.csv` | pares A/B × grupos da Tabela 7.1 × medida: IES, IVAT total e os três fatores, importações |
+| `ivat_peso_fatores.csv` | peso de cada fator por medida (grupos e 45 setores) |
+
+Pendências:
+1. **Densidade de robôs:** o IFR World Robotics é pago; os dados gratuitos (comunicados de imprensa) cobrem só os
+   países do topo e mudam entre edições (a China foi revista de 567 para 193 robôs por 10 mil trabalhadores). Para
+   usar, gravar `data/ivat/raw/ifr_densidade.csv` com colunas codigo, ano, densidade (robôs por 10 mil trabalhadores
+   da indústria); o cálculo já lê o arquivo.
+2. Decidir qual medida de automação entra no IES setorial da fórmula-base (hoje: relativo).
+3. Os cenários do τ (seção 6.5) usam a fórmula-base; refazer com a medida escolhida.
