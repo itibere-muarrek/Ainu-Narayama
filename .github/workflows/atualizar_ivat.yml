@@ -4,7 +4,8 @@ name: "Robô dia 6: base do IVAT"
 # Dia 6 de propósito: a base do IVAT usa o N*, o L e o λ coletados nos dias 1 e 2; os dias 3 a 5 ficam para o
 # autor aprovar esses pedidos antes.
 #
-# 1. Coleta: WGI do Banco Mundial (NSII) e OCDE TiVA 2026 + TiM 2025 (setores e comércio bilateral).
+# 1. Coleta: WGI do Banco Mundial (NSII), OCDE TiVA 2026 + TiM 2025 (setores e comércio bilateral) e encargos da
+#    OCDE (Global Revenue Statistics, Corporate Tax Statistics e Environmental Policy Stringency).
 # 2. Vigia (scripts/robo_vigia_fontes.py --grupo dia6): atualização do WGI e edição nova do TiVA/TiM; lembrete do WVS.
 # 3. Monta os painéis (data/ivat/processed/), calcula o IES e a matriz IVAT (src/ivat.py) e roda os testes.
 # 4. Se algo mudou: abre um Pull Request = pedido de autorização. Merge = autorizado, fechar = recusado.
@@ -43,10 +44,11 @@ jobs:
       - name: Instalar dependências
         run: pip install -r app/requirements.txt
 
-      - name: Coleta (WGI e OCDE)
+      - name: Coleta (WGI, OCDE e encargos)
         run: |
           python scripts/ivat/coletar_wgi.py
           python scripts/ivat/coletar_oecd.py
+          python scripts/ivat/coletar_encargos.py
 
       - name: Vigia das fontes
         id: vigia

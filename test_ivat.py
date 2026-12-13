@@ -128,8 +128,26 @@ def test_automacao():
     assert np.allclose(soma, 1, atol=0.02), "os pesos dos três fatores somam 1"
 
 
+def test_encargos():
+    if not (OUT / "encargos_pais.csv").exists():
+        return
+    p = pd.read_csv(OUT / "encargos_pais.csv")
+    assert len(p) == 30 and p.codigo.is_unique
+    for c in ("trabalho", "automacao", "ambiente", "regulacao", "ie"):
+        assert p[c].dropna().between(0, 1).all(), f"{c} fora de [0, 1]"
+    assert p.favorecimento_maquina.dropna().between(-1, 1).all()
+    assert p.loc[p.n_blocos < 3, "ie"].isna().all(), "IE só com 3 ou 4 blocos"
+    v = p[p.n_blocos == 4]
+    assert np.allclose(v.ie, v[["trabalho", "automacao", "ambiente", "regulacao"]].mean(axis=1), atol=1e-3)
+    m = pd.read_csv(OUT / "ivat_encargos.csv")
+    k = m.dropna(subset=["ivat_encargos"])
+    assert np.allclose(1 + k.ivat_encargos, k.ie_a / k.ie_b, rtol=1e-3)
+    x = m.merge(m, left_on=["pais_a", "pais_b"], right_on=["pais_b", "pais_a"]).dropna(subset=["gap_automacao_x"])
+    assert np.allclose(x.gap_automacao_x, -x.gap_automacao_y, atol=1e-3), "gap de automação deve ser antissimétrico"
+
+
 if __name__ == "__main__":
     for f in (test_formulas, test_ies_pais, test_ies_setor, test_matriz, test_regra_tau, test_cenarios,
-              test_automacao):
+              test_automacao, test_encargos):
         f()
         print(f"[ok] {f.__name__}")

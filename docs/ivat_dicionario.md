@@ -329,3 +329,67 @@ Pendências:
    da indústria); o cálculo já lê o arquivo.
 2. Decidir qual medida de automação entra no IES setorial da fórmula-base (hoje: relativo).
 3. Os cenários do τ (seção 6.5) usam a fórmula-base; refazer com a medida escolhida.
+
+## 8. Índice de Encargos e IVAT de encargos (13/12/2026, `src/ivat_encargos.py`)
+
+Decisão do autor: a isometria competitiva entre automação e trabalho se mede pelos **encargos**, não pela renda nem
+pelo líquido. O que importa é se B paga sobre o trabalhador, a máquina, o meio ambiente e a regulação o que A paga.
+Exemplo do autor: a FIAT do Brasil, que paga INSS, FGTS, licenças, logística reversa e ESG, diante de uma montadora
+que só importa da China. A assimetria entre o encargo do trabalho e o da automação é o centro ("a mágica"): a regra
+tributária costuma cobrar do trabalhador e não da máquina, que ainda abate a depreciação (Acemoglu, Manera e Restrepo,
+2020; valores a conferir no artigo antes de citar).
+
+### 8.1 Blocos (pesos iguais, decisão do autor)
+
+| Bloco | Indicador | Fonte (gratuita, CC BY 4.0) | Escala | Cobertura |
+|---|---|---|---|---|
+| trabalho | contribuições sociais (2000) + impostos sobre a folha (3000), governo geral, % do PIB | OCDE Global Revenue Statistics | mín–máx na amostra | 25 (faltam ETH, IND, IRN, RUS, SAU) |
+| automacao | taxa efetiva marginal (EMTR) média sobre investimento em máquinas (TAN) e software (AWS), juros e inflação fixos | OCDE Corporate Tax Statistics | mín–máx | 26 (faltam ETH, IRN, MAR, RUS) |
+| ambiente | Environmental Policy Stringency, 0 a 6 | OCDE | ÷ 6 | 18, só até 2020 |
+| regulacao | qualidade regulatória (WGI RQ), 0 a 100 | Banco Mundial | ÷ 100 | 30 |
+
+- **IE** = média dos blocos disponíveis, só com 3 ou 4 blocos (25 países).
+- **favorecimento_maquina F** = trabalho − automacao, entre −1 e 1. F > 0: o trabalho carrega mais encargo que a
+  máquina, em comparação com a amostra.
+- **ivat_encargos(A/B)** = IE(A)/IE(B) − 1: positivo quando B produz com menos encargos que A.
+- **gap_automacao(A/B)** = F(B) − F(A): positivo quando B favorece mais a máquina sobre o trabalho do que A.
+
+Coleta: `scripts/ivat/coletar_encargos.py` → `data/ivat/raw/oecd_encargos.csv`, no robô do dia 6. Saídas:
+`encargos_pais.csv` (país) e `ivat_encargos.csv` (pares A × B, com as diferenças por bloco e as importações de A
+vindas de B, somadas sobre os setores).
+
+### 8.2 Resultado (13/12/2026)
+
+- **O Brasil tem a maior taxa efetiva sobre investimento em automação da amostra:** 58% em software e 27% em
+  máquinas. EUA, Alemanha (software) e Polônia **subsidiam** a automação (taxa efetiva negativa, de −12% a −14% em
+  software). O Brasil cobra muito do trabalho (8,7% do PIB) **e** da máquina; os EUA cobram 6,1% do PIB do trabalho e
+  subsidiam a máquina.
+- Favorecimento da máquina (F): Polônia +0,89, Alemanha +0,71, França +0,58, EUA +0,34; China −0,15; Brasil −0,50.
+- Brasil diante dos principais fornecedores (gap de automação, ivat de encargos): China +0,35 e +9%; EUA +0,84 e +35%;
+  Alemanha +1,21 e −15%; Argentina +0,29 e +21%; França +1,08 e −28%.
+- Leitura: diante de todos os grandes fornecedores, o sistema do parceiro favorece mais a máquina sobre o trabalho
+  do que o do Brasil. Pela métrica de encargos totais, o Brasil cobra mais que China, EUA e Argentina e menos que os
+  europeus e o Japão, porque o bloco ambiental e o de regulação puxam o Brasil para baixo (ver cautelas).
+
+### 8.3 Cautelas para a interpretação
+
+1. **Ambiente:** o EPS mede sobretudo política de clima e energia (impostos sobre carbono e diesel, limites de
+   emissão das usinas, apoio a renováveis). Não capta licenciamento ambiental, descarte e logística reversa nem ESG,
+   que são o centro do exemplo da FIAT. Por isso o Brasil aparece com o menor rigor (0,89 de 6). Falta uma medida de
+   exigência ambiental sobre a indústria.
+2. **Regulação:** o WGI RQ mede a **qualidade** da regulação para o setor privado, não o **peso** das exigências; um
+   valor alto pode significar regulação mais simples. O sinal pode estar invertido para o conceito do autor, e o mesmo
+   indicador já entra no NSII.
+3. **Trabalho em % do PIB** depende também da formalidade e da parte do trabalho na renda: países com muita
+   informalidade (Indonésia, Nigéria) aparecem com encargo quase zero, o que é real para o trabalhador informal, mas
+   não é a alíquota sobre o formal.
+4. **EMTR** é a taxa da lei aplicada a um investimento-modelo (prospectiva), não o imposto efetivamente pago.
+5. Os blocos são normalizados na amostra: o valor de um país depende dos outros.
+
+### 8.4 Pendências
+
+1. Medida de exigência ambiental sobre a indústria (licenciamento, descarte, ESG) com cobertura ampla e gratuita.
+2. Decidir se o bloco de regulação fica, sai ou troca de sinal.
+3. Camada setorial: ponderar o gap de automação pela intensidade de trabalho do setor (trabalhadores por milhão de
+   US$ produzidos, já na base) e o bloco ambiental pela intensidade poluidora do setor.
+4. Conferir os números de Acemoglu, Manera e Restrepo (2020) no artigo.

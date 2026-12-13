@@ -187,6 +187,17 @@ def main() -> None:
     print(f"[ok] ivat_automacao.csv: {len(dec_g)} linhas (grupos da Tabela 7.1 × 4 medidas)")
     print(pesos.to_string(index=False))
 
+    # Índice de Encargos e IVAT de encargos (src/ivat_encargos.py), se a coleta já existir
+    arq = BASE / "raw" / "oecd_encargos.csv"
+    if arq.exists():
+        from src import ivat_encargos as enc
+        pe = enc.painel_encargos(p["codigo"], pd.read_csv(arq), pd.read_csv(BASE / "raw" / "wgi.csv"))
+        me = enc.matriz_encargos(pe, b)
+        pe.to_csv(OUT / "encargos_pais.csv", **kw)
+        me.to_csv(OUT / "ivat_encargos.csv", **kw)
+        print(f"[ok] encargos_pais.csv: IE em {pe.ie.notna().sum()} de {len(pe)} países")
+        print(f"[ok] ivat_encargos.csv: {len(me)} pares A × B")
+
 
 if __name__ == "__main__":
     main()
