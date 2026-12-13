@@ -93,8 +93,15 @@ Medidas da OCDE (parceiro = mundo, milhões de US$ correntes salvo indicação):
    `python scripts/ivat/montar_paineis.py`. Nos países presentes nas duas pesquisas vale o WVS 7; o EVS aparece só como
    conferência (13/12/2026: Reino Unido 0,46 e 0,46; Rússia 0,36 e 0,38; Alemanha 0,54 e 0,48).
 5. Os arquivos brutos do WVS e do EVS **não** vão para o repositório; só `data/ivat/raw/wvs_ncii.csv`.
-6. Costa Rica, África do Sul, Congo, Paraguai e Arábia Saudita não estão em nenhuma das duas rodadas. Candidata para a
-   Costa Rica: Latinobarómetro (mesmas perguntas de confiança, escala parecida).
+6. Costa Rica, África do Sul, Congo, Paraguai e Arábia Saudita não estão em nenhuma das duas rodadas. Para Costa Rica
+   e Paraguai: **Latinobarómetro**, da Corporación Latinobarómetro (Santiago do Chile), em
+   https://www.latinobarometro.org/data. Cada onda tem seu próprio arquivo de microdados e documentação (questionário e
+   livro de códigos); há também a série temporal harmonizada. Onda mais próxima da janela do WVS 7 (2017–2022):
+   **Latinobarómetro 2020**; a mais recente publicada é a **Latinobarómetro 2024** ("La democracia resiliente"). O
+   Latinobarómetro 2023 também está no CIS da Espanha (estudo 3481). Antes de usar, conferir no livro de códigos as
+   perguntas de confiança interpessoal e de confiança na polícia, no Judiciário, no governo e no Congresso, e a escala
+   (mucha, algo, poca, ninguna). A redistribuição dos microdados é proibida: só os agregados vão para o repositório,
+   como no WVS.
 
 Proposta de NCII (13/12/2026, para o autor confirmar): média entre a proporção que confia na maioria das pessoas e a
 proporção média que confia "muito" ou "bastante" na polícia, nos tribunais, no governo e no parlamento.
@@ -209,12 +216,22 @@ O que os cenários mostram (13/12/2026):
 - **Fórmula:** sem o fator 1/(1 + λ), o IES setorial sobe 2 a 4 vezes (Brasil, Eletrônicos: 0,065 para 0,236) e fica
   mais perto da escala dos valores ilustrativos da Tabela 7.1. As três escalas do NGII mudam pouco o resultado.
 
+**Cenário-base (aceito pelo autor em 13/12/2026), condicional e variável:** gap simétrico, α = 1,0, teto de 50% e
+convergência de 10% por período (`CENARIO_BASE` em `src/ivat_cenarios.py`; coluna `cenario_base` em
+`tau_cenarios.csv`). Condicional: vale enquanto os IES vierem das fontes atuais e é revisto a cada atualização.
+Variável: α, teto e convergência são parâmetros; os outros 71 cenários continuam calculados. Brasil no cenário-base
+(τ ponderado, T = 0 → 10): Eletrônicos −27% → +7%; Vestuário +9% → +12%; Autopeças 0% → +16%; Alimentos
+processados +14% → +24%; Farmacêuticos −9% → +3%; Máquinas −32% → +2%; Alimentos frescos 0% → +11%.
+
+**Registro na tese:** `EcoPol_Narayama_V1_1_131226_v7.docx` (cópia da v6, em i'M thinker), com destaque amarelo:
+nota e fórmula do IES setorial logo depois da fórmula V.V; nota e fórmula do cenário-base logo depois da regra 11.2;
+no glossário (IES), "Ainda não implementado no AINU" trocado pela data e cobertura da implementação.
+
 ### 6.6 Pendências
 
-1. Escolher, entre os cenários, o desenho da regra do τ (gap, α, teto e convergência) que entra na tese.
-2. Latinobarómetro para o NCII de Costa Rica e Paraguai.
-3. Ampliar o pipeline do N\* para os principais exportadores fora dos 30 (cobertura da seção 6.4).
-4. Registrar na tese a mudança da fórmula do IES setorial (seção 6.1).
+1. Latinobarómetro para o NCII de Costa Rica e Paraguai (seção 4, item 6).
+2. Ampliar o pipeline do N\* para os principais exportadores fora dos 30 (cobertura da seção 6.4).
+3. No EcoPol v7, o Anexo 9 (teste F8) ainda diz que o IES não está implementado.
 
 O robô do dia 6 recalcula o IES, o IVAT e os cenários (`python -m src.ivat`) depois de montar os painéis, e roda
 `test_ivat.py` junto com `test_ivat_base.py` (decisão do autor de 13/12/2026).

@@ -96,6 +96,9 @@ def test_cenarios():
     t = pd.read_csv(OUT / "tau_cenarios.csv", dtype={"teto": str})
     assert t.groupby(["gap", "alpha", "teto", "convergencia"]).ngroups == 72
     assert set(t["T"]) == set(cen.PERIODOS)
+    base = t[t.cenario_base]
+    assert base.groupby(["gap", "alpha", "teto", "convergencia"]).ngroups == 1, "um único cenário-base"
+    assert base.tau_ponderado.abs().max() <= cen.CENARIO_BASE["teto"] + 1e-9
     for teto in ("1.0", "0.5", "0.25"):
         v = t[t.teto == teto][["tau_ponderado", "tau_mediana"]].abs().max().max()
         assert v <= float(teto) + 1e-9, f"τ acima do teto {teto}"

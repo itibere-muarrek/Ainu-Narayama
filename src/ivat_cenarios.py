@@ -31,6 +31,10 @@ TETOS = (None, 1.0, 0.5, 0.25)
 CONVERGENCIAS = (0.0, 0.10, 0.25)
 PERIODOS = (0, 1, 2, 5, 10)
 
+# Cenário-base do τ (aceito pelo autor em 13/12/2026), condicional e variável: vale enquanto os IES vierem das fontes
+# atuais e for revisto a cada atualização; os parâmetros podem mudar sem mudar a regra.
+CENARIO_BASE = {"gap": "simetrico", "alpha": 1.0, "teto": 0.5, "convergencia": 0.10}
+
 
 def escala_ngii(ngii, n_estrela, escala: str):
     if escala == "ngii_norm":
@@ -102,6 +106,9 @@ def tau_cenarios(matriz: pd.DataFrame, ies_setor: pd.DataFrame, grupos) -> pd.Da
                 ("sem" if teto is None else teto), c, t
             linhas.append(r)
     out = pd.concat(linhas, ignore_index=True).rename(columns={"pais_a": "codigo"})
-    cols = ["codigo", "setor", "gap", "alpha", "teto", "convergencia", "T", "tau_ponderado", "tau_mediana",
-            "n_parceiros"]
+    b = CENARIO_BASE
+    out["cenario_base"] = ((out.gap == b["gap"]) & (out.alpha == b["alpha"]) & (out.teto == b["teto"])
+                           & (out.convergencia == b["convergencia"]))
+    cols = ["codigo", "setor", "gap", "alpha", "teto", "convergencia", "T", "cenario_base", "tau_ponderado",
+            "tau_mediana", "n_parceiros"]
     return out[cols].round({"tau_ponderado": 4, "tau_mediana": 4})
