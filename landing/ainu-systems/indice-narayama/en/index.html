@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Narayama Systemic Index (N*): methodology, zones and values for 30 countries | AINU.Systems</title>
+  <meta name="description" content="N* measures whether a society renews its generations: age structure, births relative to deaths and the change in fertility over 25 years. Formula, five zones and the 2024 N*_Obs for 30 countries (UN WPP 2024).">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="../../Ainu.png">
+  <link rel="canonical" href="https://ainu.systems/indice-narayama/en/">
+  <link rel="alternate" hreflang="pt" href="https://ainu.systems/indice-narayama/">
+  <link rel="alternate" hreflang="en" href="https://ainu.systems/indice-narayama/en/">
+  <link rel="alternate" hreflang="x-default" href="https://ainu.systems/indice-narayama/en/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ainu.systems/indice-narayama/en/">
+  <meta property="og:title" content="Narayama Systemic Index (N*): methodology, zones and values for 30 countries | AINU.Systems">
+  <meta property="og:description" content="N* measures whether a society renews its generations: age structure, births relative to deaths and the change in fertility over 25 years. Formula, five zones and the 2024 N*_Obs for 30 countries (UN WPP 2024).">
+  <meta property="og:image" content="https://ainu.systems/og-image.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Narayama Systemic Index (N*) — N*_Obs 2024",
+  "description": "N* measures whether a society renews its generations: age structure, births relative to deaths and the change in fertility over 25 years. Formula, five zones and the 2024 N*_Obs for 30 countries (UN WPP 2024).",
+  "url": "https://ainu.systems/indice-narayama/en/",
+  "inLanguage": "en",
+  "creator": {
+    "@type": "Person",
+    "name": "Itiberê L. G. C. Muarrek"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "temporalCoverage": "2024",
+  "variableMeasured": [
+    "N*_Obs",
+    "NGII_Obs",
+    "Fator_Geracional",
+    "Fator_Alocativo"
+  ],
+  "isBasedOn": "https://population.un.org/wpp/",
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "text/csv",
+    "contentUrl": "https://raw.githubusercontent.com/itibere-muarrek/Ainu-Narayama/main/data/processed/n_index_2024.csv"
+  }
+}
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+    :root { --ink:#0D1B2A; --ink-soft:#3D5166; --sky:#1B6CA8; --glow:#6E92A8; --paper:#F7F9FB; --divider:#D8E4EE; --white:#FFFFFF;
+            --f-body:'Inter', system-ui, sans-serif; --f-mono:'JetBrains Mono','Courier New',monospace; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:var(--f-body); color:var(--ink); background:var(--paper); line-height:1.65; }
+    nav { position:sticky; top:0; z-index:5; background:var(--white); border-bottom:1px solid var(--divider); display:flex; align-items:center; justify-content:space-between; padding:.7rem 1.2rem; }
+    .nav-logo { font-family:var(--f-mono); letter-spacing:.14em; font-size:.8rem; color:var(--sky); text-decoration:none; }
+    .nav-right a { font-size:.85rem; color:var(--ink-soft); text-decoration:none; margin-left:1rem; }
+    .nav-right a:hover { color:var(--sky); }
+    main { max-width:900px; margin:0 auto; padding:2rem 1.2rem 3rem; }
+    .eyebrow { font-family:var(--f-mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--glow); margin:0; }
+    h1 { font-size:clamp(1.6rem,4vw,2.2rem); line-height:1.25; margin:.4rem 0 .8rem; }
+    h2 { font-size:1.2rem; margin:2.2rem 0 .5rem; padding-top:1rem; border-top:1px solid var(--divider); }
+    p, li { color:var(--ink-soft); }
+    .lead { font-size:1.05rem; color:var(--ink); }
+    .aviso { background:#EAF2F9; border-left:4px solid var(--sky); padding:.7rem 1rem; border-radius:6px; margin:1.2rem 0; color:var(--ink); font-size:.92rem; }
+    .formula { font-family:var(--f-mono); font-size:.9rem; background:var(--white); border:1px solid var(--divider); border-radius:6px; padding:.8rem 1rem; color:var(--ink); overflow-x:auto; }
+    .tw { overflow-x:auto; margin:.6rem 0 1rem; }
+    table { border-collapse:collapse; width:100%; font-size:.88rem; background:var(--white); }
+    th, td { border:1px solid var(--divider); padding:.45rem .6rem; text-align:left; vertical-align:top; }
+    th { background:#173F2A; color:#fff; font-weight:600; }
+    td.num { text-align:right; font-family:var(--f-mono); }
+    tbody tr:nth-child(even) td { background:#F6F9FB; }
+    .z { display:inline-block; width:.8rem; height:.8rem; border-radius:2px; margin-right:.4rem; vertical-align:middle; border:1px solid #0001; }
+    a { color:var(--sky); }
+    .nota { font-size:.88rem; }
+    footer { max-width:900px; margin:0 auto; padding:0 1.2rem 3rem; font-size:.85rem; color:var(--ink-soft); }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="../../?lang=en">AINU.SYSTEMS</a>
+  <div class="nav-right">
+    <a href="../../framework/en/">Framework</a>
+    <a href="../../indice-narayama/" hreflang="pt" lang="pt">Ler em português</a>
+  </div>
+</nav>
+<main>
+  <article>
+    <p class="eyebrow">AINU.Systems · N*</p>
+    <h1>Narayama Systemic Index (N*)</h1>
+    <p class="lead">A reading of societies' generational condition, based on official data.</p>
+    <ul><li><strong>What it measures:</strong> whether a society renews its generations. It combines the ratio between those who shape the future and those who have completed the cycle, births relative to deaths, and the change in fertility over 25 years.</li><li><strong>How to read it:</strong> not “higher is better”. The equilibrium band runs from 0.90 to 1.40; below it, the generational base shrinks; above it, it grows beyond what society can absorb.</li><li><strong>Limits:</strong> it is the observed value, with no adjustments, and the zones are provisional: for several countries they change with small choices (test F4). It is not a forecast.</li></ul>
+
+    <h2>Formula</h2>
+    <p>N* combines two demographic measures of the same nature, one of stock and one of trajectory, and takes the square root of the product, so that N* = 1 is the replacement fixed point.</p>
+    <p class="formula">N* = √(NGII_Obs × Generational_Factor)<br>NGII_Obs = (Pop_Base / Pop_Top) × (Births / Deaths)<br>Generational_Factor = TFR(t) / TFR(t − 25)</p>
+    <ul><li><strong>NGII_Obs (stock):</strong> endogenous reproductive strength at present. Pop_Base is the formative cohort and Pop_Top the cohort that has completed the cycle, with age cut-offs set by each country's structural profile.</li><li><strong>Generational Factor (trajectory):</strong> direction of generational change over a 25-year cycle. Above 1, fertility improved relative to the previous generation; below 1, it declined.</li></ul>
+
+    <h2>The five zones</h2>
+    <div class="tw"><table><thead><tr><th>Zone</th><th>N* range</th></tr></thead><tbody><tr><td><span class="z" style="background:#f5c2c7"></span>Narayama Collapse (PEC)</td><td class="num">< 0.71</td></tr><tr><td><span class="z" style="background:#ffdba8"></span>Accelerated Tension</td><td class="num">0.71 – 0.90</td></tr><tr><td><span class="z" style="background:#cfe2ff"></span>Self-Sustaining Equilibrium Point (PEA)</td><td class="num">0.90 – 1.40</td></tr><tr><td><span class="z" style="background:#fff3cd"></span>Population Tension</td><td class="num">1.40 – 2.00</td></tr><tr><td><span class="z" style="background:#ffd60a"></span>Population Excess Saturation (PEEC)</td><td class="num">≥ 2.00</td></tr></tbody></table></div>
+    <p class="nota">Provisional zones: test F4 of the PQDF-N* protocol showed that the ranking of countries is stable, but the zone of several of them changes with small specification choices.</p>
+
+    <h2>2024 N*_Obs for 30 countries</h2>
+    <div class="tw"><table><thead><tr><th>Country</th><th>N*_Obs</th><th>Zone</th><th>Signal</th></tr></thead>
+    <tbody><tr><td>Democratic Republic of the Congo</td><td class="num">4.58</td><td><span class="z" style="background:#ffd60a"></span>Population Excess Saturation (PEEC)</td><td class="num">n/a</td></tr><tr><td>Saudi Arabia</td><td class="num">4.05</td><td><span class="z" style="background:#ffd60a"></span>Population Excess Saturation (PEEC)</td><td class="num">n/a</td></tr><tr><td>Ethiopia</td><td class="num">4.00</td><td><span class="z" style="background:#ffd60a"></span>Population Excess Saturation (PEEC)</td><td class="num">n/a</td></tr><tr><td>Nigeria</td><td class="num">3.36</td><td><span class="z" style="background:#ffd60a"></span>Population Excess Saturation (PEEC)</td><td class="num">+</td></tr><tr><td>Egypt</td><td class="num">3.26</td><td><span class="z" style="background:#ffd60a"></span>Population Excess Saturation (PEEC)</td><td class="num">n/a</td></tr><tr><td>Paraguay</td><td class="num">2.40</td><td><span class="z" style="background:#ffd60a"></span>Population Excess Saturation (PEEC)</td><td class="num">n/a</td></tr><tr><td>Mexico</td><td class="num">2.26</td><td><span class="z" style="background:#ffd60a"></span>Population Excess Saturation (PEEC)</td><td class="num">+</td></tr><tr><td>South Africa</td><td class="num">2.11</td><td><span class="z" style="background:#ffd60a"></span>Population Excess Saturation (PEEC)</td><td class="num">+</td></tr><tr><td>Iran</td><td class="num">2.05</td><td><span class="z" style="background:#ffd60a"></span>Population Excess Saturation (PEEC)</td><td class="num">n/a</td></tr><tr><td>Morocco</td><td class="num">2.04</td><td><span class="z" style="background:#ffd60a"></span>Population Excess Saturation (PEEC)</td><td class="num">n/a</td></tr><tr><td>Vietnam</td><td class="num">1.79</td><td><span class="z" style="background:#fff3cd"></span>Population Tension</td><td class="num">n/a</td></tr><tr><td>Indonesia</td><td class="num">1.78</td><td><span class="z" style="background:#fff3cd"></span>Population Tension</td><td class="num">+</td></tr><tr><td>India</td><td class="num">1.71</td><td><span class="z" style="background:#fff3cd"></span>Population Tension</td><td class="num">+</td></tr><tr><td>Brazil</td><td class="num">1.43</td><td><span class="z" style="background:#fff3cd"></span>Population Tension</td><td class="num">+</td></tr><tr><td>Australia</td><td class="num">1.33</td><td><span class="z" style="background:#cfe2ff"></span>Self-Sustaining Equilibrium Point (PEA)</td><td class="num">+</td></tr><tr><td>Costa Rica</td><td class="num">1.32</td><td><span class="z" style="background:#cfe2ff"></span>Self-Sustaining Equilibrium Point (PEA)</td><td class="num">+</td></tr><tr><td>Argentina</td><td class="num">1.25</td><td><span class="z" style="background:#cfe2ff"></span>Self-Sustaining Equilibrium Point (PEA)</td><td class="num">+</td></tr><tr><td>United States</td><td class="num">1.15</td><td><span class="z" style="background:#cfe2ff"></span>Self-Sustaining Equilibrium Point (PEA)</td><td class="num">+</td></tr><tr><td>Russia</td><td class="num">0.98</td><td><span class="z" style="background:#cfe2ff"></span>Self-Sustaining Equilibrium Point (PEA)</td><td class="num">+</td></tr><tr><td>Chile</td><td class="num">0.98</td><td><span class="z" style="background:#cfe2ff"></span>Self-Sustaining Equilibrium Point (PEA)</td><td class="num">+</td></tr><tr><td>United Kingdom</td><td class="num">0.97</td><td><span class="z" style="background:#cfe2ff"></span>Self-Sustaining Equilibrium Point (PEA)</td><td class="num">n/a</td></tr><tr><td>Sweden</td><td class="num">0.96</td><td><span class="z" style="background:#cfe2ff"></span>Self-Sustaining Equilibrium Point (PEA)</td><td class="num">n</td></tr><tr><td>France</td><td class="num">0.91</td><td><span class="z" style="background:#cfe2ff"></span>Self-Sustaining Equilibrium Point (PEA)</td><td class="num">−</td></tr><tr><td>Germany</td><td class="num">0.77</td><td><span class="z" style="background:#ffdba8"></span>Accelerated Tension</td><td class="num">−</td></tr><tr><td>China</td><td class="num">0.74</td><td><span class="z" style="background:#ffdba8"></span>Accelerated Tension</td><td class="num">+</td></tr><tr><td>Poland</td><td class="num">0.73</td><td><span class="z" style="background:#ffdba8"></span>Accelerated Tension</td><td class="num">−</td></tr><tr><td>Thailand</td><td class="num">0.68</td><td><span class="z" style="background:#f5c2c7"></span>Narayama Collapse (PEC)</td><td class="num">+</td></tr><tr><td>Italy</td><td class="num">0.61</td><td><span class="z" style="background:#f5c2c7"></span>Narayama Collapse (PEC)</td><td class="num">−</td></tr><tr><td>Japan</td><td class="num">0.54</td><td><span class="z" style="background:#f5c2c7"></span>Narayama Collapse (PEC)</td><td class="num">−</td></tr><tr><td>South Korea</td><td class="num">0.48</td><td><span class="z" style="background:#f5c2c7"></span>Narayama Collapse (PEC)</td><td class="num">+</td></tr></tbody></table></div>
+    <p class="nota">Observed value (N*_Obs), with no adjustments, computed from official sources (UN World Population Prospects 2024, medium variant). Signal: sign of the Allocative Factor (priority between the formative and the elderly cohort, by an NTA-profile proxy): + favours the formative cohort, n neutral, − favours the elderly cohort, n/a no NTA profile (9 countries).</p>
+    <p class="nota"><a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/data/processed/n_index_2024.csv">Data (CSV)</a> · <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/testes_pqdf_n_estrela.md">PQDF-N* protocol tests</a></p>
+
+    <h2>Further reading</h2>
+    <ul><li><a href="../../papers/indice-narayama/en/">Paper: Why the Narayama Index?</a></li><li><a href="../../framework/en/">Narayama Framework: the five pillars</a></li><li><a href="https://narayama.live/?lang=en">Narayama.live, public N* observatory</a></li></ul>
+  </article>
+</main>
+<footer><p>Itiberê L. G. C. Muarrek · AINU.Systems Research (independent research) · Updated 13 Dec 2026. English text translated from the Portuguese original. <a href="../../?lang=en">ainu.systems</a></p></footer>
+</body>
+</html>

@@ -68,4 +68,30 @@
     <priority>0.7</priority>
   </url>
   <!-- PAPERS-END -->
+  <!-- CONCEITOS-BEGIN -->
+  <url>
+    <loc>https://ainu.systems/indice-narayama/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ainu.systems/indice-narayama/en/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ainu.systems/framework/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ainu.systems/framework/en/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- CONCEITOS-END -->
 </urlset>
