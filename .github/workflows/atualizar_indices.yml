@@ -1,0 +1,116 @@
+name: "Robô dia 2: Fator L, λ e EIS"
+
+# Robô de atualização, dia 2 de cada mês (protocolo completo em docs/protocolo_atualizacao.md).
+#
+# 1. Coleta: Banco Mundial (WDI) para o Fator L e o λ (scripts/build_wdi_raw.py).
+# 2. Vigia (scripts/robo_vigia_fontes.py --grupo dia2): data da última atualização do WDI.
+# 3. Se os dados mudaram: recalcula os índices sistêmicos (Fator_Alocativo líquido, L, λ, EIS), os testes PQDF-N*
+#    e o teste dos índices, e resume o impacto (scripts/robo_resumo.py --tipo eis) em 🟢/🟡/🔴.
+# 4. Se algo mudou: abre um Pull Request = pedido de autorização. Merge = autorizado, fechar = recusado.
+# 5. Sempre: abre a issue "Relatório do robô" do mês (fecha a do mês anterior).
+#
+# Os perfis e transferências NTA não têm API: o vigia do dia 1 avisa quando o portal muda e a coleta é manual.
+# Horário: 03:00 UTC = 00:00 em Brasília. O GitHub pode atrasar tarefas agendadas em algumas horas.
+
+on:
+  schedule:
+    - cron: "0 3 2 * *" # dia 2 de cada mês, 00:00 em Brasília
+  workflow_dispatch: {}
+
+concurrency:
+  group: robo-dia2
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONIOENCODING: utf-8
+      EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      DADOS: data/raw/wdi_glocalizacao.csv
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar dependências
+        run: pip install -r app/requirements.txt
+
+      - name: Coleta (Banco Mundial, WDI)
+        run: python scripts/build_wdi_raw.py --output data/raw/wdi_glocalizacao.csv
+
+      - name: Vigia das fontes
+        id: vigia
+        run: python scripts/robo_vigia_fontes.py --grupo dia2 --relatorio "$RUNNER_TEMP/vigia.md"
+
+      - name: Os dados mudaram?
+        id: dados
+        run: |
+          if git diff --quiet -- $DADOS; then echo "mudou=false" >> "$GITHUB_OUTPUT"; else echo "mudou=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Recalcular os índices sistêmicos
+        if: steps.dados.outputs.mudou == 'true'
+        run: python scripts/gerar_indices_sistemicos.py
+
+      - name: Testes (PQDF-N* e índices sistêmicos)
+        id: testes
+        if: steps.dados.outputs.mudou == 'true'
+        continue-on-error: true
+        run: |
+          python scripts/testes_pqdf.py > /dev/null
+          python test_indices_sistemicos.py
+
+      - name: Resumo do impacto no EIS
+        id: resumo
+        if: steps.dados.outputs.mudou == 'true'
+        run: python scripts/robo_resumo.py --tipo eis --relatorio "$RUNNER_TEMP/resumo.md"
+
+      - name: Abrir ou atualizar o pedido de autorização (Pull Request)
+        id: pr
+        run: |
+          git add -A -- data docs landing
+          if git diff --cached --quiet; then echo "Nada mudou: sem pedido de autorização."; exit 0; fi
+          git diff --cached --name-only > "$RUNNER_TEMP/arquivos.txt"
+          args=(--dia 2 --vigia "$RUNNER_TEMP/vigia.md" --nivel-vigia "${{ steps.vigia.outputs.nivel || 'verde' }}" --arquivos "$RUNNER_TEMP/arquivos.txt" --saida "$RUNNER_TEMP/corpo.md")
+          if [ "${{ steps.dados.outputs.mudou }}" = "true" ]; then
+            args+=(--resumo "$RUNNER_TEMP/resumo.md" --nivel-resumo "${{ steps.resumo.outputs.nivel || 'verde' }}")
+            [ "${{ steps.testes.outcome }}" = "success" ] && args+=(--testes ok) || args+=(--testes falhou)
+          fi
+          nivel=$(python scripts/robo_pedido.py pedido "${args[@]}" | tail -n 1)
+          case "$nivel" in verde) rot="🟢 rotina";; amarelo) rot="🟡 revisar";; *) rot="🔴 atenção";; esac
+          gh label create "robô" --color 1B6CA8 --description "Aberto pelo robô de atualização" --force
+          gh label create "🟢 rotina" --color 2DA44E --force
+          gh label create "🟡 revisar" --color D4A72C --force
+          gh label create "🔴 atenção" --color CF222E --force
+          git config user.name "ainu-bot"
+          git config user.email "ainu-bot@users.noreply.github.com"
+          branch="bot/dia2-$(date +%Y-%m)"
+          git checkout -b "$branch"
+          git commit -q -m "Robô dia 2 ($(date +%Y-%m)): Fator L, λ e EIS — $rot"
+          git push -f origin "$branch"
+          titulo="Robô dia 2 · $(date +%Y-%m) · Fator L, λ e EIS · $rot"
+          if gh pr view "$branch" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$branch" --title "$titulo" --body-file "$RUNNER_TEMP/corpo.md" --add-label "robô,$rot"
+          else
+            gh pr create --base main --head "$branch" --title "$titulo" --body-file "$RUNNER_TEMP/corpo.md" --label "robô" --label "$rot"
+          fi
+          echo "url=$(gh pr view "$branch" --json url -q .url)" >> "$GITHUB_OUTPUT"
+
+      - name: Relatório do mês (issue, sempre)
+        if: always()
+        run: |
+          [ -f "$RUNNER_TEMP/vigia.md" ] || printf '| | Fonte | Resultado |\n|---|---|---|\n| 🔴 | Robô | A execução falhou antes do vigia: ver o log. |\n' > "$RUNNER_TEMP/vigia.md"
+          args=(--dia 2 --vigia "$RUNNER_TEMP/vigia.md" --nivel-vigia "${{ steps.vigia.outputs.nivel || 'vermelho' }}" --execucao "$EXECUCAO" --saida "$RUNNER_TEMP/relatorio.md")
+          [ -n "${{ steps.resumo.outputs.nivel }}" ] && args+=(--nivel-resumo "${{ steps.resumo.outputs.nivel }}")
+          [ -n "${{ steps.pr.outputs.url }}" ] && args+=(--pr "${{ steps.pr.outputs.url }}")
+          python scripts/robo_pedido.py relatorio "${args[@]}" > /dev/null
+          gh label create "relatório-robô-dia2" --color 6E92A8 --description "Relatório mensal do robô (dia 2)" --force
+          for n in $(gh issue list --label "relatório-robô-dia2" --state open --json number -q '.[].number'); do gh issue close "$n" --comment "Substituído pelo relatório do mês seguinte."; done
+          gh issue create --title "Relatório do robô · dia 2 (Fator L, λ e EIS) · $(date +%Y-%m)" --body-file "$RUNNER_TEMP/relatorio.md" --label "relatório-robô-dia2"

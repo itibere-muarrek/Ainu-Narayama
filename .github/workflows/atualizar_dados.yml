@@ -1,25 +1,26 @@
-name: Atualizar dados (bot agendado)
+name: "Robô dia 1: N* e NTA"
 
-# "Bot de coleta de dados" (2026-07-13, Fase 1): roda os scripts de
-# coleta (UN WPP + migração), e SÓ abre um Pull Request se algo mudou
-# — nunca commita direto em main, nunca dispara redeploy sozinho. A
-# revisão de qualquer mudança de dado continua humana, mesmo padrão
-# seguido no resto do projeto.
+# Robô de atualização, dia 1 de cada mês (protocolo completo em docs/protocolo_atualizacao.md).
 #
-# Fontes automatizadas nesta fase: UN World Population Prospects
-# (scripts/build_un_wpp_raw.py), UN International Migrant Stock
-# (scripts/build_migracao_raw.py, proxy do ajuste "migratório" da
-# falseabilidade — ver docstring do script), a série histórica
-# quinquenal (scripts/build_historico_raw.py, 2026-07-15) e P_2.1/P_eq
-# (scripts/build_convergencia_raw.py, 2026-07-16 — ver
-# docs/definitions.md, seção 8-B). Políticas
-# natalistas continuam fora de escopo (não automatizáveis sem
-# conta/pesquisa qualitativa — ver docs/definitions.md, seção 6).
+# 1. Coleta: UN WPP (Pop_Base/Pop_Topo, série histórica, P_2.1/P_eq) e UN Migrant Stock.
+# 2. Vigia (scripts/robo_vigia_fontes.py --grupo dia1): revisão nova do WPP e do Migrant Stock, republicação dos
+#    arquivos de 2024 em uso, lista de países e variáveis do portal NTA; lembrete manual de IPSS e KOSIS.
+# 3. Se os dados mudaram: recalcula o N*_Obs e a série histórica, o ranking da home, os testes PQDF-N* e o teste
+#    do ranking, e resume o impacto (scripts/robo_resumo.py --tipo n), classificando em 🟢 rotina, 🟡 revisar ou 🔴 atenção.
+# 4. Se algo mudou (dados ou fontes): abre um Pull Request = pedido de autorização (scripts/robo_pedido.py).
+#    Nunca commita em main e nunca publica sozinho: Merge = autorizado (o Render publica), fechar = recusado.
+# 5. Sempre: abre a issue "Relatório do robô" do mês (fecha a do mês anterior), mesmo sem mudança.
+#
+# Horário: 03:00 UTC = 00:00 em Brasília. O GitHub pode atrasar tarefas agendadas em algumas horas.
 
 on:
   schedule:
-    - cron: "0 3 1 * *" # dia 1 de cada mês, 03:00 UTC
-  workflow_dispatch: {} # permite rodar manualmente a qualquer momento
+    - cron: "0 3 1 * *" # dia 1 de cada mês, 00:00 em Brasília
+  workflow_dispatch: {} # permite rodar à mão (aba Actions > Run workflow)
+
+concurrency:
+  group: robo-dia1
+  cancel-in-progress: false
 
 jobs:
   atualizar:
@@ -27,6 +28,12 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONIOENCODING: utf-8
+      EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      DADOS: data/raw/un_wpp.csv data/raw/migracao_un.csv data/raw/un_wpp_historico.csv data/raw/convergencia_un.csv
     steps:
       - uses: actions/checkout@v4
 
@@ -37,41 +44,81 @@ jobs:
       - name: Instalar dependências
         run: pip install -r app/requirements.txt
 
-      - name: Rodar coleta — UN WPP
-        run: python scripts/build_un_wpp_raw.py --output data/raw/un_wpp.csv
-
-      - name: Rodar coleta — Migração (UN Migrant Stock)
-        run: python scripts/build_migracao_raw.py --output data/raw/migracao_un.csv
-
-      - name: Rodar coleta — Série histórica (UN WPP, quinquenal)
-        run: python scripts/build_historico_raw.py --output data/raw/un_wpp_historico.csv
-
-      - name: Rodar coleta — P_2.1/P_eq (UN WPP, cenário Instant replacement)
-        run: python scripts/build_convergencia_raw.py --output data/raw/convergencia_un.csv
-
-      - name: Checar se algo mudou
-        id: diff
+      - name: Coleta (UN WPP, Migrant Stock, série histórica, P_2.1/P_eq)
         run: |
-          if git diff --quiet -- data/raw/un_wpp.csv data/raw/migracao_un.csv data/raw/un_wpp_historico.csv data/raw/convergencia_un.csv; then
-            echo "mudou=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          python scripts/build_un_wpp_raw.py --output data/raw/un_wpp.csv
+          python scripts/build_migracao_raw.py --output data/raw/migracao_un.csv
+          python scripts/build_historico_raw.py --output data/raw/un_wpp_historico.csv
+          python scripts/build_convergencia_raw.py --output data/raw/convergencia_un.csv
+
+      - name: Vigia das fontes
+        id: vigia
+        run: python scripts/robo_vigia_fontes.py --grupo dia1 --relatorio "$RUNNER_TEMP/vigia.md"
+
+      - name: Os dados mudaram?
+        id: dados
+        run: |
+          if git diff --quiet -- $DADOS; then echo "mudou=false" >> "$GITHUB_OUTPUT"; else echo "mudou=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Recalcular N*, série histórica e ranking da home
+        if: steps.dados.outputs.mudou == 'true'
+        run: |
+          python -c "from src.data_pipeline import executar_pipeline_completo, executar_pipeline_historico; executar_pipeline_completo(2024); executar_pipeline_historico()"
+          python scripts/gerar_ranking_landing.py
+
+      - name: Testes (PQDF-N* e ranking)
+        id: testes
+        if: steps.dados.outputs.mudou == 'true'
+        continue-on-error: true
+        run: |
+          python scripts/testes_pqdf.py > /dev/null
+          python test_ranking_landing.py
+
+      - name: Resumo do impacto no N*
+        id: resumo
+        if: steps.dados.outputs.mudou == 'true'
+        run: python scripts/robo_resumo.py --tipo n --relatorio "$RUNNER_TEMP/resumo.md"
+
+      - name: Abrir ou atualizar o pedido de autorização (Pull Request)
+        id: pr
+        run: |
+          git add -A -- data docs landing
+          if git diff --cached --quiet; then echo "Nada mudou: sem pedido de autorização."; exit 0; fi
+          git diff --cached --name-only > "$RUNNER_TEMP/arquivos.txt"
+          args=(--dia 1 --vigia "$RUNNER_TEMP/vigia.md" --nivel-vigia "${{ steps.vigia.outputs.nivel || 'verde' }}" --arquivos "$RUNNER_TEMP/arquivos.txt" --saida "$RUNNER_TEMP/corpo.md")
+          if [ "${{ steps.dados.outputs.mudou }}" = "true" ]; then
+            args+=(--resumo "$RUNNER_TEMP/resumo.md" --nivel-resumo "${{ steps.resumo.outputs.nivel || 'verde' }}")
+            [ "${{ steps.testes.outcome }}" = "success" ] && args+=(--testes ok) || args+=(--testes falhou)
           fi
-
-      - name: Abrir Pull Request com os dados atualizados
-        if: steps.diff.outputs.mudou == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
+          nivel=$(python scripts/robo_pedido.py pedido "${args[@]}" | tail -n 1)
+          case "$nivel" in verde) rot="🟢 rotina";; amarelo) rot="🟡 revisar";; *) rot="🔴 atenção";; esac
+          gh label create "robô" --color 1B6CA8 --description "Aberto pelo robô de atualização" --force
+          gh label create "🟢 rotina" --color 2DA44E --force
+          gh label create "🟡 revisar" --color D4A72C --force
+          gh label create "🔴 atenção" --color CF222E --force
           git config user.name "ainu-bot"
           git config user.email "ainu-bot@users.noreply.github.com"
-          branch="bot/atualizacao-dados-$(date +%Y-%m-%d)"
+          branch="bot/dia1-$(date +%Y-%m)"
           git checkout -b "$branch"
-          git add data/raw/un_wpp.csv data/raw/migracao_un.csv data/raw/un_wpp_historico.csv data/raw/convergencia_un.csv
-          git commit -m "Atualização automática de dados (UN WPP + migração + histórico + convergência)"
-          git push origin "$branch"
-          gh pr create \
-            --title "Bot: atualização automática de dados ($(date +%Y-%m-%d))" \
-            --body "Rodado automaticamente pelo workflow \`atualizar_dados.yml\`. Revisar o diff de \`data/raw/un_wpp.csv\`, \`data/raw/migracao_un.csv\`, \`data/raw/un_wpp_historico.csv\` e \`data/raw/convergencia_un.csv\` antes de mergear — nada foi enviado a produção, o pipeline só é reexecutado depois do merge em \`main\`." \
-            --base main \
-            --head "$branch"
+          git commit -q -m "Robô dia 1 ($(date +%Y-%m)): N* e NTA — $rot"
+          git push -f origin "$branch"
+          titulo="Robô dia 1 · $(date +%Y-%m) · N* e NTA · $rot"
+          if gh pr view "$branch" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$branch" --title "$titulo" --body-file "$RUNNER_TEMP/corpo.md" --add-label "robô,$rot"
+          else
+            gh pr create --base main --head "$branch" --title "$titulo" --body-file "$RUNNER_TEMP/corpo.md" --label "robô" --label "$rot"
+          fi
+          echo "url=$(gh pr view "$branch" --json url -q .url)" >> "$GITHUB_OUTPUT"
+          echo "nivel=$nivel" >> "$GITHUB_OUTPUT"
+
+      - name: Relatório do mês (issue, sempre)
+        if: always()
+        run: |
+          [ -f "$RUNNER_TEMP/vigia.md" ] || printf '| | Fonte | Resultado |\n|---|---|---|\n| 🔴 | Robô | A execução falhou antes do vigia: ver o log. |\n' > "$RUNNER_TEMP/vigia.md"
+          args=(--dia 1 --vigia "$RUNNER_TEMP/vigia.md" --nivel-vigia "${{ steps.vigia.outputs.nivel || 'vermelho' }}" --execucao "$EXECUCAO" --saida "$RUNNER_TEMP/relatorio.md")
+          [ -n "${{ steps.resumo.outputs.nivel }}" ] && args+=(--nivel-resumo "${{ steps.resumo.outputs.nivel }}")
+          [ -n "${{ steps.pr.outputs.url }}" ] && args+=(--pr "${{ steps.pr.outputs.url }}")
+          python scripts/robo_pedido.py relatorio "${args[@]}" > /dev/null
+          gh label create "relatório-robô-dia1" --color 6E92A8 --description "Relatório mensal do robô (dia 1)" --force
+          for n in $(gh issue list --label "relatório-robô-dia1" --state open --json number -q '.[].number'); do gh issue close "$n" --comment "Substituído pelo relatório do mês seguinte."; done
+          gh issue create --title "Relatório do robô · dia 1 (N* e NTA) · $(date +%Y-%m)" --body-file "$RUNNER_TEMP/relatorio.md" --label "relatório-robô-dia1"
