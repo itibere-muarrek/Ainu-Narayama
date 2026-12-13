@@ -16,7 +16,7 @@ Saídas (data/ivat/processed/):
       lambda_setor = valu_empn(setor) / valu_empn(_T)   produtividade relativa, mesma lógica do λ do país
       part_trabalho = labr / valu     participação do trabalho no valor adicionado
 
-O IES e o IVAT ainda não são calculados aqui: faltam o NCII (WVS) e a normalização do NGII (decisão do autor).
+O IES e o IVAT são calculados depois, por src/ivat.py (python -m src.ivat).
 Uso:  python scripts/ivat/montar_paineis.py
 """
 

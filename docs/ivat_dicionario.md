@@ -1,11 +1,12 @@
-# Base de dados do IVAT: dicionário (fase 1)
+# Base de dados do IVAT: dicionário (fases 1 e 2)
 
 Base separada da base do N\*, em `data/ivat/`, para abastecer o IVAT (Imposto sobre Valor Agregado Tecnológico) do
 EcoPol v6 (Cap. 11, Apêndice 2 e Anexo 7). Atualizada pelo robô do **dia 6** (`.github/workflows/atualizar_ivat.yml`),
 com o mesmo protocolo de autorização dos outros robôs (`docs/protocolo_atualizacao.md`).
 
-Fase 1 (esta): **dados**. Os componentes do IES por país e por setor e o comércio bilateral. Fase 2: o **cálculo**
-do IES setorial e do IVAT, depois do NCII (WVS) e das decisões em aberto da seção 5.
+Fase 1: **dados**, os componentes do IES por país e por setor e o comércio bilateral (seções 2 a 4). Fase 2
+(13/12/2026): o **cálculo** do IES por país e por setor e da matriz IVAT, em `src/ivat.py`, com as decisões do autor
+da seção 5 (seção 6).
 
 ## 1. Fórmulas da tese e como a base as abastece
 
@@ -98,14 +99,80 @@ Medidas da OCDE (parceiro = mundo, milhões de US$ correntes salvo indicação):
 Proposta de NCII (13/12/2026, para o autor confirmar): média entre a proporção que confia na maioria das pessoas e a
 proporção média que confia "muito" ou "bastante" na polícia, nos tribunais, no governo e no parlamento.
 
-## 5. Em aberto para a fase 2 (decisões do autor)
+## 5. Decisões do autor para a fase 2 (13/12/2026)
 
-1. **Escala do NGII no IES.** O NGII_Obs vai de cerca de 0,5 a mais de 5; NCII e NSII ficam em [0, 1]. Na média
-   geométrica, o NGII domina. Opções: usar o N\*_Obs no lugar do NGII, limitar o NGII, ou normalizar
-   (por exemplo, NGII / (1 + NGII)).
-2. **Ano de referência** quando as fontes diferem (NTA de 2008 a 2024, TiVA até 2024, TiM até 2022, WVS de 2017 a 2022).
-3. **Setores do IVAT:** os 45 da OCDE ou um agrupamento próximo ao da Tabela 7.1 (eletrônicos, vestuário,
-   autopeças, alimentos processados, farmacêuticos, máquinas, alimentos frescos).
-4. **Parceiros B:** o IES do parceiro exige NGII, que o AINU só tem para os 30 países. Ampliar o pipeline do N\* para os
-   principais exportadores, ou limitar o IVAT aos parceiros entre os 30.
-5. **NCII:** confirmar a proposta da seção 4.
+| Tema | Decisão |
+|---|---|
+| a) Escala do NGII | g = NGII_Obs / (1 + NGII_Obs), em (0, 1); NGII = 1 vira 0,5. JPN 0,24; DEU 0,36; BRA 0,75; SAU 0,97 |
+| b) Ano de referência | L e λ setoriais de **2022** (último ano com os dois: o TiM vai até 2022); NGII (2024), NSII (último ano do WGI) e NCII (ano da pesquisa) no último ano de cada fonte. O ano de cada componente vai na saída |
+| c) Setores | os 45 da OCDE **e** os 7 grupos da Tabela 7.1 do EcoPol (seção 6.2) |
+| d) Parceiros B | só os países do AINU com dados setoriais; a ampliação do pipeline do N\* fica pendente. A cobertura das importações é medida (`ivat_cobertura.csv`) |
+| e) NCII | fórmula da seção 4 confirmada. China e Vietnã ficam com o valor calculado e **ressalva** (`ressalva_ncii`): confiança institucional declarada de 90% e 93% |
+| f) NCII faltante | Costa Rica, África do Sul, Congo, Paraguai e Arábia Saudita: IES **n/d**. Pendente: Latinobarómetro para Costa Rica e Paraguai |
+
+## 6. Cálculo do IES e do IVAT (fase 2)
+
+`python -m src.ivat` lê `data/ivat/processed/painel_pais.csv`, `painel_setor.csv` e `data/ivat/raw/oecd_bilateral.csv`
+e grava quatro arquivos em `data/ivat/processed/`. Teste: `python test_ivat.py` (também no CI).
+
+### 6.1 Fórmulas
+
+| Grandeza | Fórmula |
+|---|---|
+| núcleo(A) | (g(A) × NCII(A) × NSII(A))^(1/3) |
+| IES(A), por país | L(A) × núcleo(A) (fórmula V.V, com g no lugar do NGII) |
+| IES(A, X), setorial | L(A, X) × núcleo(A) × 1/(1 + λ(A, X)) |
+| IVAT(A/B, X) | IES(A, X) / IES(B, X) − 1 |
+| τ(T+1) | τ(T) × [1 + α · IES_gap], α = 1,0 (função `ajustar_tau`) |
+
+**Mudança na tese a registrar:** o IES setorial adotado inclui o fator 1/(1 + λ(A, X)), que a fórmula V.V do EcoPol
+(IES = L × (NGII × NCII × NSII)^(1/3)) não tem, e usa g = NGII/(1 + NGII) no lugar do NGII. O IES por país segue a V.V
+(sem o fator de λ), só com g.
+
+### 6.2 Grupos da Tabela 7.1 → setores da OCDE (ISIC rev. 4)
+
+| Grupo | Setores |
+|---|---|
+| G1_eletronicos: Eletrônicos e Componentes | C26 |
+| G2_vestuario: Vestuário e Têxtil | C13T15 |
+| G3_autopecas: Autopeças | C29 (veículos automotores, inclui autopeças) |
+| G4_alimentos_processados: Alimentos Processados | C10T12 |
+| G5_farmaceuticos: Farmacêuticos e Saúde | C21 |
+| G6_maquinas: Máquinas e Equipamentos | C27 + C28 |
+| G7_alimentos_frescos: Produtos Orgânicos / Alimentos Frescos | A01_02 + A03 |
+
+No grupo, L e λ são refeitos sobre as somas dos setores (produção, exportação, importação, emprego e valor adicionado
+do TiM = valu_empn × empn), não pela média dos IES. O λ do grupo só é calculado quando todos os setores têm emprego.
+
+### 6.3 Arquivos
+
+| Arquivo | Linhas | Colunas |
+|---|---|---|
+| `ies_pais.csv` | 30 países | codigo, ngii_obs, g_ngii, ncii, ano_wvs, nsii, ano_wgi, L, lambda, nucleo, ies, ressalva_ncii |
+| `ies_setor.csv` | país × setor (45 OCDE + 7 grupos), 2022 | codigo, setor, tipo (ocde ou tabela_7_1), nome_grupo, ano_setor, valu, L_setor, lambda_setor, nucleo, ies_setor, ressalva_ncii |
+| `ivat_matriz.csv` | A × B × setor | pais_a, pais_b, setor, ies_a, ies_b, ivat, imgr_a_de_b_musd (importações de A vindas de B, 2024, só para os importadores com NTA) |
+| `ivat_cobertura.csv` | A × setor | codigo, setor, imgr_total_musd, imgr_parceiros_com_ies_musd, cobertura, ano_bilateral |
+
+### 6.4 Resultado de 13/12/2026 e cautelas
+
+- IES por país em 24 de 30 países (faltam os 5 sem NCII e a Nigéria, sem L do país). IES setorial em 23 países
+  (os 27 com OCDE menos os 4 sem NCII). Matriz com 25.674 pares A/B × setor.
+- Cobertura: os parceiros com IES respondem, na mediana, por 47% (farmacêuticos) a 87% (vestuário) das importações
+  dos importadores com NTA nos grupos da Tabela 7.1.
+- Os números divergem dos valores ilustrativos [C] da Tabela 7.1. Exemplo: Eletrônicos, Brasil × China: IES 0,065 e
+  0,209, IVAT −69% (a tabela ilustra 0,55, 0,34 e +62%). O fator 1/(1 + λ) e o L setorial puxam os IES setoriais para
+  baixo de 0,1 a 0,4 e pesam mais que o núcleo.
+- λ setorial extremo em mineração (B05_06, B07_08), imobiliário (L) e alguns transportes (H50, H52) gera IES perto de
+  zero e IVAT muito alto ou perto de −1. Nesses setores o IVAT é pouco informativo.
+- L_setor = 0 (Suécia, B05_06: sem produção doméstica) dá IES = 0; o IVAT com esse país como parceiro fica n/d.
+- O NCII de China e Vietnã (ressalva) eleva o núcleo desses países e reduz o IVAT de quem importa deles.
+
+### 6.5 Pendências
+
+1. **Definição de IES_gap** na regra τ(T+1) = τ(T) × [1 + α · IES_gap]: a tese não define o gap. Candidata:
+   IES_gap = IVAT(A/B, X), ou seja, IES(A, X)/IES(B, X) − 1. Com α = 1, τ cresce sem limite enquanto o gap for
+   positivo; a regra precisa de teto ou de gap que caia com o tempo. Por isso o τ ainda não é calculado em série.
+2. Latinobarómetro para o NCII de Costa Rica e Paraguai.
+3. Ampliar o pipeline do N\* para os principais exportadores fora dos 30 (cobertura da seção 6.4).
+4. O robô do dia 6 monta os painéis, mas não roda `src/ivat.py`; o IES e o IVAT são recalculados à mão.
+5. Registrar na tese a mudança da fórmula do IES setorial (seção 6.1).

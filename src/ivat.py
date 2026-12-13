@@ -1,0 +1,165 @@
+"""
+IVAT, fase 2: IES por país e por setor e matriz IVAT(A/B, X), a partir da base de data/ivat/processed/.
+
+Fórmulas (EcoPol v6, V.V, Cap. 11, Apêndice 2 e Anexo 7), com as decisões do autor de 13/12/2026:
+  g          = NGII_Obs / (1 + NGII_Obs)                          NGII levado a (0, 1); NGII = 1 → 0,5
+  IES(A)     = L(A) × (g × NCII × NSII)^(1/3)                      fórmula V.V, por país
+  IES(A, X)  = L(A, X) × (g × NCII × NSII)^(1/3) × 1/(1 + λ(A, X)) IES setorial; o fator 1/(1 + λ) não está na V.V
+  IVAT(A/B, X) = IES(A, X) / IES(B, X) − 1
+  τ(T+1)     = τ(T) × [1 + α · IES_gap], α = 1,0                    (11.2; IES_gap ainda sem definição operacional)
+
+Ano: L e λ setoriais de 2022 (último ano com os dois); NGII, NSII e NCII no último ano de cada fonte.
+Setores: os 45 da OCDE (ISIC rev. 4) e os 7 grupos da Tabela 7.1 do EcoPol (GRUPOS_7_1), agregados a partir das
+somas de produção, exportação, importação, emprego e valor adicionado (não pela média dos IES).
+Parceiros B: só os países do AINU com dados setoriais (27). NCII ausente (CRI, ZAF, COD, PRY, SAU) → IES n/d.
+CHN e VNM: NCII com ressalva (confiança institucional declarada de 90% a 93%), valor mantido.
+
+Saídas (data/ivat/processed/): ies_pais.csv, ies_setor.csv, ivat_matriz.csv, ivat_cobertura.csv.
+Uso:  python -m src.ivat
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+RAIZ = Path(__file__).resolve().parents[1]
+BASE = RAIZ / "data" / "ivat"
+OUT = BASE / "processed"
+
+ANO_SETOR = 2022
+ALPHA = 1.0
+RESSALVA_NCII = {"CHN": "confiança institucional declarada de 90%", "VNM": "confiança institucional declarada de 93%"}
+
+# Tabela 7.1 do EcoPol (Anexo 7) → setores da OCDE (ISIC rev. 4)
+GRUPOS_7_1 = {
+    "G1_eletronicos": ("Eletrônicos e Componentes", ["C26"]),
+    "G2_vestuario": ("Vestuário e Têxtil", ["C13T15"]),
+    "G3_autopecas": ("Autopeças", ["C29"]),
+    "G4_alimentos_processados": ("Alimentos Processados", ["C10T12"]),
+    "G5_farmaceuticos": ("Farmacêuticos e Saúde", ["C21"]),
+    "G6_maquinas": ("Máquinas e Equipamentos", ["C27", "C28"]),
+    "G7_alimentos_frescos": ("Produtos Orgânicos / Alimentos Frescos", ["A01_02", "A03"]),
+}
+
+
+def ngii_normalizado(ngii):
+    """NGII / (1 + NGII): leva o NGII_Obs (0,3 a 31) a (0, 1), preservando a ordem."""
+    return ngii / (1 + ngii)
+
+
+def nucleo(g, ncii, nsii):
+    """(g × NCII × NSII)^(1/3): média geométrica dos três pilares do IES."""
+    return np.cbrt(g * ncii * nsii)
+
+
+def ies_setorial(L_setor, lambda_setor, nuc):
+    """IES(A, X) = L(A, X) × núcleo(A) × 1/(1 + λ(A, X))."""
+    return L_setor * nuc / (1 + lambda_setor)
+
+
+def ivat(ies_a, ies_b):
+    """IVAT(A/B, X) = IES(A, X) / IES(B, X) − 1."""
+    return ies_a / ies_b - 1
+
+
+def ajustar_tau(tau, ies_gap, alpha=ALPHA):
+    """τ(T+1) = τ(T) × [1 + α · IES_gap] (11.2). A definição de IES_gap é decisão pendente do autor."""
+    return tau * (1 + alpha * ies_gap)
+
+
+def calcular_ies_pais(p: pd.DataFrame) -> pd.DataFrame:
+    p = p.copy()
+    p["g_ngii"] = ngii_normalizado(p["ngii_obs"])
+    p["nucleo"] = nucleo(p["g_ngii"], p["ncii"], p["nsii"])
+    p["ies"] = p["L"] * p["nucleo"]
+    p["ressalva_ncii"] = p["codigo"].map(RESSALVA_NCII).fillna("")
+    cols = ["codigo", "ngii_obs", "g_ngii", "ncii", "ano_wvs", "nsii", "ano_wgi", "L", "lambda", "nucleo", "ies",
+            "ressalva_ncii"]
+    return p[cols].round({"g_ngii": 4, "nucleo": 4, "ies": 4})
+
+
+def _agregar_grupos(s: pd.DataFrame) -> pd.DataFrame:
+    """Linhas dos grupos da Tabela 7.1: L e λ refeitos sobre as somas dos setores do grupo."""
+    s = s.copy()
+    s["va_tim"] = s["valu_empn"] * s["empn"]  # VA do TiM (US$ × milhares), mesma base do λ
+    total = s[s.setor == "_T"].set_index("codigo")["valu_empn"]
+    linhas = []
+    for grupo, (_, setores) in GRUPOS_7_1.items():
+        sub = s[s.setor.isin(setores)].groupby("codigo")
+        a = sub[["prod", "exgr", "imgr", "valu", "empn", "va_tim"]].sum(min_count=1)
+        # λ só quando todos os setores do grupo têm emprego medido
+        completo = sub["empn"].count() == len(setores)
+        uso = a["prod"] - a["exgr"] + a["imgr"]
+        L = (1 - a["imgr"] / uso.where(uso > 0)).clip(0, 1)
+        lam = (a["va_tim"] / a["empn"]) / total.reindex(a.index)
+        linhas.append(pd.DataFrame({"codigo": a.index, "setor": grupo, "L_setor": L.values,
+                                    "lambda_setor": lam.where(completo).values, "valu": a["valu"].values}))
+    return pd.concat(linhas, ignore_index=True)
+
+
+def calcular_ies_setor(ies_p: pd.DataFrame, s: pd.DataFrame, ano: int = ANO_SETOR) -> pd.DataFrame:
+    s = s[(s.ano == ano)]
+    base = s[s.setor != "_T"][["codigo", "setor", "L_setor", "lambda_setor", "valu"]].assign(tipo="ocde")
+    grupos = _agregar_grupos(s).assign(tipo="tabela_7_1")
+    t = pd.concat([base, grupos], ignore_index=True)
+    t = t.merge(ies_p[["codigo", "nucleo", "ressalva_ncii"]], on="codigo", how="left")
+    t["ies_setor"] = ies_setorial(t["L_setor"], t["lambda_setor"], t["nucleo"])
+    t["ano_setor"] = ano
+    nomes = {k: v[0] for k, v in GRUPOS_7_1.items()}
+    t["nome_grupo"] = t["setor"].map(nomes).fillna("")
+    cols = ["codigo", "setor", "tipo", "nome_grupo", "ano_setor", "valu", "L_setor", "lambda_setor", "nucleo",
+            "ies_setor", "ressalva_ncii"]
+    return t[cols].round({"L_setor": 4, "lambda_setor": 4, "nucleo": 6, "ies_setor": 6}).sort_values(["codigo", "tipo", "setor"])
+
+
+def _imports_grupos(b: pd.DataFrame) -> pd.DataFrame:
+    linhas = [b]
+    for grupo, (_, setores) in GRUPOS_7_1.items():
+        g = b[b.setor.isin(setores)].groupby(["codigo", "parceiro"], as_index=False)["imgr_musd"].sum()
+        linhas.append(g.assign(setor=grupo))
+    return pd.concat(linhas, ignore_index=True)[["codigo", "parceiro", "setor", "imgr_musd"]]
+
+
+def calcular_matriz(ies_s: pd.DataFrame, b: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    v = ies_s.dropna(subset=["ies_setor"])[["codigo", "setor", "ies_setor"]]
+    m = v.merge(v, on="setor", suffixes=("_a", "_b")).query("codigo_a != codigo_b")
+    m = m.rename(columns={"codigo_a": "pais_a", "codigo_b": "pais_b", "ies_setor_a": "ies_a", "ies_setor_b": "ies_b"})
+    # IES(B) = 0 (L_setor = 0: setor sem produção doméstica em B) → IVAT n/d
+    m["ivat"] = ivat(m["ies_a"], m["ies_b"].where(m["ies_b"] > 0)).round(6)
+    imp = _imports_grupos(b).rename(columns={"codigo": "pais_a", "parceiro": "pais_b", "imgr_musd": "imgr_a_de_b_musd"})
+    m = m.merge(imp, on=["pais_a", "pais_b", "setor"], how="left")
+    m = m[["pais_a", "pais_b", "setor", "ies_a", "ies_b", "ivat", "imgr_a_de_b_musd"]]
+
+    # cobertura: que parte das importações de A no setor vem de parceiros com IES calculado
+    tot = _imports_grupos(b).query("parceiro != codigo").groupby(["codigo", "setor"])["imgr_musd"].sum()
+    com_ies = m.groupby(["pais_a", "setor"])["imgr_a_de_b_musd"].sum()
+    com_ies.index = com_ies.index.set_names(["codigo", "setor"])
+    c = pd.DataFrame({"imgr_total_musd": tot, "imgr_parceiros_com_ies_musd": com_ies}).dropna(subset=["imgr_total_musd"])
+    c["cobertura"] = (c["imgr_parceiros_com_ies_musd"] / c["imgr_total_musd"].where(c["imgr_total_musd"] > 0)).round(4)
+    c["ano_bilateral"] = int(b["ano"].iloc[0])
+    return m.sort_values(["pais_a", "setor", "pais_b"]), c.reset_index()
+
+
+def main() -> None:
+    p = pd.read_csv(OUT / "painel_pais.csv")
+    s = pd.read_csv(OUT / "painel_setor.csv")
+    b = pd.read_csv(BASE / "raw" / "oecd_bilateral.csv")
+    ies_p = calcular_ies_pais(p)
+    ies_s = calcular_ies_setor(ies_p, s)
+    m, c = calcular_matriz(ies_s, b)
+    kw = dict(index=False, lineterminator="\n")
+    ies_p.to_csv(OUT / "ies_pais.csv", **kw)
+    ies_s.to_csv(OUT / "ies_setor.csv", **kw)
+    m.to_csv(OUT / "ivat_matriz.csv", **kw)
+    c.to_csv(OUT / "ivat_cobertura.csv", **kw)
+    print(f"[ok] ies_pais.csv: IES em {ies_p.ies.notna().sum()} de {len(ies_p)} países")
+    print(f"[ok] ies_setor.csv: {ies_s.ies_setor.notna().sum()} IES setoriais ({ies_s[ies_s.ies_setor.notna()].codigo.nunique()} países, ano {ANO_SETOR})")
+    print(f"[ok] ivat_matriz.csv: {len(m)} pares A/B × setor")
+    print(f"[ok] ivat_cobertura.csv: {len(c)} linhas país × setor")
+
+
+if __name__ == "__main__":
+    main()
