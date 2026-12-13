@@ -89,5 +89,8 @@ jobs:
       - name: Testes dos índices sistêmicos (Fator_Alocativo líquido, L, λ, EIS) e dos testes F2–F10
         run: python test_indices_sistemicos.py
 
+      - name: Teste da base do IVAT (data/ivat/)
+        run: python test_ivat_base.py
+
       - name: Rodar teste de cálculo (Brasil, informativo)
         run: python test_calculo_brasil.py

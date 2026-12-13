@@ -10,6 +10,8 @@ disco) e classifica a mudança:
 Tipos:
   n    data/processed/n_index_2024.csv          valor: n_estrela (N*_Obs)   classe: status (zona)
   eis  data/processed/indices_sistemicos_2024.csv  valor: EIS (e L, lambda)  classe: regime_EIS
+  ivat data/ivat/processed/painel_pais.csv      valor: NSII (e NCII, ano do WGI)  sem classe; o painel setorial
+       (data/ivat/processed/painel_setor.csv) entra no pedido só como lista de arquivos alterados
 
 Saídas: --relatorio CAMINHO (Markdown) e, se existir, GITHUB_OUTPUT com mudou=true|false e nivel=verde|amarelo|vermelho.
 Uso:  python scripts/robo_resumo.py --tipo n --relatorio /tmp/resumo.md [--antes CAMINHO_CSV]
@@ -33,6 +35,8 @@ TIPOS = {
           "extras": [], "rotulo": "N*_Obs", "rotulo_classe": "zona"},
     "eis": {"arquivo": "data/processed/indices_sistemicos_2024.csv", "valor": "EIS", "classe": "regime_EIS",
             "extras": ["L", "lambda"], "rotulo": "EIS", "rotulo_classe": "regime"},
+    "ivat": {"arquivo": "data/ivat/processed/painel_pais.csv", "valor": "nsii", "classe": None,
+             "extras": ["ncii", "ano_wgi"], "rotulo": "NSII", "rotulo_classe": "ano WGI"},
 }
 ICONE = {"verde": "🟢 rotina", "amarelo": "🟡 revisar", "vermelho": "🔴 atenção"}
 
@@ -80,7 +84,7 @@ def main() -> None:
     linhas, mudou_classe, maior = [], [], 0.0
     for c in sorted(set(antes.index) & set(depois.index)):
         va, vd = antes.at[c, t["valor"]], depois.at[c, t["valor"]]
-        ca, cd = antes.at[c, t["classe"]], depois.at[c, t["classe"]]
+        ca, cd = (antes.at[c, t["classe"]], depois.at[c, t["classe"]]) if t["classe"] else ("", "")
         extras_mudaram = any(not igual(antes.at[c, e], depois.at[c, e])
                              for e in t["extras"] if e in antes.columns and e in depois.columns)
         classe_mudou = not igual(ca, cd)
@@ -93,8 +97,9 @@ def main() -> None:
         classe = f"{txt_classe(ca)} → **{txt_classe(cd)}**" if classe_mudou else txt_classe(cd)
         if classe_mudou:
             mudou_classe.append(c)
-        ext = "".join(f" | {fmt(antes.at[c, e])} → {fmt(depois.at[c, e])}" for e in t["extras"])
-        linhas.append(f"| {c} | {fmt(va)} | {fmt(vd)} | {var:+.2f}% | {classe}{ext} |")
+        col_classe = f" {classe} |" if t["classe"] else ""
+        ext = "".join(f" {fmt(antes.at[c, e])} → {fmt(depois.at[c, e])} |" for e in t["extras"])
+        linhas.append(f"| {c} | {fmt(va)} | {fmt(vd)} | {var:+.2f}% |{col_classe}{ext}")
 
     mudou = bool(linhas or entraram or sairam)
     if mudou_classe or entraram or sairam:
@@ -107,15 +112,17 @@ def main() -> None:
     if not mudou:
         txt = f"Nenhum valor de {t['rotulo']} mudou em `{t['arquivo']}`.\n"
     else:
-        cab_ext = "".join(f" | {e} (antes → depois)" for e in t["extras"])
-        sep_ext = "|---" * len(t["extras"])
+        cab_ext = "".join(f" {e} (antes → depois) |" for e in t["extras"])
+        sep_ext = "---|" * len(t["extras"])
+        cab_classe = f" {t['rotulo_classe'].capitalize()} |" if t["classe"] else ""
+        sep_classe = "---|" if t["classe"] else ""
         txt = (f"**Classificação: {ICONE[nivel]}** · maior variação {maior:.2f}% (limite para 🟡: {LIMITE:.0f}%)"
                + (f" · **mudança de {t['rotulo_classe']}:** {', '.join(mudou_classe)}" if mudou_classe else "")
                + (f" · **entraram:** {', '.join(entraram)}" if entraram else "")
                + (f" · **saíram:** {', '.join(sairam)}" if sairam else "") + "\n\n")
         if linhas:
-            txt += (f"| País | {t['rotulo']} antes | {t['rotulo']} depois | Variação | {t['rotulo_classe'].capitalize()}{cab_ext} |\n"
-                    f"|---|---|---|---|---{sep_ext}|\n" + "\n".join(linhas) + "\n")
+            txt += (f"| País | {t['rotulo']} antes | {t['rotulo']} depois | Variação |{cab_classe}{cab_ext}\n"
+                    f"|---|---|---|---|{sep_classe}{sep_ext}\n" + "\n".join(linhas) + "\n")
     Path(a.relatorio).write_text(txt, encoding="utf-8")
     print(txt)
     if os.environ.get("GITHUB_OUTPUT"):

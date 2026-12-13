@@ -10,6 +10,10 @@ entram no site. Este documento descreve o que o robô faz, como ele avisa e como
 |---|---|---|
 | **Dia 1, 00:00 (Brasília)** | `.github/workflows/atualizar_dados.yml` ("Robô dia 1: N\* e NTA") | UN WPP, UN Migrant Stock, portal NTA, lembrete de IPSS e KOSIS |
 | **Dia 2, 00:00 (Brasília)** | `.github/workflows/atualizar_indices.yml` ("Robô dia 2: Fator L, λ e EIS") | Banco Mundial (WDI) |
+| **Dia 6, 00:00 (Brasília)** | `.github/workflows/atualizar_ivat.yml` ("Robô dia 6: base do IVAT") | Banco Mundial (WGI, NSII), OCDE (TiVA e TiM), lembrete do WVS (NCII) |
+
+O dia 6 é de propósito: a base do IVAT usa o N\*, o L e o λ dos dias 1 e 2, e os dias 3 a 5 ficam para aprovar
+esses pedidos antes. A base do IVAT está descrita em `docs/ivat_dicionario.md`.
 
 O horário é 03:00 UTC. O GitHub pode atrasar tarefas agendadas em algumas horas. Para rodar fora do calendário:
 aba **Actions**, escolher o workflow e clicar em **Run workflow**.
@@ -92,5 +96,5 @@ Sem isto, o robô roda mas não consegue abrir o pedido de autorização:
 | `scripts/robo_vigia_fontes.py` | Verifica as fontes e compara com o estado aprovado |
 | `scripts/robo_resumo.py` | Tabela de impacto antes/depois e classificação |
 | `scripts/robo_pedido.py` | Texto do pedido de autorização e do relatório mensal |
-| `data/robo/estado_dia1.json`, `estado_dia2.json` | Último estado aprovado de cada fonte |
-| `.github/workflows/atualizar_dados.yml`, `atualizar_indices.yml` | Os dois robôs (dia 1 e dia 2) |
+| `data/robo/estado_dia1.json`, `estado_dia2.json`, `estado_dia6.json` | Último estado aprovado de cada fonte |
+| `.github/workflows/atualizar_dados.yml`, `atualizar_indices.yml`, `atualizar_ivat.yml` | Os três robôs (dias 1, 2 e 6) |

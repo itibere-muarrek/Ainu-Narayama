@@ -10,6 +10,8 @@ Grupos (um por dia do calendário do robô):
         (Last-Modified/tamanho), revisão nova do UN Migrant Stock, lista de países e variáveis do portal NTA,
         e lembretes de conferência manual (IPSS/Japão, KOSIS/Coreia do Sul).
   dia2  Índices sistêmicos: data da última atualização do World Development Indicators (Banco Mundial).
+  dia6  Base do IVAT: data da última atualização do WGI (Banco Mundial) e edição nova do TiVA e do TiM (OCDE);
+        lembrete manual do World Values Survey (NCII).
 
 Saídas:
   --relatorio CAMINHO   relatório em Markdown (uma linha por fonte, com o nível 🟢/🟡/🔴)
@@ -53,6 +55,11 @@ MANUAIS = [
     ("IPSS (Japão, NTA nacional)", "https://www.ipss.go.jp/"),
     ("KOSIS (Coreia do Sul, NTA oficial)", "https://kosis.kr/"),
 ]
+# Base do IVAT (dia 6)
+WGI_FONTE = "https://api.worldbank.org/v2/sources/3?format=json"
+OECD_FLUXOS = "https://sdmx.oecd.org/public/rest/dataflow/OECD.STI.PIE?detail=allstubs"
+OECD_EM_USO = {"TiVA": 2026, "TiM": 2025}  # edições usadas em scripts/ivat/coletar_oecd.py (EDICOES)
+MANUAIS_DIA6 = [("World Values Survey (NCII)", "https://www.worldvaluessurvey.org/")]
 
 ORDEM = {"verde": 0, "amarelo": 1, "vermelho": 2}
 ICONE = {"verde": "🟢", "amarelo": "🟡", "vermelho": "🔴"}
@@ -144,11 +151,49 @@ def verifica_wdi(ant: dict | None):
     return novo, f"WDI sem atualização nova (última: {d}).", "verde"
 
 
+def verifica_wgi(ant: dict | None):
+    with _req(WGI_FONTE) as r:
+        d = json.loads(r.read().decode("utf-8"))[1][0]["lastupdated"]
+    novo = {"lastupdated": d}
+    if ant and ant.get("lastupdated") and ant["lastupdated"] != d:
+        return novo, f"WGI atualizado pelo Banco Mundial em {d} (antes: {ant['lastupdated']}). A coleta deste mês já usa os dados novos.", "amarelo"
+    return novo, f"WGI sem atualização nova (última: {d}).", "verde"
+
+
+def edicoes_oecd() -> dict:
+    """Maior ano de edição publicado de cada base da OCDE (TiVA: "... 2026 edition"; TiM: DF_TIM_2025)."""
+    with urllib.request.urlopen(urllib.request.Request(OECD_FLUXOS, headers={"User-Agent": UA, "Accept": "application/vnd.sdmx.structure+json; version=1.0"}), timeout=TIMEOUT) as r:
+        fluxos = json.loads(r.read().decode("utf-8"))["data"]["dataflows"]
+    nome = lambda f: f.get("name") if isinstance(f.get("name"), str) else f.get("names", {}).get("en", "")  # noqa: E731
+    ed = {"TiVA": 0, "TiM": 0}
+    for f in fluxos:
+        n = nome(f)
+        m = re.search(r"Trade in Value Added \(TiVA\) (\d{4}) edition", n)
+        if m:
+            ed["TiVA"] = max(ed["TiVA"], int(m.group(1)))
+        m = re.fullmatch(r"DSD_TIM_(\d{4})@DF_TIM_\d{4}", f["id"])
+        if m:
+            ed["TiM"] = max(ed["TiM"], int(m.group(1)))
+    return ed
+
+
+def verifica_oecd(ant: dict | None):
+    ed = edicoes_oecd()
+    novo = {"edicoes": ed}
+    novas = [f"{k} {v}" for k, v in ed.items() if v > OECD_EM_USO[k]]
+    if novas:
+        return novo, (f"Edição nova da OCDE: {', '.join(novas)} (em uso: TiVA {OECD_EM_USO['TiVA']}, TiM {OECD_EM_USO['TiM']}). "
+                      "Trocar EDICOES em scripts/ivat/coletar_oecd.py e OECD_EM_USO aqui."), "vermelho"
+    return novo, f"Sem edição nova (TiVA {ed['TiVA']}, TiM {ed['TiM']}).", "verde"
+
+
 GRUPOS = {
     "dia1": [("un_wpp", "UN World Population Prospects", verifica_wpp),
              ("un_migrant_stock", "UN International Migrant Stock", verifica_ims),
              ("nta_portal", "Portal NTA (ntaccounts.org)", verifica_nta)],
     "dia2": [("wdi", "Banco Mundial (World Development Indicators)", verifica_wdi)],
+    "dia6": [("wgi", "Banco Mundial (Worldwide Governance Indicators, NSII)", verifica_wgi),
+             ("oecd", "OCDE (TiVA e TiM: setores e comércio bilateral)", verifica_oecd)],
 }
 
 
@@ -176,6 +221,9 @@ def main() -> None:
     if a.grupo == "dia1":
         for nome, url in MANUAIS:
             linhas.append(f"| ⚪ | {nome} | Sem verificação automática: conferir à mão se há ano novo em {url} (lembrete mensal). |")
+    if a.grupo == "dia6":
+        for nome, url in MANUAIS_DIA6:
+            linhas.append(f"| ⚪ | {nome} | Sem API: conferir à mão se saiu a onda 8 em {url}; o NCII vem de scripts/ivat/processar_wvs.py. |")
 
     ESTADO.parent.mkdir(parents=True, exist_ok=True)
     ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")

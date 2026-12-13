@@ -28,6 +28,8 @@ DIA = {
           "nao_regera": "projeção por coorte (`projecao_inputs.npz`, precisa do cache da ONU), curva J, coortes, pressão entre gerações e o instantâneo do narayama.live"},
     "2": {"nome": "dia 2 (Fator L, λ e EIS)", "resumo": "Impacto no EIS (data/processed/indices_sistemicos_2024.csv)",
           "nao_regera": "páginas da landing (o EIS ainda não aparece no site)"},
+    "6": {"nome": "dia 6 (base do IVAT)", "resumo": "Impacto no NSII (data/ivat/processed/painel_pais.csv)",
+          "nao_regera": "o NCII (WVS, coleta manual) nem o IES e o IVAT, que ainda não são calculados (docs/ivat_dicionario.md)"},
 }
 O_QUE_FAZER = {
     "verde": "Mudança pequena, sem troca de zona ou regime. Basta conferir a tabela e autorizar.",
