@@ -2,7 +2,7 @@
 
 Parâmetro (decisão do autor de 14/12/2026): os deveres que o Brasil exige da própria indústria; o IVAT é o que falta ao produtor de fora para operar sob as mesmas condições, bloco a bloco, sem desconto. Aqui estão os 29 deveres de custo aferido do catálogo do Brasil (`docs/ivat_catalogo_brasil_automotivo.md`) comparados com China, EUA e Argentina. Dados: `data/ivat/catalogo/comparativo_automotivo.csv` (90 células, cada uma com regra, prática, custo, fonte e verificação).
 
-Método de realidade (decisão do autor): a prática medida vale mais que a lei; fontes oficiais são triangulas com pesquisas independentes, denúncias e auditorias, com o mesmo método para todos os países.
+Método de realidade (decisão do autor): a prática medida vale mais que a lei; fontes oficiais são trianguladas com pesquisas independentes, denúncias e auditorias, com o mesmo método para todos os países.
 
 Verificação das células: **AINU** = dado já coletado de fonte oficial (OCDE, OIT, Banco Mundial); **conferido** = fonte identificada nesta etapa; **lei conhecida** = norma conhecida, texto não conferido; **não levantado** = falta pesquisa. Situação: lei conhecida 43, conferido 18, AINU 18, não levantado 11.
 
