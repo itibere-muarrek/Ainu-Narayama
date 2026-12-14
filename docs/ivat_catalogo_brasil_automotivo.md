@@ -1,0 +1,111 @@
+# Catálogo de deveres do Brasil · automóveis e autopeças (IVAT)
+
+Parâmetro do IVAT (decisão do autor de 14/12/2026): os deveres que o Brasil exige da própria indústria automotiva. Os produtores de fora (China, EUA, Argentina) serão comparados com este catálogo, coluna a coluna, na próxima etapa. Dados em `data/ivat/catalogo/brasil_automotivo.csv` (colunas `china`, `eua` e `argentina` vazias, a preencher).
+
+Níveis: municipal, estadual, federal, regional (Mercosul) e internacional. Setores: automóveis inteiros (CNAE 29.1, NCM 8703) e autopeças (CNAE 29.4, NCM 8708). Verificação: **conferido** = conferido em fonte nesta etapa; **base legal conhecida** = a lei é conhecida, mas o texto ainda não foi conferido; **não confirmado** = em aberto.
+
+## 1 Trabalho: jornada
+
+| id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
+|---|---|---|---|---|---|---|---|---|
+| BR01 | federal | ambos | Jornada semanal máxima | 44 h/semana; com a EC 141: 42 h e escala 5x2 a partir de ~16/12/2026; 40 h em ~14 meses (dez/2027) | sem redução de salário; transição de 60 dias | montadoras do ABC já em 40 h por acordo (Mercedes-Benz SBC desde 1999); OIT: 40,0 h efetivas na indústria (2025) | CF art. 7º, XIII; EC 141/2026 (promulgada em 16/10/2026) | conferido |
+| BR02 | federal | ambos | Adicional de hora extra | mínimo de 50% sobre a hora normal | convenções podem elevar | 60% em São Paulo, 50% no Rio (EW20, 2019) | CF art. 7º, XVI | conferido |
+| BR03 | federal | ambos | Descanso semanal remunerado | 1 dia por semana; 2 dias com a escala 5x2 da EC 141 |  |  | CF art. 7º, XV; Lei 605/1949; EC 141/2026 | base legal conhecida |
+
+## 2 Trabalho: remuneração obrigatória
+
+| id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
+|---|---|---|---|---|---|---|---|---|
+| BR04 | federal | ambos | Férias anuais remuneradas | 30 dias corridos + 1/3 constitucional |  | 26 dias úteis (EW20) | CF art. 7º, XVII; CLT art. 130 | conferido |
+| BR05 | federal | ambos | 13º salário | 1 salário por ano (= 8,33% da folha anual) | proporcional aos meses trabalhados |  | Lei 4.090/1962 | base legal conhecida |
+| BR06 | federal | ambos | Participação nos lucros (PLR) | negociada; não é obrigatória por valor | isenta de encargos | praticada nas montadoras por acordo coletivo (valores por empresa) | Lei 10.101/2000 | base legal conhecida |
+
+## 3 Trabalho: dispensa
+
+| id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
+|---|---|---|---|---|---|---|---|---|
+| BR07 | federal | ambos | Aviso prévio | 30 dias + 3 dias por ano de casa, até 90 dias |  | média de 6,6 semanas para 1, 5 e 10 anos de casa (EW20) | CF art. 7º, XXI; Lei 12.506/2011 | conferido |
+| BR08 | federal | ambos | Multa do FGTS na dispensa sem justa causa | 40% do saldo do FGTS |  | indenização média de 8,9 semanas de salário (EW20) | Lei 8.036/1990, art. 18, §1º | conferido |
+
+## 4 Encargos sobre a folha
+
+| id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
+|---|---|---|---|---|---|---|---|---|
+| BR09 | federal | ambos | FGTS (depósito mensal) | 8% da remuneração | fundo do trabalhador; a OCDE não conta como tributo (fica fora do τ efetivo) |  | Lei 8.036/1990, art. 15 | base legal conhecida |
+| BR10 | federal | ambos | Contribuição previdenciária patronal (INSS) | 20% da folha | substituída pela CPRB onde há desoneração | τ efetivo da economia: 14,6% da renda do trabalho (OCDE + OIT, 2024) | Lei 8.212/1991, art. 22, I | base legal conhecida |
+| BR11 | federal | veiculos | RAT / SAT (risco de acidente) | 3% (CNAE 2910-7/01, risco grave) | × FAP da empresa (0,5 a 2,0): 1,5% a 6% |  | Lei 8.212/1991, art. 22, II; Decreto 3.048/1999, Anexo V | conferido |
+| BR12 | federal | autopecas | RAT / SAT (risco de acidente) | a conferir (CNAE 2945-0/00) | × FAP |  | Decreto 3.048/1999, Anexo V | NÃO confirmado |
+| BR13 | federal | ambos | Contribuições a terceiros (FPAS 507, indústria) | 5,8%: salário-educação 2,5 + INCRA 0,2 + SENAI 1,0 + SESI 1,5 + SEBRAE 0,6 | SESI/SENAI podem ter convênio; recolhimento via eSocial a partir de mai/2026 |  | Tabela 04 do eSocial | conferido |
+| BR14 | federal | ambos | Desoneração da folha (CPRB) e reoneração gradual | reoneração gradual 2025–2027 para os 17 setores | inclusão de CNAE 29.1/29.4 ou NCM 8708 NÃO confirmada |  | Lei 12.546/2011; Lei 14.973/2024 | NÃO confirmado |
+
+## 5 Trabalho: cotas e saúde e segurança
+
+| id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
+|---|---|---|---|---|---|---|---|---|
+| BR15 | federal | ambos | Cota de pessoas com deficiência | 2% a 5% do quadro (empresas com 100+ empregados) |  |  | Lei 8.213/1991, art. 93 | base legal conhecida |
+| BR16 | federal | ambos | Cota de aprendizes | 5% a 15% das funções que exigem formação |  |  | CLT art. 429 | base legal conhecida |
+| BR17 | federal | ambos | Normas regulamentadoras (NR-12 máquinas, NR-15/16 adicionais, NR-7, NR-9) | insalubridade 10/20/40% do salário mínimo; periculosidade 30% do salário | conforme laudo |  | Portarias do MTE | base legal conhecida |
+
+## 6 Tributos sobre produção e consumo
+
+| id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
+|---|---|---|---|---|---|---|---|---|
+| BR18 | federal | veiculos | IPI (IPI Verde do Programa Mover) | base 6,3% (passeio) e 3,9% (comerciais leves), ± por eficiência, propulsão, potência, segurança e reciclabilidade; IPI zero para o Carro Sustentável (compactos nacionais) | tabela exata por faixa a conferir no decreto/TIPI |  | Lei 14.902/2024; Decreto 12.549/2025 | conferido |
+| BR19 | federal | autopecas | IPI | a conferir por NCM |  |  | TIPI | NÃO confirmado |
+| BR20 | federal | veiculos | PIS/Cofins monofásico | 2% + 9,6% na venda pelo fabricante/importador; revenda a 0% |  |  | Lei 10.485/2002, art. 3º (red. Lei 12.973/2014) | conferido |
+| BR21 | federal | autopecas | PIS/Cofins monofásico | 2,3% + 10,8% (venda ao varejo/atacado); 1,65% + 7,6% (venda para montadora) | pneus fora da retenção |  | Lei 10.485/2002 (anexos I e II) | NÃO confirmado (só fórum; conferir na lei) |
+| BR22 | federal | ambos | Reforma tributária: CBS, IBS e Imposto Seletivo | 2026: teste com CBS 0,9% e IBS 0,1%; Imposto Seletivo sobre veículos a partir de 2027 | alíquotas do IS a definir |  | EC 132/2023; LC 214/2025 | base legal conhecida |
+| BR23 | estadual | ambos | ICMS (e substituição tributária) | alíquota interna do estado; interestadual 12%/7%, 4% para importados | ICMS-ST na cadeia de veículos e autopeças |  | LC 87/1996; convênios do Confaz; Resolução do Senado 13/2012 | base legal conhecida |
+| BR24 | municipal | ambos | ISS, IPTU e taxas municipais de licença | conforme o município da planta |  |  | LC 116/2003; leis municipais | base legal conhecida |
+
+## 7 Tributos sobre a renda e o capital
+
+| id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
+|---|---|---|---|---|---|---|---|---|
+| BR25 | federal | ambos | IRPJ + CSLL | 15% + adicional de 10% + CSLL 9% = 34% sobre o lucro |  |  | Lei 9.249/1995; Lei 7.689/1988 | base legal conhecida |
+| BR26 | federal | ambos | Carga efetiva sobre investimento em automação | máquinas 27,1%; software 58,2% (2025): a maior da amostra do AINU |  | assimetria trabalho × máquina: −28 pontos (a máquina paga mais que o trabalho) | OCDE, Corporate Tax Statistics (EMTR) | conferido |
+| BR27 | federal | ambos | Créditos financeiros do Programa Mover (P&D) | incentivo, não dever | contrapartidas de investimento |  | Lei 14.902/2024 | base legal conhecida |
+
+## 8 Comércio exterior
+
+| id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
+|---|---|---|---|---|---|---|---|---|
+| BR28 | federal / Mercosul | veiculos | Imposto de importação de veículos | 35%; elétricos e híbridos em recomposição até 35% em 1º/07/2026 | kits CKD/SKD: 35% e cotas a conferir |  | TEC do Mercosul (lista de exceções); resoluções Gecex | conferido |
+| BR29 | federal / Mercosul | autopecas | Imposto de importação de autopeças | alíquota por NCM a conferir; ex-tarifário reduz quando não há produção nacional |  |  | TEC; ex-tarifários | NÃO confirmado |
+| BR30 | Mercosul (bilateral) | ambos | Acordo automotivo Brasil–Argentina (ACE-14) | comércio administrado por coeficiente flex (2,5 em jul/2027; 3 entre jul/2028 e jun/2029); livre comércio em 1º/07/2029 |  |  | ACE-14, 44º e 46º protocolos; Decreto 12.515/2025 | conferido |
+
+## 9 Internacional
+
+| id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
+|---|---|---|---|---|---|---|---|---|
+| BR31 | internacional | ambos | Convenções fundamentais da OIT | lista a conferir (o Brasil não ratificou a C87) |  |  | ratificações do Brasil | base legal conhecida |
+
+## 10 Ambiental e regulatório
+
+| id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
+|---|---|---|---|---|---|---|---|---|
+| BR32 | federal | veiculos | Emissões: Proconve L8 | limites corporativos desde 1º/01/2025; plena em 2029 (passeio) e 2031 (comerciais leves) | créditos de emissão por fabricante/importador |  | Resolução CONAMA 492/2018; IN Ibama 3/2023 | conferido |
+| BR33 | federal | ambos | Logística reversa (pneus, baterias, óleo lubrificante) | obrigação de fabricantes e importadores | metas por resolução |  | Lei 12.305/2010 (PNRS); CONAMA 416/2009, 401/2008, 362/2005 | base legal conhecida |
+| BR34 | estadual | ambos | Licenciamento ambiental da planta | licença prévia, de instalação e de operação; taxas estaduais |  |  | LC 140/2011; CONAMA 237/1997; órgão estadual (ex.: CETESB) | base legal conhecida |
+| BR35 | federal | ambos | Taxa de Controle e Fiscalização Ambiental (TCFA) | valor por porte e potencial poluidor |  |  | Lei 6.938/1981 | base legal conhecida |
+| BR36 | federal | veiculos | Eficiência energética, segurança e reciclabilidade (Mover) | metas que alteram o IPI (grupo 6) |  |  | Lei 14.902/2024 | conferido |
+
+## 11 Dados praticados no setor
+
+| id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
+|---|---|---|---|---|---|---|---|---|
+| BR37 | — | veiculos | Emprego nas montadoras | 109,6 mil empregados ao fim de 2025 (+2,3%) |  | produção de 2,65 milhões de veículos em 2025 | Anfavea | conferido |
+| BR38 | — | autopecas | Emprego nas autopeças | cerca de 305 mil (projeção de 308,9 mil para 2026) |  | ociosidade de 26,6%; faturamento +5,6% em 2025 | Sindipeças | conferido |
+
+## Pendências desta etapa
+
+1. Confirmar se automóveis (CNAE 29.1) ou autopeças (CNAE 29.4 / NCM 8708) estão na desoneração da folha (Lei 12.546/2011; reoneração da Lei 14.973/2024).
+2. RAT das autopeças (CNAE 2945-0/00) no Anexo V do Decreto 3.048/1999; conferir também a linha 2910-7/01 no Planalto.
+3. PIS/Cofins de autopeças no texto da Lei 10.485/2002 (as alíquotas vieram de fórum).
+4. IPI de autopeças por NCM e tabela exata do IPI Verde (Decreto 12.549/2025).
+5. Imposto de importação de autopeças por NCM e situação dos kits CKD/SKD (fontes divergentes).
+6. Lista das convenções fundamentais da OIT ratificadas pelo Brasil.
+7. Dados praticados por setor: horas efetivas e salário por CNAE 29.1 e 29.4 (RAIS), parte do trabalho no custo, licenciamento e logística reversa praticados.
+8. Itens marcados como "base legal conhecida": conferir o texto vigente.
+
+Fontes consultadas nesta etapa: Brasil de Fato e Movimento Econômico (EC 141/2026, 16/10/2026); Sindicato dos Metalúrgicos do ABC; Banco Mundial, Employing Workers 2020; Tabela 04 do eSocial; Anexo V do Decreto 3.048/1999 (via consultorias); Lei 10.485/2002 (Planalto); Agência Brasil e KPMG (IPI Verde); Siscomex (ACE-14); CONAMA 492/2018 e ICCT; Anfavea e Sindipeças (via imprensa); OCDE e OIT (dados do AINU).
