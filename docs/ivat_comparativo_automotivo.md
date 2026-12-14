@@ -351,7 +351,21 @@ Cautela de conceito: o custo do trabalho por veículo inclui o salário e a prod
 
 Uso no IVAT: os salários são contexto (o IVAT mede deveres). Entram no cálculo (a) a **substituição de trabalho pela automação**, que alimenta a taxa de imputação t (o caso da BYD é evidência de queda de emprego com produção em alta, a medir por trabalhadores por unidade produzida), e (b) a **dependência de horas extras**, já registrada no bloco de jornada.
 
-## 5. Pendências
+## 5. Evidência complementar trazida pelo autor (14/12/2026): China × Brasil
+
+| Afirmação | Situação |
+|---|---|
+| Brasil instalou cerca de 4.300 robôs em 2025 (+38%); automotivo cerca de 2.100 (+212%) | **Conferido** (IFR, World Robotics 2026). A IFR atribui o salto aos investimentos das montadoras chinesas no Brasil |
+| Densidade de robôs no Brasil: 12–18 por 10 mil (geral) e ~350 no automotivo | **Não confirmado** (está no relatório completo da IFR, pago) |
+| Densidade da China: 166–193 por 10 mil | Compatível com a revisão da IFR (193, com nova base de emprego); antes 470 |
+| Kits CKD/SKD ameaçam empregos (Anfavea) | **Conferido**: 69 mil empregos diretos (jan/2026); 259 mil na cadeia, sendo 68 mil diretos (carta de jun/2026). **De 190 mil veículos a mais produzidos no Brasil em jan–nov de 2026, 169 mil saíram de kits CKD/SKD**, sobretudo da China. BYD em SKD na Bahia; GWM em Iracemápolis |
+| ICCT, USP e Unicamp (2025): elétricos com baterias nacionais podem dobrar os empregos até 2050 | **Conferido** (ICCT, jun/2025): cenário de eletrificação com 88% mais empregos líquidos e 85% mais renda; projeção, não previsão |
+| Salário de montador no Brasil R$ 3.300–5.000; média do setor R$ 5.400 (2023); Brasil ~60% abaixo da China (Gi Group) | **Não confirmado** (falta RAIS por CNAE 29.1/29.4) |
+| Qu & Huang (+5,4%), faixas da AlixPartners por empresa, Wainao | Repetem afirmações já marcadas como **não confirmadas** (seções 3 e 4) |
+
+Relevância para o IVAT: a montagem de kits é o caso do exemplo do autor (a "marca que monta"). Os deveres da etapa feita fora (fabricação das peças e da carroceria na China) são os da China; o IVAT sobre o kit importado cobra a diferença para os deveres que a fabricação no Brasil cumpriria.
+
+## 6. Pendências
 
 1. 43 células "lei conhecida": conferir os textos (em especial imposto de consumo da China por cilindrada, IVA 13%, tarifas chinesas de 15% e 6%, alíquotas finais da Lei 27.802 na Argentina, TEC das autopeças).
 2. 11 células "não levantado": seguro de acidentes nos EUA e na Argentina, PLR da UAW, Ingresos Brutos, equivalentes da TCFA, custo de conformidade dos créditos de consumo (China) e do CAFE (EUA).
