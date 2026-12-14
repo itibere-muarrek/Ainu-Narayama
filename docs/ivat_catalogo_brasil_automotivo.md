@@ -2,7 +2,11 @@
 
 Parâmetro do IVAT (decisão do autor de 14/12/2026): os deveres que o Brasil exige da própria indústria automotiva. Os produtores de fora (China, EUA, Argentina) serão comparados com este catálogo, coluna a coluna, na próxima etapa. Dados em `data/ivat/catalogo/brasil_automotivo.csv` (colunas `china`, `eua` e `argentina` vazias, a preencher).
 
-Níveis: municipal, estadual, federal, regional (Mercosul) e internacional. Setores: automóveis inteiros (CNAE 29.1, NCM 8703) e autopeças (CNAE 29.4, NCM 8708). Verificação: **conferido** = conferido em fonte nesta etapa; **base legal conhecida** = a lei é conhecida, mas o texto ainda não foi conferido; **não confirmado** = em aberto.
+Níveis: municipal, estadual, federal, regional (Mercosul) e internacional. Setores: automóveis inteiros (CNAE 29.1, NCM 8703) e autopeças (CNAE 29.4, NCM 8708).
+
+Verificação: **texto oficial** = conferido no texto da norma ou na tabela oficial; **conferido** = em fonte primária ou jornalística identificada; **fonte secundária** = consultorias e guias, a conferir na norma; **base legal conhecida** = norma conhecida, texto ainda não conferido.
+
+Situação em 14/12/2026: conferido 14, base legal conhecida 14, texto oficial 6, fonte secundária 3, em parte 1. Nenhum item ficou sem informação.
 
 ## 1 Trabalho: jornada
 
@@ -25,18 +29,18 @@ Níveis: municipal, estadual, federal, regional (Mercosul) e internacional. Seto
 | id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
 |---|---|---|---|---|---|---|---|---|
 | BR07 | federal | ambos | Aviso prévio | 30 dias + 3 dias por ano de casa, até 90 dias |  | média de 6,6 semanas para 1, 5 e 10 anos de casa (EW20) | CF art. 7º, XXI; Lei 12.506/2011 | conferido |
-| BR08 | federal | ambos | Multa do FGTS na dispensa sem justa causa | 40% do saldo do FGTS |  | indenização média de 8,9 semanas de salário (EW20) | Lei 8.036/1990, art. 18, §1º | conferido |
+| BR08 | federal | ambos | Multa do FGTS na dispensa sem justa causa | 40% do saldo do FGTS | 20% no acordo de rescisão (CLT art. 484-A) | indenização média de 8,9 semanas de salário (EW20) | Lei 8.036/1990, art. 18, §1º | conferido |
 
 ## 4 Encargos sobre a folha
 
 | id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
 |---|---|---|---|---|---|---|---|---|
-| BR09 | federal | ambos | FGTS (depósito mensal) | 8% da remuneração | fundo do trabalhador; a OCDE não conta como tributo (fica fora do τ efetivo) |  | Lei 8.036/1990, art. 15 | base legal conhecida |
+| BR09 | federal | ambos | FGTS (depósito mensal) | 8% da remuneração | fundo do trabalhador; a OCDE não conta como tributo (fica fora do τ efetivo) |  | Lei 8.036/1990, art. 15 | fonte secundária |
 | BR10 | federal | ambos | Contribuição previdenciária patronal (INSS) | 20% da folha | substituída pela CPRB onde há desoneração | τ efetivo da economia: 14,6% da renda do trabalho (OCDE + OIT, 2024) | Lei 8.212/1991, art. 22, I | base legal conhecida |
 | BR11 | federal | veiculos | RAT / SAT (risco de acidente) | 3% (CNAE 2910-7/01, risco grave) | × FAP da empresa (0,5 a 2,0): 1,5% a 6% |  | Lei 8.212/1991, art. 22, II; Decreto 3.048/1999, Anexo V | conferido |
-| BR12 | federal | autopecas | RAT / SAT (risco de acidente) | a conferir (CNAE 2945-0/00) | × FAP |  | Decreto 3.048/1999, Anexo V | NÃO confirmado |
+| BR12 | federal | autopecas | RAT / SAT (risco de acidente) | 3% (CNAE 2945-0/00 e 2941-7/00, risco grave) | × FAP da empresa (0,5 a 2,0): 1,5% a 6% |  | Decreto 3.048/1999, Anexo V | fonte secundária |
 | BR13 | federal | ambos | Contribuições a terceiros (FPAS 507, indústria) | 5,8%: salário-educação 2,5 + INCRA 0,2 + SENAI 1,0 + SESI 1,5 + SEBRAE 0,6 | SESI/SENAI podem ter convênio; recolhimento via eSocial a partir de mai/2026 |  | Tabela 04 do eSocial | conferido |
-| BR14 | federal | ambos | Desoneração da folha (CPRB) e reoneração gradual | reoneração gradual 2025–2027 para os 17 setores | inclusão de CNAE 29.1/29.4 ou NCM 8708 NÃO confirmada |  | Lei 12.546/2011; Lei 14.973/2024 | NÃO confirmado |
+| BR14 | federal | ambos | Desoneração da folha (CPRB) e reoneração gradual | Automóveis (8703): FORA. Autopeças: só alguns itens (8708.29.1x, 8708.30.11, 8708.40.1x, 8708.50.xx, 8708.70.10, 8708.94.1x) a 2,5% da receita bruta; ônibus (8702) a 1,5% | regime do art. 8º válido até 31/12/2024; reoneração gradual 2025–2027 (Lei 14.973/2024) |  | Lei 12.546/2011; Lei 14.973/2024 | **texto oficial** |
 
 ## 5 Trabalho: cotas e saúde e segurança
 
@@ -50,12 +54,12 @@ Níveis: municipal, estadual, federal, regional (Mercosul) e internacional. Seto
 
 | id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
 |---|---|---|---|---|---|---|---|---|
-| BR18 | federal | veiculos | IPI (IPI Verde do Programa Mover) | base 6,3% (passeio) e 3,9% (comerciais leves), ± por eficiência, propulsão, potência, segurança e reciclabilidade; IPI zero para o Carro Sustentável (compactos nacionais) | tabela exata por faixa a conferir no decreto/TIPI |  | Lei 14.902/2024; Decreto 12.549/2025 | conferido |
-| BR19 | federal | autopecas | IPI | a conferir por NCM |  |  | TIPI | NÃO confirmado |
+| BR18 | federal | veiculos | IPI (IPI Verde do Programa Mover) | TIPI 8703: 5,27% a 33,86% (a maioria 18,81%; 9,78% em faixas de menor cilindrada); IPI Verde ajusta por eficiência, propulsão, potência, segurança e reciclabilidade; IPI zero para o Carro Sustentável | tabela exata por faixa a conferir no decreto/TIPI |  | Lei 14.902/2024; Decreto 12.549/2025 | **texto oficial** |
+| BR19 | federal | autopecas | IPI | 3,25% em 41 dos 51 itens 8708; 2,6% (6); 10,4% (3); 0% (1) | SUSPENSÃO do IPI na venda de partes e peças às montadoras (Lei 9.826/1999, art. 5º, red. Lei 10.485/2002) |  | TIPI | **texto oficial** |
 | BR20 | federal | veiculos | PIS/Cofins monofásico | 2% + 9,6% na venda pelo fabricante/importador; revenda a 0% |  |  | Lei 10.485/2002, art. 3º (red. Lei 12.973/2014) | conferido |
-| BR21 | federal | autopecas | PIS/Cofins monofásico | 2,3% + 10,8% (venda ao varejo/atacado); 1,65% + 7,6% (venda para montadora) | pneus fora da retenção |  | Lei 10.485/2002 (anexos I e II) | NÃO confirmado (só fórum; conferir na lei) |
+| BR21 | federal | autopecas | PIS/Cofins monofásico | 2,3% + 10,8% na venda ao atacado, varejo ou consumidor; 1,65% + 7,6% quando a peça vai à fabricação dos veículos dos anexos | pneus fora da retenção |  | Lei 10.485/2002 (anexos I e II) | **texto oficial** |
 | BR22 | federal | ambos | Reforma tributária: CBS, IBS e Imposto Seletivo | 2026: teste com CBS 0,9% e IBS 0,1%; Imposto Seletivo sobre veículos a partir de 2027 | alíquotas do IS a definir |  | EC 132/2023; LC 214/2025 | base legal conhecida |
-| BR23 | estadual | ambos | ICMS (e substituição tributária) | alíquota interna do estado; interestadual 12%/7%, 4% para importados | ICMS-ST na cadeia de veículos e autopeças |  | LC 87/1996; convênios do Confaz; Resolução do Senado 13/2012 | base legal conhecida |
+| BR23 | estadual | ambos | ICMS (e substituição tributária) | alíquota interna do estado; interestadual 12%/7%; 4% para importados com conteúdo de importação acima de 40% (exceto sem similar nacional) | ICMS-ST na cadeia de veículos e autopeças |  | LC 87/1996; convênios do Confaz; Resolução do Senado 13/2012 | fonte secundária |
 | BR24 | municipal | ambos | ISS, IPTU e taxas municipais de licença | conforme o município da planta |  |  | LC 116/2003; leis municipais | base legal conhecida |
 
 ## 7 Tributos sobre a renda e o capital
@@ -70,15 +74,15 @@ Níveis: municipal, estadual, federal, regional (Mercosul) e internacional. Seto
 
 | id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
 |---|---|---|---|---|---|---|---|---|
-| BR28 | federal / Mercosul | veiculos | Imposto de importação de veículos | 35%; elétricos e híbridos em recomposição até 35% em 1º/07/2026 | kits CKD/SKD: 35% e cotas a conferir |  | TEC do Mercosul (lista de exceções); resoluções Gecex | conferido |
-| BR29 | federal / Mercosul | autopecas | Imposto de importação de autopeças | alíquota por NCM a conferir; ex-tarifário reduz quando não há produção nacional |  |  | TEC; ex-tarifários | NÃO confirmado |
+| BR28 | federal / Mercosul | veiculos | Imposto de importação de veículos | 35% aplicado em todos os itens 8703 (TEC 20%; exceção ligada ao ACE-14); elétricos e híbridos chegaram a 35% em 1º/07/2026 | kits CKD/SKD: 35% e cotas a conferir |  | TEC do Mercosul (lista de exceções); resoluções Gecex | **texto oficial** |
+| BR29 | federal / Mercosul | autopecas | Imposto de importação de autopeças | 18% (26 itens 8708), 14% (15), 2% (3), 0% (3); TEC 18% ou 0% | ex-tarifário reduz quando não há produção nacional; kits CKD/SKD com regras próprias (fontes divergentes) |  | TEC; ex-tarifários | **texto oficial** |
 | BR30 | Mercosul (bilateral) | ambos | Acordo automotivo Brasil–Argentina (ACE-14) | comércio administrado por coeficiente flex (2,5 em jul/2027; 3 entre jul/2028 e jun/2029); livre comércio em 1º/07/2029 |  |  | ACE-14, 44º e 46º protocolos; Decreto 12.515/2025 | conferido |
 
 ## 9 Internacional
 
 | id | nível | setor | dever | regra no Brasil | condicionantes | praticado | base legal | verificação |
 |---|---|---|---|---|---|---|---|---|
-| BR31 | internacional | ambos | Convenções fundamentais da OIT | lista a conferir (o Brasil não ratificou a C87) |  |  | ratificações do Brasil | base legal conhecida |
+| BR31 | internacional | ambos | Convenções fundamentais da OIT | 82 convenções ratificadas no total; Protocolo de 2014 à C29 (trabalho forçado) ratificado em 2025; C87 (liberdade sindical) não ratificada; demais a conferir no NORMLEX |  |  | ratificações do Brasil | em parte |
 
 ## 10 Ambiental e regulatório
 
@@ -97,15 +101,12 @@ Níveis: municipal, estadual, federal, regional (Mercosul) e internacional. Seto
 | BR37 | — | veiculos | Emprego nas montadoras | 109,6 mil empregados ao fim de 2025 (+2,3%) |  | produção de 2,65 milhões de veículos em 2025 | Anfavea | conferido |
 | BR38 | — | autopecas | Emprego nas autopeças | cerca de 305 mil (projeção de 308,9 mil para 2026) |  | ociosidade de 26,6%; faturamento +5,6% em 2025 | Sindipeças | conferido |
 
-## Pendências desta etapa
+## O que ficou aberto
 
-1. Confirmar se automóveis (CNAE 29.1) ou autopeças (CNAE 29.4 / NCM 8708) estão na desoneração da folha (Lei 12.546/2011; reoneração da Lei 14.973/2024).
-2. RAT das autopeças (CNAE 2945-0/00) no Anexo V do Decreto 3.048/1999; conferir também a linha 2910-7/01 no Planalto.
-3. PIS/Cofins de autopeças no texto da Lei 10.485/2002 (as alíquotas vieram de fórum).
-4. IPI de autopeças por NCM e tabela exata do IPI Verde (Decreto 12.549/2025).
-5. Imposto de importação de autopeças por NCM e situação dos kits CKD/SKD (fontes divergentes).
-6. Lista das convenções fundamentais da OIT ratificadas pelo Brasil.
-7. Dados praticados por setor: horas efetivas e salário por CNAE 29.1 e 29.4 (RAIS), parte do trabalho no custo, licenciamento e logística reversa praticados.
-8. Itens marcados como "base legal conhecida": conferir o texto vigente.
+1. 14 itens com "base legal conhecida" (descanso semanal, 13º, PLR, INSS patronal 20%, cotas, NRs, reforma tributária, ISS/IPTU, IRPJ/CSLL, créditos do Mover, logística reversa, licenciamento, TCFA): o site do Planalto não aceita acesso automático; conferir pelo texto atualizado da Câmara um a um.
+2. Linha oficial do RAT no Anexo V do Decreto 3.048/1999 (2910-7/01 e 2945-0/00): hoje por consultorias.
+3. Ratificações da OIT, uma a uma, no NORMLEX (acesso automático bloqueado).
+4. Dados praticados por setor (CNAE 29.1 e 29.4): horas contratuais e efetivas e salário médio pela RAIS; exige download manual dos microdados (PDET) ou conta na Base dos Dados.
+5. Kits CKD/SKD: alíquotas e cotas em 2026 (fontes divergentes).
 
-Fontes consultadas nesta etapa: Brasil de Fato e Movimento Econômico (EC 141/2026, 16/10/2026); Sindicato dos Metalúrgicos do ABC; Banco Mundial, Employing Workers 2020; Tabela 04 do eSocial; Anexo V do Decreto 3.048/1999 (via consultorias); Lei 10.485/2002 (Planalto); Agência Brasil e KPMG (IPI Verde); Siscomex (ACE-14); CONAMA 492/2018 e ICCT; Anfavea e Sindipeças (via imprensa); OCDE e OIT (dados do AINU).
+Fontes desta etapa: Lei 12.546/2011 e Lei 10.485/2002 (textos atualizados da Câmara, Legin); TIPI (planilha da Receita Federal, até o ADE RFB 1/2026); Resolução Gecex 272/2021 (planilha do Siscomex atualizada em 19/05/2026); Resolução do Senado 13/2012; EC 141/2026 (Brasil de Fato, Movimento Econômico, 16/10/2026); Sindicato dos Metalúrgicos do ABC; Banco Mundial, Employing Workers 2020; Tabela 04 do eSocial; consultorias (RAT); Agência Brasil e KPMG (IPI Verde); Siscomex (ACE-14); CONAMA 492/2018 e ICCT; Anfavea e Sindipeças (via imprensa); OIT e Conjur (convenções); OCDE e OIT (dados do AINU).
