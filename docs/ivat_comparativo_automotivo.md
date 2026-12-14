@@ -365,7 +365,60 @@ Uso no IVAT: os salários são contexto (o IVAT mede deveres). Entram no cálcul
 
 Relevância para o IVAT: a montagem de kits é o caso do exemplo do autor (a "marca que monta"). Os deveres da etapa feita fora (fabricação das peças e da carroceria na China) são os da China; o IVAT sobre o kit importado cobra a diferença para os deveres que a fabricação no Brasil cumpriria.
 
-## 6. Pendências
+## 6. Cálculo do IVAT aplicado: Brasil sobre China, EUA e Argentina (14/12/2026)
+
+Código: `src/ivat_aplicado_automotivo.py`; resultado: `data/ivat/processed/ivat_aplicado_automotivo.csv`; teste:
+`test_ivat_aplicado.py`.
+
+**Regra.** O parâmetro é a exigência legal brasileira; do parceiro, mede-se a prática. Bloco a bloco, sem desconto,
+crédito integral do que o parceiro cumpre, em % do custo de produção. **Os tributos indiretos (IPI, PIS/Cofins, ICMS)
+já são cobrados na importação**: a isonomia deles já existe na fronteira, e esse bloco vale zero. A assimetria está nos
+deveres de origem.
+
+**Bloco trabalho.** Custo dos deveres por hora, sem o salário: (1 + encargos) ÷ horas.
+
+| | Brasil (parâmetro) | China | EUA (veículos / autopeças) | Argentina |
+|---|---|---|---|---|
+| Encargos sobre a folha | 61,8% (lei) | 31,7% (prática: 30% de seguro social × 64% de cobertura efetiva + férias, aviso e indenização) | 22,0% / 26,6% (7,65% + seguro-saúde de US$ 14 mil sobre salário de US$ 98 mil / 74 mil) | 51,5% (lei, após a Lei 27.802) |
+| Horas semanais | 42 h (EC 141, dez/2026) | 49,8 h (CGSS); picos de 60 h ou mais | 46,6 h / 44,9 h (BLS) | 39,0 h |
+| Falta ao parceiro, por hora | — | **45,7%** (75,5% com 60 h) | **47,2% / 36,6%** | **0%** (custo por hora igual ao do Brasil) |
+
+A falta vira sobretaxa multiplicada pela parte do trabalho no custo, em duas leituras: **só a montagem** (OCDE: China
+3,1%, EUA 5,2%, Argentina 4,1% da produção; coerente com o custo do trabalho por veículo da Oliver Wyman) e **cadeia
+nacional inteira** (participação do trabalho na renda × conteúdo nacional do setor: China 48%, EUA 37%, Argentina 37%).
+A leitura da cadeia é a que corresponde ao conceito, porque os deveres brasileiros recaem sobre toda a cadeia nacional
+do carro brasileiro; o número é uma estimativa.
+
+**Bloco automação.** Carga efetiva sobre investimento em máquinas e software (média): Brasil 42,7%; China 16,2%; EUA
+−11,9%; Argentina 15,2%. Sobretaxa ≈ renda do capital ÷ produção × diferença (aproximação: o EMTR mede a carga sobre o
+retorno marginal).
+
+**Resultado (em % do custo de produção):**
+
+| Parceiro · setor | Trabalho (só montagem) | Trabalho (cadeia) | Automação | **IVAT (só montagem)** | **IVAT (cadeia)** | Imposto de importação vigente no Brasil |
+|---|---|---|---|---|---|---|
+| China · veículos | 1,4% | 21,9% | 5,3% | 6,8% | **27,3%** | 35% |
+| China · autopeças | 1,4% | 21,9% | 5,3% | 6,8% | **27,3%** | 18% (maioria) |
+| EUA · veículos | 2,5% | 17,5% | 9,7% | 12,2% | **27,3%** | 35% |
+| EUA · autopeças | 1,9% | 13,6% | 9,7% | 11,6% | **23,3%** | 18% (maioria) |
+| Argentina · veículos | 0% | 0% | 6,7% | 6,7% | **6,7%** | 0% no ACE-14 (35% fora do flex) |
+| Argentina · autopeças | 0% | 0% | 6,7% | 6,7% | **6,7%** | 0% no Mercosul |
+
+Leitura:
+1. **Veículos prontos** da China e dos EUA: o imposto de importação de 35% já cobre o IVAT da cadeia (27%).
+2. **Autopeças e kits:** o IVAT da cadeia (23% a 27%) fica **acima** do imposto de importação de 18%, e os kits
+   CKD/SKD tiveram cotas e alíquotas menores. É aí que a falta de isonomia aparece, exatamente no caso do exemplo do
+   autor (a marca que só monta), e coincide com os dados de 2026 (169 mil de 190 mil veículos a mais vieram de kits).
+3. **Argentina:** os deveres trabalhistas por hora são praticamente iguais aos do Brasil; a diferença está na carga
+   sobre a automação (6,7%), hoje com imposto zero no comércio bilateral.
+4. **China com horas de pico** (60 h): a falta trabalhista sobe para 75,5% e o IVAT da cadeia para cerca de 41%.
+
+Fora do cálculo: imposto de renda (falta a margem de lucro do setor), ambiente (dados pendentes), tempo de conformidade
+tributária (1.501 h no Brasil, não monetizado) e as 14 células de lei ainda não conferidas. Reciprocidade: com o mesmo
+método, a Argentina teria a cobrar do Brasil a parte em que o Brasil cumpre menos (horas), e o parâmetro de cada país é o
+seu.
+
+## 7. Pendências
 
 1. 43 células "lei conhecida": conferir os textos (em especial imposto de consumo da China por cilindrada, IVA 13%, tarifas chinesas de 15% e 6%, alíquotas finais da Lei 27.802 na Argentina, TEC das autopeças).
 2. 11 células "não levantado": seguro de acidentes nos EUA e na Argentina, PLR da UAW, Ingresos Brutos, equivalentes da TCFA, custo de conformidade dos créditos de consumo (China) e do CAFE (EUA).

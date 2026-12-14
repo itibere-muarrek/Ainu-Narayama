@@ -1,0 +1,7 @@
+pais_b,setor,encargos_b,horas_b,custo_hora_b,custo_hora_brasil,falta_trabalho,trabalho_direto,trabalho_cadeia,sobretaxa_trabalho_direta,sobretaxa_trabalho_cadeia,falta_trabalho_horas_pico,emtr_b,falta_automacao_pp,sobretaxa_automacao,ivat_direto,ivat_cadeia,imposto_importacao_brasil
+CHN,veiculos,0.317,49.8,0.0264,0.0385,0.4567,0.031,0.4798,0.0142,0.2191,0.7551,16.2,26.45,0.0534,0.0675,0.2725,0.35
+CHN,autopecas,0.317,49.8,0.0264,0.0385,0.4567,0.031,0.4798,0.0142,0.2191,0.7551,16.2,26.45,0.0534,0.0675,0.2725,0.18
+USA,veiculos,0.2195,46.6,0.0262,0.0385,0.4721,0.052,0.3715,0.0246,0.1754,,-11.9,54.55,0.0971,0.1217,0.2725,0.35
+USA,autopecas,0.2658,44.9,0.0282,0.0385,0.3665,0.052,0.3715,0.0191,0.1361,,-11.9,54.55,0.0971,0.1162,0.2332,0.18
+ARG,veiculos,0.5153,39.0,0.0389,0.0385,0.0,0.041,0.3748,0.0,0.0,,15.2,27.45,0.067,0.067,0.067,0.35
+ARG,autopecas,0.5153,39.0,0.0389,0.0385,0.0,0.041,0.3748,0.0,0.0,,15.2,27.45,0.067,0.067,0.067,0.18
