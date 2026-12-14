@@ -497,3 +497,40 @@ A Indonésia, do núcleo, está sem L único e sem IE por falta do esgoto tratad
 Próximos passos decididos: bloco trabalhista da taxa aplicada (jornada, descanso, férias, 13º, encargos do empregador,
 aviso prévio; OIT e SSA), taxa de imputação t com a queda de trabalhadores por unidade produzida (OCDE 2018–2022),
 substituição do L no IES e na EIS.
+
+## 11. Taxa aplicada · bloco trabalhista (14/12/2026, `src/ivat_trabalhista.py`)
+
+Decisões 8 a 11 do autor: sem desconto, base em % do custo de produção do setor, crédito integral do que o produtor de
+fora já cumpre na origem.
+
+**Fontes.** Banco Mundial, *Employing Workers* (EW20, coleta de maio de 2019, caso-padrão de trabalhador da indústria;
+por cidade nos países grandes, e o país é a média das cidades): jornada diária, dias por semana, adicional de hora
+extra, férias, aviso prévio e indenização. OIT, ILOSTAT: horas semanais efetivamente trabalhadas na indústria. τ
+efetivo do Índice de Encargos. Coleta: `scripts/ivat/coletar_trabalhista.py` → `data/ivat/raw/trabalhista.csv`.
+
+**Cálculo.**
+- Custo dos deveres por hora, sem o salário: C(c) = [1 + τ + férias + rescisão + 13º] ÷ horas.
+  Férias = dias ÷ 260; rescisão = (aviso + indenização, em semanas) ÷ (52 × 5,3 anos de casa); 13º = 0, pendente.
+  Horas: OIT indústria; sem ela, OIT total (AUS, JPN, MAR); sem ela, jornada legal × 5 dias (CHN, SAU).
+- Falta de B diante de A: gap = max(0, C(A)/C(B) − 1).
+- Sobretaxa de A sobre B no setor X = s_L(B,X) × gap, com s_L = remuneração do trabalho ÷ produção do setor em B
+  (OCDE, 2022).
+Saídas: `trabalhista_pais.csv` e `ivat_trabalhista.csv` (pares A × B × 7 grupos da Tabela 7.1, com importações).
+
+**Resultado (25 países).** Deveres sobre o salário: França 44%, Polônia 46%, Alemanha 42%, Suécia 41%; Brasil 30%;
+China 25%; EUA 11%; Tailândia 18%. Por hora (com as horas trabalhadas), o Brasil fica no meio da amostra. Brasil diante
+dos fornecedores, falta por hora: Tailândia 29%, Vietnã 22%, África do Sul 23%, EUA 19%, México 18%, China 4%, Coreia 3%.
+Quem teria a cobrar do Brasil: Alemanha, França, Itália, Japão, Polônia, Suécia, Austrália e Argentina.
+A sobretaxa em % do custo de produção é pequena (mediana de 0,2% a 2,3% contra os maiores fornecedores do Brasil),
+porque a parte do trabalho no custo de produção (s_L) da OCDE é baixa.
+
+**Cautelas.**
+1. A China entra com 40 h (jornada legal); a prática industrial chinesa é maior, então a falta da China está
+   subestimada. Sem dado de horas da OIT para a China.
+2. O FGTS (8% da folha) não é tributo nas contas da OCDE e não está no τ do Brasil; outros fundos obrigatórios
+   (Chile, Austrália) também ficam fora.
+3. O 13º salário (e aguinaldos) não está em nenhuma fonte gratuita comparável: pendente.
+4. A rescisão é um limite superior (supõe dispensa ao fim do tempo médio de casa).
+5. A remuneração do trabalho do TiM (LABR) parece baixa em nível (seção 7.4); a sobretaxa em % da produção herda isso.
+6. EW20 é de 2019 e não tem atualização prevista; a revisão semestral dependerá de outra fonte para a legislação.
+7. Índia, Rússia, Irã, Etiópia e Arábia Saudita ficam sem custo por hora por falta de τ.

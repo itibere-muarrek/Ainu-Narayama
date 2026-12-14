@@ -225,6 +225,18 @@ def main() -> None:
         print(f"[ok] encargos_pais.csv: IE em {pe.ie.notna().sum()} de {len(pe)} países")
         print(f"[ok] ivat_encargos.csv: {len(me)} pares A × B")
 
+        # Taxa aplicada · bloco trabalhista (src/ivat_trabalhista.py), se a coleta existir
+        from src import ivat_trabalhista as tr
+        if tr.ARQ.exists():
+            pt = tr.painel_trabalhista(p["codigo"], pd.read_csv(tr.ARQ), pe.set_index("codigo")["tau_efetivo"])
+            pt["nucleo_calibracao"] = pt.codigo.isin(NUCLEO_CALIBRACAO)
+            sL = tr.participacao_trabalho_setor(s, GRUPOS_7_1, ANO_SETOR)
+            st = tr.sobretaxa(pt, sL, list(GRUPOS_7_1), _imports_grupos(b))
+            pt.to_csv(OUT / "trabalhista_pais.csv", **kw)
+            st.to_csv(OUT / "ivat_trabalhista.csv", **kw)
+            print(f"[ok] trabalhista_pais.csv: custo dos deveres por hora em {pt.custo_dever_hora.notna().sum()} países")
+            print(f"[ok] ivat_trabalhista.csv: {len(st)} pares A × B × grupo da Tabela 7.1")
+
 
 
 if __name__ == "__main__":

@@ -177,8 +177,28 @@ def test_l_territorial():
     assert np.allclose(1 + c.ivat_com_territorial, (1 + c.ivat_atual) * c.ft_a / c.ft_b, rtol=1e-3)
 
 
+def test_trabalhista():
+    if not (OUT / "trabalhista_pais.csv").exists():
+        return
+    p = pd.read_csv(OUT / "trabalhista_pais.csv")
+    assert len(p) == 30 and p.codigo.is_unique
+    v = p.dropna(subset=["custo_dever_hora"])
+    soma = v[["tau", "ferias", "rescisao", "decimo_terceiro"]].sum(axis=1)
+    assert np.allclose(v.deveres_sobre_salario, soma, atol=1e-3)
+    assert np.allclose(v.custo_dever_hora, (1 + soma) / v.horas, atol=1e-3)
+    assert v.horas.between(20, 70).all(), "horas semanais fora do plausível"
+    s = pd.read_csv(OUT / "ivat_trabalhista.csv")
+    assert (s.gap >= 0).all(), "sem desconto: a falta nunca é negativa"
+    k = s.dropna(subset=["s_L_b"])
+    assert np.allclose(k.sobretaxa_trabalhista, k.s_L_b * k.gap, atol=1e-5)
+    c = p.set_index("codigo").custo_dever_hora
+    x = s.drop_duplicates(["pais_a", "pais_b"])
+    esperado = (c.reindex(x.pais_a).to_numpy() / c.reindex(x.pais_b).to_numpy() - 1).clip(min=0)
+    assert np.allclose(x.gap, esperado, atol=1e-3)
+
+
 if __name__ == "__main__":
     for f in (test_formulas, test_ies_pais, test_ies_setor, test_matriz, test_regra_tau, test_cenarios,
-              test_automacao, test_encargos, test_l_territorial):
+              test_automacao, test_encargos, test_l_territorial, test_trabalhista):
         f()
         print(f"[ok] {f.__name__}")
