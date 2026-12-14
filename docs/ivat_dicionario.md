@@ -103,6 +103,15 @@ Medidas da OCDE (parceiro = mundo, milhões de US$ correntes salvo indicação):
    (mucha, algo, poca, ninguna). A redistribuição dos microdados é proibida: só os agregados vão para o repositório,
    como no WVS.
 
+   **14/12/2026:** o autor baixou as ondas de 1995, 2006 e 2015 (Stata). NCII provisório pelo Latinobarómetro 2015
+   (`scripts/ivat/processar_latinobarometro.py ARQUIVO_DTA_EM_INGLES --onda 2015` → `data/ivat/raw/latinobarometro_ncii.csv`;
+   perguntas P15STGBS, P16TGB_B polícia, P16ST_H Judiciário, P16ST_G governo, P16ST_F Congresso; peso wt):
+   **Costa Rica 0,231 e Paraguai 0,243**. `montar_paineis.py` usa o Latinobarómetro só para quem não está no WVS 7 nem
+   no EVS 5 (coluna `fonte_ncii`); o IES desses países sai com `ressalva_ncii` = "provisório". Conferência nos países
+   que estão nas duas pesquisas (Latinobarómetro 2015 × WVS 7): Argentina 0,271 × 0,227; Brasil 0,173 × 0,216; Chile
+   0,267 × 0,237; México 0,200 × 0,147. A onda de 2006 dá Costa Rica 0,286 e Paraguai 0,176: o NCII varia bastante
+   entre ondas, por isso a de 2018 ou 2020 deve substituir a de 2015.
+
 Proposta de NCII (13/12/2026, para o autor confirmar): média entre a proporção que confia na maioria das pessoas e a
 proporção média que confia "muito" ou "bastante" na polícia, nos tribunais, no governo e no parlamento.
 
@@ -115,7 +124,7 @@ proporção média que confia "muito" ou "bastante" na polícia, nos tribunais, 
 | c) Setores | os 45 da OCDE **e** os 7 grupos da Tabela 7.1 do EcoPol (seção 6.2) |
 | d) Parceiros B | só os países do AINU com dados setoriais; a ampliação do pipeline do N\* fica pendente. A cobertura das importações é medida (`ivat_cobertura.csv`) |
 | e) NCII | fórmula da seção 4 confirmada. China e Vietnã ficam com o valor calculado e **ressalva** (`ressalva_ncii`): confiança institucional declarada de 90% e 93% |
-| f) NCII faltante | Costa Rica, África do Sul, Congo, Paraguai e Arábia Saudita: IES **n/d**. Pendente: Latinobarómetro para Costa Rica e Paraguai |
+| f) NCII faltante | África do Sul, Congo e Arábia Saudita: IES **n/d**. Costa Rica e Paraguai: NCII **provisório** pelo Latinobarómetro 2015 (decisão de 14/12/2026), até a onda de 2018 ou 2020 |
 
 ## 6. Cálculo do IES e do IVAT (fase 2)
 
@@ -229,7 +238,7 @@ no glossário (IES), "Ainda não implementado no AINU" trocado pela data e cober
 
 ### 6.6 Pendências
 
-1. Latinobarómetro para o NCII de Costa Rica e Paraguai (seção 4, item 6).
+1. Trocar o NCII provisório de Costa Rica e Paraguai (Latinobarómetro 2015) pela onda de 2018 ou 2020 (seção 4, item 6).
 2. Ampliar o pipeline do N\* para os principais exportadores fora dos 30 (cobertura da seção 6.4).
 3. No EcoPol v7, o Anexo 9 (teste F8) ainda diz que o IES não está implementado.
 

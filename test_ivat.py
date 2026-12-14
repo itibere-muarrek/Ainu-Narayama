@@ -33,10 +33,12 @@ def test_ies_pais():
     v = p.dropna(subset=["ies"])
     assert v.ies.between(0, 1).all()
     assert np.allclose(v.ies, v.L * np.cbrt(v.g_ngii * v.ncii * v.nsii), atol=1e-3)
-    # sem NCII (decisão de 13/12/2026: n/d, Latinobarómetro depois)
-    assert p.set_index("codigo").loc[["CRI", "ZAF", "COD", "PRY", "SAU"], "ies"].isna().all()
+    # sem NCII (decisão de 13/12/2026: n/d)
+    assert p.set_index("codigo").loc[["ZAF", "COD", "SAU"], "ies"].isna().all()
     r = p.set_index("codigo").ressalva_ncii.fillna("")
     assert r["CHN"] and r["VNM"] and not r["BRA"]
+    # CRI e PRY: NCII provisório do Latinobarómetro (decisão de 14/12/2026)
+    assert r["CRI"].startswith("provisório") and r["PRY"].startswith("provisório")
 
 
 def test_ies_setor():

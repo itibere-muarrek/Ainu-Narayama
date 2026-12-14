@@ -11,7 +11,7 @@ Fórmulas (EcoPol v6, V.V, Cap. 11, Apêndice 2 e Anexo 7), com as decisões do 
 Ano: L e λ setoriais de 2022 (último ano com os dois); NGII, NSII e NCII no último ano de cada fonte.
 Setores: os 45 da OCDE (ISIC rev. 4) e os 7 grupos da Tabela 7.1 do EcoPol (GRUPOS_7_1), agregados a partir das
 somas de produção, exportação, importação, emprego e valor adicionado (não pela média dos IES).
-Parceiros B: só os países do AINU com dados setoriais (27). NCII ausente (CRI, ZAF, COD, PRY, SAU) → IES n/d.
+Parceiros B: só os países do AINU com dados setoriais (27). NCII ausente (ZAF, COD, SAU) → IES n/d; CRI e PRY com NCII provisório do Latinobarómetro 2015.
 CHN e VNM: NCII com ressalva (confiança institucional declarada de 90% a 93%), valor mantido.
 
 Saídas (data/ivat/processed/): ies_pais.csv, ies_setor.csv, ivat_matriz.csv, ivat_cobertura.csv.
@@ -76,6 +76,9 @@ def calcular_ies_pais(p: pd.DataFrame) -> pd.DataFrame:
     p["nucleo"] = nucleo(p["g_ngii"], p["ncii"], p["nsii"])
     p["ies"] = p["L"] * p["nucleo"]
     p["ressalva_ncii"] = p["codigo"].map(RESSALVA_NCII).fillna("")
+    if "fonte_ncii" in p:  # Latinobarómetro: NCII provisório (decisão de 14/12/2026)
+        lb = p["fonte_ncii"].astype(str).str.startswith("LB")
+        p.loc[lb, "ressalva_ncii"] = "provisório: Latinobarómetro " + p.loc[lb, "fonte_ncii"].str[2:]
     cols = ["codigo", "ngii_obs", "g_ngii", "ncii", "ano_wvs", "nsii", "ano_wgi", "L", "lambda", "nucleo", "ies",
             "ressalva_ncii"]
     return p[cols].round({"g_ngii": 4, "nucleo": 4, "ies": 4})

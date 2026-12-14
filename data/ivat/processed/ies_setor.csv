@@ -311,58 +311,58 @@ COD,G4_alimentos_processados,tabela_7_1,Alimentos Processados,2022,8966.862,0.93
 COD,G5_farmaceuticos,tabela_7_1,Farmacêuticos e Saúde,2022,14.797,0.0492,,,,
 COD,G6_maquinas,tabela_7_1,Máquinas e Equipamentos,2022,262.288,0.1054,,,,
 COD,G7_alimentos_frescos,tabela_7_1,Produtos Orgânicos / Alimentos Frescos,2022,5745.0740000000005,0.9556,,,,
-CRI,A01_02,ocde,,2022,2562.153,0.8058,0.3962,,,
-CRI,A03,ocde,,2022,32.148,0.8354,0.3782,,,
-CRI,B05_06,ocde,,2022,0.0,0.0,,,,
-CRI,B07_08,ocde,,2022,192.255,0.8342,3.2516,,,
-CRI,B09,ocde,,2022,0.337,0.0397,,,,
-CRI,C10T12,ocde,,2022,3168.683,0.7707,1.0079,,,
-CRI,C13T15,ocde,,2022,184.598,0.2209,0.3678,,,
-CRI,C16,ocde,,2022,86.841,0.5618,0.4622,,,
-CRI,C17_18,ocde,,2022,372.057,0.4701,0.789,,,
-CRI,C19,ocde,,2022,162.243,0.2578,1.3271,,,
-CRI,C20,ocde,,2022,419.722,0.225,0.9194,,,
-CRI,C21,ocde,,2022,142.529,0.1089,0.9793,,,
-CRI,C22,ocde,,2022,474.201,0.3348,5.8896,,,
-CRI,C23,ocde,,2022,336.756,0.7021,2.3116,,,
-CRI,C24,ocde,,2022,126.096,0.1119,2.5293,,,
-CRI,C25,ocde,,2022,235.532,0.2949,0.8191,,,
-CRI,C26,ocde,,2022,536.96,0.2163,10.0065,,,
-CRI,C27,ocde,,2022,195.684,0.2372,1.0006,,,
-CRI,C28,ocde,,2022,15.888,0.0097,,,,
-CRI,C29,ocde,,2022,0.303,0.0064,0.4829,,,
-CRI,C30,ocde,,2022,3.639,0.0068,,,,
-CRI,C31T33,ocde,,2022,2509.588,0.6957,1.4888,,,
-CRI,D,ocde,,2022,1063.92,0.9479,2.4506,,,
-CRI,E,ocde,,2022,466.13,0.9919,1.5212,,,
-CRI,F,ocde,,2022,2431.999,0.9978,0.5616,,,
-CRI,G,ocde,,2022,13098.875,0.8135,1.1304,,,
-CRI,H49,ocde,,2022,1757.506,0.8005,0.7885,,,
-CRI,H50,ocde,,2022,476.689,0.4419,,,,
-CRI,H51,ocde,,2022,88.151,0.3353,,,,
-CRI,H52,ocde,,2022,529.102,0.676,0.8087,,,
-CRI,H53,ocde,,2022,278.892,0.8085,0.6092,,,
-CRI,I,ocde,,2022,1622.404,0.8349,0.3948,,,
-CRI,J58T60,ocde,,2022,575.446,0.8053,1.4246,,,
-CRI,J61,ocde,,2022,1019.883,0.8529,3.2242,,,
-CRI,J62_63,ocde,,2022,1958.136,0.7856,2.9371,,,
-CRI,K,ocde,,2022,3230.84,0.8771,2.3312,,,
-CRI,L,ocde,,2022,4346.675,0.9944,8.5447,,,
-CRI,M,ocde,,2022,5005.998,0.7967,2.2608,,,
-CRI,N,ocde,,2022,2801.208,0.8092,0.7108,,,
-CRI,O,ocde,,2022,2244.088,0.984,0.8988,,,
-CRI,P,ocde,,2022,4189.797,0.9863,1.0238,,,
-CRI,Q,ocde,,2022,4772.58,0.9977,1.79,,,
-CRI,R,ocde,,2022,465.215,0.839,0.5803,,,
-CRI,S,ocde,,2022,755.759,0.9883,0.2188,,,
-CRI,T,ocde,,2022,696.129,,0.1563,,,
-CRI,G1_eletronicos,tabela_7_1,Eletrônicos e Componentes,2022,536.96,0.2163,10.0065,,,
-CRI,G2_vestuario,tabela_7_1,Vestuário e Têxtil,2022,184.598,0.2209,0.3678,,,
-CRI,G3_autopecas,tabela_7_1,Autopeças,2022,0.303,0.0064,0.4829,,,
-CRI,G4_alimentos_processados,tabela_7_1,Alimentos Processados,2022,3168.683,0.7707,1.0079,,,
-CRI,G5_farmaceuticos,tabela_7_1,Farmacêuticos e Saúde,2022,142.529,0.1089,0.9793,,,
-CRI,G6_maquinas,tabela_7_1,Máquinas e Equipamentos,2022,211.572,0.0895,,,,
-CRI,G7_alimentos_frescos,tabela_7_1,Produtos Orgânicos / Alimentos Frescos,2022,2594.301,0.8068,0.3959,,,
+CRI,A01_02,ocde,,2022,2562.153,0.8058,0.3962,0.4857,0.280316,provisório: Latinobarómetro 2015
+CRI,A03,ocde,,2022,32.148,0.8354,0.3782,0.4857,0.294408,provisório: Latinobarómetro 2015
+CRI,B05_06,ocde,,2022,0.0,0.0,,0.4857,,provisório: Latinobarómetro 2015
+CRI,B07_08,ocde,,2022,192.255,0.8342,3.2516,0.4857,0.095298,provisório: Latinobarómetro 2015
+CRI,B09,ocde,,2022,0.337,0.0397,,0.4857,,provisório: Latinobarómetro 2015
+CRI,C10T12,ocde,,2022,3168.683,0.7707,1.0079,0.4857,0.186428,provisório: Latinobarómetro 2015
+CRI,C13T15,ocde,,2022,184.598,0.2209,0.3678,0.4857,0.078441,provisório: Latinobarómetro 2015
+CRI,C16,ocde,,2022,86.841,0.5618,0.4622,0.4857,0.186614,provisório: Latinobarómetro 2015
+CRI,C17_18,ocde,,2022,372.057,0.4701,0.789,0.4857,0.127629,provisório: Latinobarómetro 2015
+CRI,C19,ocde,,2022,162.243,0.2578,1.3271,0.4857,0.053807,provisório: Latinobarómetro 2015
+CRI,C20,ocde,,2022,419.722,0.225,0.9194,0.4857,0.056936,provisório: Latinobarómetro 2015
+CRI,C21,ocde,,2022,142.529,0.1089,0.9793,0.4857,0.026723,provisório: Latinobarómetro 2015
+CRI,C22,ocde,,2022,474.201,0.3348,5.8896,0.4857,0.023603,provisório: Latinobarómetro 2015
+CRI,C23,ocde,,2022,336.756,0.7021,2.3116,0.4857,0.102974,provisório: Latinobarómetro 2015
+CRI,C24,ocde,,2022,126.096,0.1119,2.5293,0.4857,0.0154,provisório: Latinobarómetro 2015
+CRI,C25,ocde,,2022,235.532,0.2949,0.8191,0.4857,0.078738,provisório: Latinobarómetro 2015
+CRI,C26,ocde,,2022,536.96,0.2163,10.0065,0.4857,0.009545,provisório: Latinobarómetro 2015
+CRI,C27,ocde,,2022,195.684,0.2372,1.0006,0.4857,0.057587,provisório: Latinobarómetro 2015
+CRI,C28,ocde,,2022,15.888,0.0097,,0.4857,,provisório: Latinobarómetro 2015
+CRI,C29,ocde,,2022,0.303,0.0064,0.4829,0.4857,0.002096,provisório: Latinobarómetro 2015
+CRI,C30,ocde,,2022,3.639,0.0068,,0.4857,,provisório: Latinobarómetro 2015
+CRI,C31T33,ocde,,2022,2509.588,0.6957,1.4888,0.4857,0.135769,provisório: Latinobarómetro 2015
+CRI,D,ocde,,2022,1063.92,0.9479,2.4506,0.4857,0.133425,provisório: Latinobarómetro 2015
+CRI,E,ocde,,2022,466.13,0.9919,1.5212,0.4857,0.191086,provisório: Latinobarómetro 2015
+CRI,F,ocde,,2022,2431.999,0.9978,0.5616,0.4857,0.310343,provisório: Latinobarómetro 2015
+CRI,G,ocde,,2022,13098.875,0.8135,1.1304,0.4857,0.185466,provisório: Latinobarómetro 2015
+CRI,H49,ocde,,2022,1757.506,0.8005,0.7885,0.4857,0.21739,provisório: Latinobarómetro 2015
+CRI,H50,ocde,,2022,476.689,0.4419,,0.4857,,provisório: Latinobarómetro 2015
+CRI,H51,ocde,,2022,88.151,0.3353,,0.4857,,provisório: Latinobarómetro 2015
+CRI,H52,ocde,,2022,529.102,0.676,0.8087,0.4857,0.18153,provisório: Latinobarómetro 2015
+CRI,H53,ocde,,2022,278.892,0.8085,0.6092,0.4857,0.244027,provisório: Latinobarómetro 2015
+CRI,I,ocde,,2022,1622.404,0.8349,0.3948,0.4857,0.290731,provisório: Latinobarómetro 2015
+CRI,J58T60,ocde,,2022,575.446,0.8053,1.4246,0.4857,0.161319,provisório: Latinobarómetro 2015
+CRI,J61,ocde,,2022,1019.883,0.8529,3.2242,0.4857,0.098067,provisório: Latinobarómetro 2015
+CRI,J62_63,ocde,,2022,1958.136,0.7856,2.9371,0.4857,0.096915,provisório: Latinobarómetro 2015
+CRI,K,ocde,,2022,3230.84,0.8771,2.3312,0.4857,0.127884,provisório: Latinobarómetro 2015
+CRI,L,ocde,,2022,4346.675,0.9944,8.5447,0.4857,0.050602,provisório: Latinobarómetro 2015
+CRI,M,ocde,,2022,5005.998,0.7967,2.2608,0.4857,0.118669,provisório: Latinobarómetro 2015
+CRI,N,ocde,,2022,2801.208,0.8092,0.7108,0.4857,0.229734,provisório: Latinobarómetro 2015
+CRI,O,ocde,,2022,2244.088,0.984,0.8988,0.4857,0.2517,provisório: Latinobarómetro 2015
+CRI,P,ocde,,2022,4189.797,0.9863,1.0238,0.4857,0.236706,provisório: Latinobarómetro 2015
+CRI,Q,ocde,,2022,4772.58,0.9977,1.79,0.4857,0.173686,provisório: Latinobarómetro 2015
+CRI,R,ocde,,2022,465.215,0.839,0.5803,0.4857,0.257864,provisório: Latinobarómetro 2015
+CRI,S,ocde,,2022,755.759,0.9883,0.2188,0.4857,0.393844,provisório: Latinobarómetro 2015
+CRI,T,ocde,,2022,696.129,,0.1563,0.4857,,provisório: Latinobarómetro 2015
+CRI,G1_eletronicos,tabela_7_1,Eletrônicos e Componentes,2022,536.96,0.2163,10.0065,0.4857,0.009544,provisório: Latinobarómetro 2015
+CRI,G2_vestuario,tabela_7_1,Vestuário e Têxtil,2022,184.598,0.2209,0.3678,0.4857,0.078423,provisório: Latinobarómetro 2015
+CRI,G3_autopecas,tabela_7_1,Autopeças,2022,0.303,0.0064,0.4829,0.4857,0.002087,provisório: Latinobarómetro 2015
+CRI,G4_alimentos_processados,tabela_7_1,Alimentos Processados,2022,3168.683,0.7707,1.0079,0.4857,0.186442,provisório: Latinobarómetro 2015
+CRI,G5_farmaceuticos,tabela_7_1,Farmacêuticos e Saúde,2022,142.529,0.1089,0.9793,0.4857,0.026728,provisório: Latinobarómetro 2015
+CRI,G6_maquinas,tabela_7_1,Máquinas e Equipamentos,2022,211.572,0.0895,,0.4857,,provisório: Latinobarómetro 2015
+CRI,G7_alimentos_frescos,tabela_7_1,Produtos Orgânicos / Alimentos Frescos,2022,2594.301,0.8068,0.3959,0.4857,0.280712,provisório: Latinobarómetro 2015
 DEU,A01_02,ocde,,2022,44325.057,0.6767,0.8794,0.5409,0.194757,
 DEU,A03,ocde,,2022,404.242,0.4028,1.198,0.5409,0.099124,
 DEU,B05_06,ocde,,2022,1442.812,0.0141,5.1433,0.5409,0.001241,

@@ -51,12 +51,16 @@ def painel_pais() -> pd.DataFrame:
     p = p.join(w).join(ult)
     p["nsii"] = (p[list(WGI.values())].mean(axis=1, skipna=False) / 100).round(4)
 
-    wvs = RAW / "wvs_ncii.csv"
-    if wvs.exists():
-        v = pd.read_csv(wvs).set_index("codigo")
-        p = p.join(v[["confianca_interpessoal", "confianca_instituicoes", "ncii"]]).join(v["ano_pesquisa"].rename("ano_wvs"))
+    # NCII: WVS 7 / EVS 5; para quem não está em nenhum dos dois, Latinobarómetro (provisório, decisão de 14/12/2026)
+    cols_ncii = ["confianca_interpessoal", "confianca_instituicoes", "ncii", "ano_pesquisa", "fonte"]
+    ler = lambda f: pd.read_csv(RAW / f) if (RAW / f).exists() else pd.DataFrame(columns=["codigo", *cols_ncii])  # noqa: E731
+    wvs, lb = ler("wvs_ncii.csv"), ler("latinobarometro_ncii.csv")
+    if len(wvs) or len(lb):
+        lb = lb.sort_values("ano_pesquisa").groupby("codigo").last().reset_index()  # onda mais recente
+        v = pd.concat([wvs, lb[~lb.codigo.isin(wvs.codigo)]]).set_index("codigo")[cols_ncii]
+        p = p.join(v.rename(columns={"ano_pesquisa": "ano_wvs", "fonte": "fonte_ncii"}))
     else:
-        for c in ("confianca_interpessoal", "confianca_instituicoes", "ncii", "ano_wvs"):
+        for c in ("confianca_interpessoal", "confianca_instituicoes", "ncii", "ano_wvs", "fonte_ncii"):
             p[c] = pd.NA
     p["tem_nta"] = p.index.isin(list(NOME_NTA))
     for c in ("ano_wgi", "ano_wvs"):
