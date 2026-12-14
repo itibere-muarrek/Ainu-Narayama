@@ -74,7 +74,7 @@ BR45,"Tributos e contribuições sobre o trabalho, em % do lucro",ARG,—,"29,9%
 BR25,IRPJ + CSLL,CHN,25% (15% para alta tecnologia),—,25%,—,base legal conhecida (não conferida)
 BR25,IRPJ + CSLL,USA,21% federal + estadual (Michigan 6%),—,cerca de 26%,—,base legal conhecida (não conferida)
 BR25,IRPJ + CSLL,ARG,25% a 35% por faixas (corte para 27% retirado da Lei 27.802),—,até 35%,iProfesional (2026),conferido (14/12/2026)
-BR26,Carga efetiva sobre investimento em automação,CHN,—,"máquinas 11,2%; software 21,2%",EMTR,OCDE Corporate Tax Statistics,dado do AINU (fonte oficial)
+BR26,Carga efetiva sobre investimento em automação,CHN,—,"máquinas 11,2%; software 21,2% (EMTR); substituição observada: BYD passou de 968,9 mil para cerca de 870 mil empregados em 2025 (−10%), sobretudo na linha de produção, com aumento do total pago aos empregados",EMTR,"OCDE Corporate Tax Statistics; relatório anual da BYD 2025 via CarNewsChina, Counterpoint e iFeng",dado do AINU (fonte oficial)
 BR26,Carga efetiva sobre investimento em automação,USA,—,"máquinas −11,9%; software −11,9% (subsídio)",EMTR,idem,dado do AINU (fonte oficial)
 BR26,Carga efetiva sobre investimento em automação,ARG,—,"máquinas 11,0%; software 19,4%",EMTR,idem,dado do AINU (fonte oficial)
 BR28,Imposto de importação de veículos,CHN,15% (nação mais favorecida),—,15%,—,base legal conhecida (não conferida)

@@ -325,7 +325,7 @@ Leitura (provisória): diante da China, o Brasil cobra **menos horas por salári
 | USA | metas de consumo (CAFE) | — | a levantar | — | não levantado |
 | ARG | sem programa equivalente | — | 0% | — | lei conhecida |
 
-## 3. Evidência complementar trazida pelo autor (14/12/2026): conferência
+## 3. Evidência complementar trazida pelo autor (14/12/2026): trabalho na China
 
 | Afirmação | Situação |
 |---|---|
@@ -338,7 +338,20 @@ Leitura (provisória): diante da China, o Brasil cobra **menos horas por salári
 
 Cautela de conceito: o custo do trabalho por veículo inclui o salário e a produtividade; o IVAT do autor mede os **deveres**, não o nível de renda. O dado entra como contexto (horas e intensidade do trabalho), não como dever.
 
-## 4. Pendências
+## 4. Evidência complementar trazida pelo autor (14/12/2026): automação e salários na China
+
+| Afirmação | Situação |
+|---|---|
+| Salário médio do setor automotivo em 2024: 163 mil yuan/ano (+3%); custo do trabalho por pessoa: 250 mil yuan (relatório CAHRD, 11 grupos) | **Conferido** (Sina, Yicai). A cobertura é de cerca de **723 mil** pessoas, e não 72,3 milhões como no texto recebido |
+| Marcas chinesas 178 mil yuan (+7,7%) contra joint ventures 174 mil (−1%) | Direção conferida ("as chinesas superam pela primeira vez as joint ventures"); valores **não confirmados** |
+| BYD reduziu cerca de 84 mil empregados | **Conferido com ajuste**: 83,5 mil até junho de 2025; **cerca de 99 mil no ano** (de 968,9 mil para cerca de 870 mil), sobretudo na linha de produção; o total pago aos empregados subiu. A ligação com a automação **não aparece** nas fontes |
+| Salário médio da BYD de ~12 mil para ~15 mil yuan/mês | **Não confirmado** |
+| Estudo "Qu Xiaobo & Huang Hai (2024)": robôs elevam salários em 5,4% nas empresas | **Não localizado**. A literatura diverge: Giuntella, Lu e Wang encontram queda de emprego e salários com a exposição a robôs, concentrada nas estatais; outros trabalhos acham alta local de salários |
+| Salário-base de linha 3.000–4.500 yuan/mês, com 80–120 h extras mensais | Não conferido; compatível com as 140 h extras/mês da AlixPartners e com o relato de ~20 yuan/h (36Kr/Huxiu, 2026) |
+
+Uso no IVAT: os salários são contexto (o IVAT mede deveres). Entram no cálculo (a) a **substituição de trabalho pela automação**, que alimenta a taxa de imputação t (o caso da BYD é evidência de queda de emprego com produção em alta, a medir por trabalhadores por unidade produzida), e (b) a **dependência de horas extras**, já registrada no bloco de jornada.
+
+## 5. Pendências
 
 1. 43 células "lei conhecida": conferir os textos (em especial imposto de consumo da China por cilindrada, IVA 13%, tarifas chinesas de 15% e 6%, alíquotas finais da Lei 27.802 na Argentina, TEC das autopeças).
 2. 11 células "não levantado": seguro de acidentes nos EUA e na Argentina, PLR da UAW, Ingresos Brutos, equivalentes da TCFA, custo de conformidade dos créditos de consumo (China) e do CAFE (EUA).
