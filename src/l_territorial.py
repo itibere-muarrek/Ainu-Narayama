@@ -13,6 +13,13 @@ Componentes com dado:
   T = pendente (3-30-300 sem fonte nacional comparável)
 Com T ausente, L_terr é a média geométrica dos componentes disponíveis (n_componentes registrado), cada um com piso
 PISO para que um componente zero não zere o índice. L_terr_arit (média aritmética) é a alternativa de sensibilidade.
+
+Princípios do autor (14/12/2026):
+  - L é multiplicador de penalização, nunca de bonificação: cada componente é limitado a 1 (o parâmetro de
+    referência = ciclo fechado) e L ≤ 1. L = 1 só quando todos os parâmetros são atendidos.
+  - Índice de alteração = 1 − L (0 = harmonização plena).
+  - Escala territorial: L é da unidade onde a URSS opera (cidade, região, bacia); L_nacional = Σ w_i·L_i, com w_i =
+    parcela da população (ou da coorte formadora). Aqui só há dado nacional: coluna resolucao.
 """
 
 from __future__ import annotations
@@ -57,6 +64,10 @@ def calcular(codigos, d: pd.DataFrame, L_atual: pd.Series, nucleo: pd.Series) ->
     com_piso = comp.clip(lower=PISO)
     t["L_terr"] = np.exp(np.log(com_piso).mean(axis=1)).where(t["n_componentes"] >= 3)
     t["L_terr_arit"] = comp.mean(axis=1).where(t["n_componentes"] >= 3)
+    # Princípios do autor (14/12/2026): L é penalização, nunca bônus (L ≤ 1); índice de alteração = 1 − L;
+    # o L é territorial (L_nacional = Σ w_i·L_i); com dado só nacional, a resolução territorial não foi alcançada.
+    t["indice_alteracao"] = 1 - t["L_terr"]
+    t["resolucao"] = "nacional (territorial não alcançada)"
     t["L_atual"] = L_atual.reindex(t.index)
     t["ies_atual"] = t["L_atual"] * nucleo.reindex(t.index)
     t["ies_terr"] = t["L_terr"] * nucleo.reindex(t.index)

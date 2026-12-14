@@ -442,5 +442,18 @@ Cautelas:
 3. 1 − R mede tratamento de esgoto, não a remoção de hormônios (EE2), que o tratamento convencional não completa.
 4. Sem T, o índice tem três dos quatro componentes previstos.
 
+Princípios do autor (14/12/2026), já aplicados:
+- **L é penalização, nunca bônus.** Cada componente é limitado a 1, que é o **parâmetro de referência** (ciclo fechado);
+  L ≤ 1, e L = 1 só quando todos os parâmetros são atendidos. Parâmetros atuais: A = 1 com autossuficiência em staples
+  (produção ≥ consumo); D = 1 com 20% ou mais de área orgânica; 1 − R = 1 com todo o esgoto tratado com segurança;
+  T = 1 com os três limiares do 3-30-300.
+- **Índice de alteração = 1 − L** (coluna `indice_alteracao`): 0 = harmonização plena; 0,60 = 60% da robustez potencial
+  perdida pela não restauração das condições materiais da reprodução.
+- **Escala territorial.** O L é da unidade onde a URSS opera (cidade, região, bacia); L_nacional = Σ w_i·L_i, com w_i =
+  parcela da população ou da coorte formadora. Com dado só nacional, a coluna `resolucao` registra "nacional
+  (territorial não alcançada)".
+- O autor define o L como **um fator só**: o Fator de Glocalização com seu valor de reprodução geracional-ambiental.
+  Como juntar a retenção de valor do L atual (1 − importações/PIB) aos componentes territoriais está pendente.
+
 Pendências: decisão do autor sobre onde o L territorial entra (IES e EIS por país, ou bloco ambiental do Índice de
 Encargos); D pela lavoura orgânica e limiar; fonte para T; fonte direta para R.

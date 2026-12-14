@@ -166,6 +166,8 @@ def test_l_territorial():
     comp = v[["A", "D", "um_menos_R"]].clip(lower=lt.PISO)
     assert np.allclose(v.L_terr, np.cbrt(comp.prod(axis=1)), atol=1e-3), "L_terr = média geométrica com piso"
     assert t.L_atual.notna().sum() >= 28, "o L atual continua calculado ao lado"
+    assert (t.L_terr.dropna() <= 1).all(), "L é penalização: nunca acima de 1"
+    assert np.allclose(t.indice_alteracao.dropna(), 1 - t.L_terr.dropna(), atol=1e-4)
 
 
 if __name__ == "__main__":
