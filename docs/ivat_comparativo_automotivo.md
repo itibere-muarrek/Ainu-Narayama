@@ -10,7 +10,7 @@ Verificação das células: **AINU** = dado já coletado de fonte oficial (OCDE,
 
 | Bloco | Brasil | China | EUA | Argentina |
 |---|---|---|---|---|
-| Horas semanais reais (setor ou indústria) | 40 h (indústria, OIT); lei 44 h → 42 h (dez/2026) → 40 h (dez/2027); ABC já em 40 h | **48,6 h** (empresas, oficial) a **49,8 h** (CGSS); eletrônicos 59–60 h | **46,6 h** montadoras e **44,9 h** autopeças (produção, BLS) | 39,0 h (indústria, OIT) |
+| Horas semanais reais (setor ou indústria) | 40 h (indústria, OIT); lei 44 h → 42 h (dez/2026) → 40 h (dez/2027); ABC já em 40 h | **48,6 h** (empresas, oficial) a **49,8 h** (CGSS); **automotivo: até 140 h extras/mês (≈ 72 h/semana nos picos), contra até 20 h nas montadoras tradicionais** (AlixPartners); eletrônicos 59–60 h | **46,6 h** montadoras e **44,9 h** autopeças (produção, BLS) | 39,0 h (indústria, OIT) |
 | Encargos legais sobre a folha (aferidos) | **≈ 62%**: INSS 20 + RAT 3 + terceiros 5,8 + FGTS 8 + férias 11,1 + 13º 8,3 + aviso 2,4 + multa FGTS 3,2 | **≈ 44% a 53%** por lei em Xangai: previdência 16 + saúde ~10 + desemprego 0,5 + acidente 0,2–1,9 + habitação 5–12 + férias 2,6 + aviso 1,6 + indenização 8,3 | **≈ 8%** + seguro-saúde: previdência 7,65 + desemprego; parte do empregador no seguro-saúde US$ 7.900 a 20.100/ano | **≈ 49% a 52%** (a conferir): contribuições 15–17,4 + obra social 5 + FAL 3 + aguinaldo 8,3 + férias 6,9 + aviso 2,6 + indenização 8,3 |
 | Encargos na prática | τ efetivo 14,6% da renda do trabalho (economia) | **só 34,1% das empresas recolhem sobre o salário integral**; τ efetivo 12,8% | τ efetivo 10,8% | τ efetivo 10,2% |
 | Carga sobre a automação (EMTR) | máquinas 27,1%; software 58,2% | 11,2%; 21,2% | **−11,9%** (subsídio) | 11,0%; 19,4% |
@@ -18,6 +18,7 @@ Verificação das células: **AINU** = dado já coletado de fonte oficial (OCDE,
 | Imposto de importação: veículos / autopeças | 35% / 18% (maioria) | 15% / 6% | 2,5% + Seção 232 de 25% (15% UE, Japão, Coreia) / até 27,5% | 35% / 14–18% (0% no Mercosul) |
 | Tempo para cumprir tributos (h/ano, 2019) | **1.501** | 138 | 175 | 311,5 |
 | Tributos sobre o trabalho em % do lucro (2019) | 39,4% | 46,2% | 9,8% | 29,9% |
+| Custo do trabalho por veículo (contexto; Oliver Wyman, dados de 2024) | não consta | **US$ 597** | **US$ 1.341** | não consta |
 | Imposto de renda da empresa | 34% | 25% | ≈ 26% (21% + estadual) | até 35% |
 
 Leitura (provisória): diante da China, o Brasil cobra **menos horas por salário** (40 h contra 49–50 h) e **mais encargos efetivamente pagos**, e taxa muito mais a automação; diante dos EUA, a diferença está nos encargos legais (62% contra cerca de 8% + seguro-saúde) e na automação (os EUA subsidiam); diante da Argentina, os encargos legais são próximos (62% contra cerca de 50%), mas o Brasil tem jornada legal menor e muito mais tempo de conformidade tributária. O custo-hora dos deveres e a taxa do IVAT por bloco são o próximo passo.
@@ -324,7 +325,20 @@ Leitura (provisória): diante da China, o Brasil cobra **menos horas por salári
 | USA | metas de consumo (CAFE) | — | a levantar | — | não levantado |
 | ARG | sem programa equivalente | — | 0% | — | lei conhecida |
 
-## 3. Pendências
+## 3. Evidência complementar trazida pelo autor (14/12/2026): conferência
+
+| Afirmação | Situação |
+|---|---|
+| Custo do trabalho por veículo por país (Oliver Wyman): Marrocos 106, Romênia 273, México 305, Turquia 414, China 597, Polônia 663, Japão 769, Coreia 789, EUA 1.341, França 1.569, Itália 2.067, Reino Unido 2.333, Alemanha 3.307 (US$, 2024) | **Conferido no relatório original** (Oliver Wyman, 2026, Anexo 4). Brasil e Argentina não constam. Média das montadoras chinesas: US$ 585 |
+| Montadoras chinesas: horas de engenharia por veículo cerca de metade das premium europeias | Conferido (mesmo relatório) |
+| Até 140 h extras por mês nas montadoras chinesas, contra no máximo 20 h nas tradicionais (AlixPartners) | Conferido (Paultan e Yicai, 2024) |
+| Faixas por empresa: BYD 20–40 h, Geely 40–70 h, novas marcas 70–100 h | **Não confirmado**: a divisão por empresa não aparece nas fontes encontradas |
+| Reportagem do Wainao (nov/2024): ~260 h/mês, salário-base ~2.000 yuan | **Não confirmado**; reportagem semelhante do Zhiwei (36Kr/Huxiu, jul/2026): turnos de 10 h, ~20 yuan/h, temporários sem seguro social |
+| Automação de 90% a 98% na funilaria (NIO, Chery, Xiaomi, Zeekr); densidade de robôs da China acima de 470 por 10 mil | Não conferido nesta etapa (a densidade da IFR mudou entre edições: 470 e depois 193 com outra base de emprego) |
+
+Cautela de conceito: o custo do trabalho por veículo inclui o salário e a produtividade; o IVAT do autor mede os **deveres**, não o nível de renda. O dado entra como contexto (horas e intensidade do trabalho), não como dever.
+
+## 4. Pendências
 
 1. 43 células "lei conhecida": conferir os textos (em especial imposto de consumo da China por cilindrada, IVA 13%, tarifas chinesas de 15% e 6%, alíquotas finais da Lei 27.802 na Argentina, TEC das autopeças).
 2. 11 células "não levantado": seguro de acidentes nos EUA e na Argentina, PLR da UAW, Ingresos Brutos, equivalentes da TCFA, custo de conformidade dos créditos de consumo (China) e do CAFE (EUA).
