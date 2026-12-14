@@ -2,7 +2,7 @@
 
 Base separada da base do N\*, em `data/ivat/`, para abastecer o IVAT (Imposto sobre Valor Agregado Tecnológico) do
 EcoPol v6 (Cap. 11, Apêndice 2 e Anexo 7). Atualizada pelo robô do **dia 6** (`.github/workflows/atualizar_ivat.yml`),
-com o mesmo protocolo de autorização dos outros robôs (`docs/protocolo_atualizacao.md`).
+com o mesmo protocolo de autorização dos outros robôs (`docs/protocolo_atualizacao.md`). Índice de termos e parâmetro do IVAT: `docs/ivat_nomenclatura.md`.
 
 Fase 1: **dados**, os componentes do IES por país e por setor e o comércio bilateral (seções 2 a 4). Fase 2
 (13/12/2026): o **cálculo** do IES por país e por setor e da matriz IVAT, em `src/ivat.py`, com as decisões do autor
@@ -402,3 +402,9 @@ vindas de B, somadas sobre os setores).
 3. Camada setorial: ponderar o gap de automação pela intensidade de trabalho do setor (trabalhadores por milhão de
    US$ produzidos, já na base) e o bloco ambiental pela intensidade poluidora do setor.
 4. Conferir os números de Acemoglu, Manera e Restrepo (2020) no artigo.
+
+### 8.5 τ efetivo e assimetria direta (14/12/2026)
+
+`encargos_pais.csv` ganhou `renda_trabalho_pib` (OIT, ILOSTAT LAP_2GDP_NOC_RT_A, coletada por
+`coletar_encargos.py`), `tau_efetivo` = trabalho_pib ÷ renda_trabalho_pib (mesmo ano) e `assimetria_pp` = 100 × τ −
+EMTR de máquinas e software. Definições e cautelas em `docs/ivat_nomenclatura.md`, seção 2.

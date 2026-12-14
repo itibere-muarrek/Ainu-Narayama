@@ -138,6 +138,10 @@ def test_encargos():
     for c in ("trabalho", "automacao", "ambiente", "regulacao", "ie"):
         assert p[c].dropna().between(0, 1).all(), f"{c} fora de [0, 1]"
     assert p.favorecimento_maquina.dropna().between(-1, 1).all()
+    if "tau_efetivo" in p:
+        assert p.tau_efetivo.dropna().between(0, 1).all(), "τ efetivo fora de [0, 1]"
+        v = p.dropna(subset=["tau_efetivo", "automacao_emtr"])
+        assert np.allclose(v.assimetria_pp, 100 * v.tau_efetivo - v.automacao_emtr, atol=0.05)
     assert p.loc[p.n_blocos < 3, "ie"].isna().all(), "IE só com 3 ou 4 blocos"
     v = p[p.n_blocos == 4]
     assert np.allclose(v.ie, v[["trabalho", "automacao", "ambiente", "regulacao"]].mean(axis=1), atol=1e-3)

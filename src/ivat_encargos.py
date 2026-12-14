@@ -13,6 +13,9 @@ Blocos (último ano disponível de cada fonte; cada um levado a [0, 1]):
   regulacao  qualidade regulatória do WGI / 100 (Banco Mundial; o mesmo indicador entra no NSII)
 IE = média dos blocos disponíveis, só com 3 ou 4 blocos.
 
+τ efetivo (alíquota de imputação, 14/12/2026) = (contribuições sociais + impostos sobre a folha, % do PIB) ÷
+(participação do trabalho na renda, % do PIB, OIT), no mesmo ano: a carga média sobre a renda do trabalho.
+
 "A mágica" (assimetria entre trabalho e automação):
   favorecimento_maquina F = trabalho − automacao (normalizados), entre −1 e 1. F > 0: o trabalho carrega mais encargo
   do que a máquina, em comparação com os outros países da amostra.
@@ -50,9 +53,18 @@ def painel_encargos(codigos, enc: pd.DataFrame, wgi: pd.DataFrame) -> pd.DataFra
     t = t.dropna(subset=["T_2000"]).sort_values("ano").groupby("codigo").last()
     p["trabalho_pib"] = t["T_2000"] + t.get("T_3000", 0).fillna(0)
     p["ano_trabalho"] = t["ano"]
+    # τ efetivo (alíquota de imputação): contribuições sociais + folha ÷ renda do trabalho (OIT), no mesmo ano
+    rt = enc[enc.bloco == "renda_trabalho"].set_index(["codigo", "ano"])["valor"]
+    if len(rt):
+        chave = list(zip(p.index, p["ano_trabalho"].fillna(-1).astype(int)))
+        p["renda_trabalho_pib"] = [rt.get(k, np.nan) for k in chave]
+        p["tau_efetivo"] = p["trabalho_pib"] / p["renda_trabalho_pib"]
     a = _ultimo(enc[enc.bloco == "automacao"]).pivot(index="codigo", columns="indicador", values="valor")
     p["emtr_maquinas"], p["emtr_software"], p["emtr_composto"] = a.get("TAN"), a.get("AWS"), a.get("COMPOSITE")
     p["automacao_emtr"] = p[["emtr_maquinas", "emtr_software"]].mean(axis=1, skipna=False)
+    if "tau_efetivo" in p:
+        # assimetria direta, em pontos percentuais: carga sobre o trabalho − carga sobre a máquina e o software
+        p["assimetria_pp"] = 100 * p["tau_efetivo"] - p["automacao_emtr"]
     e = _ultimo(enc[enc.bloco == "ambiente"]).set_index("codigo")
     p["eps"], p["ano_eps"] = e["valor"], e["ano"]
     r = wgi[wgi.indicador == "GOV_WGI_RQ.SC"].sort_values("ano").groupby("codigo").last()
