@@ -6,12 +6,15 @@ substituir, começando por A, D e um proxy de R; T fica pendente (sem fonte naci
 Fontes (dados abertos):
   A  FAOSTAT, Food Balance Sheets (FBS): produção, importação e exportação (t) de cereais (2905), raízes e
      tubérculos (2907), hortaliças (2918) e leguminosas (2911)
-  D  FAOSTAT, Land Use (RL): área sob agricultura orgânica, % da área agrícola (item 6671, elemento 7208)
+  D  FAOSTAT, Land Use (RL): área de LAVOURA sob agricultura orgânica (item 6668) ÷ área de lavoura (6620), em
+     hectares (elemento 5110), decisão do autor de 14/12/2026; a parcela orgânica da área agrícola total (6671/7208)
+     fica como referência
   R  ONU, ODS 6.3.1 (EN_WWT_WWDS): esgoto doméstico tratado com segurança, % (proxy: mede tratamento, não a remoção
      de hormônios como o EE2)
 
 Os arquivos completos da FAO (~65 MB) são baixados numa pasta temporária e apagados; só os recortes vão para
 data/ivat/raw/l_territorial.csv  (codigo, componente, indicador, ano, valor).
+Coleta ANUAL (janeiro), decisão de 14/12/2026: a FAO atualiza uma vez por ano.
 Uso:  python scripts/ivat/coletar_l_territorial.py
 """
 
@@ -69,8 +72,12 @@ def main() -> None:
         linhas.append(pd.DataFrame({"codigo": fbs.codigo, "componente": "A",
                                     "indicador": fbs["Item Code"].map(ITENS_A) + "_" + fbs["Element Code"].map(ELEM_A),
                                     "ano": fbs.Year, "valor": fbs.Value}))
-        lu = recorte_fao(baixar(FAO.format("Inputs_LandUse"), Path(tmp) / "lu.zip"), {6671}, {7208})
-        linhas.append(pd.DataFrame({"codigo": lu.codigo, "componente": "D", "indicador": "organico_pct_area_agricola",
+        lu = recorte_fao(baixar(FAO.format("Inputs_LandUse"), Path(tmp) / "lu.zip"), {6671, 6668, 6620},
+                         {7208, 5110})
+        lu = lu[((lu["Item Code"] == 6671) & (lu["Element Code"] == 7208))
+                | (lu["Item Code"].isin([6668, 6620]) & (lu["Element Code"] == 5110))]
+        nome = {6671: "organico_pct_area_agricola", 6668: "lavoura_organica_mil_ha", 6620: "lavoura_mil_ha"}
+        linhas.append(pd.DataFrame({"codigo": lu.codigo, "componente": "D", "indicador": lu["Item Code"].map(nome),
                                     "ano": lu.Year, "valor": lu.Value}))
     areas = ",".join(str(k) for k in M49)
     with urllib.request.urlopen(urllib.request.Request(SDG.format(areas), headers=UA), timeout=300) as r:

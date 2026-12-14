@@ -457,3 +457,43 @@ Princípios do autor (14/12/2026), já aplicados:
 
 Pendências: decisão do autor sobre onde o L territorial entra (IES e EIS por país, ou bloco ambiental do Índice de
 Encargos); D pela lavoura orgânica e limiar; fonte para T; fonte direta para R.
+
+## 10. Decisões de 14/12/2026 aplicadas (respostas do autor às 23 dúvidas)
+
+Lista completa no arquivo privado de decisões. Já aplicadas no cálculo:
+
+**Fator L único** (`l_territorial.csv`), em paralelo ao L atual até substituí-lo no IES e na EIS:
+L = (G × A × D × T × (1 − R))^(1/5) ≤ 1, com G = L atual (1 − importações/PIB). D passa a ser a **lavoura** orgânica
+(FAOSTAT, área de lavoura orgânica ÷ área de lavoura; Japão e Coreia sem o dado usam a área agrícola total, coluna
+`fonte_D`). T pendente: "4 de 5". Piso de 0,05 e média geométrica oficial; aritmética só como sensibilidade. Coleta
+anual (janeiro).
+
+| | L único | Índice de alteração |
+|---|---|---|
+| Itália, Suécia, França | 0,75 · 0,72 · 0,71 | 0,25 · 0,28 · 0,29 |
+| Alemanha, Polônia, China | 0,66 · 0,56 · 0,52 | |
+| EUA, Austrália | 0,49 · 0,44 | |
+| **Brasil** | **0,37** | **0,63** |
+| Etiópia, Vietnã, Congo | 0,23 · 0,24 · 0,25 | |
+
+Sem dado: Indonésia (sem esgoto tratado, ODS 6.3.1) e Nigéria (sem G). A Austrália cai (0,89 → 0,44) porque a lavoura
+orgânica dela é 0,2%; os 14,6% eram pastagem. O Brasil aparece com 0 de lavoura orgânica na FAO (a conferir).
+
+**IVAT por setor com o fator territorial** (`ivat_l_comparacao.csv`, decisão 2): 1 + IVAT_novo = (1 + IVAT) ×
+ft(A)/ft(B), com ft = média geométrica de A, D, T e 1 − R. Brasil × Alemanha em eletrônicos: +74% → −29%; Brasil × China
+em eletrônicos: −69% → −80%. Os países europeus fecham mais os ciclos ambientais, e isso inverte o diagnóstico.
+
+**Índice de Encargos** com **três blocos** (decisões 13 e 14): trabalho, automação e ambiente. Regulação retirada
+(fica como referência). Ambiente = média geométrica de D e 1 − R do Fator L; o EPS da OCDE fica como referência
+(`ambiente_eps`). IE em 23 países (Indonésia sai por falta do esgoto tratado).
+
+**Farol da automação** (`farol_automacao`, decisão 18, provisório): assimetria entre −5 e +5 pontos = isonomia; acima
+de +5 = máquina favorecida (POL, DEU, USA, FRA, GBR, CHL, SWE); abaixo de −5 = trabalho favorecido (IDN, AUS, BRA, MEX,
+ZAF, KOR, NGA, EGY, JPN, THA); isonomia: ITA, VNM, PRY, CRI, CHN, ARG.
+
+**Núcleo de calibração** (decisão 20): 17 países, coluna `nucleo_calibracao` em `ies_pais.csv` e `l_territorial.csv`.
+A Indonésia, do núcleo, está sem L único e sem IE por falta do esgoto tratado.
+
+Próximos passos decididos: bloco trabalhista da taxa aplicada (jornada, descanso, férias, 13º, encargos do empregador,
+aviso prévio; OIT e SSA), taxa de imputação t com a queda de trabalhadores por unidade produzida (OCDE 2018–2022),
+substituição do L no IES e na EIS.

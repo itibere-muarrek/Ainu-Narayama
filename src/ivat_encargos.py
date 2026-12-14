@@ -9,9 +9,13 @@ Blocos (último ano disponível de cada fonte; cada um levado a [0, 1]):
   trabalho   contribuições sociais + impostos sobre a folha, % do PIB (OCDE Global Revenue Statistics); mín–máx
   automacao  taxa efetiva marginal (EMTR) média sobre máquinas (TAN) e software (AWS) (OCDE Corporate Tax
              Statistics); mín–máx. Negativa = subsídio à automação
-  ambiente   Environmental Policy Stringency / 6 (OCDE)
-  regulacao  qualidade regulatória do WGI / 100 (Banco Mundial; o mesmo indicador entra no NSII)
-IE = média dos blocos disponíveis, só com 3 ou 4 blocos.
+  ambiente   média geométrica de D (lavoura orgânica) e 1 − R (esgoto tratado) do Fator L (src/l_territorial.py),
+             decisão do autor de 14/12/2026; o EPS da OCDE (÷ 6) fica só como referência (coluna ambiente_eps)
+  regulacao  RETIRADA do IE em 14/12/2026 (qualidade regulatória do WGI já está no NSII); fica só como referência
+IE = média dos três blocos, só com os três.
+
+Farol da automação (provisório, 14/12/2026), sobre assimetria_pp: entre −5 e +5 = isonomia; acima de +5 = máquina
+favorecida; abaixo de −5 = trabalho favorecido.
 
 τ efetivo (alíquota de imputação, 14/12/2026) = (contribuições sociais + impostos sobre a folha, % do PIB) ÷
 (participação do trabalho na renda, % do PIB, OIT), no mesmo ano: a carga média sobre a renda do trabalho.
@@ -34,8 +38,9 @@ import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
 RAW = RAIZ / "data" / "ivat" / "raw"
-BLOCOS = ("trabalho", "automacao", "ambiente", "regulacao")
+BLOCOS = ("trabalho", "automacao", "ambiente")
 MIN_BLOCOS = 3
+FAROL_LIMITE = 5.0  # pontos percentuais
 
 
 def _ultimo(d: pd.DataFrame) -> pd.DataFrame:
@@ -46,7 +51,7 @@ def _minmax(x: pd.Series) -> pd.Series:
     return (x - x.min()) / (x.max() - x.min())
 
 
-def painel_encargos(codigos, enc: pd.DataFrame, wgi: pd.DataFrame) -> pd.DataFrame:
+def painel_encargos(codigos, enc: pd.DataFrame, wgi: pd.DataFrame, ambiente: pd.Series | None = None) -> pd.DataFrame:
     p = pd.DataFrame(index=pd.Index(sorted(codigos), name="codigo"))
     t = enc[enc.bloco == "trabalho"]
     t = t.pivot_table(index=["codigo", "ano"], columns="indicador", values="valor").reset_index()
@@ -72,11 +77,16 @@ def painel_encargos(codigos, enc: pd.DataFrame, wgi: pd.DataFrame) -> pd.DataFra
 
     p["trabalho"] = _minmax(p["trabalho_pib"])
     p["automacao"] = _minmax(p["automacao_emtr"])
-    p["ambiente"] = p["eps"] / 6
-    p["regulacao"] = p["wgi_rq"] / 100
+    p["ambiente_eps"] = p["eps"] / 6
+    p["ambiente"] = ambiente.reindex(p.index) if ambiente is not None else p["ambiente_eps"]
+    p["regulacao"] = p["wgi_rq"] / 100  # referência, fora do IE
     p["n_blocos"] = p[list(BLOCOS)].notna().sum(axis=1)
     p["ie"] = p[list(BLOCOS)].mean(axis=1).where(p["n_blocos"] >= MIN_BLOCOS)
     p["favorecimento_maquina"] = p["trabalho"] - p["automacao"]
+    if "assimetria_pp" in p:
+        a = p["assimetria_pp"]
+        p["farol_automacao"] = np.select([a > FAROL_LIMITE, a < -FAROL_LIMITE, a.notna()],
+                                         ["máquina favorecida", "trabalho favorecido", "isonomia"], default="n/d")
     for c in ("ano_trabalho", "ano_eps"):
         p[c] = p[c].astype("Int64")
     return p.round(4).reset_index()

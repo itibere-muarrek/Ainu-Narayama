@@ -48,8 +48,18 @@ Latinobarómetro 2015, até a onda de 2018 ou 2020. Sem dado: África do Sul, Co
 **NSII — Sustentabilidade Institucional (Pilar 4).** NSII = (efetividade do governo + Estado de direito + qualidade
 regulatória) / 300, notas 0–100 do WGI (Banco Mundial). 30 países.
 
-**L — Fator de Glocalização (operacionaliza o NGIO, Pilar 5).** País: L = 1 − importações/PIB (Banco Mundial), 29
-países. Setor: L(A,X) = 1 − importações / (produção − exportações + importações) do setor (OCDE TiVA 2026), 27 países.
+**L — Fator de Glocalização (operacionaliza o NGIO, Pilar 5), com o valor de reprodução geracional-ambiental
+(Simetria Reprodutiva Homem-Meio-ambiente).** L único (decisão de 14/12/2026): L = (G × A × D × T × (1 − R))^(1/5) ≤ 1,
+multiplicador de penalização, nunca de bônus; índice de alteração = 1 − L.
+- G, retenção de valor = 1 − importações/PIB (Banco Mundial; é o L em uso hoje), 29 países;
+- A, autonomia alimentar = autossuficiência em cereais, raízes, hortaliças e leguminosas (FAOSTAT), 30;
+- D, densidade nutricional (proxy) = lavoura orgânica % ÷ 20 (FAOSTAT), 30;
+- T, arquitetura 3-30-300 = pendente;
+- 1 − R, ciclo hídrico (proxy) = esgoto tratado com segurança (ODS 6.3.1), 29.
+Piso de 0,05, média geométrica. Escala territorial: L_nacional = Σ w_i·L_i (só há dado nacional por enquanto). Calculado
+em paralelo (28 países, "4 de 5"); o IES e a EIS publicados ainda usam G até a substituição.
+Setor: L(A,X) = 1 − importações / (produção − exportações + importações) do setor (OCDE TiVA 2026), 27 países; no IVAT
+por setor, multiplicado pelo fator territorial do país (A, D, T, 1 − R).
 
 **I_HC(0-25) / C(65+).** Investimento em capital humano da coorte 0–25 (educação e saúde, públicas e privadas, sem as
 horas parentais) sobre o consumo da coorte 65+ (NTA). 24 países.
@@ -92,16 +102,18 @@ t(A,X) = τ(A) × salário médio(A,X) × L_sub(A,X) ÷ produção(A,X), em % da
 **Assimetria trabalho × máquina (assimetria_pp).** "A mágica": carga sobre o trabalho menos carga sobre a máquina, em
 pontos percentuais. assimetria_pp = 100 × τ − EMTR(máquinas e software). Positiva: a máquina é favorecida. Exemplos:
 Polônia +42, Alemanha +25, EUA +23, França +17; China −3; Brasil −28. 24 países.
+**Farol da automação** (provisório): entre −5 e +5 = isonomia; acima de +5 = máquina favorecida; abaixo de −5 = trabalho
+favorecido.
 
 ## 3. Encargos (deveres) por país
 
-**Índice de Encargos (IE).** Média, com pesos iguais, de quatro blocos levados a [0, 1]; só com 3 ou 4 blocos (25
-países):
+**Índice de Encargos (IE).** Média, com pesos iguais, de **três** blocos levados a [0, 1], só com os três (23 países;
+decisões de 14/12/2026):
 - trabalho: contribuições sociais + folha, % do PIB (OCDE Global Revenue Statistics), mín–máx;
 - automação: EMTR média sobre máquinas e software (OCDE Corporate Tax Statistics), mín–máx; negativa = subsídio;
-- ambiente: Environmental Policy Stringency ÷ 6 (OCDE; 18 países, até 2020). **Não capta** licenciamento, descarte,
-  logística reversa e ESG: falta fonte;
-- regulação: qualidade regulatória do WGI ÷ 100. Mede **qualidade**, não o peso das exigências; decisão pendente.
+- ambiente: média geométrica de D (lavoura orgânica) e 1 − R (esgoto tratado) do Fator L; licenciamento e descarte
+  complementam quando houver fonte. O EPS da OCDE fica só como referência;
+- regulação: **retirada** (já está no NSII), fica só como referência.
 
 **Favorecimento da máquina (F).** F = trabalho − automação (normalizados), entre −1 e 1; F > 0: o trabalho carrega mais
 encargo que a máquina, em comparação com a amostra. Gap de automação entre A e B: F(B) − F(A).

@@ -31,6 +31,9 @@ OUT = BASE / "processed"
 
 ANO_SETOR = 2022
 ALPHA = 1.0
+# Núcleo de calibração (decisão do autor de 14/12/2026): países com NTA completo e todos os componentes
+NUCLEO_CALIBRACAO = ["ARG", "AUS", "BRA", "CHL", "CHN", "CRI", "DEU", "FRA", "IDN", "ITA", "JPN", "KOR", "MEX", "POL",
+                     "SWE", "THA", "USA"]
 RESSALVA_NCII = {"CHN": "confiança institucional declarada de 90%", "VNM": "confiança institucional declarada de 93%"}
 
 # Tabela 7.1 do EcoPol (Anexo 7) → setores da OCDE (ISIC rev. 4)
@@ -79,8 +82,9 @@ def calcular_ies_pais(p: pd.DataFrame) -> pd.DataFrame:
     if "fonte_ncii" in p:  # Latinobarómetro: NCII provisório (decisão de 14/12/2026)
         lb = p["fonte_ncii"].astype(str).str.startswith("LB")
         p.loc[lb, "ressalva_ncii"] = "provisório: Latinobarómetro " + p.loc[lb, "fonte_ncii"].str[2:]
+    p["nucleo_calibracao"] = p["codigo"].isin(NUCLEO_CALIBRACAO)
     cols = ["codigo", "ngii_obs", "g_ngii", "ncii", "ano_wvs", "nsii", "ano_wgi", "L", "lambda", "nucleo", "ies",
-            "ressalva_ncii"]
+            "ressalva_ncii", "nucleo_calibracao"]
     return p[cols].round({"g_ngii": 4, "nucleo": 4, "ies": 4})
 
 
@@ -190,24 +194,37 @@ def main() -> None:
     print(f"[ok] ivat_automacao.csv: {len(dec_g)} linhas (grupos da Tabela 7.1 × 4 medidas)")
     print(pesos.to_string(index=False))
 
+    # Fator L único (G × A × D × T × (1 − R))^(1/5), em paralelo ao L atual (src/l_territorial.py)
+    from src import l_territorial as lt
+    amb = None
+    if lt.ARQ.exists():
+        k = ies_p.set_index("codigo")
+        lt_t = lt.calcular(p["codigo"], pd.read_csv(lt.ARQ), k["L"], k["nucleo"])
+        lt_t["nucleo_calibracao"] = lt_t.codigo.isin(NUCLEO_CALIBRACAO)
+        lt_t.to_csv(OUT / "l_territorial.csv", **kw)
+        amb = lt.ambiente_encargos(lt_t)
+        print(f"[ok] l_territorial.csv: L único em {lt_t.L_unico.notna().sum()} de {len(lt_t)} países (4 de 5, sem T)")
+        # IVAT por setor antes e depois do fator territorial (decisão 2): 1 + IVAT_novo = (1 + IVAT) × ft_A / ft_B
+        ft = lt_t.set_index("codigo")["fator_territorial"]
+        c = m[m.setor.isin(list(GRUPOS_7_1))].copy()
+        c["ft_a"], c["ft_b"] = c.pais_a.map(ft), c.pais_b.map(ft)
+        c["ivat_com_territorial"] = ((1 + c.ivat) * c.ft_a / c.ft_b - 1).round(6)
+        c = c.rename(columns={"ivat": "ivat_atual"})
+        c[["pais_a", "pais_b", "setor", "ivat_atual", "ft_a", "ft_b", "ivat_com_territorial", "imgr_a_de_b_musd"]].to_csv(
+            OUT / "ivat_l_comparacao.csv", **kw)
+        print(f"[ok] ivat_l_comparacao.csv: {len(c)} pares (grupos da Tabela 7.1), antes e depois do fator territorial")
+
     # Índice de Encargos e IVAT de encargos (src/ivat_encargos.py), se a coleta já existir
     arq = BASE / "raw" / "oecd_encargos.csv"
     if arq.exists():
         from src import ivat_encargos as enc
-        pe = enc.painel_encargos(p["codigo"], pd.read_csv(arq), pd.read_csv(BASE / "raw" / "wgi.csv"))
+        pe = enc.painel_encargos(p["codigo"], pd.read_csv(arq), pd.read_csv(BASE / "raw" / "wgi.csv"), amb)
         me = enc.matriz_encargos(pe, b)
         pe.to_csv(OUT / "encargos_pais.csv", **kw)
         me.to_csv(OUT / "ivat_encargos.csv", **kw)
         print(f"[ok] encargos_pais.csv: IE em {pe.ie.notna().sum()} de {len(pe)} países")
         print(f"[ok] ivat_encargos.csv: {len(me)} pares A × B")
 
-    # L territorial (Simetria Reprodutiva), ao lado do L atual (src/l_territorial.py), se a coleta existir
-    from src import l_territorial as lt
-    if lt.ARQ.exists():
-        k = ies_p.set_index("codigo")
-        t = lt.calcular(p["codigo"], pd.read_csv(lt.ARQ), k["L"], k["nucleo"])
-        t.to_csv(OUT / "l_territorial.csv", **kw)
-        print(f"[ok] l_territorial.csv: L_terr em {t.L_terr.notna().sum()} de {len(t)} países (sem o componente T)")
 
 
 if __name__ == "__main__":

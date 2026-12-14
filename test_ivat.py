@@ -135,7 +135,7 @@ def test_encargos():
         return
     p = pd.read_csv(OUT / "encargos_pais.csv")
     assert len(p) == 30 and p.codigo.is_unique
-    for c in ("trabalho", "automacao", "ambiente", "regulacao", "ie"):
+    for c in ("trabalho", "automacao", "ambiente", "ie"):
         assert p[c].dropna().between(0, 1).all(), f"{c} fora de [0, 1]"
     assert p.favorecimento_maquina.dropna().between(-1, 1).all()
     if "tau_efetivo" in p:
@@ -143,8 +143,12 @@ def test_encargos():
         v = p.dropna(subset=["tau_efetivo", "automacao_emtr"])
         assert np.allclose(v.assimetria_pp, 100 * v.tau_efetivo - v.automacao_emtr, atol=0.05)
     assert p.loc[p.n_blocos < 3, "ie"].isna().all(), "IE só com 3 ou 4 blocos"
-    v = p[p.n_blocos == 4]
-    assert np.allclose(v.ie, v[["trabalho", "automacao", "ambiente", "regulacao"]].mean(axis=1), atol=1e-3)
+    v = p[p.n_blocos == 3]
+    assert np.allclose(v.ie, v[["trabalho", "automacao", "ambiente"]].mean(axis=1), atol=1e-3), "IE = 3 blocos"
+    if "farol_automacao" in p:
+        f = p.dropna(subset=["assimetria_pp"])
+        assert (f.loc[f.assimetria_pp > 5, "farol_automacao"] == "máquina favorecida").all()
+        assert (f.loc[f.assimetria_pp.abs() <= 5, "farol_automacao"] == "isonomia").all()
     m = pd.read_csv(OUT / "ivat_encargos.csv")
     k = m.dropna(subset=["ivat_encargos"])
     assert np.allclose(1 + k.ivat_encargos, k.ie_a / k.ie_b, rtol=1e-3)
@@ -158,16 +162,19 @@ def test_l_territorial():
     from src import l_territorial as lt
     t = pd.read_csv(OUT / "l_territorial.csv")
     assert len(t) == 30 and t.codigo.is_unique
-    for c in ("A", "D", "um_menos_R", "L_terr", "L_terr_arit"):
+    for c in ("G", "A", "D", "um_menos_R", "L_unico", "L_unico_arit", "fator_territorial"):
         assert t[c].dropna().between(0, 1).all(), f"{c} fora de [0, 1]"
+    assert (t.L_unico.dropna() <= 1).all(), "L é penalização: nunca acima de 1"
     assert t["T"].isna().all(), "T ainda sem fonte: deve ficar n/d"
-    assert t.loc[t.n_componentes < 3, "L_terr"].isna().all()
-    v = t.dropna(subset=["L_terr"])
-    comp = v[["A", "D", "um_menos_R"]].clip(lower=lt.PISO)
-    assert np.allclose(v.L_terr, np.cbrt(comp.prod(axis=1)), atol=1e-3), "L_terr = média geométrica com piso"
-    assert t.L_atual.notna().sum() >= 28, "o L atual continua calculado ao lado"
-    assert (t.L_terr.dropna() <= 1).all(), "L é penalização: nunca acima de 1"
-    assert np.allclose(t.indice_alteracao.dropna(), 1 - t.L_terr.dropna(), atol=1e-4)
+    assert t.loc[t.n_componentes < 4, "L_unico"].isna().all()
+    v = t.dropna(subset=["L_unico"])
+    comp = v[["G", "A", "D", "um_menos_R"]].clip(lower=lt.PISO)
+    assert np.allclose(v.L_unico, comp.prod(axis=1) ** 0.25, atol=1e-3), "L único = média geométrica com piso"
+    assert np.allclose(v.indice_alteracao, 1 - v.L_unico, atol=1e-4)
+    assert np.allclose(v.G, v.L_atual.clip(0, 1), atol=1e-4), "G é o L atual"
+    c = pd.read_csv(OUT / "ivat_l_comparacao.csv").dropna(subset=["ivat_atual", "ivat_com_territorial", "ft_a", "ft_b"])
+    c = c[(c.ivat_atual > -0.99) & (c.ivat_atual < 50)]
+    assert np.allclose(1 + c.ivat_com_territorial, (1 + c.ivat_atual) * c.ft_a / c.ft_b, rtol=1e-3)
 
 
 if __name__ == "__main__":
