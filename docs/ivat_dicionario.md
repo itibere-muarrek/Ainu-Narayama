@@ -408,3 +408,39 @@ vindas de B, somadas sobre os setores).
 `encargos_pais.csv` ganhou `renda_trabalho_pib` (OIT, ILOSTAT LAP_2GDP_NOC_RT_A, coletada por
 `coletar_encargos.py`), `tau_efetivo` = trabalho_pib ÷ renda_trabalho_pib (mesmo ano) e `assimetria_pp` = 100 × τ −
 EMTR de máquinas e software. Definições e cautelas em `docs/ivat_nomenclatura.md`, seção 2.
+
+## 9. L territorial (Simetria Reprodutiva), ao lado do L atual (14/12/2026, `src/l_territorial.py`)
+
+Proposta do autor: L = (A × D × T × (1 − R))^(1/4), a operacionalização da **Simetria Reprodutiva Homem-Meio-ambiente**
+(a circularidade geracional e a ambiental são a mesma estrutura). Decisão de 14/12/2026: calcular **ao lado** do L atual,
+sem substituir. Análise de fontes e cautelas: `docs/privado/Analise_Fator_L_Simetria_Reprodutiva_141226.md`.
+
+| Componente | Cálculo | Fonte | Cobertura |
+|---|---|---|---|
+| A, autonomia alimentar | min(1, Σ produção ÷ Σ (produção + importação − exportação)) de cereais, raízes, hortaliças e leguminosas, último ano com os quatro | FAOSTAT, Food Balance Sheets | 30 |
+| D, densidade nutricional (proxy) | min(1, área orgânica % da área agrícola ÷ 20) | FAOSTAT, Land Use | 30 |
+| T, 3-30-300 | pendente: sem fonte nacional comparável | — | 0 |
+| 1 − R, ciclo hídrico (proxy) | esgoto doméstico tratado com segurança ÷ 100 | ONU, ODS 6.3.1 | 29 (falta IDN) |
+
+L_terr = média geométrica dos componentes disponíveis (3 enquanto não houver T), cada um com piso de 0,05;
+L_terr_arit = média aritmética (sensibilidade). Coleta: `scripts/ivat/coletar_l_territorial.py` →
+`data/ivat/raw/l_territorial.csv`; saída `data/ivat/processed/l_territorial.csv`, com L_atual, ies_atual (= L_atual ×
+núcleo) e ies_terr (= L_terr × núcleo) lado a lado. O IVAT, o IES e a EIS publicados continuam com o L atual.
+
+Resultado de 14/12/2026 (29 países):
+- **O L territorial não se relaciona com o L atual** (Spearman −0,08): mede outra coisa (fechamento de ciclos
+  ambientais, não dependência de importação).
+- Maiores: Austrália 0,89, Suécia 0,85, Itália 0,78, Alemanha 0,78, França 0,74. Menores: Etiópia 0,13, Costa Rica
+  0,15, Arábia Saudita 0,18. Brasil 0,28 (A = 1, orgânico 0,43% → D = 0,02, esgoto tratado 43%).
+- **D domina:** quase todos os países têm menos de 5% de área orgânica, D fica perto de zero e o piso de 0,05 decide.
+  Com o limiar de 20%, só a Itália chega perto de 1.
+
+Cautelas:
+1. A área orgânica da Austrália (14,6%) é sobretudo pastagem extensiva certificada, não lavoura de alimentos; a parcela
+   orgânica da **lavoura** (FAOSTAT, item 6668) seria mais fiel à densidade nutricional.
+2. A é limitado a 1: grandes exportadores (ARG 1,92, AUS 1,90, PRY 1,55) ficam iguais a quem só se abastece.
+3. 1 − R mede tratamento de esgoto, não a remoção de hormônios (EE2), que o tratamento convencional não completa.
+4. Sem T, o índice tem três dos quatro componentes previstos.
+
+Pendências: decisão do autor sobre onde o L territorial entra (IES e EIS por país, ou bloco ambiental do Índice de
+Encargos); D pela lavoura orgânica e limiar; fonte para T; fonte direta para R.

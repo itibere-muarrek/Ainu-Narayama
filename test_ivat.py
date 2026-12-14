@@ -152,8 +152,24 @@ def test_encargos():
     assert np.allclose(x.gap_automacao_x, -x.gap_automacao_y, atol=1e-3), "gap de automação deve ser antissimétrico"
 
 
+def test_l_territorial():
+    if not (OUT / "l_territorial.csv").exists():
+        return
+    from src import l_territorial as lt
+    t = pd.read_csv(OUT / "l_territorial.csv")
+    assert len(t) == 30 and t.codigo.is_unique
+    for c in ("A", "D", "um_menos_R", "L_terr", "L_terr_arit"):
+        assert t[c].dropna().between(0, 1).all(), f"{c} fora de [0, 1]"
+    assert t["T"].isna().all(), "T ainda sem fonte: deve ficar n/d"
+    assert t.loc[t.n_componentes < 3, "L_terr"].isna().all()
+    v = t.dropna(subset=["L_terr"])
+    comp = v[["A", "D", "um_menos_R"]].clip(lower=lt.PISO)
+    assert np.allclose(v.L_terr, np.cbrt(comp.prod(axis=1)), atol=1e-3), "L_terr = média geométrica com piso"
+    assert t.L_atual.notna().sum() >= 28, "o L atual continua calculado ao lado"
+
+
 if __name__ == "__main__":
     for f in (test_formulas, test_ies_pais, test_ies_setor, test_matriz, test_regra_tau, test_cenarios,
-              test_automacao, test_encargos):
+              test_automacao, test_encargos, test_l_territorial):
         f()
         print(f"[ok] {f.__name__}")

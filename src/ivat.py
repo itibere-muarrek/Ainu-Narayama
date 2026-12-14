@@ -201,6 +201,14 @@ def main() -> None:
         print(f"[ok] encargos_pais.csv: IE em {pe.ie.notna().sum()} de {len(pe)} países")
         print(f"[ok] ivat_encargos.csv: {len(me)} pares A × B")
 
+    # L territorial (Simetria Reprodutiva), ao lado do L atual (src/l_territorial.py), se a coleta existir
+    from src import l_territorial as lt
+    if lt.ARQ.exists():
+        k = ies_p.set_index("codigo")
+        t = lt.calcular(p["codigo"], pd.read_csv(lt.ARQ), k["L"], k["nucleo"])
+        t.to_csv(OUT / "l_territorial.csv", **kw)
+        print(f"[ok] l_territorial.csv: L_terr em {t.L_terr.notna().sum()} de {len(t)} países (sem o componente T)")
+
 
 if __name__ == "__main__":
     main()
