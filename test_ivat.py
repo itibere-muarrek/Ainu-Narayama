@@ -191,10 +191,16 @@ def test_trabalhista():
     assert (s.gap >= 0).all(), "sem desconto: a falta nunca é negativa"
     k = s.dropna(subset=["s_L_b"])
     assert np.allclose(k.sobretaxa_trabalhista, k.s_L_b * k.gap, atol=1e-5)
-    c = p.set_index("codigo").custo_dever_hora
-    x = s.drop_duplicates(["pais_a", "pais_b"])
-    esperado = (c.reindex(x.pais_a).to_numpy() / c.reindex(x.pais_b).to_numpy() - 1).clip(min=0)
-    assert np.allclose(x.gap, esperado, atol=1e-3)
+    k = p.set_index("codigo")
+    x = s[s.horas_b_setor.isna()] if "horas_b_setor" in s else s
+    cc = (1 + k.deveres_sobre_salario) / k.horas  # sem o arredondamento da coluna gravada
+    esperado = (cc.reindex(x.pais_a).to_numpy() / cc.reindex(x.pais_b).to_numpy() - 1)
+    assert np.allclose(x.gap, esperado.clip(min=0), atol=1e-3)
+    # triangulação: horas nunca abaixo da OIT nem das médias oficiais/pesquisas
+    assert (p.horas.dropna() >= p.horas_oit.fillna(0)[p.horas.notna()] - 1e-6).all()
+    if "horas_b_setor" in s:
+        y = s.dropna(subset=["horas_b_setor"])
+        assert (y.horas_b_setor >= k.horas.reindex(y.pais_b).to_numpy() - 1e-6).all()
 
 
 if __name__ == "__main__":

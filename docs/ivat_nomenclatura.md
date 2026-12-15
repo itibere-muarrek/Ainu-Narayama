@@ -155,4 +155,4 @@ Humano Relacional; destinatária prioritária da receita do IVAT (Anexo 7).
   2020(1), pp. 231–300 (conferido: trabalho 25,5–33,5%; equipamento e software ~10% nos anos 2010 e ~5% depois de 2017).
 - Gates (2017 e 2026): unidade de trabalho com a mesma carga de FICA (Fortune, 18/02/2017 e 26/08/2026).
 - Holtmann et al. (2025), arqus Discussion Paper 308: redução coreana do crédito para automação (2018).
-- **Casas & Torres (2026): referência não localizada; não citar até o autor fornecer título, revista ou link.**
+- Casas & Torres (2026): localizado — Hacienda Pública Española / Review of Public Economics, v. 256, n. 1, pp. 69–104, https://doi.org/10.7866/hpe-rpe.26.1.3. As taxas de 18–28% não foram conferidas.

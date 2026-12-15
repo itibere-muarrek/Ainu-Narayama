@@ -228,10 +228,11 @@ def main() -> None:
         # Taxa aplicada · bloco trabalhista (src/ivat_trabalhista.py), se a coleta existir
         from src import ivat_trabalhista as tr
         if tr.ARQ.exists():
-            pt = tr.painel_trabalhista(p["codigo"], pd.read_csv(tr.ARQ), pe.set_index("codigo")["tau_efetivo"])
+            tri = pd.read_csv(tr.ARQ_TRI) if tr.ARQ_TRI.exists() else None
+            pt = tr.painel_trabalhista(p["codigo"], pd.read_csv(tr.ARQ), pe.set_index("codigo")["tau_efetivo"], tri)
             pt["nucleo_calibracao"] = pt.codigo.isin(NUCLEO_CALIBRACAO)
             sL = tr.participacao_trabalho_setor(s, GRUPOS_7_1, ANO_SETOR)
-            st = tr.sobretaxa(pt, sL, list(GRUPOS_7_1), _imports_grupos(b))
+            st = tr.sobretaxa(pt, sL, list(GRUPOS_7_1), _imports_grupos(b), tr.horas_setor(pt, tri))
             pt.to_csv(OUT / "trabalhista_pais.csv", **kw)
             st.to_csv(OUT / "ivat_trabalhista.csv", **kw)
             print(f"[ok] trabalhista_pais.csv: custo dos deveres por hora em {pt.custo_dever_hora.notna().sum()} países")
