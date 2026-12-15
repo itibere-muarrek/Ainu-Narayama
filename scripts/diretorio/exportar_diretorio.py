@@ -1,14 +1,15 @@
 """Fase 0 do Diretório do AINU.systems: exporta a planilha de análises do AINU para JSON.
 
-Lê Matrizes_Operacionais_NTA_URSS_Narayama_v2.xlsx (fora do repositório) e
-grava dois conjuntos em data/diretorio/:
+Lê os valores da planilha de análises (Matrizes_Operacionais_NTA_URSS_Narayama_v2) já extraídos para
+data/diretorio/fonte/planilha_valores.json.gz (ver extrair_fonte.py) e grava dois conjuntos em data/diretorio/:
 
   privado/    tudo, com o status de publicação de cada registro;
   publicavel/ só o que passa no filtro de auditoria (ver FILTRO abaixo).
 
 Nada daqui é publicado: os JSON são insumo para as páginas das fases 1 e 2.
 Uso:
-    python scripts/diretorio/exportar_diretorio.py [caminho_da_planilha]
+    python scripts/diretorio/exportar_diretorio.py [caminho_do_xlsx]   # sem argumento, usa data/diretorio/fonte/
+    AINU_DIRETORIO_SAIDA=<pasta> muda a pasta de saída (teste)
 
 Regras do filtro (documentadas também em meta.json):
   - instrumentos: publicável só com fonte L1; "misto" (L1 + L2) sai como
@@ -30,7 +31,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-import openpyxl
+import gzip
+import os
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import coortes_motor  # noqa: E402
@@ -38,8 +40,44 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.i18n_urss import verbetes_diretorio  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[2]
-SAIDA = RAIZ / "data" / "diretorio"
-PLANILHA_PADRAO = Path(r"C:\Users\LENOVO\Documents\i'M thinker\Papers\Paper 3 NTA\Matrizes_Operacionais_NTA_URSS_Narayama_v2.xlsx")
+SAIDA = Path(os.environ.get("AINU_DIRETORIO_SAIDA") or RAIZ / "data" / "diretorio")
+FONTE = RAIZ / "data" / "diretorio" / "fonte" / "planilha_valores.json.gz"
+
+
+class _Aba:
+    def __init__(self, titulo, linhas):
+        self.title, self._linhas = titulo, linhas
+
+    def iter_rows(self, min_row=1, values_only=True):
+        for r in self._linhas[min_row - 1:]:
+            yield tuple(r)
+
+
+class _Planilha:
+    """Mesma interface mínima de openpyxl (wb[nome], wb.worksheets), lida de data/diretorio/fonte/."""
+    def __init__(self, pacote):
+        self.origem = pacote["origem"]
+        self._abas = {n: _Aba(n, [[(datetime.fromisoformat(c["__data__"]) if isinstance(c, dict) else c) for c in r] for r in linhas])
+                      for n, linhas in pacote["abas"].items()}
+
+    def __getitem__(self, nome):
+        return self._abas[nome]
+
+    @property
+    def worksheets(self):
+        return list(self._abas.values())
+
+
+def abrir_planilha(caminho=None):
+    if caminho is not None:
+        import openpyxl, hashlib
+        wb = openpyxl.load_workbook(caminho, read_only=True, data_only=True)
+        pacote = {"origem": {"arquivo": caminho.name, "sha256": hashlib.sha256(caminho.read_bytes()).hexdigest()},
+                  "abas": {ws.title: [list(r) for r in ws.iter_rows(values_only=True)] for ws in wb.worksheets}}
+    else:
+        with gzip.open(FONTE, "rt", encoding="utf-8") as fh:
+            pacote = json.load(fh)
+    return _Planilha(pacote)
 OVERRIDES = Path(__file__).with_name("overrides_nivel.json")
 URLS_MANUAIS = Path(__file__).with_name("fontes_urls_manual.json")
 REFERENCIAS = Path(__file__).with_name("referencias_metodo.json")          # fontes de método e de cálculo que não são séries da planilha
@@ -640,15 +678,15 @@ def gravar(pasta: Path, nome: str, obj):
 
 
 def main():
-    caminho = Path(sys.argv[1]) if len(sys.argv) > 1 else PLANILHA_PADRAO
-    wb = openpyxl.load_workbook(caminho, read_only=True, data_only=True)
+    caminho = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+    wb = abrir_planilha(caminho)
     fichas, evid, legenda, ids_cit, sem_reg, instr, socx, nao_enc, aud, avisos, fontes = construir(wb)
 
-    sha = hashlib.sha256(caminho.read_bytes()).hexdigest()
+    sha = wb.origem["sha256"]
     contagem = lambda lst, campo="status_publicacao": {k: sum(1 for x in lst if x[campo] == k) for k in sorted({x[campo] for x in lst})}
     meta = {
         "esquema": VERSAO_ESQUEMA, "gerado_em": datetime.now().isoformat(timespec="seconds"),
-        "planilha": caminho.name, "planilha_sha256": sha, "idioma": "pt",
+        "planilha": wb.origem["arquivo"], "planilha_sha256": sha, "idioma": "pt",
         "naturezas": NATUREZAS, "legenda_verificacao": legenda,
         "contagens": {"paises": len(fichas), "evidencias": contagem(evid), "instrumentos": contagem(instr),
                       "ids_citados": len(ids_cit), "ids_citados_sem_registro_em_P1": len(sem_reg), "fontes": {k: sum(1 for f in fontes if f["url_status"] == k) for k in ("registrado", "a_registrar", "nao_aplicavel")}},
@@ -719,7 +757,7 @@ def main():
     # relatório do filtro
     ret = [i for i in instr if i["status_publicacao"] == "retido"]
     rel = [f"# Relatório do filtro de auditoria ({meta['gerado_em']})", "",
-           f"Planilha: {caminho.name} (sha256 {sha[:12]}…)", "",
+           f"Planilha: {wb.origem['arquivo']} (sha256 {sha[:12]}…)", "",
            f"- Países: {len(fichas)}", f"- Evidências (P1): {meta['contagens']['evidencias']}",
            f"- Instrumentos: {meta['contagens']['instrumentos']}",
            f"- IDs citados nas abas: {len(ids_cit)} (sem registro em P1_Disponibilidade: {len(sem_reg)})", "",

@@ -1,0 +1,12 @@
+pais_b,posicao_sh,setor,fob_usd,cif_usd,ano,fonte
+CHN,8702,veiculos,13328195,14504752,2025,MDIC Comex Stat (api-comexstat.mdic.gov.br)
+CHN,8703,veiculos,3276742356,3536132428,2025,MDIC Comex Stat (api-comexstat.mdic.gov.br)
+CHN,8704,veiculos,240236085,265596084,2025,MDIC Comex Stat (api-comexstat.mdic.gov.br)
+CHN,8708,autopecas,1526303372,1645492533,2025,MDIC Comex Stat (api-comexstat.mdic.gov.br)
+USA,8703,veiculos,243934667,247817808,2025,MDIC Comex Stat (api-comexstat.mdic.gov.br)
+USA,8704,veiculos,213694282,218285617,2025,MDIC Comex Stat (api-comexstat.mdic.gov.br)
+USA,8708,autopecas,610176957,628639061,2025,MDIC Comex Stat (api-comexstat.mdic.gov.br)
+ARG,8702,veiculos,153896651,157246316,2025,MDIC Comex Stat (api-comexstat.mdic.gov.br)
+ARG,8703,veiculos,1726870685,1746208472,2025,MDIC Comex Stat (api-comexstat.mdic.gov.br)
+ARG,8704,veiculos,3267899635,3306162976,2025,MDIC Comex Stat (api-comexstat.mdic.gov.br)
+ARG,8708,autopecas,371338363,375106150,2025,MDIC Comex Stat (api-comexstat.mdic.gov.br)

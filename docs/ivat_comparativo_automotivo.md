@@ -11,7 +11,7 @@ Verificação das células: **AINU** = dado já coletado de fonte oficial (OCDE,
 | Bloco | Brasil | China | EUA | Argentina |
 |---|---|---|---|---|
 | Horas semanais reais (setor ou indústria) | 40 h (indústria, OIT); lei 44 h → 42 h (dez/2026) → 40 h (dez/2027); ABC já em 40 h | **48,6 h** (empresas, oficial) a **49,8 h** (CGSS); **automotivo: até 140 h extras/mês (≈ 72 h/semana nos picos), contra até 20 h nas montadoras tradicionais** (AlixPartners); eletrônicos 59–60 h | **46,6 h** montadoras e **44,9 h** autopeças (produção, BLS) | 39,0 h (indústria, OIT) |
-| Encargos legais sobre a folha (aferidos) | **≈ 62%**: INSS 20 + RAT 3 + terceiros 5,8 + FGTS 8 + férias 11,1 + 13º 8,3 + aviso 2,4 + multa FGTS 3,2 | **≈ 44% a 53%** por lei em Xangai: previdência 16 + saúde ~10 + desemprego 0,5 + acidente 0,2–1,9 + habitação 5–12 + férias 2,6 + aviso 1,6 + indenização 8,3 | **≈ 8%** + seguro-saúde: previdência 7,65 + desemprego; parte do empregador no seguro-saúde US$ 7.900 a 20.100/ano | **≈ 49% a 52%** (a conferir): contribuições 15–17,4 + obra social 5 + FAL 3 + aguinaldo 8,3 + férias 6,9 + aviso 2,6 + indenização 8,3 |
+| Encargos legais sobre a folha (aferidos) | **≈ 62%**: INSS 20 + RAT 3 + terceiros 5,8 + FGTS 8 + férias 11,1 + 13º 8,3 + aviso 2,4 + multa FGTS 3,2 | **≈ 44% a 53%** por lei em Xangai: previdência 16 + saúde ~10 + desemprego 0,5 + acidente 0,2–1,9 + habitação 5–12 + férias 2,6 + aviso 1,6 + indenização 8,3 | **≈ 8%** + seguro-saúde: previdência 7,65 + desemprego; parte do empregador no seguro-saúde US$ 7.900 a 20.100/ano | **≈ 50%**: contribuições 18 (o FAL é descontado delas) + obra social 6 + aguinaldo 8,3 + férias 6,9 + aviso 2,6 + indenização 8,3 |
 | Encargos na prática | τ efetivo 14,6% da renda do trabalho (economia) | **só 34,1% das empresas recolhem sobre o salário integral**; τ efetivo 12,8% | τ efetivo 10,8% | τ efetivo 10,2% |
 | Carga sobre a automação (EMTR) | máquinas 27,1%; software 58,2% | 11,2%; 21,2% | **−11,9%** (subsídio) | 11,0%; 19,4% |
 | Imposto sobre a produção do veículo | IPI 5,27% a 33,86% (maioria 18,81%) + PIS/Cofins 11,6% | imposto de consumo 1% a 40% + IVA 13% | nenhum federal | impostos internos eliminados (2026); IVA 21% |
@@ -123,7 +123,7 @@ Leitura (provisória): diante da China, o Brasil cobra **menos horas por salári
 |---|---|---|---|---|---|
 | CHN | fundo de habitação: 5% a 12% do salário (empregador) | base mínima comum na prática (ver BR10) | 5% a 12% da folha | consultorias (Second Talent, PwC) | conferido |
 | USA | sem fundo obrigatório | — | 0% | — | lei conhecida |
-| ARG | Fundo de Assistência Laboral (FAL): 3% da folha (Lei 27.802/2026) | — | 3% da folha | CEPA; Andersen (2026) | conferido |
+| ARG | Fundo de Assistência Laboral (FAL): 1% (grandes) ou 2,5% (MPMEs), descontado das contribuições patronais (arts. 60 e 76); vigência em 1/12/2026 | — | 0% líquido (incluído em BR10) | Lei 27.802/2026, texto oficial (argentina.gob.ar), arts. 60 e 76 | conferido |
 
 ### BR10 · Contribuição previdenciária patronal (INSS) (ambos)
 
@@ -133,7 +133,7 @@ Leitura (provisória): diante da China, o Brasil cobra **menos horas por salári
 |---|---|---|---|---|---|
 | CHN | previdência 16% (Xangai, Pequim), 14% a 15% (Cantão); total de seguro social + habitação 27% a 33% em Xangai | só 34,1% das empresas recolhem sobre o salário integral (2025; 28% em 2024); salário segurado < 80% da folha (Tsinghua); τ efetivo da economia 12,8% | lei 27–33%; prática estimada bem abaixo (τ efetivo 12,8%) | PwC, Forvis Mazars, Second Talent; livro branco 51社保/Zhonghe 2025; Caixin; OCDE + OIT | conferido |
 | USA | Previdência 6,2% (até o teto salarial) + Medicare 1,45% = 7,65% | τ efetivo da economia 10,8% | 7,65% da folha | FICA | lei conhecida |
-| ARG | contribuições patronais 17,4% ou 15% (após a Lei 27.802; antes 20,4% e 18%); regime RIFL: 15% por 48 meses para novos empregados | τ efetivo da economia 10,2% | 15% a 17,4% (a conferir no texto da lei) | CEPA, iProfesional, Andersen (2026) | conferido |
+| ARG | contribuições patronais 18% na indústria (20,4% em serviços e comércio de grande porte), não alteradas pela Lei 27.802; regime RIFL para novas contratações por 48 meses: 2% (SIPA, FNE, asignaciones) + 3% (INSSJP) | τ efetivo da economia 10,2% | 18% da folha | Lei 27.541, art. 19 (InfoLEG); Lei 27.802, art. 159 | conferido |
 
 ### BR11 · RAT / SAT (risco de acidente) (veiculos)
 
@@ -163,7 +163,7 @@ Leitura (provisória): diante da China, o Brasil cobra **menos horas por salári
 |---|---|---|---|---|---|
 | CHN | seguro-saúde cerca de 9,5% a 10% (Xangai) + desemprego 0,5% | — | 10% a 10,5% da folha | PwC, Second Talent | conferido |
 | USA | seguro-desemprego federal 0,6% sobre os primeiros US$ 7.000 + estadual; seguro-saúde obrigatório para 50+ empregados (ACA) | parte do empregador no seguro-saúde: US$ 7.885 (individual) a US$ 20.143 (família) por ano (KFF 2025) | seguro-saúde: US$ 7.900 a 20.100 por trabalhador/ano | KFF 2025; FUTA | conferido |
-| ARG | obra social 5% (antes 6%) + INSSJP/PAMI | — | 5% + PAMI (a conferir) | CEPA (2026) | conferido |
+| ARG | obra social 6% (mantida pela Lei 27.802, art. 165) | — | 6% da folha | Lei 27.802/2026, texto oficial (argentina.gob.ar), art. 165 | conferido |
 
 ### BR14 · Desoneração da folha (CPRB) e reoneração gradual (ambos)
 
@@ -173,7 +173,7 @@ Leitura (provisória): diante da China, o Brasil cobra **menos horas por salári
 |---|---|---|---|---|---|
 | CHN | corte geral da previdência de 20% para 16% em 2019; sem regime setorial automotivo | — | já incluído em BR10 | — | lei conhecida |
 | USA | sem regime | — | — | — | lei conhecida |
-| ARG | redução geral pela Lei 27.802; RIFL para novos empregos | — | já incluído em BR10 | — | conferido |
+| ARG | sem redução geral da alíquota (o FAL é compensado nas contribuições); RIFL para novos empregos | — | já incluído em BR10 | Lei 27.802/2026, texto oficial (argentina.gob.ar) | conferido |
 
 ### BR18 · IPI (IPI Verde do Programa Mover) (veiculos)
 
@@ -379,9 +379,9 @@ deveres de origem.
 
 | | Brasil (parâmetro) | China | EUA (veículos / autopeças) | Argentina |
 |---|---|---|---|---|
-| Encargos sobre a folha | 61,8% (lei) | 31,7% (prática: 30% de seguro social × 64% de cobertura efetiva + férias, aviso e indenização) | 22,0% / 26,6% (7,65% + seguro-saúde de US$ 14 mil sobre salário de US$ 98 mil / 74 mil) | 51,5% (lei, após a Lei 27.802) |
+| Encargos sobre a folha | 61,8% (lei) | 31,7% (prática: 30% de seguro social × 64% de cobertura efetiva + férias, aviso e indenização) | 22,0% / 26,6% (7,65% + seguro-saúde de US$ 14 mil sobre salário de US$ 98 mil / 74 mil) | 50,1% (lei: 18% + obra social 6% + aguinaldo, férias, aviso e indenização) |
 | Horas semanais | 42 h (EC 141, dez/2026) | 49,8 h (CGSS); picos de 60 h ou mais | 46,6 h / 44,9 h (BLS) | 39,0 h |
-| Falta ao parceiro, por hora | — | **45,7%** (75,5% com 60 h) | **47,2% / 36,6%** | **0%** (custo por hora igual ao do Brasil) |
+| Falta ao parceiro, por hora | — | **45,7%** (75,5% com 60 h) | **47,2% / 36,6%** | **0,1%** (custo por hora praticamente igual ao do Brasil) |
 
 A falta vira sobretaxa multiplicada pela parte do trabalho no custo, em duas leituras: **só a montagem** (OCDE: China
 3,1%, EUA 5,2%, Argentina 4,1% da produção; coerente com o custo do trabalho por veículo da Oliver Wyman) e **cadeia
@@ -395,24 +395,46 @@ retorno marginal).
 
 **Resultado (em % do custo de produção):**
 
-| Parceiro · setor | Trabalho (só montagem) | Trabalho (cadeia) | Automação | **IVAT (só montagem)** | **IVAT (cadeia)** | Imposto de importação vigente no Brasil |
-|---|---|---|---|---|---|---|
-| China · veículos | 1,4% | 21,9% | 5,3% | 6,8% | **27,3%** | 35% |
-| China · autopeças | 1,4% | 21,9% | 5,3% | 6,8% | **27,3%** | 18% (maioria) |
-| EUA · veículos | 2,5% | 17,5% | 9,7% | 12,2% | **27,3%** | 35% |
-| EUA · autopeças | 1,9% | 13,6% | 9,7% | 11,6% | **23,3%** | 18% (maioria) |
-| Argentina · veículos | 0% | 0% | 6,7% | 6,7% | **6,7%** | 0% no ACE-14 (35% fora do flex) |
-| Argentina · autopeças | 0% | 0% | 6,7% | 6,7% | **6,7%** | 0% no Mercosul |
+| Parceiro · setor | Trabalho (só montagem) | Trabalho (cadeia) | Automação | **IVAT (só montagem)** | **IVAT (cadeia)** | Imposto de importação vigente no Brasil | Complemento do IVAT (cadeia) |
+|---|---|---|---|---|---|---|---|
+| China · veículos | 1,4% | 21,9% | 5,3% | 6,8% | **27,3%** | 35% | nada (excedente de 7,7 p.p.) |
+| China · autopeças | 1,4% | 21,9% | 5,3% | 6,8% | **27,3%** | 18% (maioria) | **9,3%** |
+| EUA · veículos | 2,5% | 17,5% | 9,7% | 12,2% | **27,3%** | 35% | nada (excedente de 7,7 p.p.) |
+| EUA · autopeças | 1,9% | 13,6% | 9,7% | 11,6% | **23,3%** | 18% (maioria) | **5,3%** |
+| Argentina · veículos | 0% | 0% | 6,7% | 6,7% | **6,7%** | 0% no ACE-14 (35% fora do flex) | 6,7% |
+| Argentina · autopeças | 0% | 0% | 6,7% | 6,7% | **6,7%** | 0% no Mercosul | 6,7% |
 
-Leitura:
-1. **Veículos prontos** da China e dos EUA: o imposto de importação de 35% já cobre o IVAT da cadeia (27%).
-2. **Autopeças e kits:** o IVAT da cadeia (23% a 27%) fica **acima** do imposto de importação de 18%, e os kits
-   CKD/SKD tiveram cotas e alíquotas menores. É aí que a falta de isonomia aparece, exatamente no caso do exemplo do
-   autor (a marca que só monta), e coincide com os dados de 2026 (169 mil de 190 mil veículos a mais vieram de kits).
+Regra de combinação (decisão do autor, 14/12/2026): **complemento = máx(0, IVAT − imposto de importação)**. Quando o
+imposto já supera o IVAT, nada é acrescido e o excedente fica registrado como proteção à indústria nacional, passível de
+reciprocidade ou de pedido de isonomia pelo país afetado. O IVAT é medido sobre o custo de produção e o imposto sobre o
+valor aduaneiro (com margem e frete): a subtração direta dá o teto do complemento.
+
+Leitura (cadeia):
+1. **Veículos prontos** da China e dos EUA: os 35% superam o IVAT (27,3%) em 7,7 pontos; nada a acrescentar.
+2. **Autopeças:** complemento de 9,3 pontos (China) e 5,3 (EUA) sobre a alíquota de 18%. **Kits eletrificados** da China:
+   SKD paga 35% desde 07/2026 (sem complemento); CKD paga 14% em 2026 (13,3 pontos); dentro da cota de US$ 463 milhões (07 a 12/2026) ambos entram com zero (27,3 pontos)
+   ([MDIC, 06/2026](https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/junho/medidas-do-gecex-reduzem-custos-incentivam-investimentos-e-fortalecem-exportacoes)).
+   Pela leitura só da montagem (6,8% a 12,2%), as alíquotas cheias não deixam complemento sobre China e EUA.
 3. **Argentina:** os deveres trabalhistas por hora são praticamente iguais aos do Brasil; a diferença está na carga
-   sobre a automação (6,7%), hoje com imposto zero no comércio bilateral.
+   sobre a automação (6,7%), com imposto de importação zero pela margem de preferência de 100% do ACE-14 (44º Protocolo, Decreto 10.343/2020).
 4. **China com horas de pico** (60 h): a falta trabalhista sobe para 75,5% e o IVAT da cadeia para cerca de 41%.
 
+### Arrecadação sobre o realizado (importações de 2025, regras de 2026)
+
+| Parceiro · setor | Importações 2025, CIF (US$ milhões) | Complemento | Valor (R$ milhões) |
+|---|---|---|---|
+| China · veículos | 3.816 | 0% | 0 |
+| China · autopeças | 1.645 | 9,3% | 850 |
+| EUA · veículos | 466 | 0% | 0 |
+| EUA · autopeças | 629 | 5,3% | 187 |
+| Argentina · veículos | 5.210 | 6,7% | 1.958 |
+| Argentina · autopeças | 375 | 6,7% | 141 |
+| **Total** | **12.141** | — | **3.136** |
+
+Fontes: MDIC Comex Stat (CIF; veículos = SH 8702–8704, autopeças = 8708); BCB SGS 3694 (R$ 5,5855/US$). É um teto
+(IVAT sobre custo de produção aplicado ao CIF); kits não separados; sem projeção de anos futuros. Só montagem: R$ 2,1
+bilhões, todo da Argentina. Cálculo: `arrecadacao_2025()`; saída `data/ivat/processed/ivat_arrecadacao_2025.csv`.
+
 Fora do cálculo: imposto de renda (falta a margem de lucro do setor), ambiente (dados pendentes), tempo de conformidade
 tributária (1.501 h no Brasil, não monetizado) e as 14 células de lei ainda não conferidas. Reciprocidade: com o mesmo
 método, a Argentina teria a cobrar do Brasil a parte em que o Brasil cumpre menos (horas), e o parâmetro de cada país é o
@@ -420,7 +442,7 @@ seu.
 
 ## 7. Pendências
 
-1. 43 células "lei conhecida": conferir os textos (em especial imposto de consumo da China por cilindrada, IVA 13%, tarifas chinesas de 15% e 6%, alíquotas finais da Lei 27.802 na Argentina, TEC das autopeças).
+1. 43 células "lei conhecida": conferir os textos (em especial imposto de consumo da China por cilindrada, IVA 13%, tarifas chinesas de 15% e 6%, TEC das autopeças).
 2. 11 células "não levantado": seguro de acidentes nos EUA e na Argentina, PLR da UAW, Ingresos Brutos, equivalentes da TCFA, custo de conformidade dos créditos de consumo (China) e do CAFE (EUA).
 3. Horas reais do setor automotivo chinês (só há dado nacional e de eletrônicos) e da Argentina (só indústria).
 4. Status da Seção 232 em dezembro de 2026 (fonte mais recente: maio a julho de 2026).

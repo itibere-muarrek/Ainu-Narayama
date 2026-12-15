@@ -1,0 +1,7 @@
+pais_b,setor,cif_usd,complemento_direto,complemento_cadeia,valor_brl_direto,valor_brl_cadeia
+ARG,autopecas,375106150,0.0671,0.0673,140584927.3954,141003958.4755
+ARG,veiculos,5209617764,0.0671,0.0673,1952497273.3972,1958316937.4013
+CHN,autopecas,1645492533,0.0,0.0925,0.0,850158115.2341
+CHN,veiculos,3816233264,0.0,0.0,0.0,0.0
+USA,autopecas,628639061,0.0,0.0532,0.0,186799216.8815
+USA,veiculos,466103425,0.0,0.0,0.0,0.0
