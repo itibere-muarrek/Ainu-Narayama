@@ -99,7 +99,8 @@ def horas_setor(p: pd.DataFrame, tri: pd.DataFrame | None) -> pd.Series:
 def sobretaxa(p: pd.DataFrame, sL: pd.Series, setores: list[str], bilateral: pd.DataFrame | None = None,
               hs: pd.Series | None = None) -> pd.DataFrame:
     k = p.set_index("codigo")
-    c = k["custo_dever_hora"].dropna()
+    # custo por hora de A sem o arredondamento da coluna gravada (o mesmo tratamento dado a B abaixo)
+    c = ((1 + k["deveres_sobre_salario"]) / k["horas"]).reindex(k["custo_dever_hora"].dropna().index)
     pares = pd.MultiIndex.from_product([c.index, c.index], names=["pais_a", "pais_b"]).to_frame(index=False)
     pares = pares[pares.pais_a != pares.pais_b]
     out = pares.merge(pd.DataFrame({"setor": setores}), how="cross")
