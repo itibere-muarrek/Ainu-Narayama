@@ -1,0 +1,954 @@
+arranjo,cod_mun,municipio,nucleo,mancha_contigua
+Adamantina - Lucélia/SP,3500105,Adamantina (SP),True,True
+Adamantina - Lucélia/SP,3520806,Inúbia Paulista (SP),False,False
+Adamantina - Lucélia/SP,3527405,Lucélia (SP),True,True
+Adamantina - Lucélia/SP,3528908,Mariápolis (SP),False,False
+Adamantina - Lucélia/SP,3540853,Pracinha (SP),False,False
+Adrianópolis/PR - Ribeira/SP,4100202,Adrianópolis (PR),True,True
+Adrianópolis/PR - Ribeira/SP,3542800,Ribeira (SP),True,True
+Águas de Lindóia/SP,3500501,Águas de Lindóia (SP),True,True
+Águas de Lindóia/SP,3527009,Lindóia (SP),False,True
+Além Paraíba/MG - Sapucaia/RJ,3101508,Além Paraíba (MG),True,False
+Além Paraíba/MG - Sapucaia/RJ,3305406,Sapucaia (RJ),True,False
+Alto Araguaia/MT,5100300,Alto Araguaia (MT),True,True
+Alto Araguaia/MT,5219407,Santa Rita do Araguaia (GO),False,True
+Alto Parnaíba/MA - Santa Filomena/PI,2100501,Alto Parnaíba (MA),True,True
+Alto Parnaíba/MA - Santa Filomena/PI,2209203,Santa Filomena (PI),False,True
+Alvorada do Norte - Simolândia/GO,5200803,Alvorada do Norte (GO),True,True
+Alvorada do Norte - Simolândia/GO,5220686,Simolândia (GO),True,True
+Amarante/PI - São Francisco do Maranhão/MA,2200509,Amarante (PI),True,True
+Amarante/PI - São Francisco do Maranhão/MA,2110906,São Francisco do Maranhão (MA),True,True
+Americana - Santa Bárbara d´Oeste/SP,3501608,Americana (SP),True,True
+Americana - Santa Bárbara d´Oeste/SP,3533403,Nova Odessa (SP),False,True
+Americana - Santa Bárbara d´Oeste/SP,3545803,Santa Bárbara d´Oeste (SP),True,True
+Amparo/SP,3501905,Amparo (SP),True,True
+Amparo/SP,3531209,Monte Alegre do Sul (SP),False,True
+Angical do Piauí/PI,2200608,Angical do Piauí (PI),True,True
+Angical do Piauí/PI,2209450,Santo Antônio dos Milagres (PI),False,True
+Antônio Prado/RS,4300802,Antônio Prado (RS),True,True
+Antônio Prado/RS,4310439,Ipê (RS),False,True
+Aquidauana - Anastácio/MS,5000708,Anastácio (MS),True,True
+Aquidauana - Anastácio/MS,5001102,Aquidauana (MS),True,True
+Aracaju/SE,2800308,Aracaju (SE),True,True
+Aracaju/SE,2800605,Barra dos Coqueiros (SE),False,True
+Aracaju/SE,2801504,Carmópolis (SE),False,False
+Aracaju/SE,2802007,Divina Pastora (SE),False,False
+Aracaju/SE,2802502,General Maynard (SE),False,False
+Aracaju/SE,2803609,Laranjeiras (SE),False,False
+Aracaju/SE,2804003,Maruim (SE),False,False
+Aracaju/SE,2804805,Nossa Senhora do Socorro (SE),False,True
+Aracaju/SE,2805901,Riachuelo (SE),False,False
+Aracaju/SE,2806107,Rosário do Catete (SE),False,False
+Aracaju/SE,2806701,São Cristóvão (SE),False,False
+Aracaju/SE,2807204,Siriri (SE),False,False
+Araranguá/SC,4201406,Araranguá (SC),True,False
+Araranguá/SC,4201950,Balneário Arroio do Silva (SC),False,False
+Araranguá/SC,4205191,Ermo (SC),False,False
+Araraquara/SP,3501707,Américo Brasiliense (SP),False,True
+Araraquara/SP,3503208,Araraquara (SP),True,True
+Araraquara/SP,3516853,Gavião Peixoto (SP),False,False
+Araraquara/SP,3543709,Rincão (SP),False,False
+Araraquara/SP,3546900,Santa Lúcia (SP),False,True
+Araripina/PE,2601102,Araripina (PE),True,False
+Araripina/PE,2205953,Marcolândia (PI),False,False
+Araruama/RJ,3300209,Araruama (RJ),True,True
+Araruama/RJ,3301876,Iguaba Grande (RJ),False,True
+Araxá/MG,3104007,Araxá (MG),True,False
+Araxá/MG,3168101,Tapira (MG),False,False
+Arenápolis - Nortelândia/MT,5101308,Arenápolis (MT),True,True
+Arenápolis - Nortelândia/MT,5106000,Nortelândia (MT),True,True
+Artur Nogueira/SP,3503802,Artur Nogueira (SP),True,False
+Artur Nogueira/SP,3519055,Holambra (SP),False,False
+Atibaia/SP,3504107,Atibaia (SP),True,True
+Atibaia/SP,3507100,Bom Jesus dos Perdões (SP),False,True
+Bagé/RS,4300034,Aceguá (RS),False,False
+Bagé/RS,4301602,Bagé (RS),True,False
+Bagé/RS,4304358,Candiota (RS),False,False
+Bagé/RS,4309654,Hulha Negra (RS),False,False
+Baixada Santista/SP,3513504,Cubatão (SP),False,True
+Baixada Santista/SP,3518701,Guarujá (SP),True,True
+Baixada Santista/SP,3522109,Itanhaém (SP),False,True
+Baixada Santista/SP,3531100,Mongaguá (SP),False,True
+Baixada Santista/SP,3541000,Praia Grande (SP),True,True
+Baixada Santista/SP,3548500,Santos (SP),True,True
+Baixada Santista/SP,3551009,São Vicente (SP),True,True
+Barbacena/MG,3101631,Alfredo Vasconcelos (MG),False,False
+Barbacena/MG,3102902,Antônio Carlos (MG),False,False
+Barbacena/MG,3105608,Barbacena (MG),True,False
+Barra Bonita - Igaraçu do Tietê/SP,3505302,Barra Bonita (SP),True,True
+Barra Bonita - Igaraçu do Tietê/SP,3520004,Igaraçu do Tietê (SP),True,True
+Barra do Garças/MT,5201702,Aragarças (GO),False,True
+Barra do Garças/MT,5101803,Barra do Garças (MT),True,True
+Barra do Garças/MT,5106653,Pontal do Araguaia (MT),False,True
+Bauru/SP,3506003,Bauru (SP),True,True
+Bauru/SP,3539400,Piratininga (SP),False,True
+Belém/PA,1500800,Ananindeua (PA),False,True
+Belém/PA,1501402,Belém (PA),True,True
+Belém/PA,1501501,Benevides (PA),False,True
+Belém/PA,1504422,Marituba (PA),False,True
+Belo Horizonte/MG,3106200,Belo Horizonte (MG),True,True
+Belo Horizonte/MG,3106705,Betim (MG),False,True
+Belo Horizonte/MG,3109006,Brumadinho (MG),False,False
+Belo Horizonte/MG,3110004,Caeté (MG),False,False
+Belo Horizonte/MG,3117876,Confins (MG),False,True
+Belo Horizonte/MG,3118601,Contagem (MG),False,True
+Belo Horizonte/MG,3124104,Esmeraldas (MG),False,False
+Belo Horizonte/MG,3129806,Ibirité (MG),False,True
+Belo Horizonte/MG,3130101,Igarapé (MG),False,True
+Belo Horizonte/MG,3136652,Juatuba (MG),False,False
+Belo Horizonte/MG,3137601,Lagoa Santa (MG),False,True
+Belo Horizonte/MG,3140159,Mário Campos (MG),False,True
+Belo Horizonte/MG,3144805,Nova Lima (MG),False,True
+Belo Horizonte/MG,3149309,Pedro Leopoldo (MG),False,True
+Belo Horizonte/MG,3153905,Raposos (MG),False,False
+Belo Horizonte/MG,3154606,Ribeirão das Neves (MG),False,False
+Belo Horizonte/MG,3154804,Rio Acima (MG),False,False
+Belo Horizonte/MG,3156700,Sabará (MG),False,True
+Belo Horizonte/MG,3157807,Santa Luzia (MG),False,True
+Belo Horizonte/MG,3162922,São Joaquim de Bicas (MG),False,True
+Belo Horizonte/MG,3162955,São José da Lapa (MG),False,True
+Belo Horizonte/MG,3165537,Sarzedo (MG),False,True
+Belo Horizonte/MG,3171204,Vespasiano (MG),False,True
+Bento Gonçalves/RS,4302105,Bento Gonçalves (RS),True,True
+Bento Gonçalves/RS,4304804,Carlos Barbosa (RS),False,True
+Bento Gonçalves/RS,4308607,Garibaldi (RS),False,True
+Bento Gonçalves/RS,4312385,Monte Belo do Sul (RS),False,False
+Bicas/MG,3106903,Bicas (MG),True,True
+Bicas/MG,3128501,Guarará (MG),False,True
+Birigui/SP,3506508,Birigui (SP),True,False
+Birigui/SP,3507704,Braúna (SP),False,False
+Birigui/SP,3507753,Brejo Alegre (SP),False,False
+Birigui/SP,3512506,Coroados (SP),False,False
+Blumenau/SC,4202404,Blumenau (SC),True,True
+Blumenau/SC,4205902,Gaspar (SC),False,True
+Blumenau/SC,4207106,Ilhota (SC),False,False
+Blumenau/SC,4207502,Indaial (SC),False,True
+Boituva - Iperó/SP,3507001,Boituva (SP),True,True
+Boituva - Iperó/SP,3521002,Iperó (SP),True,True
+Bom Jesus do Itabapoana/RJ,3300605,Bom Jesus do Itabapoana (RJ),True,True
+Bom Jesus do Itabapoana/RJ,3201100,Bom Jesus do Norte (ES),False,True
+Brasília/DF,5200258,Águas Lindas de Goiás (GO),False,False
+Brasília/DF,5300108,Brasília (DF),True,True
+Brasília/DF,5205497,Cidade Ocidental (GO),False,True
+Brasília/DF,5212501,Luziânia (GO),False,True
+Brasília/DF,5215231,Novo Gama (GO),False,True
+Brasília/DF,5215603,Padre Bernardo (GO),False,False
+Brasília/DF,5217609,Planaltina (GO),False,False
+Brasília/DF,5219753,Santo Antônio do Descoberto (GO),False,False
+Brasília/DF,5221858,Valparaíso de Goiás (GO),False,True
+Brejões - Nova Itarana/BA,2904308,Brejões (BA),True,False
+Brejões - Nova Itarana/BA,2922805,Nova Itarana (BA),True,False
+Brusque/SC,4202701,Botuverá (SC),False,False
+Brusque/SC,4202909,Brusque (SC),True,True
+Brusque/SC,4206306,Guabiruba (SC),False,True
+Cabo Frio/RJ,3300233,Armação dos Búzios (RJ),False,True
+Cabo Frio/RJ,3300258,Arraial do Cabo (RJ),False,True
+Cabo Frio/RJ,3300704,Cabo Frio (RJ),True,True
+Cabo Frio/RJ,3305208,São Pedro da Aldeia (RJ),False,True
+Cachoeira - Muritiba - Governador Mangabeira/BA,2904902,Cachoeira (BA),True,True
+Cachoeira - Muritiba - Governador Mangabeira/BA,2911600,Governador Mangabeira (BA),False,True
+Cachoeira - Muritiba - Governador Mangabeira/BA,2922300,Muritiba (BA),True,True
+Cachoeira - Muritiba - Governador Mangabeira/BA,2929008,São Félix (BA),False,True
+Caetés - Capoeiras/PE,2603207,Caetés (PE),True,True
+Caetés - Capoeiras/PE,2603801,Capoeiras (PE),True,True
+Caiçara - Logradouro/PB,2503605,Caiçara (PB),True,True
+Caiçara - Logradouro/PB,2508554,Logradouro (PB),True,True
+Caiçara do Norte/RN,2401859,Caiçara do Norte (RN),True,True
+Caiçara do Norte/RN,2411601,São Bento do Norte (RN),False,True
+Caldas Novas/GO,5204508,Caldas Novas (GO),True,False
+Caldas Novas/GO,5218789,Rio Quente (GO),False,False
+Cambuí/MG,3110608,Cambuí (MG),True,True
+Cambuí/MG,3119906,Córrego do Bom Jesus (MG),False,True
+Campina Grande/PB,2504009,Campina Grande (PB),True,True
+Campina Grande/PB,2508307,Lagoa Seca (PB),False,True
+Campina Grande/PB,2509206,Massaranduba (PB),False,False
+Campina Grande/PB,2512408,Puxinanã (PB),False,False
+Campina Grande/PB,2512507,Queimadas (PB),False,False
+Campinas/SP,3509502,Campinas (SP),True,True
+Campinas/SP,3512803,Cosmópolis (SP),False,False
+Campinas/SP,3519071,Hortolândia (SP),False,True
+Campinas/SP,3531803,Monte Mor (SP),False,True
+Campinas/SP,3536505,Paulínia (SP),False,True
+Campinas/SP,3552403,Sumaré (SP),False,True
+Campinas/SP,3556206,Valinhos (SP),False,True
+Campinas/SP,3556701,Vinhedo (SP),False,True
+Campos dos Goytacazes/RJ,3301009,Campos dos Goytacazes (RJ),True,False
+Campos dos Goytacazes/RJ,3305000,São João da Barra (RJ),True,False
+Canela - Gramado/RS,4304408,Canela (RS),True,True
+Canela - Gramado/RS,4309100,Gramado (RS),True,True
+Canoinhas/SC,4203808,Canoinhas (SC),True,False
+Canoinhas/SC,4218301,Três Barras (SC),False,False
+Capão Bonito/SP,3510203,Capão Bonito (SP),True,False
+Capão Bonito/SP,3543253,Ribeirão Grande (SP),False,False
+Capão da Canoa/RS,4304630,Capão da Canoa (RS),True,True
+Capão da Canoa/RS,4321436,Terra de Areia (RS),False,True
+Capão da Canoa/RS,4323804,Xangri-lá (RS),False,True
+Capinzal/SC,4203907,Capinzal (SC),True,True
+Capinzal/SC,4211801,Ouro (SC),False,True
+Capinzal/SC,4219853,Zortéa (SC),False,False
+Capivari/SP,3510401,Capivari (SP),True,True
+Capivari/SP,3542107,Rafard (SP),False,True
+Caraguatatuba - Ubatuba - São Sebastião/SP,3510500,Caraguatatuba (SP),True,True
+Caraguatatuba - Ubatuba - São Sebastião/SP,3520400,Ilhabela (SP),False,True
+Caraguatatuba - Ubatuba - São Sebastião/SP,3550704,São Sebastião (SP),True,True
+Caraguatatuba - Ubatuba - São Sebastião/SP,3555406,Ubatuba (SP),True,True
+Caraí/MG,3113008,Caraí (MG),True,False
+Caraí/MG,3115458,Catuji (MG),False,False
+Carolina/MA,2102804,Carolina (MA),True,True
+Carolina/MA,1707702,Filadélfia (TO),False,True
+Cascavel/PR,4104808,Cascavel (PR),True,False
+Cascavel/PR,4124020,Santa Tereza do Oeste (PR),False,False
+Catalão/GO,5205109,Catalão (GO),True,False
+Catalão/GO,5208509,Goiandira (GO),False,False
+Catalão/GO,5215504,Ouvidor (GO),False,False
+Catalão/GO,5221304,Três Ranchos (GO),False,False
+Catanduva/SP,3511102,Catanduva (SP),True,True
+Catanduva/SP,3511201,Catiguá (SP),False,False
+Catanduva/SP,3514924,Elisiário (SP),False,False
+Catanduva/SP,3514957,Embaúba (SP),False,False
+Catanduva/SP,3528858,Marapoama (SP),False,False
+Catanduva/SP,3533254,Novais (SP),False,False
+Catanduva/SP,3538105,Pindorama (SP),False,True
+Caxambu - Baependi/MG,3104908,Baependi (MG),True,True
+Caxambu - Baependi/MG,3115508,Caxambu (MG),True,True
+Caxias do Sul/RS,4305108,Caxias do Sul (RS),True,True
+Caxias do Sul/RS,4307906,Farroupilha (RS),False,True
+Caxias do Sul/RS,4322541,Vale Real (RS),False,False
+Ceres - Rialma/GO,5205406,Ceres (GO),True,True
+Ceres - Rialma/GO,5218607,Rialma (GO),False,True
+Cerquilho - Tietê/SP,3511508,Cerquilho (SP),True,True
+Cerquilho - Tietê/SP,3554508,Tietê (SP),True,True
+Cerro Largo/RS,4305207,Cerro Largo (RS),True,False
+Cerro Largo/RS,4316477,Salvador das Missões (RS),False,False
+Chapecó/SC,4204202,Chapecó (SC),True,False
+Chapecó/SC,4204350,Cordilheira Alta (SC),False,False
+Chapecó/SC,4206652,Guatambú (SC),False,False
+Charqueadas - Triunfo - São Jerônimo/RS,4305355,Charqueadas (RS),True,True
+Charqueadas - Triunfo - São Jerônimo/RS,4318408,São Jerônimo (RS),True,True
+Charqueadas - Triunfo - São Jerônimo/RS,4322004,Triunfo (RS),True,True
+Cidreira - Balneário Pinhal/RS,4301636,Balneário Pinhal (RS),True,True
+Cidreira - Balneário Pinhal/RS,4305454,Cidreira (RS),True,True
+Colorado/PR,4105904,Colorado (PR),True,False
+Colorado/PR,4116406,Nossa Senhora das Graças (PR),False,False
+Conceição do Almeida - Sapeaçu/BA,2908309,Conceição do Almeida (BA),True,True
+Conceição do Almeida - Sapeaçu/BA,2929602,Sapeaçu (BA),True,True
+Conselheiro Lafaiete/MG,3118007,Congonhas (MG),False,False
+Conselheiro Lafaiete/MG,3118304,Conselheiro Lafaiete (MG),True,False
+Conselheiro Lafaiete/MG,3135407,Jeceaba (MG),False,False
+Conselheiro Lafaiete/MG,3145901,Ouro Branco (MG),False,False
+Conselheiro Lafaiete/MG,3153806,Queluzito (MG),False,False
+Conselheiro Lafaiete/MG,3160900,São Brás do Suaçuí (MG),False,False
+Cordeiro - Cantagalo/RJ,3301108,Cantagalo (RJ),True,True
+Cordeiro - Cantagalo/RJ,3301504,Cordeiro (RJ),True,True
+Criciúma/SC,4204251,Cocal do Sul (SC),False,False
+Criciúma/SC,4204608,Criciúma (SC),True,True
+Criciúma/SC,4205456,Forquilhinha (SC),False,True
+Criciúma/SC,4207007,Içara (SC),False,True
+Criciúma/SC,4211207,Morro da Fumaça (SC),False,False
+Criciúma/SC,4211256,Morro Grande (SC),False,False
+Criciúma/SC,4211603,Nova Veneza (SC),False,False
+Criciúma/SC,4217600,Siderópolis (SC),False,True
+Criciúma/SC,4218350,Treviso (SC),False,False
+Criciúma/SC,4219002,Urussanga (SC),False,False
+Cruzeiro/SP,3513405,Cruzeiro (SP),True,True
+Cruzeiro/SP,3526605,Lavrinhas (SP),False,True
+Cuiabá/MT,5103403,Cuiabá (MT),True,True
+Cuiabá/MT,5108402,Várzea Grande (MT),False,True
+Cuité - Nova Floresta/PB,2505105,Cuité (PB),True,True
+Cuité - Nova Floresta/PB,2510105,Nova Floresta (PB),True,True
+Curitiba/PR,4100400,Almirante Tamandaré (PR),False,True
+Curitiba/PR,4101804,Araucária (PR),False,True
+Curitiba/PR,4102307,Balsa Nova (PR),False,False
+Curitiba/PR,4103107,Bocaiúva do Sul (PR),False,False
+Curitiba/PR,4104006,Campina Grande do Sul (PR),False,True
+Curitiba/PR,4104204,Campo Largo (PR),False,True
+Curitiba/PR,4104253,Campo Magro (PR),False,True
+Curitiba/PR,4105805,Colombo (PR),False,True
+Curitiba/PR,4106209,Contenda (PR),False,False
+Curitiba/PR,4106902,Curitiba (PR),True,True
+Curitiba/PR,4107652,Fazenda Rio Grande (PR),False,True
+Curitiba/PR,4111258,Itaperuçu (PR),False,True
+Curitiba/PR,4114302,Mandirituba (PR),False,False
+Curitiba/PR,4119152,Pinhais (PR),False,True
+Curitiba/PR,4119509,Piraquara (PR),False,True
+Curitiba/PR,4120804,Quatro Barras (PR),False,True
+Curitiba/PR,4122206,Rio Branco do Sul (PR),False,True
+Curitiba/PR,4125506,São José dos Pinhais (PR),False,True
+Curvelo/MG,3120904,Curvelo (MG),True,True
+Curvelo/MG,3131109,Inimutaba (MG),False,True
+Duas Estradas - Serra da Raiz/PB,2505808,Duas Estradas (PB),True,True
+Duas Estradas - Serra da Raiz/PB,2515609,Serra da Raiz (PB),True,True
+Estreito/MA,1700301,Aguiarnópolis (TO),False,True
+Estreito/MA,2104057,Estreito (MA),True,True
+Fernandópolis/SP,3515509,Fernandópolis (SP),True,False
+Fernandópolis/SP,3528205,Macedônia (SP),False,False
+Fernandópolis/SP,3536901,Pedranópolis (SP),False,False
+Floriano/PI,2101509,Barão de Grajaú (MA),False,True
+Floriano/PI,2203909,Floriano (PI),True,True
+Florianópolis/SC,4200606,Águas Mornas (SC),False,True
+Florianópolis/SC,4201208,Antônio Carlos (SC),False,False
+Florianópolis/SC,4202305,Biguaçu (SC),False,True
+Florianópolis/SC,4205407,Florianópolis (SC),True,True
+Florianópolis/SC,4206009,Governador Celso Ramos (SC),False,False
+Florianópolis/SC,4211900,Palhoça (SC),False,True
+Florianópolis/SC,4212304,Paulo Lopes (SC),False,False
+Florianópolis/SC,4215703,Santo Amaro da Imperatriz (SC),False,True
+Florianópolis/SC,4216602,São José (SC),False,True
+Florianópolis/SC,4217253,São Pedro de Alcântara (SC),False,False
+Fortaleza/CE,2301000,Aquiraz (CE),False,True
+Fortaleza/CE,2303709,Caucaia (CE),False,True
+Fortaleza/CE,2304285,Eusébio (CE),False,True
+Fortaleza/CE,2304400,Fortaleza (CE),True,True
+Fortaleza/CE,2306256,Itaitinga (CE),False,False
+Fortaleza/CE,2307650,Maracanaú (CE),False,True
+Fortaleza/CE,2307700,Maranguape (CE),False,True
+Fortaleza/CE,2309706,Pacatuba (CE),False,False
+Franca/SP,3116407,Claraval (MG),False,False
+Franca/SP,3513207,Cristais Paulista (SP),False,True
+Franca/SP,3516200,Franca (SP),True,True
+Franca/SP,3523701,Itirapuã (SP),False,False
+Franca/SP,3536307,Patrocínio Paulista (SP),False,False
+Franca/SP,3542701,Restinga (SP),False,False
+Franca/SP,3543105,Ribeirão Corrente (SP),False,False
+Gastão Vidigal - Monções/SP,3516804,Gastão Vidigal (SP),True,False
+Gastão Vidigal - Monções/SP,3531001,Monções (SP),True,False
+Getúlio Vargas/RS,4307559,Estação (RS),False,True
+Getúlio Vargas/RS,4308904,Getúlio Vargas (RS),True,True
+Goianésia/GO,5203203,Barro Alto (GO),False,False
+Goianésia/GO,5208608,Goianésia (GO),True,False
+Goianésia/GO,5219456,Santa Rita do Novo Destino (GO),False,False
+Goiânia/GO,5200050,Abadia de Goiás (GO),False,False
+Goiânia/GO,5201405,Aparecida de Goiânia (GO),False,True
+Goiânia/GO,5201801,Aragoiânia (GO),False,False
+Goiânia/GO,5203559,Bonfinópolis (GO),False,False
+Goiânia/GO,5203609,Brazabrantes (GO),False,False
+Goiânia/GO,5204557,Caldazinha (GO),False,False
+Goiânia/GO,5208707,Goiânia (GO),True,True
+Goiânia/GO,5208806,Goianira (GO),False,True
+Goiânia/GO,5209200,Guapó (GO),False,False
+Goiânia/GO,5209705,Hidrolândia (GO),False,False
+Goiânia/GO,5214507,Nerópolis (GO),False,False
+Goiânia/GO,5215009,Nova Veneza (GO),False,False
+Goiânia/GO,5219738,Santo Antônio de Goiás (GO),False,False
+Goiânia/GO,5220454,Senador Canedo (GO),False,True
+Goiânia/GO,5221403,Trindade (GO),False,True
+Guarabira/PB,2506301,Guarabira (PB),True,True
+Guarabira/PB,2511707,Pilõezinhos (PB),False,True
+Guaratinguetá/SP,3502507,Aparecida (SP),False,True
+Guaratinguetá/SP,3518404,Guaratinguetá (SP),True,True
+Guaratinguetá/SP,3540754,Potim (SP),False,True
+Guaratinguetá/SP,3544301,Roseira (SP),False,True
+Guariba/SP,3518602,Guariba (SP),True,False
+Guariba/SP,3546504,Santa Ernestina (SP),False,False
+Igarapava/SP,3503000,Aramina (SP),False,False
+Igarapava/SP,3121258,Delta (MG),False,False
+Igarapava/SP,3520103,Igarapava (SP),True,False
+Iguape/SP,3520301,Iguape (SP),True,True
+Iguape/SP,3520426,Ilha Comprida (SP),False,True
+Imbituba/SC,4205704,Garopaba (SC),False,True
+Imbituba/SC,4207304,Imbituba (SC),True,True
+Imperatriz/MA,2103752,Davinópolis (MA),False,False
+Imperatriz/MA,2105302,Imperatriz (MA),True,False
+Indiara/GO,5209952,Indiara (GO),True,False
+Indiara/GO,5211701,Jandaia (GO),False,False
+Internacional Chuy/Uruguai - Chuí/Brasil,4305439,Chuí (RS),True,True
+Internacional de Artigas/Uruguai - Quaraí/Brasil,4315305,Quaraí (RS),True,True
+Internacional de Assis Brasil/Brasil,1200054,Assis Brasil (AC),True,True
+Internacional de Bela Vista/Brasil,5002100,Bela Vista (MS),True,True
+Internacional de Bella Unión/Uruguai - Monte Caseros/Argentina,4301875,Barra do Quaraí (RS),True,True
+Internacional de Bonfim/Brasil - Ireng/Guiana,1400159,Bonfim (RR),True,True
+Internacional de Capitán Bado/Paraguai - Coronel Sapucaia/Brasil,5003157,Coronel Sapucaia (MS),True,True
+Internacional de Cobija/Bolívia - Brasiléia/Brasil,1200104,Brasiléia (AC),True,True
+Internacional de Cobija/Bolívia - Brasiléia/Brasil,1200252,Epitaciolândia (AC),False,True
+Internacional de Corumbá/Brasil,5003207,Corumbá (MS),True,True
+Internacional de Corumbá/Brasil,5005202,Ladário (MS),False,True
+Internacional de Dionísio Cerqueira-Barracão/Brasil - Bernardo de Irigoyen/Argentina,4102604,Barracão (PR),True,True
+Internacional de Dionísio Cerqueira-Barracão/Brasil - Bernardo de Irigoyen/Argentina,4205001,Dionísio Cerqueira (SC),True,True
+Internacional de Foz do Iguaçu/Brasil - Ciudad del Este/Paraguai,4108304,Foz do Iguaçu (PR),True,True
+Internacional de Foz do Iguaçu/Brasil - Ciudad del Este/Paraguai,4124053,Santa Terezinha de Itaipu (PR),False,False
+Internacional de Garruchos/Brasil,4308656,Garruchos (RS),True,True
+Internacional de Guaíra/Brasil,4108809,Guaíra (PR),True,True
+Internacional de Guajará-Mirim/Brasil - Guayaramerín/Bolívia,1100106,Guajará-Mirim (RO),True,True
+Internacional de Itaqui/Brasil,4310603,Itaqui (RS),True,True
+Internacional de Jaguarão/Brasil - Rio Branco/Uruguai,4311007,Jaguarão (RS),True,True
+Internacional de Oiapoque/Brasil,1600501,Oiapoque (AP),True,False
+Internacional de Paranhos/Brasil - Ypejhú/Paraguai,5006358,Paranhos (MS),True,True
+Internacional de Pedro Juan Caballero/Paraguai - Ponta Porã/Brasil,5006606,Ponta Porã (MS),True,True
+Internacional de Porto Mauá/Brasil - Alba Posse/Argentina,4315057,Porto Mauá (RS),True,True
+Internacional de Porto Vera Cruz/Brasil - Panambí/Argentina,4315073,Porto Vera Cruz (RS),True,True
+Internacional de Porto Xavier/Brasil - San Javier/Argentina,4315107,Porto Xavier (RS),True,True
+Internacional de Sant'Ana do Livramento/Brasil - Rivera/Uruguai,4317103,Sant´Ana do Livramento (RS),True,True
+Internacional de Santo Antônio do Sudoeste/Brasil,4120358,Pranchita (PR),False,True
+Internacional de Santo Antônio do Sudoeste/Brasil,4124400,Santo Antônio do Sudoeste (PR),True,True
+Internacional de São Borja/Brasil,4318002,São Borja (RS),True,False
+Internacional de Tabatinga/Brasil - Letícia/Colômbia,1304062,Tabatinga (AM),True,True
+Internacional de Uruguaiana/Brasil,4322400,Uruguaiana (RS),True,True
+Ipatinga/MG,3106309,Belo Oriente (MG),False,False
+Ipatinga/MG,3109253,Bugre (MG),False,False
+Ipatinga/MG,3119401,Coronel Fabriciano (MG),False,True
+Ipatinga/MG,3131158,Ipaba (MG),False,False
+Ipatinga/MG,3131307,Ipatinga (MG),True,True
+Ipatinga/MG,3135001,Jaguaraçu (MG),False,False
+Ipatinga/MG,3140308,Marliéria (MG),False,False
+Ipatinga/MG,3144359,Naque (MG),False,False
+Ipatinga/MG,3158953,Santana do Paraíso (MG),False,False
+Ipatinga/MG,3168705,Timóteo (MG),False,True
+Itajaí - Balneário Camboriú/SC,4202008,Balneário Camboriú (SC),True,True
+Itajaí - Balneário Camboriú/SC,4212809,Balneário Piçarras (SC),False,True
+Itajaí - Balneário Camboriú/SC,4202107,Barra Velha (SC),False,True
+Itajaí - Balneário Camboriú/SC,4203204,Camboriú (SC),False,True
+Itajaí - Balneário Camboriú/SC,4208203,Itajaí (SC),True,True
+Itajaí - Balneário Camboriú/SC,4211306,Navegantes (SC),False,True
+Itajaí - Balneário Camboriú/SC,4212502,Penha (SC),False,True
+Itajubá/MG,3132404,Itajubá (MG),True,False
+Itajubá/MG,3150901,Piranguçu (MG),False,False
+Itajubá/MG,3151008,Piranguinho (MG),False,False
+Itajubá/MG,3163201,São José do Alegre (MG),False,False
+Itajubá/MG,3172202,Wenceslau Braz (MG),False,False
+Itambé/PE - Pedras de Fogo/PB,2603603,Camutanga (PE),False,False
+Itambé/PE - Pedras de Fogo/PB,2607653,Itambé (PE),True,True
+Itambé/PE - Pedras de Fogo/PB,2507903,Juripiranga (PB),False,False
+Itambé/PE - Pedras de Fogo/PB,2511202,Pedras de Fogo (PB),True,True
+Itaocara/RJ,3300159,Aperibé (RJ),False,True
+Itaocara/RJ,3302106,Itaocara (RJ),True,True
+Itapema/SC,4202453,Bombinhas (SC),False,True
+Itapema/SC,4208302,Itapema (SC),True,True
+Itapema/SC,4213500,Porto Belo (SC),False,True
+Itapetininga/SP,3500758,Alambari (SP),False,False
+Itapetininga/SP,3522307,Itapetininga (SP),True,False
+Itapiranga/SC,4301859,Barra do Guarita (RS),False,True
+Itapiranga/SC,4208401,Itapiranga (SC),True,True
+Itaúna/MG,3133709,Itatiaiuçu (MG),False,False
+Itaúna/MG,3133808,Itaúna (MG),True,False
+Itu - Salto/SP,3523909,Itu (SP),True,True
+Itu - Salto/SP,3545209,Salto (SP),True,True
+Itumbiara/GO,3103751,Araporã (MG),False,True
+Itumbiara/GO,5211503,Itumbiara (GO),True,True
+Ivoti/RS,4310801,Ivoti (RS),True,True
+Ivoti/RS,4311627,Lindolfo Collor (RS),False,True
+Ivoti/RS,4315149,Presidente Lucena (RS),False,False
+Jacaraú/PB,2507309,Jacaraú (PB),True,True
+Jacaraú/PB,2512721,Pedro Régis (PB),False,True
+Jaciara/MT,5104807,Jaciara (MT),True,False
+Jaciara/MT,5107404,São Pedro da Cipa (MT),False,False
+Jales/SP,3513850,Dirce Reis (SP),False,False
+Jales/SP,3524808,Jales (SP),True,False
+Jales/SP,3556958,Vitória Brasil (SP),False,False
+Janaúba/MG,3135100,Janaúba (MG),True,True
+Janaúba/MG,3145059,Nova Porteirinha (MG),False,True
+Jandaia do Sul/PR,4103800,Cambira (PR),False,True
+Jandaia do Sul/PR,4112108,Jandaia do Sul (PR),True,True
+Jaraguá do Sul/SC,4204509,Corupá (SC),False,False
+Jaraguá do Sul/SC,4206504,Guaramirim (SC),False,True
+Jaraguá do Sul/SC,4208906,Jaraguá do Sul (SC),True,True
+Jaraguá do Sul/SC,4217402,Schroeder (SC),False,True
+Jardim/MS,5004106,Guia Lopes da Laguna (MS),False,True
+Jardim/MS,5005004,Jardim (MS),True,True
+Joaçaba - Herval d´Oeste/SC,4206702,Herval d´Oeste (SC),True,True
+Joaçaba - Herval d´Oeste/SC,4209003,Joaçaba (SC),True,True
+Joaçaba - Herval d´Oeste/SC,4210035,Luzerna (SC),False,True
+João Monlevade/MG,3106002,Bela Vista de Minas (MG),False,True
+João Monlevade/MG,3136207,João Monlevade (MG),True,True
+João Pessoa/PB,2501807,Bayeux (PB),False,True
+João Pessoa/PB,2503209,Cabedelo (PB),False,True
+João Pessoa/PB,2504603,Conde (PB),False,False
+João Pessoa/PB,2507507,João Pessoa (PB),True,True
+João Pessoa/PB,2508604,Lucena (PB),False,True
+João Pessoa/PB,2513703,Santa Rita (PB),False,True
+Joinville/SC,4201307,Araquari (SC),False,True
+Joinville/SC,4209102,Joinville (SC),True,True
+Juazeiro do Norte/CE,2301901,Barbalha (CE),False,True
+Juazeiro do Norte/CE,2304202,Crato (CE),False,True
+Juazeiro do Norte/CE,2307304,Juazeiro do Norte (CE),True,True
+Jucás - Cariús/CE,2303303,Cariús (CE),True,True
+Jucás - Cariús/CE,2307403,Jucás (CE),True,True
+Juiz de Fora/MG,3115904,Chácara (MG),False,False
+Juiz de Fora/MG,3125002,Ewbank da Câmara (MG),False,False
+Juiz de Fora/MG,3136702,Juiz de Fora (MG),True,False
+Juiz de Fora/MG,3140803,Matias Barbosa (MG),False,False
+Juiz de Fora/MG,3167509,Simão Pereira (MG),False,False
+Jundiaí/SP,3508405,Cabreúva (SP),False,False
+Jundiaí/SP,3509601,Campo Limpo Paulista (SP),False,True
+Jundiaí/SP,3524006,Itupeva (SP),False,True
+Jundiaí/SP,3525201,Jarinu (SP),False,True
+Jundiaí/SP,3525904,Jundiaí (SP),True,True
+Jundiaí/SP,3527306,Louveira (SP),False,True
+Jundiaí/SP,3556503,Várzea Paulista (SP),False,True
+Lagoa da Prata/MG,3135308,Japaraíba (MG),False,False
+Lagoa da Prata/MG,3137205,Lagoa da Prata (MG),True,False
+Lagoa Vermelha/RS,4304622,Capão Bonito do Sul (RS),False,False
+Lagoa Vermelha/RS,4311304,Lagoa Vermelha (RS),True,False
+Lajeado/RS,4301008,Arroio do Meio (RS),False,True
+Lajeado/RS,4302402,Bom Retiro do Sul (RS),False,False
+Lajeado/RS,4306205,Cruzeiro do Sul (RS),False,True
+Lajeado/RS,4307807,Estrela (RS),False,True
+Lajeado/RS,4308078,Fazenda Vilanova (RS),False,False
+Lajeado/RS,4308433,Forquetinha (RS),False,False
+Lajeado/RS,4311403,Lajeado (RS),True,True
+Lajeado/RS,4316758,Santa Clara do Sul (RS),False,False
+Laranjal do Jari/AP - Almeirim/PA,1500503,Almeirim (PA),True,False
+Laranjal do Jari/AP - Almeirim/PA,1600279,Laranjal do Jari (AP),True,False
+Laranjal do Jari/AP - Almeirim/PA,1600808,Vitória do Jari (AP),False,False
+Lavras/MG,3130408,Ijaci (MG),False,False
+Lavras/MG,3134301,Itumirim (MG),False,False
+Lavras/MG,3138203,Lavras (MG),True,False
+Lavras/MG,3154705,Ribeirão Vermelho (MG),False,False
+Leme/SP,3526704,Leme (SP),True,False
+Leme/SP,3546207,Santa Cruz da Conceição (SP),False,False
+Limeira/SP,3521408,Iracemápolis (SP),False,False
+Limeira/SP,3526902,Limeira (SP),True,False
+Londrina/PR,4103701,Cambé (PR),False,True
+Londrina/PR,4109807,Ibiporã (PR),False,True
+Londrina/PR,4112702,Jataizinho (PR),False,False
+Londrina/PR,4113700,Londrina (PR),True,True
+Lorena/SP,3509957,Canas (SP),False,True
+Lorena/SP,3527207,Lorena (SP),True,True
+Macaé - Rio das Ostras/RJ,3300936,Carapebus (RJ),False,False
+Macaé - Rio das Ostras/RJ,3301306,Casimiro de Abreu (RJ),False,True
+Macaé - Rio das Ostras/RJ,3301405,Conceição de Macabu (RJ),False,False
+Macaé - Rio das Ostras/RJ,3302403,Macaé (RJ),True,False
+Macaé - Rio das Ostras/RJ,3304524,Rio das Ostras (RJ),True,True
+Macapá/AP,1600303,Macapá (AP),True,True
+Macapá/AP,1600600,Santana (AP),False,True
+Maceió/AL,2700508,Barra de Santo Antônio (AL),False,True
+Maceió/AL,2702207,Coqueiro Seco (AL),False,False
+Maceió/AL,2704302,Maceió (AL),True,True
+Maceió/AL,2704708,Marechal Deodoro (AL),False,True
+Maceió/AL,2705200,Messias (AL),False,False
+Maceió/AL,2706448,Paripueira (AL),False,False
+Maceió/AL,2707701,Rio Largo (AL),False,True
+Maceió/AL,2707909,Santa Luzia do Norte (AL),False,True
+Maceió/AL,2708907,Satuba (AL),False,True
+Mafra/SC - Rio Negro/PR,4210100,Mafra (SC),True,True
+Mafra/SC - Rio Negro/PR,4122305,Rio Negro (PR),True,True
+Mamanguape - Rio Tinto/PB,2508901,Mamanguape (PB),True,True
+Mamanguape - Rio Tinto/PB,2512903,Rio Tinto (PB),True,True
+Maragogi/AL - São José da Coroa Grande/PE,2704500,Maragogi (AL),True,True
+Maragogi/AL - São José da Coroa Grande/PE,2613404,São José da Coroa Grande (PE),True,True
+Marília/SP,3529005,Marília (SP),True,False
+Marília/SP,3534104,Oriente (SP),False,False
+Marília/SP,3556602,Vera Cruz (SP),False,False
+Maringá/PR,4107900,Floresta (PR),False,False
+Maringá/PR,4110003,Iguaraçu (PR),False,False
+Maringá/PR,4111100,Itambé (PR),False,False
+Maringá/PR,4114104,Mandaguaçu (PR),False,False
+Maringá/PR,4114807,Marialva (PR),False,False
+Maringá/PR,4115200,Maringá (PR),True,True
+Maringá/PR,4117404,Ourizona (PR),False,False
+Maringá/PR,4117503,Paiçandu (PR),False,True
+Maringá/PR,4120408,Presidente Castelo Branco (PR),False,False
+Maringá/PR,4126256,Sarandi (PR),False,True
+Matão/SP,3514007,Dobrada (SP),False,False
+Matão/SP,3529302,Matão (SP),True,False
+Matinhos - Pontal do Paraná/PR,4115705,Matinhos (PR),True,True
+Matinhos - Pontal do Paraná/PR,4119954,Pontal do Paraná (PR),True,True
+Matozinhos/MG,3112505,Capim Branco (MG),False,True
+Matozinhos/MG,3141108,Matozinhos (MG),True,True
+Maurilândia/GO,5213004,Maurilândia (GO),True,False
+Maurilândia/GO,5218052,Porteirão (GO),False,False
+Maurilândia/GO,5221551,Turvelândia (GO),False,False
+Mendes - Engenheiro Paulo de Frontin/RJ,3301801,Engenheiro Paulo de Frontin (RJ),True,True
+Mendes - Engenheiro Paulo de Frontin/RJ,3302809,Mendes (RJ),True,True
+Miracema do Tocantins/TO,1713205,Miracema do Tocantins (TO),True,True
+Miracema do Tocantins/TO,1721109,Tocantínia (TO),False,True
+Mogi Guaçu - Mogi Mirim/SP,3557303,Estiva Gerbi (SP),False,True
+Mogi Guaçu - Mogi Mirim/SP,3530706,Mogi Guaçu (SP),True,True
+Mogi Guaçu - Mogi Mirim/SP,3530805,Mogi Mirim (SP),True,True
+Morros - Axixá/MA,2101103,Axixá (MA),True,True
+Morros - Axixá/MA,2107100,Morros (MA),True,True
+Natal/RN,2403608,Extremoz (RN),False,True
+Natal/RN,2407104,Macaíba (RN),False,False
+Natal/RN,2408102,Natal (RN),True,True
+Natal/RN,2403251,Parnamirim (RN),False,True
+Natal/RN,2412005,São Gonçalo do Amarante (RN),False,True
+Nhamundá/AM,1503002,Faro (PA),False,False
+Nhamundá/AM,1303007,Nhamundá (AM),True,False
+Nova Granada/SP,3533007,Nova Granada (SP),True,False
+Nova Granada/SP,3534005,Onda Verde (SP),False,False
+Nova Londrina - Marilena/PR,4115002,Marilena (PR),True,False
+Nova Londrina - Marilena/PR,4117107,Nova Londrina (PR),True,False
+Nova Serrana/MG,3138302,Leandro Ferreira (MG),False,False
+Nova Serrana/MG,3145208,Nova Serrana (MG),True,False
+Novo Hamburgo - São Leopoldo/RS,4303905,Campo Bom (RS),False,True
+Novo Hamburgo - São Leopoldo/RS,4307609,Estância Velha (RS),False,True
+Novo Hamburgo - São Leopoldo/RS,4313409,Novo Hamburgo (RS),True,True
+Novo Hamburgo - São Leopoldo/RS,4314803,Portão (RS),False,True
+Novo Hamburgo - São Leopoldo/RS,4318705,São Leopoldo (RS),True,True
+Otacílio Costa/SC,4211751,Otacílio Costa (SC),True,False
+Otacílio Costa/SC,4212056,Palmeira (SC),False,False
+Ourinhos/SP,3510153,Canitar (SP),False,False
+Ourinhos/SP,3534708,Ourinhos (SP),True,False
+Paraguaçu Paulista/SP,3507209,Borá (SP),False,False
+Paraguaçu Paulista/SP,3535507,Paraguaçu Paulista (SP),True,False
+Paranacity/PR,4106704,Cruzeiro do Sul (PR),False,True
+Paranacity/PR,4118105,Paranacity (PR),True,True
+Paranavaí/PR,4116505,Nova Aliança do Ivaí (PR),False,False
+Paranavaí/PR,4118402,Paranavaí (PR),True,False
+Paraopeba/MG,3109907,Caetanópolis (MG),False,True
+Paraopeba/MG,3147402,Paraopeba (MG),True,True
+Passos/SP,3126307,Fortaleza de Minas (MG),False,False
+Passos/SP,3147907,Passos (MG),True,False
+Pato Branco/PR,4118501,Pato Branco (PR),True,False
+Pato Branco/PR,4128708,Vitorino (PR),False,False
+Patos/PB,2510808,Patos (PB),True,False
+Patos/PB,2512606,Quixabá (PB),False,False
+Paty do Alferes - Miguel Pereira/RJ,3302908,Miguel Pereira (RJ),True,True
+Paty do Alferes - Miguel Pereira/RJ,3303856,Paty do Alferes (RJ),True,True
+Paulo de Faria - Orindiúva/SP,3534203,Orindiúva (SP),True,False
+Paulo de Faria - Orindiúva/SP,3536604,Paulo de Faria (SP),True,False
+Pedreiras/MA,2108207,Pedreiras (MA),True,True
+Pedreiras/MA,2112233,Trizidela do Vale (MA),False,True
+Pedro Afonso/TO,1703305,Bom Jesus do Tocantins (TO),False,True
+Pedro Afonso/TO,1716505,Pedro Afonso (TO),True,True
+Pedro Afonso/TO,1721257,Tupirama (TO),False,True
+Pedro Osório - Cerrito/RS,4305124,Cerrito (RS),True,True
+Pedro Osório - Cerrito/RS,4314209,Pedro Osório (RS),True,True
+Pelotas/RS,4301073,Arroio do Padre (RS),False,False
+Pelotas/RS,4304663,Capão do Leão (RS),False,True
+Pelotas/RS,4314407,Pelotas (RS),True,True
+Penedo/AL,2804409,Neópolis (SE),False,True
+Penedo/AL,2706703,Penedo (AL),True,True
+Petrolina/PE - Juazeiro/BA,2918407,Juazeiro (BA),True,True
+Petrolina/PE - Juazeiro/BA,2611101,Petrolina (PE),True,True
+Petrópolis/RJ,3300225,Areal (RJ),False,False
+Petrópolis/RJ,3303906,Petrópolis (RJ),True,False
+Picos/PI,2204352,Geminiano (PI),False,False
+Picos/PI,2208007,Picos (PI),True,False
+Piracicaba/SP,3511706,Charqueada (SP),False,False
+Piracicaba/SP,3538709,Piracicaba (SP),True,False
+Piracicaba/SP,3544004,Rio das Pedras (SP),False,False
+Piracicaba/SP,3545159,Saltinho (SP),False,False
+Pirajuí/SP,3504701,Balbinos (SP),False,False
+Pirajuí/SP,3538907,Pirajuí (SP),True,False
+Pirapora - Buritizeiro/MG,3109402,Buritizeiro (MG),True,True
+Pirapora - Buritizeiro/MG,3151206,Pirapora (MG),True,True
+Pirapozinho/SP,3532207,Narandiba (SP),False,False
+Pirapozinho/SP,3539202,Pirapozinho (SP),True,False
+Piratuba - Ipira/SC,4207601,Ipira (SC),False,True
+Piratuba - Ipira/SC,4213104,Piratuba (SC),True,True
+Pires do Rio/GO,5215801,Palmelo (GO),False,False
+Pires do Rio/GO,5217401,Pires do Rio (GO),True,False
+Pires do Rio/GO,5221809,Urutaí (GO),False,False
+Pitangui/MG,3117603,Conceição do Pará (MG),False,False
+Pitangui/MG,3151404,Pitangui (MG),True,False
+Planura/MG - Colômbia/SP,3512100,Colômbia (SP),True,True
+Planura/MG - Colômbia/SP,3151602,Planura (MG),True,True
+Pompéia/SP,3540002,Pompéia (SP),True,False
+Pompéia/SP,3542008,Quintana (SP),False,False
+Ponta Grossa/PR,4104659,Carambeí (PR),False,False
+Ponta Grossa/PR,4119905,Ponta Grossa (PR),True,False
+Ponte Nova/MG,3145851,Oratórios (MG),False,False
+Ponte Nova/MG,3152105,Ponte Nova (MG),True,False
+Ponto Belo - Mucurici/ES,3203601,Mucurici (ES),True,True
+Ponto Belo - Mucurici/ES,3204252,Ponto Belo (ES),True,True
+Porto Alegre/RS,4300604,Alvorada (RS),False,True
+Porto Alegre/RS,4303103,Cachoeirinha (RS),False,True
+Porto Alegre/RS,4304606,Canoas (RS),False,True
+Porto Alegre/RS,4306767,Eldorado do Sul (RS),False,True
+Porto Alegre/RS,4307708,Esteio (RS),False,True
+Porto Alegre/RS,4309050,Glorinha (RS),False,False
+Porto Alegre/RS,4309209,Gravataí (RS),False,True
+Porto Alegre/RS,4309308,Guaíba (RS),False,False
+Porto Alegre/RS,4313375,Nova Santa Rita (RS),False,False
+Porto Alegre/RS,4314902,Porto Alegre (RS),True,True
+Porto Alegre/RS,4320008,Sapucaia do Sul (RS),False,True
+Porto Alegre/RS,4323002,Viamão (RS),False,True
+Porto Velho/RO,1100809,Candeias do Jamari (RO),False,False
+Porto Velho/RO,1100205,Porto Velho (RO),True,False
+Pouso Alto/MG,3152600,Pouso Alto (MG),True,True
+Pouso Alto/MG,3164902,São Sebastião do Rio Verde (MG),True,True
+Praia Grande/SC,4311734,Mampituba (RS),False,True
+Praia Grande/SC,4213807,Praia Grande (SC),True,True
+Presidente Juscelino - Cachoeira Grande/MA,2102374,Cachoeira Grande (MA),True,False
+Presidente Juscelino - Cachoeira Grande/MA,2109205,Presidente Juscelino (MA),True,False
+Presidente Prudente/SP,3500808,Alfredo Marcondes (SP),False,False
+Presidente Prudente/SP,3501301,Álvares Machado (SP),False,True
+Presidente Prudente/SP,3502408,Anhumas (SP),False,False
+Presidente Prudente/SP,3508900,Caiabu (SP),False,False
+Presidente Prudente/SP,3515129,Emilianópolis (SP),False,False
+Presidente Prudente/SP,3520608,Indiana (SP),False,False
+Presidente Prudente/SP,3541208,Presidente Bernardes (SP),False,False
+Presidente Prudente/SP,3541406,Presidente Prudente (SP),True,True
+Presidente Prudente/SP,3542404,Regente Feijó (SP),False,False
+Presidente Prudente/SP,3548302,Santo Expedito (SP),False,False
+Presidente Prudente/SP,3552908,Taciba (SP),False,False
+Presidente Prudente/SP,3553906,Tarabai (SP),False,False
+Presidente Venceslau/SP,3509106,Caiuá (SP),False,False
+Presidente Venceslau/SP,3541505,Presidente Venceslau (SP),True,False
+Propriá/SE,2805703,Propriá (SE),True,False
+Propriá/SE,2807303,Telha (SE),False,False
+Recife/PE,2600054,Abreu e Lima (PE),False,True
+Recife/PE,2601052,Araçoiaba (PE),False,False
+Recife/PE,2602902,Cabo de Santo Agostinho (PE),False,True
+Recife/PE,2603454,Camaragibe (PE),False,True
+Recife/PE,2606804,Igarassu (PE),False,True
+Recife/PE,2607604,Ilha de Itamaracá (PE),False,False
+Recife/PE,2607208,Ipojuca (PE),False,False
+Recife/PE,2607752,Itapissuma (PE),False,True
+Recife/PE,2607901,Jaboatão dos Guararapes (PE),False,True
+Recife/PE,2609402,Moreno (PE),False,False
+Recife/PE,2609600,Olinda (PE),False,True
+Recife/PE,2610608,Paudalho (PE),False,False
+Recife/PE,2610707,Paulista (PE),False,True
+Recife/PE,2611606,Recife (PE),True,True
+Recife/PE,2613701,São Lourenço da Mata (PE),False,True
+Redenção - Acarape/CE,2300150,Acarape (CE),True,True
+Redenção - Acarape/CE,2311603,Redenção (CE),True,True
+Resende/RJ,3302254,Itatiaia (RJ),False,True
+Resende/RJ,3304110,Porto Real (RJ),False,True
+Resende/RJ,3304128,Quatis (RJ),False,True
+Resende/RJ,3304201,Resende (RJ),True,True
+Ribeirão Preto/SP,3507803,Brodowski (SP),False,False
+Ribeirão Preto/SP,3513108,Cravinhos (SP),False,False
+Ribeirão Preto/SP,3525102,Jardinópolis (SP),False,True
+Ribeirão Preto/SP,3543402,Ribeirão Preto (SP),True,True
+Ribeirão Preto/SP,3546256,Santa Cruz da Esperança (SP),False,False
+Ribeirão Preto/SP,3551405,Serra Azul (SP),False,False
+Ribeirão Preto/SP,3551504,Serrana (SP),False,False
+Rio Claro/SP,3521101,Ipeúna (SP),False,False
+Rio Claro/SP,3543907,Rio Claro (SP),True,True
+Rio Claro/SP,3546702,Santa Gertrudes (SP),False,True
+Rio de Janeiro/RJ,3300456,Belford Roxo (RJ),False,True
+Rio de Janeiro/RJ,3301702,Duque de Caxias (RJ),False,True
+Rio de Janeiro/RJ,3301850,Guapimirim (RJ),False,False
+Rio de Janeiro/RJ,3301900,Itaboraí (RJ),False,True
+Rio de Janeiro/RJ,3302007,Itaguaí (RJ),False,True
+Rio de Janeiro/RJ,3302270,Japeri (RJ),False,True
+Rio de Janeiro/RJ,3302502,Magé (RJ),False,True
+Rio de Janeiro/RJ,3302601,Mangaratiba (RJ),False,True
+Rio de Janeiro/RJ,3302700,Maricá (RJ),False,True
+Rio de Janeiro/RJ,3302858,Mesquita (RJ),False,True
+Rio de Janeiro/RJ,3303203,Nilópolis (RJ),False,True
+Rio de Janeiro/RJ,3303302,Niterói (RJ),False,True
+Rio de Janeiro/RJ,3303500,Nova Iguaçu (RJ),False,True
+Rio de Janeiro/RJ,3303609,Paracambi (RJ),False,False
+Rio de Janeiro/RJ,3304144,Queimados (RJ),False,True
+Rio de Janeiro/RJ,3304557,Rio de Janeiro (RJ),True,True
+Rio de Janeiro/RJ,3304904,São Gonçalo (RJ),False,True
+Rio de Janeiro/RJ,3305109,São João de Meriti (RJ),False,True
+Rio de Janeiro/RJ,3305505,Saquarema (RJ),False,True
+Rio de Janeiro/RJ,3305554,Seropédica (RJ),False,False
+Rio de Janeiro/RJ,3305752,Tanguá (RJ),False,True
+Rio do Sul/SC,4200309,Agronômica (SC),False,True
+Rio do Sul/SC,4209904,Lontras (SC),False,False
+Rio do Sul/SC,4214805,Rio do Sul (SC),True,True
+Riolândia/SP,3540309,Pontes Gestal (SP),False,False
+Riolândia/SP,3544202,Riolândia (SP),True,False
+Salvador do Sul/RS,4316501,Salvador do Sul (RS),True,True
+Salvador do Sul/RS,4319356,São Pedro da Serra (RS),False,True
+Salvador/BA,2905701,Camaçari (BA),False,False
+Salvador/BA,2906501,Candeias (BA),False,False
+Salvador/BA,2910057,Dias d´Ávila (BA),False,True
+Salvador/BA,2919207,Lauro de Freitas (BA),False,True
+Salvador/BA,2919926,Madre de Deus (BA),False,False
+Salvador/BA,2921005,Mata de São João (BA),False,False
+Salvador/BA,2927408,Salvador (BA),True,True
+Salvador/BA,2929206,São Francisco do Conde (BA),False,False
+Salvador/BA,2929503,São Sebastião do Passé (BA),False,False
+Salvador/BA,2930709,Simões Filho (BA),False,True
+Santa Adélia - Palmares Paulista - Ariranha/SP,3503703,Ariranha (SP),True,False
+Santa Adélia - Palmares Paulista - Ariranha/SP,3535101,Palmares Paulista (SP),True,False
+Santa Adélia - Palmares Paulista - Ariranha/SP,3545605,Santa Adélia (SP),True,False
+Santa Cruz do Sul/RS,4316808,Santa Cruz do Sul (RS),True,False
+Santa Cruz do Sul/RS,4322707,Vera Cruz (RS),False,False
+Santa Fé do Sul/SP,3544509,Rubinéia (SP),False,False
+Santa Fé do Sul/SP,3546108,Santa Clara d´Oeste (SP),False,False
+Santa Fé do Sul/SP,3546603,Santa Fé do Sul (SP),True,True
+Santa Fé do Sul/SP,3547403,Santa Rita d´Oeste (SP),False,False
+Santa Fé do Sul/SP,3547205,Santana da Ponte Pensa (SP),False,False
+Santa Fé do Sul/SP,3554904,Três Fronteiras (SP),False,True
+Santa Helena - Turilândia/MA,2109809,Santa Helena (MA),True,True
+Santa Helena - Turilândia/MA,2112456,Turilândia (MA),True,True
+Santa Maria da Vitória/BA,2928109,Santa Maria da Vitória (BA),True,True
+Santa Maria da Vitória/BA,2929057,São Félix do Coribe (BA),False,True
+Santa Maria/RS,4310538,Itaara (RS),False,False
+Santa Maria/RS,4316907,Santa Maria (RS),True,False
+Santo Ângelo/RS,4306932,Entre-Ijuís (RS),False,True
+Santo Ângelo/RS,4317509,Santo Ângelo (RS),True,True
+Santo Antônio de Pádua/RJ,3151107,Pirapetinga (MG),False,False
+Santo Antônio de Pádua/RJ,3304706,Santo Antônio de Pádua (RJ),True,False
+Santo Antônio do Aracanguá/SP,3533304,Nova Luzitânia (SP),False,False
+Santo Antônio do Aracanguá/SP,3548054,Santo Antônio do Aracanguá (SP),True,False
+Santo Antônio/RN,2411502,Santo Antônio (RN),True,True
+Santo Antônio/RN,2413508,Serrinha (RN),False,True
+São Bento do Sul - Rio Negrinho/SC,4215000,Rio Negrinho (SC),True,True
+São Bento do Sul - Rio Negrinho/SC,4215802,São Bento do Sul (SC),True,True
+São Carlos - Águas de Chapecó/SC,4200507,Águas de Chapecó (SC),True,True
+São Carlos - Águas de Chapecó/SC,4216008,São Carlos (SC),True,True
+São Carlos/SP,3519303,Ibaté (SP),False,False
+São Carlos/SP,3548906,São Carlos (SP),True,False
+São Gabriel/RS,4316972,Santa Margarida do Sul (RS),False,False
+São Gabriel/RS,4318309,São Gabriel (RS),True,False
+São Geraldo do Araguaia/PA,1507458,São Geraldo do Araguaia (PA),True,True
+São Geraldo do Araguaia/PA,1722107,Xambioá (TO),False,True
+São João da Boa Vista/SP,3500402,Águas da Prata (SP),False,True
+São João da Boa Vista/SP,3549102,São João da Boa Vista (SP),True,True
+São João del Rei/MG,3119708,Coronel Xavier Chaves (MG),False,False
+São João del Rei/MG,3157336,Santa Cruz de Minas (MG),False,True
+São João del Rei/MG,3162500,São João del Rei (MG),True,True
+São João del Rei/MG,3168804,Tiradentes (MG),False,False
+São José de Mipibu - Nísia Floresta/RN,2408201,Nísia Floresta (RN),True,True
+São José de Mipibu - Nísia Floresta/RN,2412203,São José de Mipibu (RN),True,True
+São José do Rio Preto/SP,3504602,Bady Bassitt (SP),False,True
+São José do Rio Preto/SP,3504800,Bálsamo (SP),False,False
+São José do Rio Preto/SP,3511300,Cedral (SP),False,True
+São José do Rio Preto/SP,3517505,Guapiaçu (SP),False,True
+São José do Rio Preto/SP,3521150,Ipiguá (SP),False,False
+São José do Rio Preto/SP,3524501,Jaci (SP),False,False
+São José do Rio Preto/SP,3530300,Mirassol (SP),False,True
+São José do Rio Preto/SP,3530409,Mirassolândia (SP),False,False
+São José do Rio Preto/SP,3532504,Neves Paulista (SP),False,False
+São José do Rio Preto/SP,3532801,Nova Aliança (SP),False,False
+São José do Rio Preto/SP,3549805,São José do Rio Preto (SP),True,True
+São José do Rio Preto/SP,3555604,Uchoa (SP),False,False
+São José dos Campos/SP,3508504,Caçapava (SP),False,True
+São José dos Campos/SP,3524402,Jacareí (SP),False,True
+São José dos Campos/SP,3524907,Jambeiro (SP),False,False
+São José dos Campos/SP,3531704,Monteiro Lobato (SP),False,False
+São José dos Campos/SP,3546009,Santa Branca (SP),False,False
+São José dos Campos/SP,3549904,São José dos Campos (SP),True,True
+São Lourenço/MG,3163706,São Lourenço (MG),True,False
+São Lourenço/MG,3167806,Soledade de Minas (MG),False,False
+São Luís/MA,2107506,Paço do Lumiar (MA),False,True
+São Luís/MA,2109452,Raposa (MA),False,True
+São Luís/MA,2111201,São José de Ribamar (MA),False,True
+São Luís/MA,2111300,São Luís (MA),True,True
+São Paulo/SP,3503901,Arujá (SP),False,True
+São Paulo/SP,3505708,Barueri (SP),False,True
+São Paulo/SP,3506607,Biritiba-Mirim (SP),False,False
+São Paulo/SP,3509007,Caieiras (SP),False,True
+São Paulo/SP,3509205,Cajamar (SP),False,False
+São Paulo/SP,3510609,Carapicuíba (SP),False,True
+São Paulo/SP,3513009,Cotia (SP),False,True
+São Paulo/SP,3513801,Diadema (SP),False,True
+São Paulo/SP,3515004,Embu (SP),False,True
+São Paulo/SP,3515103,Embu-Guaçu (SP),False,True
+São Paulo/SP,3515707,Ferraz de Vasconcelos (SP),False,True
+São Paulo/SP,3516309,Francisco Morato (SP),False,True
+São Paulo/SP,3516408,Franco da Rocha (SP),False,True
+São Paulo/SP,3518800,Guarulhos (SP),False,True
+São Paulo/SP,3522208,Itapecerica da Serra (SP),False,True
+São Paulo/SP,3522505,Itapevi (SP),False,True
+São Paulo/SP,3523107,Itaquaquecetuba (SP),False,True
+São Paulo/SP,3525003,Jandira (SP),False,True
+São Paulo/SP,3528502,Mairiporã (SP),False,True
+São Paulo/SP,3529401,Mauá (SP),False,True
+São Paulo/SP,3530607,Mogi das Cruzes (SP),False,True
+São Paulo/SP,3534401,Osasco (SP),False,True
+São Paulo/SP,3539103,Pirapora do Bom Jesus (SP),False,False
+São Paulo/SP,3539806,Poá (SP),False,True
+São Paulo/SP,3543303,Ribeirão Pires (SP),False,True
+São Paulo/SP,3544103,Rio Grande da Serra (SP),False,True
+São Paulo/SP,3545001,Salesópolis (SP),False,False
+São Paulo/SP,3546801,Santa Isabel (SP),False,False
+São Paulo/SP,3547304,Santana de Parnaíba (SP),False,True
+São Paulo/SP,3547809,Santo André (SP),False,True
+São Paulo/SP,3548708,São Bernardo do Campo (SP),False,True
+São Paulo/SP,3548807,São Caetano do Sul (SP),False,True
+São Paulo/SP,3549953,São Lourenço da Serra (SP),False,False
+São Paulo/SP,3550308,São Paulo (SP),True,True
+São Paulo/SP,3552502,Suzano (SP),False,True
+São Paulo/SP,3552809,Taboão da Serra (SP),False,True
+São Paulo/SP,3556453,Vargem Grande Paulista (SP),False,True
+São Pedro/SP,3500600,Águas de São Pedro (SP),False,True
+São Pedro/SP,3550407,São Pedro (SP),True,True
+São Roque - Mairinque/SP,3528403,Mairinque (SP),True,True
+São Roque - Mairinque/SP,3550605,São Roque (SP),True,True
+São Sebastião da Amoreira/PR,4116604,Nova América da Colina (PR),False,False
+São Sebastião da Amoreira/PR,4126009,São Sebastião da Amoreira (PR),True,False
+Sapiranga/RS,4300877,Araricá (RS),False,True
+Sapiranga/RS,4313060,Nova Hartz (RS),False,True
+Sapiranga/RS,4319901,Sapiranga (RS),True,True
+Serranos - Seritinga/MG,3166402,Seritinga (MG),False,True
+Serranos - Seritinga/MG,3167004,Serranos (MG),True,True
+Sete Lagoas/MG,3131000,Inhaúma (MG),False,False
+Sete Lagoas/MG,3153608,Prudente de Morais (MG),False,True
+Sete Lagoas/MG,3167202,Sete Lagoas (MG),True,True
+Sobral/CE,2304350,Forquilha (CE),False,False
+Sobral/CE,2312908,Sobral (CE),True,False
+Solânea - Bananeiras/PB,2501500,Bananeiras (PB),True,True
+Solânea - Bananeiras/PB,2516003,Solânea (PB),True,True
+Sombrio/SC,4202073,Balneário Gaivota (SC),False,True
+Sombrio/SC,4217709,Sombrio (SC),True,True
+Sorocaba/SP,3501152,Alumínio (SP),False,True
+Sorocaba/SP,3502903,Araçoiaba da Serra (SP),False,True
+Sorocaba/SP,3545308,Salto de Pirapora (SP),False,False
+Sorocaba/SP,3552205,Sorocaba (SP),True,True
+Sorocaba/SP,3557006,Votorantim (SP),False,True
+Soure - Salvaterra/PA,1506302,Salvaterra (PA),True,False
+Soure - Salvaterra/PA,1507904,Soure (PA),True,False
+Taquara - Parobé - Igrejinha/RS,4310108,Igrejinha (RS),True,True
+Taquara - Parobé - Igrejinha/RS,4314050,Parobé (RS),True,True
+Taquara - Parobé - Igrejinha/RS,4321204,Taquara (RS),True,True
+Taquara - Parobé - Igrejinha/RS,4321709,Três Coroas (RS),False,True
+Taquaruçu do Sul - Vista Alegre/RS,4321329,Taquaruçu do Sul (RS),True,True
+Taquaruçu do Sul - Vista Alegre/RS,4323507,Vista Alegre (RS),True,True
+Taubaté - Pindamonhangaba/SP,3538006,Pindamonhangaba (SP),False,True
+Taubaté - Pindamonhangaba/SP,3542305,Redenção da Serra (SP),False,False
+Taubaté - Pindamonhangaba/SP,3554102,Taubaté (SP),True,True
+Taubaté - Pindamonhangaba/SP,3554805,Tremembé (SP),False,True
+Teresina/PI,2211001,Teresina (PI),True,True
+Teresina/PI,2112209,Timon (MA),False,True
+Teutônia/RS,4314159,Paverama (RS),False,False
+Teutônia/RS,4321451,Teutônia (RS),True,False
+Teutônia/RS,4323770,Westfalia (RS),False,False
+Tocantinópolis/TO - Porto Franco/MA,2109007,Porto Franco (MA),True,True
+Tocantinópolis/TO - Porto Franco/MA,1721208,Tocantinópolis (TO),True,True
+Toledo/PR,4117453,Ouro Verde do Oeste (PR),False,False
+Toledo/PR,4127700,Toledo (PR),True,False
+Torixoréu/MT - Baliza/GO,5203104,Baliza (GO),False,True
+Torixoréu/MT - Baliza/GO,5108204,Torixoréu (MT),True,True
+Torres/RS,4212254,Passo de Torres (SC),False,True
+Torres/RS,4321501,Torres (RS),True,True
+Tramandaí - Osório/RS,4310330,Imbé (RS),False,True
+Tramandaí - Osório/RS,4313508,Osório (RS),True,True
+Tramandaí - Osório/RS,4321600,Tramandaí (RS),True,True
+Três Rios - Paraíba do Sul/RJ,3116209,Chiador (MG),False,False
+Três Rios - Paraíba do Sul/RJ,3300951,Comendador Levy Gasparian (RJ),False,False
+Três Rios - Paraíba do Sul/RJ,3303708,Paraíba do Sul (RJ),True,True
+Três Rios - Paraíba do Sul/RJ,3158607,Santana do Deserto (MG),False,False
+Três Rios - Paraíba do Sul/RJ,3306008,Três Rios (RJ),True,False
+Tubarão - Laguna/SC,4203956,Capivari de Baixo (SC),False,True
+Tubarão - Laguna/SC,4206207,Gravatal (SC),False,True
+Tubarão - Laguna/SC,4209409,Laguna (SC),True,True
+Tubarão - Laguna/SC,4218707,Tubarão (SC),True,True
+Tupã/SP,3503356,Arco-Íris (SP),False,False
+Tupã/SP,3541802,Queiroz (SP),False,False
+Tupã/SP,3555000,Tupã (SP),True,False
+Tupi Paulista/SP,3533106,Nova Guataporanga (SP),False,False
+Tupi Paulista/SP,3555109,Tupi Paulista (SP),True,False
+Ubá/MG,3156304,Rodeiro (MG),False,False
+Ubá/MG,3169901,Ubá (MG),True,False
+Ubaitaba - Aurelino Leal/BA,2902401,Aurelino Leal (BA),True,True
+Ubaitaba - Aurelino Leal/BA,2932200,Ubaitaba (BA),True,True
+Umuarama/PR,4114708,Maria Helena (PR),False,False
+Umuarama/PR,4128104,Umuarama (PR),True,False
+União da Vitória/PR - Porto União/SC,4213609,Porto União (SC),True,True
+União da Vitória/PR - Porto União/SC,4128203,União da Vitória (PR),True,True
+Uruçuí/PI,2101806,Benedito Leite (MA),False,True
+Uruçuí/PI,2211209,Uruçuí (PI),True,True
+Valença/RJ,3155900,Rio Preto (MG),False,False
+Valença/RJ,3306107,Valença (RJ),True,False
+Valparaíso/SP,3506201,Bento de Abreu (SP),False,False
+Valparaíso/SP,3556305,Valparaíso (SP),True,False
+Venâncio Aires/RS,4312153,Mato Leitão (RS),False,False
+Venâncio Aires/RS,4322608,Venâncio Aires (RS),True,False
+Vera Cruz - Itaparica/BA,2916104,Itaparica (BA),True,True
+Vera Cruz - Itaparica/BA,2933208,Vera Cruz (BA),True,True
+Veranópolis/RS,4322806,Veranópolis (RS),True,False
+Veranópolis/RS,4323309,Vila Flores (RS),False,False
+Viçosa/MG,3110202,Cajuri (MG),False,False
+Viçosa/MG,3171303,Viçosa (MG),True,False
+Vitória/ES,3201308,Cariacica (ES),True,True
+Vitória/ES,3202207,Fundão (ES),False,False
+Vitória/ES,3205002,Serra (ES),True,True
+Vitória/ES,3205101,Viana (ES),False,True
+Vitória/ES,3205200,Vila Velha (ES),True,True
+Vitória/ES,3205309,Vitória (ES),True,True
+Volta Redonda - Barra Mansa/RJ,3300407,Barra Mansa (RJ),True,True
+Volta Redonda - Barra Mansa/RJ,3303955,Pinheiral (RJ),False,True
+Volta Redonda - Barra Mansa/RJ,3306305,Volta Redonda (RJ),True,True
+Votuporanga/SP,3501202,Álvares Florence (SP),False,False
+Votuporanga/SP,3536257,Parisi (SP),False,False
+Votuporanga/SP,3551306,Sebastianópolis do Sul (SP),False,False
+Votuporanga/SP,3557105,Votuporanga (SP),True,False

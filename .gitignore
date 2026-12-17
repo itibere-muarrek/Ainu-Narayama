@@ -85,3 +85,8 @@ docs/privado/
 
 # Configuração local de ferramentas (caminhos e permissões da máquina do autor)
 .claude/settings.local.json
+
+# Glocalização Urbana: fontes brutas baixadas (~9 GB) ficam fora do git; só o registro das fontes entra
+data/glocalizacao_urbana/fonte/*
+!data/glocalizacao_urbana/fonte/FONTES.md
+data/glocalizacao_urbana/*.log
