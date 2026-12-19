@@ -13,7 +13,7 @@ A zona (`status`) é classificada com src.indices.classificar_zona_5 a partir do
 
 Fator_Alocativo/farol (integrado em 09/12/2026, ver docs/definitions.md seção 5): NTA(0-25)/NTA(65+), calculado
 pelos perfis NTA por idade (src.nta_derivados.fluxo_etario_farol) só para os países com perfil C e YL coletado
-(21 de 30 — ver src.nta_derivados.NOME_NTA); os demais ficam com farol None ("s/d"), lacuna documentada.
+(24 de 30 — ver src.nta_derivados.NOME_NTA e FAROL_PAISES_EXTRA); os demais ficam com farol None ("s/d"), lacuna documentada.
 
 Fonte de dados: UN World Population Prospects 2024 (population.un.org/wpp), variante média, idade simples.
 """

@@ -54,7 +54,7 @@ multiplicador de penalização, nunca de bônus; índice de alteração = 1 − 
 - G, retenção de valor = 1 − importações/PIB (Banco Mundial; é o L em uso hoje), 29 países;
 - A, autonomia alimentar = autossuficiência em cereais, raízes, hortaliças e leguminosas (FAOSTAT), 30;
 - D, densidade nutricional (proxy) = lavoura orgânica % ÷ 20 (FAOSTAT), 30;
-- T, arquitetura 3-30-300 = pendente;
+- T, arquitetura 3-30-300 = calculado em paralelo (Brasil: IBGE, MapBiomas e OSM; 5 países pelo método internacional: GHSL, Copernicus e OSM); o L publicado ainda não o usa;
 - 1 − R, ciclo hídrico (proxy) = esgoto tratado com segurança (ODS 6.3.1), 29.
 Piso de 0,05, média geométrica. Escala territorial: L_nacional = Σ w_i·L_i (só há dado nacional por enquanto). Calculado
 em paralelo (28 países, "4 de 5"); o IES e a EIS publicados ainda usam G até a substituição.
@@ -64,8 +64,8 @@ por setor, multiplicado pelo fator territorial do país (A, D, T, 1 − R).
 **I_HC(0-25) / C(65+).** Investimento em capital humano da coorte 0–25 (educação e saúde, públicas e privadas, sem as
 horas parentais) sobre o consumo da coorte 65+ (NTA). 24 países.
 
-**Farol Institucional (+ / n / −).** Sinal do Fator_Alocativo; não altera o N\*. Proxy (consumo − renda do trabalho):
-21 países; líquido (transferências): 20.
+**Farol Institucional (+ / n / −).** Sinal do Fator_Alocativo; não altera o N\*. C(0–25)/C(65+) do NTA (definição do autor
+de 19/12/2026): 24 países; versão líquida (transferências): 20.
 
 ## 2. Automação e imputação da força substituída
 

@@ -174,9 +174,9 @@ def classificar_farol_alocativo(fator_alocativo: Optional[float]) -> Optional[st
     Classifica o Fator_Alocativo em farol institucional (+/n/-).
 
     Notação (V.III-bis):
-        '+' -> Fator_Alocativo > 1.05 (reforça o destino para cima)
-        'n' -> 0.95 <= Fator_Alocativo <= 1.05 (neutro)
-        '-' -> Fator_Alocativo < 0.95 (pressão gerontocrática)
+        '+' -> Fator_Alocativo > 1.10 (reforça o destino para cima)
+        'n' -> 0.90 <= Fator_Alocativo <= 1.10 (neutro)
+        '-' -> Fator_Alocativo < 0.90 (pressão gerontocrática)
 
     Args:
         fator_alocativo: Resultado de calcular_fator_alocativo().

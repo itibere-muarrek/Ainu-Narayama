@@ -14,7 +14,7 @@ sys.path.insert(0, str(RAIZ / "scripts" / "diretorio"))
 import coortes_motor
 from src.config import PAISES
 from src.indices import calcular_fator_alocativo, classificar_farol_alocativo
-from src.nta_derivados import CFCC_AGREGADO, NOME_NTA, cfcc_por_coorte, fluxo_etario_farol, perfil
+from src.nta_derivados import CFCC_AGREGADO, FAROL_PAISES_EXTRA, NOME_NTA, cfcc_por_coorte, fluxo_etario_farol, perfil
 
 FICHAS = {f["iso"]: f for f in json.loads((RAIZ / "data" / "diretorio" / "publicavel" / "paises.json").read_text(encoding="utf-8"))}
 
@@ -116,8 +116,9 @@ def test_nove_paises_tem_a_poupanca_quando_o_portal_a_traz():
 
 def test_fluxo_etario_farol_so_para_paises_com_perfil_nta():
     """Fator_Alocativo (integrado em 09/12/2026): NTA(0-25)/NTA(65+), LCD ponderado pela população, só para os
-    21 países com perfil NTA (C e YL); os outros 9 ficam None (ver docs/definitions.md, seção 5)."""
-    com_perfil = set(NOME_NTA.keys())
+    21 países com perfil NTA de consumo mais ETH, PRY e VNM (C do portal, 19/12/2026); os outros 6 ficam None
+    (ver docs/definitions.md, seção 5)."""
+    com_perfil = set(NOME_NTA.keys()) | set(FAROL_PAISES_EXTRA)
     for iso in PAISES:
         r = fluxo_etario_farol(iso)
         if iso in com_perfil:
@@ -130,9 +131,9 @@ def test_fluxo_etario_farol_so_para_paises_com_perfil_nta():
 
 def test_farol_reflete_a_estrutura_etaria_do_pais():
     """Sinal esperado: países envelhecidos (farol institucional voltado ao idoso) saem '-'; países de população
-    jovem saem '+'. Números conferidos manualmente em 09/12/2026 ao integrar o Fator_Alocativo."""
-    esperado = {"JPN": "-", "DEU": "-", "ITA": "-", "FRA": "-", "POL": "-", "SWE": "n",
-                "NGA": "+", "IDN": "+", "IND": "+", "MEX": "+", "ZAF": "+", "BRA": "+", "ARG": "+", "CRI": "+"}
+    jovem saem '+'. Definição de 19/12/2026: C(0-25)/C(65+) com faixa 0,90–1,10; valores conferidos em 19/12/2026."""
+    esperado = {"JPN": "-", "DEU": "-", "ITA": "-", "FRA": "n", "POL": "n", "USA": "n", "SWE": "+",
+                "NGA": "+", "IDN": "+", "IND": "+", "MEX": "+", "ZAF": "+", "BRA": "+", "ARG": "+", "CRI": "+", "KOR": "+", "CHN": "+"}
     for iso, farol_esperado in esperado.items():
         nta_jovem, nta_idoso = fluxo_etario_farol(iso)
         fa = calcular_fator_alocativo(nta_jovem, nta_idoso)
@@ -142,11 +143,11 @@ def test_farol_reflete_a_estrutura_etaria_do_pais():
     assert calcular_fator_alocativo(nta_jovem, nta_idoso) > 10
 
 
-def test_pipeline_popula_farol_para_os_21_paises_com_perfil_nta():
+def test_pipeline_popula_farol_para_os_24_paises_com_perfil_nta():
     from src.data_pipeline import executar_pipeline_completo
 
     df = executar_pipeline_completo(2024).set_index("codigo")
-    com_perfil = set(NOME_NTA.keys())
+    com_perfil = set(NOME_NTA.keys()) | set(FAROL_PAISES_EXTRA)
     for codigo in PAISES:
         linha = df.loc[codigo]
         if codigo in com_perfil:

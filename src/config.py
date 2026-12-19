@@ -4,7 +4,7 @@ Configurações centrais do projeto AINU.Systems.
 Contém o cadastro dos 30 países da amostra (os 28 da tese e, desde 2026-11-10, Costa Rica e Paraguai), os limiares do Índice de Narayama Sistêmico (N*), a composição de perfis
 estruturais, os ajustes dos cenários PQDF-N* (usados só nos cenários unitários) e os caminhos de dados.
 
-Fonte: pesquisa independente "Do Dilema de Narayama ao Oicoceno Civilizacional" (V1_1).
+Fonte: pesquisa independente "Do Dilema de Narayama ao Oikoceno Civilizacional" (V1_1).
 """
 
 import math
@@ -121,14 +121,14 @@ CORES_5_ZONAS = {
 # ---------------------------------------------------------------------------
 
 FATOR_ALOCATIVO_LIMIARES = {
-    "superior": 1.05,  # Farol + (prioridade ao futuro)
-    "inferior": 0.95,  # Farol - (gerontocracia); entre os dois: Farol n
+    "superior": 1.10,  # Farol + (prioridade ao futuro); faixa 0,90–1,10 definida pelo autor em 19/12/2026 (antes 0,95–1,05)
+    "inferior": 0.90,  # Farol - (gerontocracia); entre os dois: Farol n
 }
 
 FAROL_INTERPRETACAO = {
-    "positivo": "+",  # Fator_Alocativo > 1.05: investe mais no futuro
-    "neutro": "n",  # 0.95 <= Fator_Alocativo <= 1.05: equilíbrio
-    "negativo": "-",  # Fator_Alocativo < 0.95: investe mais nos idosos
+    "positivo": "+",  # Fator_Alocativo > 1.10: investe mais no futuro
+    "neutro": "n",  # 0.90 <= Fator_Alocativo <= 1.10: equilíbrio
+    "negativo": "-",  # Fator_Alocativo < 0.90: investe mais nos idosos
 }
 
 # Constantes equivalentes a FATOR_ALOCATIVO_LIMIARES, mantidas porque

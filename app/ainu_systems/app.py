@@ -267,7 +267,7 @@ else:
 # ainda não integrado na época). Fator_Geracional é o outro componente
 # real do N_Base (N_Base = NGII_Obs × Fator_Geracional), sempre
 # disponível pros 30 países — ver src/indices.py:calcular_n_base.
-# Desde 09/12/2026 o Fator_Alocativo já está preenchido para 21/30
+# Desde 09/12/2026 o Fator_Alocativo já está preenchido para 21/30 (24/30 desde 19/12/2026)
 # países (ver farol_gap_caption e docs/definitions.md, seção 5); o
 # eixo deste gráfico não foi revertido de propósito, pra não reabrir
 # o problema de 2026-07-21 pros 9 países que ainda ficam sem o dado.

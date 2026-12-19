@@ -4,7 +4,7 @@ Fator_Alocativo líquido e componentes do EIS a partir dos perfis NTA de transfe
 Fonte: data/raw/nta_transferencias_ihc.csv (portal NTA, ntaccounts.org, acessado em 11/12/2026; tipo "Smooth Mean", ou "Mean" nas variáveis de
 educação que o portal não suaviza; ver docs/nta_transferencias_fonte.md). Separador ";", valores por idade 0 a 90 separados por vírgula.
 Linhas por país: C (consumo total), IHC (educação pública e privada + saúde pública e privada, por idade), TGI e TGO (transferências públicas
-recebidas e pagas, por idade; só nos países com as duas séries).
+recebidas e pagas, por idade; só nos países com as duas séries; Reino Unido: só TGI, 2015; Coreia do Sul: só TGN, a líquida, 2024).
 
 Fator_Alocativo líquido (Seção V.III-bis, "por fluxo líquido de transferências"):
     FA_liq = Σ_{0..25} (TGI − TGO)(a) · pop(a)  /  Σ_{65+} (TGI − TGO)(a) · pop(a)
@@ -12,7 +12,7 @@ Variante em benefícios brutos (sensibilidade): FA_ben = Σ_{0..25} TGI · pop /
 EIS, componente de investimento: I_HC(0-25) / C(65+) = Σ_{0..25} IHC · pop / Σ_{65+} C · pop. A tese inclui no I_HC o valor das horas parentais (CHR);
 o NTA do portal não traz essa parte, e ela fica de fora (o resultado é, portanto, um piso do investimento).
 População: UN WPP 2024 (variante média) de 2024, do motor, como no farol por proxy; o perfil é de outro ano (coluna `ano`).
-Limites: perfil suavizado de um ano que difere de 2024; Chile (TG de 1997), Alemanha (2003), México (2004), Japão (2004) e China (2009) têm transferências antigas.
+Limites: perfil suavizado de um ano que difere de 2024; Chile (TG de 1997), Alemanha (2003), México (2004) e China (2009) têm transferências antigas; Japão (IPSS 2019) e Coreia do Sul (KOSIS 2024, só líquida) foram atualizados em 19/12/2026.
 """
 from __future__ import annotations
 
@@ -57,12 +57,24 @@ def _pop(iso: str, ano_pop: int) -> np.ndarray:
 
 
 def fator_alocativo_liquido(iso: str, ano_pop: int = 2024):
-    """Dict com FA_liq, FA_ben, os quatro totais e o ano do perfil, ou None sem TGI e TGO."""
+    """Dict com FA_liq, FA_ben, os quatro totais e o ano do perfil, ou None sem TGI.
+    Só com TGI (Reino Unido, 19/12/2026; o portal não traz as transferências pagas): só a variante em benefícios (FA_ben);
+    FA_liq e os totais líquidos ficam None."""
     ti, to = serie(iso, "TGI"), serie(iso, "TGO")
-    if ti is None or to is None:
-        return None
+    tn = serie(iso, "TGN")
     pop = _pop(iso, ano_pop)
     j, i = slice(0, IDADE_JOVEM_ATE + 1), slice(IDADE_IDOSO_DESDE, 101)
+    if ti is None and tn is not None:
+        # Coreia do Sul (KOSIS 2024, 19/12/2026): a fonte traz só a transferência pública LÍQUIDA por idade (TGN = TGI − TGO); sem FA_ben.
+        nj, ni = float((tn[1][j] * pop[j]).sum()), float((tn[1][i] * pop[i]).sum())
+        return {"fa_liq": nj / ni if ni > 0 else None, "fa_ben": None, "liq_0_25": nj, "liq_65mais": ni,
+                "ben_0_25": None, "ben_65mais": None, "ano_tg": tn[0]}
+    if ti is None:
+        return None
+    if to is None:
+        bj, bi = float((ti[1][j] * pop[j]).sum()), float((ti[1][i] * pop[i]).sum())
+        return {"fa_liq": None, "fa_ben": bj / bi if bi > 0 else None, "liq_0_25": None, "liq_65mais": None,
+                "ben_0_25": bj, "ben_65mais": bi, "ano_tg": ti[0]}
     liq = ti[1] - to[1]
     nj, ni = float((liq[j] * pop[j]).sum()), float((liq[i] * pop[i]).sum())
     bj, bi = float((ti[1][j] * pop[j]).sum()), float((ti[1][i] * pop[i]).sum())

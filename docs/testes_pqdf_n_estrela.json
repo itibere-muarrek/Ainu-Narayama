@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-11",
+  "data": "2026-12-19",
   "ano_referencia": 2024,
   "aviso": "Sensibilidades, especificações e limiares (aprovados em 11/12/2026) definidos no mesmo dia da execução, não pré-registrados: valem como diagnóstico, não como confirmação nem refutação formal. Os testes não executados constam como tal.",
   "F1": {
@@ -264,76 +264,75 @@
     "teste": "NTAI/Farol",
     "criterio": "coeficiente sem direção estável e sem ganho preditivo em validação",
     "por_versao_do_fator_alocativo": {
-      "fa_proxy": {
-        "n": 21,
-        "coef_posto": -0.013,
+      "fa_farol": {
+        "n": 24,
+        "coef_posto": -0.032,
         "ic95": [
-          -0.465,
-          0.286
+          -0.362,
+          0.331
         ],
-        "sinal_positivo_em_loo": 0.238,
-        "rmse_loo_base": 2.807,
-        "rmse_loo_ampliado": 3.007,
+        "sinal_positivo_em_loo": 0.167,
+        "rmse_loo_base": 2.859,
+        "rmse_loo_ampliado": 3.022,
         "direcao_estavel": false,
         "ganho_preditivo": false,
         "falha": true
       },
       "fa_liquido": {
         "n": 20,
-        "coef_posto": 0.191,
+        "coef_posto": 0.17,
         "ic95": [
-          -0.091,
-          0.418
+          -0.105,
+          0.41
         ],
         "sinal_positivo_em_loo": 1.0,
         "rmse_loo_base": 2.89,
-        "rmse_loo_ampliado": 2.816,
+        "rmse_loo_ampliado": 2.867,
         "direcao_estavel": false,
         "ganho_preditivo": true,
         "falha": false
       },
       "fa_beneficios": {
         "n": 20,
-        "coef_posto": 0.041,
+        "coef_posto": -0.004,
         "ic95": [
-          -0.35,
-          0.304
+          -0.564,
+          0.302
         ],
-        "sinal_positivo_em_loo": 0.9,
-        "rmse_loo_base": 2.89,
-        "rmse_loo_ampliado": 3.066,
+        "sinal_positivo_em_loo": 0.4,
+        "rmse_loo_base": 3.177,
+        "rmse_loo_ampliado": 3.396,
         "direcao_estavel": false,
         "ganho_preditivo": false,
         "falha": true
       }
     },
-    "resultado": "falha em: fa_proxy, fa_beneficios; não falha em: fa_liquido",
-    "leitura_prudente": "Pelo critério literal só o Fator_Alocativo líquido não falha, e por margem estreita: o IC95% do coeficiente inclui o zero e o ganho de RMSE de validação é de menos de 0,1 posto; não é evidência de que o Farol acrescente informação ao N*, apenas de que, nessa versão, o teste não o descarta.",
+    "resultado": "falha em: fa_farol, fa_beneficios; não falha em: fa_liquido",
+    "leitura_prudente": "O Farol publicado (fa_farol = C(0-25)/C(65+)) falha neste critério: coeficiente -0.03, IC95% (-0.36 a 0.33), RMSE 2.86 → 3.02. O Farol é um indicador interpretativo que não altera o N*; o teste mede se ele acrescenta informação sobre o crescimento populacional, e esse não é o seu papel declarado.",
     "farol_proxy_vs_liquido": {
       "paises_com_ambos": 20,
-      "mesmo_farol": 12,
+      "mesmo_farol": 9,
       "proxy_mais_e_liquido_menos": [
         "ARG",
         "BRA",
         "CHL",
-        "CHN",
         "CRI",
-        "KOR"
+        "SWE"
       ]
     },
-    "limite": "Perfis NTA de anos diferentes (de 1997 a 2017) com a população de 2024; n pequeno; o Fator_Alocativo líquido tem denominador próximo de zero em alguns países (África do Sul, Indonésia): por isso o teste usa postos. Os dois Faróis divergem: nenhum é publicado no lugar do outro sem decisão do autor."
+    "limite": "Perfis NTA de anos diferentes (de 1997 a 2017) com a população de 2024; n pequeno; o Fator_Alocativo líquido tem denominador próximo de zero em alguns países (África do Sul, Indonésia): por isso o teste usa postos. O Fator_Alocativo líquido e o de benefícios são versões de referência (transferências públicas), não publicadas como Farol."
   },
   "F8": {
     "teste": "IES/EIS (parcial: só o EIS)",
     "criterio": "sinais contraditórios persistentes, alta redundância ou ausência de validade discriminante",
     "n_paises_com_EIS": 23,
     "correlacao_de_postos_entre_componentes": {
-      "I_HC/C65 × L": 0.127,
-      "I_HC/C65 × 1/(1+λ)": -0.552,
+      "I_HC/C65 × L": 0.119,
+      "I_HC/C65 × 1/(1+λ)": -0.566,
       "L × 1/(1+λ)": -0.02
     },
-    "eis_vs_n_estrela_spearman": 0.579,
-    "eis_vs_crescimento_2024_2049_spearman": 0.529,
+    "eis_vs_n_estrela_spearman": 0.582,
+    "eis_vs_crescimento_2024_2049_spearman": 0.537,
     "distribuicao_por_regime": {
       "Equilíbrio sustentável": 15,
       "Tensão moderada": 5,
@@ -347,11 +346,11 @@
     "criterio": "limiares do texto: ≤ −0,5 com IC que inclui −0,9 → refutada; > −0,5 com IC que exclui −0,9 → corroborada; demais → indeterminado",
     "todos": {
       "n": 24,
-      "elasticidade": -0.68,
-      "ep": 0.161,
+      "elasticidade": -0.678,
+      "ep": 0.145,
       "ic95": [
-        -1.014,
-        -0.347
+        -0.979,
+        -0.378
       ]
     },
     "tfr_igual_ou_acima_de_1,5": {
@@ -365,11 +364,11 @@
     },
     "tfr_abaixo_de_1,5_por_5_anos": {
       "n": 5,
-      "elasticidade": -2.628,
-      "ep": 2.479,
+      "elasticidade": -1.042,
+      "ep": 0.376,
       "ic95": [
-        -10.516,
-        5.259
+        -2.238,
+        0.154
       ]
     },
     "paises_do_subconjunto_baixo": [
@@ -381,7 +380,7 @@
     ],
     "referencia_lee_mason_2010": -0.9,
     "resultado": "refutada pela regra literal (elasticidade ≤ −0,5 com IC que inclui −0,9)",
-    "leitura_prudente": "o subconjunto tem 5 países e o IC95% vai de -10,5 a 5,3: inclui também valores acima de −0,5 e a variação da TFR dentro do subconjunto é pequena; o teste praticamente não tem poder para distinguir as duas leituras.",
+    "leitura_prudente": "o subconjunto tem 5 países e o IC95% vai de -2,2 a 0,2: inclui também valores acima de −0,5 e a variação da TFR dentro do subconjunto é pequena; o teste praticamente não tem poder para distinguir as duas leituras.",
     "limite": "Seção transversal de perfis de anos distintos (2004–2018); gasto sem as horas parentais; descritivo, sem causalidade."
   },
   "nao_executados": {

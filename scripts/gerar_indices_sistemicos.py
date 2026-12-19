@@ -48,7 +48,7 @@ def calcular() -> pd.DataFrame:
         fa_liq = f.get("fa_liq")
         linhas.append({
             "codigo": iso, "n_estrela": n.loc[iso, "n_estrela"],
-            "fa_proxy": n.loc[iso, "fator_alocativo"], "farol_proxy": n.loc[iso, "farol"],
+            "fa_farol": n.loc[iso, "fator_alocativo"], "farol": n.loc[iso, "farol"],  # Farol publicado: C(0-25)/C(65+), definição de 19/12/2026
             "fa_liquido": fa_liq, "farol_liquido": classificar_farol_alocativo(fa_liq) if fa_liq is not None else None,
             "fa_beneficios": f.get("fa_ben"), "ano_transferencias": f.get("ano_tg"),
             "ihc_sobre_c65": i.get("ihc_sobre_c65"), "ano_ihc": i.get("ano_ihc"),

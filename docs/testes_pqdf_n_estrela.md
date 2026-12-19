@@ -1,4 +1,4 @@
-# Testes F1–F10 do PQDF-N* — execução de 2026-12-11
+# Testes F1–F10 do PQDF-N* — execução de 2026-12-19
 
 > Sensibilidades, especificações e limiares (aprovados em 11/12/2026) definidos no mesmo dia da execução, não pré-registrados: valem como diagnóstico, não como confirmação nem refutação formal. Os testes não executados constam como tal.
 
@@ -8,7 +8,7 @@
 | F2 Validade convergente | executado | passa (associação em parte mecânica; ver abaixo) |
 | F4 Robustez classificatória | executado | falha em: cortes etários −1 ano; cenário migratorio (N*_mig); cenário inercia (N*_ine) |
 | F5 Migração e inércia | executado | acionado pela parte de zonas: migratorio, inercia, politicas mudam a zona de 3 ou mais países; inércia × Pop_Base/Pop_Topo: R² 0,06 (exploratório) |
-| F7 NTAI/Farol | executado | falha em: fa_proxy, fa_beneficios; não falha em: fa_liquido |
+| F7 NTAI/Farol | executado | falha em: fa_farol, fa_beneficios; não falha em: fa_liquido |
 | F8 IES/EIS | parcial (só o EIS) | indeterminado: o IES não existe; no EIS, não há redundância forte entre componentes (Spearman em módulo ≥ 0,8) e os regimes do EIS na tese não discriminam os países (15 de 23 caem em 'Equilíbrio sustentável') |
 | F10 Elasticidade com TFR muito baixa | executado | refutada pela regra literal (elasticidade ≤ −0,5 com IC que inclui −0,9); sem poder (n = 5) |
 | F3 | fora deste script | Valor incremental: rodado de forma exploratória em 14/11/2026, fora deste script (Seção 9-B do EcoPol); aqui não é reexecutado porque o alvo disponível (projeção da ONU) não é desfecho observado. |
@@ -54,24 +54,24 @@ Inércia × log(Pop_Base/Pop_Topo), 28 países com ajustes do autor: Spearman 0,
 
 | Versão do Fator_Alocativo | n | Coeficiente (posto) | IC95% | Sinal + nas exclusões | RMSE base → ampliado | Direção estável | Ganho | Falha |
 |---|---|---|---|---|---|---|---|---|
-| fa_proxy | 21 | −0,01 | [−0,47; 0,29] | 24% | 2,81 → 3,01 | não | não | sim |
-| fa_liquido | 20 | 0,19 | [−0,09; 0,42] | 100% | 2,89 → 2,82 | não | sim | não |
-| fa_beneficios | 20 | 0,04 | [−0,35; 0,30] | 90% | 2,89 → 3,07 | não | não | sim |
+| fa_farol | 24 | −0,03 | [−0,36; 0,33] | 17% | 2,86 → 3,02 | não | não | sim |
+| fa_liquido | 20 | 0,17 | [−0,10; 0,41] | 100% | 2,89 → 2,87 | não | sim | não |
+| fa_beneficios | 20 | −0,00 | [−0,56; 0,30] | 40% | 3,18 → 3,40 | não | não | sim |
 
-Farol por proxy × Farol líquido: 12 de 20 países com o mesmo sinal; '+' no proxy e '−' no líquido: ARG, BRA, CHL, CHN, CRI, KOR.
-Pelo critério literal só o Fator_Alocativo líquido não falha, e por margem estreita: o IC95% do coeficiente inclui o zero e o ganho de RMSE de validação é de menos de 0,1 posto; não é evidência de que o Farol acrescente informação ao N*, apenas de que, nessa versão, o teste não o descarta.
-Perfis NTA de anos diferentes (de 1997 a 2017) com a população de 2024; n pequeno; o Fator_Alocativo líquido tem denominador próximo de zero em alguns países (África do Sul, Indonésia): por isso o teste usa postos. Os dois Faróis divergem: nenhum é publicado no lugar do outro sem decisão do autor.
+Farol publicado × Farol líquido (referência): 9 de 20 países com o mesmo sinal; '+' no Farol e '−' no líquido: ARG, BRA, CHL, CRI, SWE.
+O Farol publicado (fa_farol = C(0-25)/C(65+)) falha neste critério: coeficiente −0,03, IC95% (−0,36 a 0,33), RMSE 2,86 → 3,02. O Farol é um indicador interpretativo que não altera o N*; o teste mede se ele acrescenta informação sobre o crescimento populacional, e esse não é o seu papel declarado.
+Perfis NTA de anos diferentes (de 1997 a 2017) com a população de 2024; n pequeno; o Fator_Alocativo líquido tem denominador próximo de zero em alguns países (África do Sul, Indonésia): por isso o teste usa postos. O Fator_Alocativo líquido e o de benefícios são versões de referência (transferências públicas), não publicadas como Farol.
 
 ## F8 — EIS (parcial)
 
-23 países com EIS. Spearman entre componentes: I_HC/C65 × L 0,13; I_HC/C65 × 1/(1+λ) −0,55; L × 1/(1+λ) −0,02. EIS × N*: 0,58; EIS × crescimento 2024–2049: 0,53. Regimes: Equilíbrio sustentável 15, Tensão moderada 5, Alerta crítico 3. Limiares 0,12 / 0,08 / 0,04 não calibrados para a escala de λ adotada (produtividade industrial relativa); I_HC sem as horas parentais (CHR); NGA sem L.
+23 países com EIS. Spearman entre componentes: I_HC/C65 × L 0,12; I_HC/C65 × 1/(1+λ) −0,57; L × 1/(1+λ) −0,02. EIS × N*: 0,58; EIS × crescimento 2024–2049: 0,54. Regimes: Equilíbrio sustentável 15, Tensão moderada 5, Alerta crítico 3. Limiares 0,12 / 0,08 / 0,04 não calibrados para a escala de λ adotada (produtividade industrial relativa); I_HC sem as horas parentais (CHR); NGA sem L.
 
 ## F10 — elasticidade do gasto por criança em relação à TFR
 
 | Subconjunto | n | Elasticidade | IC95% |
 |---|---|---|---|
-| Todos | 24 | −0,68 | [−1,01; −0,35] |
+| Todos | 24 | −0,68 | [−0,98; −0,38] |
 | TFR ≥ 1,5 | 19 | −0,72 | [−1,14; −0,29] |
-| TFR < 1,5 em 5 anos seguidos (DEU, ITA, JPN, KOR, POL) | 5 | −2,63 | [−10,52; 5,26] |
+| TFR < 1,5 em 5 anos seguidos (DEU, ITA, JPN, KOR, POL) | 5 | −1,04 | [−2,24; 0,15] |
 
-Lee & Mason (2010): −0,9. Resultado: refutada pela regra literal (elasticidade ≤ −0,5 com IC que inclui −0,9). Leitura prudente: o subconjunto tem 5 países e o IC95% vai de −10,5 a 5,3: inclui também valores acima de −0,5 e a variação da TFR dentro do subconjunto é pequena; o teste praticamente não tem poder para distinguir as duas leituras. Seção transversal de perfis de anos distintos (2004–2018); gasto sem as horas parentais; descritivo, sem causalidade.
+Lee & Mason (2010): −0,9. Resultado: refutada pela regra literal (elasticidade ≤ −0,5 com IC que inclui −0,9). Leitura prudente: o subconjunto tem 5 países e o IC95% vai de −2,2 a 0,2: inclui também valores acima de −0,5 e a variação da TFR dentro do subconjunto é pequena; o teste praticamente não tem poder para distinguir as duas leituras. Seção transversal de perfis de anos distintos (2004–2018); gasto sem as horas parentais; descritivo, sem causalidade.

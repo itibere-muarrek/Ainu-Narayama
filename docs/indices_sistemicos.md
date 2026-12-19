@@ -12,8 +12,8 @@ Saída: `data/processed/indices_sistemicos_2024.csv` (`python scripts/gerar_indi
 
 Pontos a conhecer antes de usar:
 
-- O Fator_Alocativo líquido e o Farol por proxy (déficit do ciclo de vida) discordam em 8 dos 20 países, e em 6 deles (ARG, BRA, CHL, CHN, CRI, KOR) o proxy dá '+' e o líquido, '−': a necessidade de recursos dos jovens é alta, mas as transferências públicas líquidas vão mais para os idosos. Com os limiares 0,95 e 1,05, 12 dos 20 países ficam em '−'.
+- Colunas `fa_farol` e `farol` (antes `fa_proxy` e `farol_proxy`, renomeadas em 19/12/2026): o Farol publicado, C(0–25) ÷ C(65+) com consumo total do NTA (público e privado) e faixa 0,90–1,10 (`docs/definitions.md`, seção 5). O Fator_Alocativo líquido e o de benefícios são versões de referência, com transferências públicas: o líquido e o Farol dão sinais diferentes em ARG, BRA, CHL, CRI e SWE ('+' no Farol e '−' no líquido), porque o consumo total vai mais para os jovens, mas as transferências públicas líquidas vão mais para os idosos.
 - O denominador do líquido (transferências líquidas aos 65+) fica perto de zero na África do Sul e na Indonésia e a razão explode (2.908 e 47); por isso o teste F7 usa postos.
-- As transferências têm anos antigos em Chile (1997), Alemanha (2003), México (2004), Japão (2004) e China (2009).
+- As transferências têm anos antigos em Chile (1997), Alemanha (2003), México (2004) e China (2009). Japão (2019, IPSS) e Coreia do Sul (2024, KOSIS) foram atualizados em 19/12/2026; a Coreia só tem a transferência líquida, e por isso não tem a versão em benefícios.
 - O EIS não inclui as horas parentais (CHR), que o NTA do portal não traz; os limiares dos regimes (0,12 / 0,08 / 0,04) não foram calibrados para a escala de λ adotada: 15 dos 23 países caem em "Equilíbrio sustentável".
 - A tese define λ = Y_ind/L_ind em unidade monetária; a forma relativa acima é adimensional, o que a torna utilizável em 1/(1+λ).

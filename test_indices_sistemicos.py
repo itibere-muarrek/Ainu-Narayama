@@ -20,15 +20,15 @@ from src.nta_transferencias import (ARQUIVO, capital_humano_por_crianca, fator_a
                                     paises, serie)
 
 
-def test_arquivo_bruto_tem_91_idades_e_24_paises():
+def test_arquivo_bruto_tem_91_idades_e_24_paises():  # + GBR só com TGI (19/12/2026)
     linhas = ARQUIVO.read_text(encoding="utf-8").splitlines()[1:]
-    assert len(linhas) == 93
+    assert len(linhas) == 96  # + 3 linhas CTG (consumo no ano das transferências: CHL 1997, CHN 2009, DEU 2003; 19/12/2026)
     for ln in linhas:
         p = ln.split(";")
         v = [float(x) for x in p[6].split(",")]
-        assert len(v) == 91 and all(x >= 0 for x in v), (p[0], p[1])
+        assert len(v) == 91 and (p[1] == "TGN" or all(x >= 0 for x in v)), (p[0], p[1])  # TGN (Coreia, líquida) pode ser negativa
     assert len(paises("C")) == 24 and len(paises("IHC")) == 24
-    assert len(set(paises("TGI")) & set(paises("TGO"))) == 20
+    assert len(set(paises("TGI")) & set(paises("TGO"))) == 19  # KOR passou a TGN (KOSIS 2024)
 
 
 def test_consumo_coincide_com_o_arquivo_de_perfis_nos_mesmos_anos():
@@ -53,6 +53,10 @@ def test_fator_alocativo_liquido_replica_a_conta():
     i = ((ti - to)[65:] * pop[65:]).sum()
     assert abs(f["fa_liq"] - j / i) < 1e-12 and 0 < f["fa_liq"] < 1
     assert fator_alocativo_liquido("NGA") is None and fator_alocativo_liquido("PRY") is None
+    # Reino Unido (19/12/2026): o portal só traz as transferências recebidas (TGI, 2015); só a variante em benefícios
+    g = fator_alocativo_liquido("GBR")
+    assert g is not None and g["fa_liq"] is None and g["liq_0_25"] is None and g["ano_tg"] == 2015
+    assert g["fa_ben"] is not None and g["fa_ben"] > 0
 
 
 def test_l_lambda_e_eis():

@@ -250,8 +250,8 @@ def _f7(coluna: str) -> dict:
             "falha": bool((not estavel) and (not ganho))}
 
 
-f7 = {c: _f7(c) for c in ("fa_proxy", "fa_liquido", "fa_beneficios")}
-_f_pro, _f_liq = ind["farol_proxy"], ind["farol_liquido"]
+f7 = {c: _f7(c) for c in ("fa_farol", "fa_liquido", "fa_beneficios")}  # fa_farol = Farol publicado C(0-25)/C(65+) (19/12/2026); líquido e benefícios = versões de referência
+_f_pro, _f_liq = ind["farol"], ind["farol_liquido"]
 _ambos = ind[_f_pro.notna() & _f_liq.notna()]
 res["F7"] = {
     "teste": "NTAI/Farol",
@@ -259,12 +259,13 @@ res["F7"] = {
     "por_versao_do_fator_alocativo": f7,
     "resultado": "falha em todas as versões" if all(v["falha"] for v in f7.values()) else
                  "falha em: " + ", ".join(k for k, v in f7.items() if v["falha"]) + "; não falha em: " + ", ".join(k for k, v in f7.items() if not v["falha"]),
-    "leitura_prudente": "Pelo critério literal só o Fator_Alocativo líquido não falha, e por margem estreita: o IC95% do coeficiente inclui o zero e o ganho de RMSE de validação é de menos de 0,1 posto; "
-                        "não é evidência de que o Farol acrescente informação ao N*, apenas de que, nessa versão, o teste não o descarta.",
-    "farol_proxy_vs_liquido": {"paises_com_ambos": len(_ambos), "mesmo_farol": int((_ambos.farol_proxy == _ambos.farol_liquido).sum()),
-                               "proxy_mais_e_liquido_menos": sorted(_ambos.index[(_ambos.farol_proxy == "+") & (_ambos.farol_liquido == "-")].tolist())},
+    "leitura_prudente": ("O Farol publicado (fa_farol = C(0-25)/C(65+)) " + ("falha" if f7["fa_farol"]["falha"] else "não falha") +
+                         " neste critério: coeficiente " + f"{f7['fa_farol']['coef_posto']:.2f}, IC95% ({f7['fa_farol']['ic95'][0]:.2f} a {f7['fa_farol']['ic95'][1]:.2f}), RMSE {f7['fa_farol']['rmse_loo_base']:.2f} → {f7['fa_farol']['rmse_loo_ampliado']:.2f}. "
+                         "O Farol é um indicador interpretativo que não altera o N*; o teste mede se ele acrescenta informação sobre o crescimento populacional, e esse não é o seu papel declarado."),
+    "farol_proxy_vs_liquido": {"paises_com_ambos": len(_ambos), "mesmo_farol": int((_ambos.farol == _ambos.farol_liquido).sum()),
+                               "proxy_mais_e_liquido_menos": sorted(_ambos.index[(_ambos.farol == "+") & (_ambos.farol_liquido == "-")].tolist())},
     "limite": "Perfis NTA de anos diferentes (de 1997 a 2017) com a população de 2024; n pequeno; o Fator_Alocativo líquido tem denominador próximo de zero em alguns países "
-              "(África do Sul, Indonésia): por isso o teste usa postos. Os dois Faróis divergem: nenhum é publicado no lugar do outro sem decisão do autor.",
+              "(África do Sul, Indonésia): por isso o teste usa postos. O Fator_Alocativo líquido e o de benefícios são versões de referência (transferências públicas), não publicadas como Farol.",
 }
 
 # ---------------------------------------------------------------- F8 parcial (EIS; o IES não está implementado)
@@ -385,7 +386,7 @@ for k, v in f7.items():
     md.append(f"| {k} | {v['n']} | {v['coef_posto']:.2f} | {_ic(v['ic95'])} | {v['sinal_positivo_em_loo']*100:.0f}% | {v['rmse_loo_base']:.2f} → {v['rmse_loo_ampliado']:.2f} | "
               f"{'sim' if v['direcao_estavel'] else 'não'} | {'sim' if v['ganho_preditivo'] else 'não'} | {'sim' if v['falha'] else 'não'} |")
 fp = res["F7"]["farol_proxy_vs_liquido"]
-md += ["", f"Farol por proxy × Farol líquido: {fp['mesmo_farol']} de {fp['paises_com_ambos']} países com o mesmo sinal; '+' no proxy e '−' no líquido: {', '.join(fp['proxy_mais_e_liquido_menos'])}.",
+md += ["", f"Farol publicado × Farol líquido (referência): {fp['mesmo_farol']} de {fp['paises_com_ambos']} países com o mesmo sinal; '+' no Farol e '−' no líquido: {', '.join(fp['proxy_mais_e_liquido_menos'])}.",
        res["F7"]["leitura_prudente"], res["F7"]["limite"], "",
        "## F8 — EIS (parcial)", "",
        f"{res['F8']['n_paises_com_EIS']} países com EIS. Spearman entre componentes: " + "; ".join(f"{k} {v:.2f}" for k, v in res["F8"]["correlacao_de_postos_entre_componentes"].items()) +

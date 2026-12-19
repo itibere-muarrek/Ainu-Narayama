@@ -3,7 +3,7 @@
 Cálculo do Índice de Narayama Sistêmico (N\*) para 30 economias, projeção de população por coorte e o Diretório
 "Contas Nacionais por Nascimentos" (dados levantados e testados, e simulações como suposições para pesquisadores).
 
-Implementação computacional da pesquisa independente "Do Dilema de Narayama ao Oicoceno Civilizacional" (V1_1,
+Implementação computacional da pesquisa independente "Do Dilema de Narayama ao Oikoceno Civilizacional" (V1_1,
 Anexo 9 — PQDF-N\*). Definições: [`docs/definitions.md`](docs/definitions.md).
 
 ## O que o sistema publica

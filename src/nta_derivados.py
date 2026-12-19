@@ -76,28 +76,46 @@ def cfcc_por_coorte(iso: str, ano_pop: int = 2025):
     return {"pct": [float(100 * x / pesos.sum()) for x in pesos], "ano_perfil": ano_perfil, "ano_pop": ano_pop, "cortes": (bm, tm)}
 
 
-# Fator_Alocativo (Seção V.III-bis): NTA(0-25) / NTA(65+), faixas etárias FIXAS (não a composição de perfil do
-# país, ao contrário de cfcc_por_coorte acima) — decisão de 09/12/2026, integrando ao N* os perfis NTA coletados
-# desde 18/11/2026 (ver docs/definitions.md, seção 5, pela nota datada). Cobre só os países com perfil NTA
-# (ver NOME_NTA); os demais ficam com farol "s/d", documentado como lacuna.
-#
-# Proxy adotado: NTA(0-25)/(65+) = déficit do ciclo de vida (LCD = C − YL, consumo menos renda do trabalho,
-# mesma grandeza já usada em cfcc_por_coorte e em src.emprego_paper3) ponderado pela população de cada idade e
-# somado na faixa. Não separa a parte pública da privada, nem transferência de realocação por ativos — mesma
-# simplificação ("sem sofisticação excessiva") já adotada no CFCc e no Paper 3.
+# Fator_Alocativo / Farol Institucional (Seção V.III-bis) — definição do autor de 19/12/2026:
+#     Fator_Alocativo = C(0-25) / C(65+),  C = consumo total (público e privado) por idade do NTA, ponderado pela população de 2024
+# (UN WPP 2024) e somado nas faixas FIXAS 0-25 e 65+. O consumo do NTA já soma o que é financiado por renda do trabalho, pensões,
+# patrimônio e transferências públicas e privadas; é o mesmo consumo total do CFCc. Faixa do farol: + > 1,10; n 0,90-1,10; − < 0,90.
+# Substituiu o proxy anterior (déficit do ciclo de vida C − YL, de 09/12/2026), que exigia também a renda do trabalho.
+# Cobre os países com perfil C do NTA (NOME_NTA + FAROL_PAISES_EXTRA); os demais ficam com farol "s/d", lacuna documentada.
 FAROL_IDADE_JOVEM_ATE = 25
 FAROL_IDADE_IDOSO_DESDE = 65
 
 
+# Etiópia, Paraguai e Vietnã (19/12/2026): têm C "Smooth Mean" no portal NTA, já em data/raw/nta_transferencias_ihc.csv
+# (docs/nta_transferencias_fonte.md), mas não em nta_perfis_C_YL_S.csv. Só o Fator_Alocativo os lê dali;
+# perfil(), o CFCc e as páginas de perfis continuam como estavam.
+ARQUIVO_TRANSFERENCIAS = Path(__file__).resolve().parent.parent / "data" / "raw" / "nta_transferencias_ihc.csv"
+FAROL_PAISES_EXTRA = ("ETH", "PRY", "VNM")
+
+
+def _perfil_transferencias(iso: str, var: str):
+    """(ano do perfil, vetor de 101 idades) de C ou YL ("Smooth Mean") em nta_transferencias_ihc.csv, ou None."""
+    with open(ARQUIVO_TRANSFERENCIAS, encoding="utf-8") as fh:
+        next(fh)
+        for ln in fh:
+            p = ln.rstrip("\n").split(";")
+            if p[0] == iso and p[1] == var and p[4] == "Smooth Mean":
+                v = np.array([float(x.replace(",", ".")) for x in p[6].split(",")])
+                out = np.empty(101)
+                out[: len(v)] = v[:101]
+                out[len(v):] = v[-1]
+                return int(p[2]), out
+    return None
+
+
 def fluxo_etario_farol(iso: str, ano_pop: int = 2024):
-    """(NTA(0-25), NTA(65+)) — ver Fator_Alocativo acima —, ou None se o país não tiver perfil NTA (C e YL)."""
+    """(C(0-25), C(65+)) — ver Fator_Alocativo acima —, ou None se o país não tiver perfil de consumo NTA."""
     pc = perfil(iso, "C")
-    py = perfil(iso, "YL")
-    if pc is None or py is None:
+    if pc is None and iso in FAROL_PAISES_EXTRA:
+        pc = _perfil_transferencias(iso, "C")
+    if pc is None:
         return None
-    _, c = pc
-    _, y = py
-    lcd = c - y
+    _, lcd = pc  # (nome histórico da variável: agora é o consumo total por idade)
     pop = projetar(iso).pop.sum(axis=0)[:, ano_pop - ANO_BASE]
     nta_jovem = float((lcd[: FAROL_IDADE_JOVEM_ATE + 1] * pop[: FAROL_IDADE_JOVEM_ATE + 1]).sum())
     nta_idoso = float((lcd[FAROL_IDADE_IDOSO_DESDE:101] * pop[FAROL_IDADE_IDOSO_DESDE:101]).sum())
