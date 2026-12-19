@@ -268,7 +268,7 @@ res["F7"] = {
               "(África do Sul, Indonésia): por isso o teste usa postos. O Fator_Alocativo líquido e o de benefícios são versões de referência (transferências públicas), não publicadas como Farol.",
 }
 
-# ---------------------------------------------------------------- F8 parcial (EIS; o IES não está implementado)
+# ---------------------------------------------------------------- F8 parcial (EIS; o teste do IES não foi executado)
 _eis = ind.dropna(subset=["EIS"])
 _comp = pd.DataFrame({"I_HC/C65": _eis.ihc_sobre_c65, "L": _eis.L, "1/(1+λ)": 1 / (1 + _eis["lambda"])})
 _corr = _comp.rank().corr().round(3)
@@ -282,7 +282,7 @@ res["F8"] = {
     "eis_vs_n_estrela_spearman": round(_rho(_eis.EIS, _eis.n_estrela), 3),
     "eis_vs_crescimento_2024_2049_spearman": round(_rho(_eis.EIS, _eis_alvo), 3),
     "distribuicao_por_regime": _eis.regime_EIS.value_counts().to_dict(),
-    "resultado": "indeterminado: o IES não existe; no EIS, " + ("há" if max(abs(v) for v in _pares.values()) >= 0.8 else "não há") +
+    "resultado": "indeterminado: o teste do IES não foi executado; no EIS, " + ("há" if max(abs(v) for v in _pares.values()) >= 0.8 else "não há") +
                  " redundância forte entre componentes (Spearman em módulo ≥ 0,8) e os regimes do EIS na tese não discriminam os países "
                  f"({_eis.regime_EIS.value_counts().iloc[0]} de {len(_eis)} caem em '{_eis.regime_EIS.value_counts().index[0]}')",
     "limite": "Limiares 0,12 / 0,08 / 0,04 não calibrados para a escala de λ adotada (produtividade industrial relativa); I_HC sem as horas parentais (CHR); NGA sem L.",

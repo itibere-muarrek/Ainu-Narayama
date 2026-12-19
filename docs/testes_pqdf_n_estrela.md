@@ -9,7 +9,7 @@
 | F4 Robustez classificatória | executado | falha em: cortes etários −1 ano; cenário migratorio (N*_mig); cenário inercia (N*_ine) |
 | F5 Migração e inércia | executado | acionado pela parte de zonas: migratorio, inercia, politicas mudam a zona de 3 ou mais países; inércia × Pop_Base/Pop_Topo: R² 0,06 (exploratório) |
 | F7 NTAI/Farol | executado | falha em: fa_farol, fa_beneficios; não falha em: fa_liquido |
-| F8 IES/EIS | parcial (só o EIS) | indeterminado: o IES não existe; no EIS, não há redundância forte entre componentes (Spearman em módulo ≥ 0,8) e os regimes do EIS na tese não discriminam os países (15 de 23 caem em 'Equilíbrio sustentável') |
+| F8 IES/EIS | parcial (só o EIS) | indeterminado: o teste do IES não foi executado; no EIS, não há redundância forte entre componentes (Spearman em módulo ≥ 0,8) e os regimes do EIS na tese não discriminam os países (15 de 23 caem em 'Equilíbrio sustentável') |
 | F10 Elasticidade com TFR muito baixa | executado | refutada pela regra literal (elasticidade ≤ −0,5 com IC que inclui −0,9); sem poder (n = 5) |
 | F3 | fora deste script | Valor incremental: rodado de forma exploratória em 14/11/2026, fora deste script (Seção 9-B do EcoPol); aqui não é reexecutado porque o alvo disponível (projeção da ONU) não é desfecho observado. |
 | F6 | não executado | Políticas e conjuntura: exige desenho de efeito causal (diferença-em-diferenças etc.) por política; não há estimativas. |
