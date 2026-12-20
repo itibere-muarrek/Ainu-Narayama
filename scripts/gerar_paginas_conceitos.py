@@ -228,7 +228,7 @@ def pagina_indice(lang: str) -> str:
     <div class="tw"><table><thead><tr><th>{T['pais']}</th><th>N*_Obs</th><th>{T['zona']}</th><th>{T['farol']}</th></tr></thead>
     <tbody>{''.join(linhas)}</tbody></table></div>
     <p class="nota">{T['tabela_nota']}</p>
-    <p class="nota"><a href="{GITHUB}/data/processed/n_index_2024.csv">{T['dados']}</a> · <a href="{GITHUB}/docs/testes_pqdf_n_estrela.md">{T['testes']}</a></p>
+    <p class="nota"><a href="{GITHUB}/data/publicado/n_estrela.csv">{T['dados']}</a> · <a href="{GITHUB}/docs/testes_pqdf_n_estrela.md">{T['testes']}</a></p>
 
     <h2>{T['h_mais']}</h2>
     <ul>{mais}</ul>
@@ -243,7 +243,7 @@ def pagina_indice(lang: str) -> str:
           "variableMeasured": ["N*_Obs", "NGII_Obs", "Fator_Geracional", "Fator_Alocativo"],
           "isBasedOn": "https://population.un.org/wpp/",
           "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv",
-                           "contentUrl": "https://raw.githubusercontent.com/itibere-muarrek/Ainu-Narayama/main/data/processed/n_index_2024.csv"}}
+                           "contentUrl": "https://raw.githubusercontent.com/itibere-muarrek/Ainu-Narayama/main/data/publicado/n_estrela.csv"}}
     nav = '<a href="{raiz}framework/{en}">Framework</a>'
     return moldura("indice-narayama", lang, T["titulo"], T["desc"], ld, corpo, nav)
 

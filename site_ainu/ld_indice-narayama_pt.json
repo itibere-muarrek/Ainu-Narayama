@@ -21,6 +21,6 @@
   "distribution": {
     "@type": "DataDownload",
     "encodingFormat": "text/csv",
-    "contentUrl": "https://raw.githubusercontent.com/itibere-muarrek/Ainu-Narayama/main/data/processed/n_index_2024.csv"
+    "contentUrl": "https://raw.githubusercontent.com/itibere-muarrek/Ainu-Narayama/main/data/publicado/n_estrela.csv"
   }
 }

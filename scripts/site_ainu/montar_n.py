@@ -81,7 +81,7 @@ details {{ margin:1rem 0; }} summary {{ cursor:pointer; color:var(--sky); font-w
 <details><summary>Ver a tabela completa dos 30 países</summary>
 <div class="tw"><table><thead><tr><th>País</th><th>N*_Obs</th><th>NGII_Obs</th><th>Fator_Geracional</th><th>Farol</th></tr></thead><tbody>{tab}</tbody></table></div>
 <p class="nota">s/d: sem perfil NTA para o cálculo ({sd} países).</p></details>
-<p class="nota">Fontes: UN World Population Prospects 2024, variante média; National Transfer Accounts. <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/data/processed/n_index_2024.csv">Dados (CSV)</a> · <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/testes_pqdf_n_estrela.md">Testes do protocolo PQDF-N*</a></p>
+<p class="nota">Fontes: UN World Population Prospects 2024, variante média; National Transfer Accounts. <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/data/publicado/n_estrela.csv">Dados (CSV)</a> · <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/testes_pqdf_n_estrela.md">Testes do protocolo PQDF-N*</a></p>
 
 <h2>Para saber mais</h2>
 <ul><li><a href="https://ainu.systems/papers/indice-narayama/">Paper 2: Por que o Índice Narayama?</a></li>
