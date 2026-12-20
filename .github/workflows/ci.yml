@@ -45,6 +45,9 @@ jobs:
           print('Checagem de regressão: OK')
           "
 
+      - name: Coerência do N* (registro único × cálculo × ainu.systems × narayama.live)
+        run: python test_coerencia_n.py
+
       - name: Checagem de regressão (série histórica, quinquenal)
         run: |
           python -c "

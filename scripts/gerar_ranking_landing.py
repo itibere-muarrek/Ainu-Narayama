@@ -26,6 +26,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from src.config import LIMIARES_5_ZONAS_NORMALIZADOS, PAISES  # noqa: E402
+from src.registro_n import como_linhas  # noqa: E402
 
 CSV_N = RAIZ / "data" / "processed" / "n_index_2024.csv"
 PAGINA = RAIZ / "site_ainu" / "home_base.html"  # fonte; depois rode scripts/site_ainu/montar_site.py
@@ -196,9 +197,8 @@ def codigo_zona(status: str) -> str:
 
 
 def dados() -> dict:
-    with CSV_N.open(encoding="utf-8", newline="") as f:
-        linhas = list(csv.DictReader(f))
-    assert len(linhas) == 30, f"esperados 30 países em {CSV_N.name}, encontrados {len(linhas)}"
+    linhas = como_linhas()  # registro único do N* (data/publicado/n_estrela.json)
+    assert len(linhas) == 30, f"esperados 30 países no registro, encontrados {len(linhas)}"
     paises = []
     for r in linhas:
         iso = r["codigo"]

@@ -64,7 +64,9 @@ jobs:
         if: steps.dados.outputs.mudou == 'true'
         run: |
           python -c "from src.data_pipeline import executar_pipeline_completo, executar_pipeline_historico; executar_pipeline_completo(2024); executar_pipeline_historico()"
+          python scripts/publicar_registro_n.py
           python scripts/gerar_ranking_landing.py
+          python scripts/gerar_paginas_conceitos.py
           python scripts/site_ainu/montar_site.py
 
       - name: Testes (PQDF-N* e ranking)
@@ -75,6 +77,7 @@ jobs:
           python scripts/testes_pqdf.py > /dev/null
           python test_ranking_landing.py
           python test_site_ainu.py
+          python test_coerencia_n.py
 
       - name: Resumo do impacto no N*
         id: resumo

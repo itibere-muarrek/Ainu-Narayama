@@ -1,0 +1,560 @@
+{
+ "versao": "2026-12",
+ "atualizado_em": "2026-12-20",
+ "nome": "AINU.Systems — Índice de Narayama Sistêmico (N*_Obs)",
+ "ano_do_dado": 2024,
+ "metodo": "N* = √(NGII_Obs × Fator_Geracional); zonas PEC < 0,71 ≤ TA < 0,90 ≤ PEA < 1,40 ≤ TP < 2,00 ≤ PEEC; farol: Fator_Alocativo = C(0–25)/C(65+), + acima de 1,10, − abaixo de 0,90, n entre os dois",
+ "fontes": [
+  "UN World Population Prospects 2024 (variante média)",
+  "National Transfer Accounts (perfis de consumo por idade)"
+ ],
+ "limiares": {
+  "pec": 0.7071,
+  "tensao_acelerada": 0.9,
+  "pea": 1.4,
+  "tensao_populacional": 2.0
+ },
+ "farol_cobertura": "24 de 30",
+ "paises": [
+  {
+   "iso": "COD",
+   "nome": "República Democrática do Congo",
+   "n_estrela": 4.5831,
+   "zona": "Saturação por Excesso de Contingente (PEEC)",
+   "zona_sigla": "PEEC",
+   "n_base": 21.0049,
+   "ngii_obs": 23.5033,
+   "fator_geracional": 0.8937,
+   "fator_alocativo": null,
+   "farol": null,
+   "populacao_milhoes": 109.276,
+   "composicao": "A60/B40",
+   "cortes": {
+    "descendentes_ate": 17,
+    "ascendentes_desde": 48
+   }
+  },
+  {
+   "iso": "SAU",
+   "nome": "Arábia Saudita",
+   "n_estrela": 4.0495,
+   "zona": "Saturação por Excesso de Contingente (PEEC)",
+   "zona_sigla": "PEEC",
+   "n_base": 16.3986,
+   "ngii_obs": 30.9364,
+   "fator_geracional": 0.5301,
+   "fator_alocativo": null,
+   "farol": null,
+   "populacao_milhoes": 33.963,
+   "composicao": "B70/C30",
+   "cortes": {
+    "descendentes_ate": 19,
+    "ascendentes_desde": 57
+   }
+  },
+  {
+   "iso": "ETH",
+   "nome": "Etiópia",
+   "n_estrela": 3.9963,
+   "zona": "Saturação por Excesso de Contingente (PEEC)",
+   "zona_sigla": "PEEC",
+   "n_base": 15.9706,
+   "ngii_obs": 27.4569,
+   "fator_geracional": 0.5817,
+   "fator_alocativo": 17.2443,
+   "farol": "+",
+   "populacao_milhoes": 132.06,
+   "composicao": "A40/B40/C20",
+   "cortes": {
+    "descendentes_ate": 18,
+    "ascendentes_desde": 52
+   }
+  },
+  {
+   "iso": "NGA",
+   "nome": "Nigéria",
+   "n_estrela": 3.3614,
+   "zona": "Saturação por Excesso de Contingente (PEEC)",
+   "zona_sigla": "PEEC",
+   "n_base": 11.2989,
+   "ngii_obs": 15.6827,
+   "fator_geracional": 0.7205,
+   "fator_alocativo": 15.2059,
+   "farol": "+",
+   "populacao_milhoes": 232.68,
+   "composicao": "A35/B40/C25",
+   "cortes": {
+    "descendentes_ate": 18,
+    "ascendentes_desde": 52
+   }
+  },
+  {
+   "iso": "EGY",
+   "nome": "Egito",
+   "n_estrela": 3.2633,
+   "zona": "Saturação por Excesso de Contingente (PEEC)",
+   "zona_sigla": "PEEC",
+   "n_base": 10.6494,
+   "ngii_obs": 14.0135,
+   "fator_geracional": 0.7599,
+   "fator_alocativo": null,
+   "farol": null,
+   "populacao_milhoes": 116.538,
+   "composicao": "B80/C20",
+   "cortes": {
+    "descendentes_ate": 19,
+    "ascendentes_desde": 56
+   }
+  },
+  {
+   "iso": "PRY",
+   "nome": "Paraguai",
+   "n_estrela": 2.4001,
+   "zona": "Saturação por Excesso de Contingente (PEEC)",
+   "zona_sigla": "PEEC",
+   "n_base": 5.7603,
+   "ngii_obs": 8.7509,
+   "fator_geracional": 0.6582,
+   "fator_alocativo": 6.217,
+   "farol": "+",
+   "populacao_milhoes": 6.929,
+   "composicao": "B100",
+   "cortes": {
+    "descendentes_ate": 18,
+    "ascendentes_desde": 55
+   }
+  },
+  {
+   "iso": "MEX",
+   "nome": "México",
+   "n_estrela": 2.2557,
+   "zona": "Saturação por Excesso de Contingente (PEEC)",
+   "zona_sigla": "PEEC",
+   "n_base": 5.088,
+   "ngii_obs": 7.4318,
+   "fator_geracional": 0.6846,
+   "fator_alocativo": 4.1103,
+   "farol": "+",
+   "populacao_milhoes": 130.861,
+   "composicao": "B10/C60/D30",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 60
+   }
+  },
+  {
+   "iso": "ZAF",
+   "nome": "África do Sul",
+   "n_estrela": 2.1103,
+   "zona": "Saturação por Excesso de Contingente (PEEC)",
+   "zona_sigla": "PEEC",
+   "n_base": 4.4532,
+   "ngii_obs": 5.1685,
+   "fator_geracional": 0.8616,
+   "fator_alocativo": 4.4321,
+   "farol": "+",
+   "populacao_milhoes": 64.007,
+   "composicao": "B80/C20",
+   "cortes": {
+    "descendentes_ate": 19,
+    "ascendentes_desde": 56
+   }
+  },
+  {
+   "iso": "IRN",
+   "nome": "Irã",
+   "n_estrela": 2.0471,
+   "zona": "Saturação por Excesso de Contingente (PEEC)",
+   "zona_sigla": "PEEC",
+   "n_base": 4.1907,
+   "ngii_obs": 5.1987,
+   "fator_geracional": 0.8061,
+   "fator_alocativo": null,
+   "farol": null,
+   "populacao_milhoes": 91.568,
+   "composicao": "B70/C30",
+   "cortes": {
+    "descendentes_ate": 19,
+    "ascendentes_desde": 57
+   }
+  },
+  {
+   "iso": "MAR",
+   "nome": "Marrocos",
+   "n_estrela": 2.0395,
+   "zona": "Saturação por Excesso de Contingente (PEEC)",
+   "zona_sigla": "PEEC",
+   "n_base": 4.1595,
+   "ngii_obs": 5.4304,
+   "fator_geracional": 0.766,
+   "fator_alocativo": null,
+   "farol": null,
+   "populacao_milhoes": 38.081,
+   "composicao": "B100",
+   "cortes": {
+    "descendentes_ate": 18,
+    "ascendentes_desde": 55
+   }
+  },
+  {
+   "iso": "VNM",
+   "nome": "Vietnã",
+   "n_estrela": 1.7891,
+   "zona": "Tensão Populacional",
+   "zona_sigla": "TP",
+   "n_base": 3.201,
+   "ngii_obs": 3.3763,
+   "fator_geracional": 0.9481,
+   "fator_alocativo": 3.9872,
+   "farol": "+",
+   "populacao_milhoes": 100.988,
+   "composicao": "B80/C20",
+   "cortes": {
+    "descendentes_ate": 19,
+    "ascendentes_desde": 56
+   }
+  },
+  {
+   "iso": "IDN",
+   "nome": "Indonésia",
+   "n_estrela": 1.7817,
+   "zona": "Tensão Populacional",
+   "zona_sigla": "TP",
+   "n_base": 3.1743,
+   "ngii_obs": 3.8544,
+   "fator_geracional": 0.8235,
+   "fator_alocativo": 5.3774,
+   "farol": "+",
+   "populacao_milhoes": 283.488,
+   "composicao": "B100",
+   "cortes": {
+    "descendentes_ate": 18,
+    "ascendentes_desde": 55
+   }
+  },
+  {
+   "iso": "IND",
+   "nome": "Índia",
+   "n_estrela": 1.7118,
+   "zona": "Tensão Populacional",
+   "zona_sigla": "TP",
+   "n_base": 2.9304,
+   "ngii_obs": 5.0524,
+   "fator_geracional": 0.58,
+   "fator_alocativo": 3.9026,
+   "farol": "+",
+   "populacao_milhoes": 1450.936,
+   "composicao": "B100",
+   "cortes": {
+    "descendentes_ate": 18,
+    "ascendentes_desde": 55
+   }
+  },
+  {
+   "iso": "BRA",
+   "nome": "Brasil",
+   "n_estrela": 1.4278,
+   "zona": "Tensão Populacional",
+   "zona_sigla": "TP",
+   "n_base": 2.0387,
+   "ngii_obs": 2.9493,
+   "fator_geracional": 0.6913,
+   "fator_alocativo": 2.1758,
+   "farol": "+",
+   "populacao_milhoes": 211.999,
+   "composicao": "B30/C40/D30",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 59
+   }
+  },
+  {
+   "iso": "AUS",
+   "nome": "Austrália",
+   "n_estrela": 1.3267,
+   "zona": "Ponto de Equilíbrio Autossustentável (PEA)",
+   "zona_sigla": "PEA",
+   "n_base": 1.7601,
+   "ngii_obs": 1.8956,
+   "fator_geracional": 0.9285,
+   "fator_alocativo": 1.2823,
+   "farol": "+",
+   "populacao_milhoes": 26.713,
+   "composicao": "C100",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 60
+   }
+  },
+  {
+   "iso": "CRI",
+   "nome": "Costa Rica",
+   "n_estrela": 1.3229,
+   "zona": "Ponto de Equilíbrio Autossustentável (PEA)",
+   "zona_sigla": "PEA",
+   "n_base": 1.7501,
+   "ngii_obs": 3.2935,
+   "fator_geracional": 0.5314,
+   "fator_alocativo": 2.2745,
+   "farol": "+",
+   "populacao_milhoes": 5.13,
+   "composicao": "C30/D70",
+   "cortes": {
+    "descendentes_ate": 22,
+    "ascendentes_desde": 61
+   }
+  },
+  {
+   "iso": "ARG",
+   "nome": "Argentina",
+   "n_estrela": 1.2529,
+   "zona": "Ponto de Equilíbrio Autossustentável (PEA)",
+   "zona_sigla": "PEA",
+   "n_base": 1.5699,
+   "ngii_obs": 2.7582,
+   "fator_geracional": 0.5692,
+   "fator_alocativo": 2.254,
+   "farol": "+",
+   "populacao_milhoes": 45.696,
+   "composicao": "C85/D15",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 60
+   }
+  },
+  {
+   "iso": "USA",
+   "nome": "Estados Unidos",
+   "n_estrela": 1.1465,
+   "zona": "Ponto de Equilíbrio Autossustentável (PEA)",
+   "zona_sigla": "PEA",
+   "n_base": 1.3144,
+   "ngii_obs": 1.6128,
+   "fator_geracional": 0.815,
+   "fator_alocativo": 1.0157,
+   "farol": "n",
+   "populacao_milhoes": 345.427,
+   "composicao": "C20/D80",
+   "cortes": {
+    "descendentes_ate": 23,
+    "ascendentes_desde": 62
+   }
+  },
+  {
+   "iso": "RUS",
+   "nome": "Rússia",
+   "n_estrela": 0.978,
+   "zona": "Ponto de Equilíbrio Autossustentável (PEA)",
+   "zona_sigla": "PEA",
+   "n_base": 0.9566,
+   "ngii_obs": 0.7767,
+   "fator_geracional": 1.2315,
+   "fator_alocativo": 1.433,
+   "farol": "+",
+   "populacao_milhoes": 144.82,
+   "composicao": "C30/D70",
+   "cortes": {
+    "descendentes_ate": 22,
+    "ascendentes_desde": 61
+   }
+  },
+  {
+   "iso": "CHL",
+   "nome": "Chile",
+   "n_estrela": 0.977,
+   "zona": "Ponto de Equilíbrio Autossustentável (PEA)",
+   "zona_sigla": "PEA",
+   "n_base": 0.9546,
+   "ngii_obs": 1.7372,
+   "fator_geracional": 0.5495,
+   "fator_alocativo": 1.5867,
+   "farol": "+",
+   "populacao_milhoes": 19.765,
+   "composicao": "C100",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 60
+   }
+  },
+  {
+   "iso": "GBR",
+   "nome": "Reino Unido",
+   "n_estrela": 0.9667,
+   "zona": "Ponto de Equilíbrio Autossustentável (PEA)",
+   "zona_sigla": "PEA",
+   "n_base": 0.9345,
+   "ngii_obs": 1.0134,
+   "fator_geracional": 0.9222,
+   "fator_alocativo": null,
+   "farol": null,
+   "populacao_milhoes": 69.138,
+   "composicao": "C80/D20",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 60
+   }
+  },
+  {
+   "iso": "SWE",
+   "nome": "Suécia",
+   "n_estrela": 0.9613,
+   "zona": "Ponto de Equilíbrio Autossustentável (PEA)",
+   "zona_sigla": "PEA",
+   "n_base": 0.924,
+   "ngii_obs": 0.9672,
+   "fator_geracional": 0.9554,
+   "fator_alocativo": 1.1045,
+   "farol": "+",
+   "populacao_milhoes": 10.607,
+   "composicao": "C100",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 60
+   }
+  },
+  {
+   "iso": "FRA",
+   "nome": "França",
+   "n_estrela": 0.9093,
+   "zona": "Ponto de Equilíbrio Autossustentável (PEA)",
+   "zona_sigla": "PEA",
+   "n_base": 0.8268,
+   "ngii_obs": 0.906,
+   "fator_geracional": 0.9126,
+   "fator_alocativo": 0.9714,
+   "farol": "n",
+   "populacao_milhoes": 66.548,
+   "composicao": "C80/D20",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 60
+   }
+  },
+  {
+   "iso": "DEU",
+   "nome": "Alemanha",
+   "n_estrela": 0.7665,
+   "zona": "Tensão Acelerada",
+   "zona_sigla": "TA",
+   "n_base": 0.5875,
+   "ngii_obs": 0.5559,
+   "fator_geracional": 1.0567,
+   "fator_alocativo": 0.6801,
+   "farol": "-",
+   "populacao_milhoes": 84.552,
+   "composicao": "C20/D80",
+   "cortes": {
+    "descendentes_ate": 23,
+    "ascendentes_desde": 62
+   }
+  },
+  {
+   "iso": "CHN",
+   "nome": "China",
+   "n_estrela": 0.7368,
+   "zona": "Tensão Acelerada",
+   "zona_sigla": "TA",
+   "n_base": 0.5428,
+   "ngii_obs": 0.82,
+   "fator_geracional": 0.662,
+   "fator_alocativo": 2.365,
+   "farol": "+",
+   "populacao_milhoes": 1419.321,
+   "composicao": "B25/C60/D15",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 59
+   }
+  },
+  {
+   "iso": "POL",
+   "nome": "Polônia",
+   "n_estrela": 0.7328,
+   "zona": "Tensão Acelerada",
+   "zona_sigla": "TA",
+   "n_base": 0.5369,
+   "ngii_obs": 0.5673,
+   "fator_geracional": 0.9464,
+   "fator_alocativo": 1.0135,
+   "farol": "n",
+   "populacao_milhoes": 38.539,
+   "composicao": "B30/C70",
+   "cortes": {
+    "descendentes_ate": 20,
+    "ascendentes_desde": 59
+   }
+  },
+  {
+   "iso": "THA",
+   "nome": "Tailândia",
+   "n_estrela": 0.6757,
+   "zona": "Colapso de Narayama (PEC)",
+   "zona_sigla": "PEC",
+   "n_base": 0.4566,
+   "ngii_obs": 0.6707,
+   "fator_geracional": 0.6808,
+   "fator_alocativo": 1.8342,
+   "farol": "+",
+   "populacao_milhoes": 71.668,
+   "composicao": "B80/C20",
+   "cortes": {
+    "descendentes_ate": 19,
+    "ascendentes_desde": 56
+   }
+  },
+  {
+   "iso": "ITA",
+   "nome": "Itália",
+   "n_estrela": 0.6079,
+   "zona": "Colapso de Narayama (PEC)",
+   "zona_sigla": "PEC",
+   "n_base": 0.3696,
+   "ngii_obs": 0.3764,
+   "fator_geracional": 0.982,
+   "fator_alocativo": 0.7333,
+   "farol": "-",
+   "populacao_milhoes": 59.343,
+   "composicao": "C30/D70",
+   "cortes": {
+    "descendentes_ate": 22,
+    "ascendentes_desde": 61
+   }
+  },
+  {
+   "iso": "JPN",
+   "nome": "Japão",
+   "n_estrela": 0.5364,
+   "zona": "Colapso de Narayama (PEC)",
+   "zona_sigla": "PEC",
+   "n_base": 0.2877,
+   "ngii_obs": 0.3168,
+   "fator_geracional": 0.9083,
+   "fator_alocativo": 0.5019,
+   "farol": "-",
+   "populacao_milhoes": 123.753,
+   "composicao": "D60/E40",
+   "cortes": {
+    "descendentes_ate": 24,
+    "ascendentes_desde": 63
+   }
+  },
+  {
+   "iso": "KOR",
+   "nome": "Coreia do Sul",
+   "n_estrela": 0.4842,
+   "zona": "Colapso de Narayama (PEC)",
+   "zona_sigla": "PEC",
+   "n_base": 0.2344,
+   "ngii_obs": 0.4694,
+   "fator_geracional": 0.4994,
+   "fator_alocativo": 1.4371,
+   "farol": "+",
+   "populacao_milhoes": 51.718,
+   "composicao": "C30/D70",
+   "cortes": {
+    "descendentes_ate": 22,
+    "ascendentes_desde": 61
+   }
+  }
+ ]
+}

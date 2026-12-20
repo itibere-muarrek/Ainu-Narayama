@@ -10,7 +10,8 @@ css = re.search(r'<style>(.*?)</style>', ler(SAIDA / 'circularidade' / 'index.ht
 fig = re.search(r"SVG_N = '''(.*?)'''", ler(AQUI / 'montar_home.py'), re.S).group(1).replace('<svg ', '<svg class="ciclo" ', 1)
 home = ler(FONTE / 'home_base.html'); dado = lambda i: json.loads(re.search(rf'id="{i}">(.*?)</script>', home, re.S).group(1))
 NOME = {p['iso']: p['nome'] for p in dado('rank-data')['paises']}
-with open(RAIZ / 'data' / 'processed' / 'n_index_2024.csv', encoding='utf-8') as f: L = sorted(csv.DictReader(f), key=lambda r: -float(r['n_estrela']))
+import sys; sys.path.insert(0, str(RAIZ)); from src.registro_n import como_linhas
+L = sorted(como_linhas(), key=lambda r: -float(r['n_estrela']))  # registro único do N* (data/publicado/n_estrela.json)
 assert len(L) == 30 and all(r['codigo'] in NOME for r in L)
 v = lambda x, c=2: f'{float(x):.{c}f}'.replace('.', ',')
 far = lambda x: x.replace('-', '−') if x and x.lower() != 'nan' else 's/d'

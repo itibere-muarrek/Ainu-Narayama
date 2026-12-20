@@ -36,6 +36,7 @@ BASE = "https://ainu.systems"
 HOJE = date(2026, 12, 20)
 AUTOR = "Itiberê L. G. C. Muarrek"
 GITHUB = "https://github.com/itibere-muarrek/Ainu-Narayama/blob/main"
+from src.registro_n import como_dataframe  # noqa: E402
 CSV_N = RAIZ / "data" / "processed" / "n_index_2024.csv"
 
 ZONAS = [  # (nome PT do pipeline, faixa do N*)
@@ -196,7 +197,7 @@ TXT_N = {
 def pagina_indice(lang: str) -> str:
     T = TXT_N[lang]
     raiz = "../../" if lang == "en" else "../"
-    n = pd.read_csv(CSV_N).sort_values("n_estrela", ascending=False)
+    n = como_dataframe().sort_values("n_estrela", ascending=False)  # registro único do N*
     linhas = []
     for _, r in n.iterrows():
         zona = r["status"]
