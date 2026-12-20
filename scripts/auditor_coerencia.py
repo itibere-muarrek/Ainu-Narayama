@@ -52,6 +52,22 @@ def auditar(tese: str | None = None) -> list[str]:
     for iso, n in re.findall(r'data-i18n="country_(\w+)".*?<span class="country-nstar">([^<]*)</span>', s):
         if n != f"{P[iso.upper()]['n_estrela']:.2f}":
             dif.append(f"narayama.live, {iso.upper()}: {n} × registro {P[iso.upper()]['n_estrela']:.2f}")
+    # 4b. páginas por país do narayama.live e página com todos
+    for p in reg["paises"]:
+        import unicodedata
+        sl = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", p["nome"]).encode("ascii", "ignore").decode().lower()).strip("-")
+        f = RAIZ / "landing" / "narayama-live" / "pais" / sl / "index.html"
+        if not f.exists():
+            dif.append(f"narayama.live, página de {p['iso']} ausente ({sl})"); continue
+        m = re.search(r'<div class="big"><span class="num" data-n="([^"]+)"', f.read_text(encoding="utf-8"))
+        if not m or round(float(m.group(1)), 4) != p["n_estrela"]:
+            dif.append(f"narayama.live/pais/{sl}: {m and m.group(1)} × registro {p['n_estrela']}")
+    s = (RAIZ / "landing/narayama-live/paises/index.html").read_text(encoding="utf-8")
+    for iso, n in re.findall(r'data-i18n="p_(\w+)">[^<]*</a></td><td class="r"><span class="num" data-n="([^"]+)"', s):
+        if round(float(n), 4) != P[iso]["n_estrela"]:
+            dif.append(f"narayama.live/paises, {iso}: {n} × registro {P[iso]['n_estrela']}")
+    if s.count('data-i18n="p_') != 30:
+        dif.append("narayama.live/paises: a página não tem os 30 países")
     # 5. tese (opcional, arquivo local)
     if tese:
         import docx

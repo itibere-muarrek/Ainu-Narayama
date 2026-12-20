@@ -696,6 +696,7 @@
     .wrap { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 0; }
     .sec-head { margin-bottom: 1.6rem; }
     .sec-head .section-title { margin-bottom: 0.5rem; }
+    a.country-name { color: inherit; text-decoration: underline; text-decoration-color: rgba(13,27,42,.35); text-underline-offset: 2px; }
     .reg-n { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--muted, #667); text-align: center; } /* REGN */
     .zgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; align-items: start; }
     .zhead { font-size: 0.78rem; font-weight: 600; line-height: 1.3; color: var(--ink); text-align: center; min-height: 3.1rem; display: flex; align-items: flex-end; justify-content: center; }
@@ -824,8 +825,8 @@
     <h2 class="section-title" data-i18n="snapshot_title">Onde os 12 países estão agora</h2>
     <p class="section-sub" data-i18n="snapshot_obs">Valores observados (N*_Obs), calculados das fontes oficiais sem ajustes. Zonas provisórias (teste F4).</p>
   </div>
-  <div class="zgrid"><div class="zcol"><div class="zhead" data-i18n="zone_peec">Saturação</div><div class="zrange">≥ 2.00</div><div class="zcard" style="background:#ffd60a"><span class="country-flag">🇳🇬</span><span class="country-name" data-i18n="country_nga">Nigéria</span><span class="country-example-tag" data-i18n="example_tag">(exemplo)</span><span class="country-nstar">3.36</span></div><div class="zcard" style="background:#ffd60a"><span class="country-flag">🇲🇽</span><span class="country-name" data-i18n="country_mex">México</span><span class="country-example-tag" data-i18n="example_tag">(exemplo)</span><span class="country-nstar">2.26</span></div></div><div class="zcol"><div class="zhead" data-i18n="zone_tp">Tensão Populacional</div><div class="zrange">1.40 – 2.00</div><div class="zcard" style="background:#fff3cd"><span class="country-flag">🇮🇳</span><span class="country-name" data-i18n="country_ind">Índia</span><span class="country-nstar">1.71</span></div><div class="zcard" style="background:#fff3cd"><span class="country-flag">🇧🇷</span><span class="country-name" data-i18n="country_bra">Brasil</span><span class="country-nstar">1.43</span></div></div><div class="zcol"><div class="zhead" data-i18n="zone_pea">Equilíbrio</div><div class="zrange">0.90 – 1.40</div><div class="zcard" style="background:#cfe2ff"><span class="country-flag">🇨🇷</span><span class="country-name" data-i18n="country_cri">Costa Rica</span><span class="country-nstar">1.32</span></div><div class="zcard" style="background:#cfe2ff"><span class="country-flag">🇺🇸</span><span class="country-name" data-i18n="country_usa">Estados Unidos</span><span class="country-nstar">1.15</span></div><div class="zcard" style="background:#cfe2ff"><span class="country-flag">🇫🇷</span><span class="country-name" data-i18n="country_fra">França</span><span class="country-example-tag" data-i18n="example_tag">(exemplo)</span><span class="country-nstar">0.91</span></div><div class="zcard" style="background:#cfe2ff"><span class="country-flag">🇦🇷</span><span class="country-name" data-i18n="country_arg">Argentina</span><span class="country-nstar">1.25</span></div></div><div class="zcol"><div class="zhead" data-i18n="zone_ta">Tensão Acelerada</div><div class="zrange">0.71 – 0.90</div><div class="zcard" style="background:#ffdba8"><span class="country-flag">🇨🇳</span><span class="country-name" data-i18n="country_chn">China</span><span class="country-nstar">0.74</span></div></div><div class="zcol"><div class="zhead" data-i18n="zone_pec">Colapso de Narayama (PEC)</div><div class="zrange">&lt; 0.71</div><div class="zcard" style="background:#f5c2c7"><span class="country-flag">🇯🇵</span><span class="country-name" data-i18n="country_jpn">Japão</span><span class="country-nstar">0.54</span></div><div class="zcard" style="background:#f5c2c7"><span class="country-flag">🇮🇹</span><span class="country-name" data-i18n="country_ita">Itália</span><span class="country-nstar">0.61</span></div><div class="zcard" style="background:#f5c2c7"><span class="country-flag">🇰🇷</span><span class="country-name" data-i18n="country_kor">Coreia do Sul</span><span class="country-nstar">0.48</span></div></div></div>
-<!-- REGN-BEGIN --><p class="reg-n"><span data-i18n="reg_n">N*: dados de 2024 (ONU, WPP 2024) · atualizado em 20/12/2026 ·</span> <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/data/publicado/n_estrela.csv" target="_blank" rel="noopener" data-i18n="reg_n_csv">baixar os dados (CSV)</a></p><!-- REGN-END -->
+  <div class="zgrid"><div class="zcol"><div class="zhead" data-i18n="zone_peec">Saturação</div><div class="zrange">≥ 2.00</div><div class="zcard" style="background:#ffd60a"><span class="country-flag">🇳🇬</span><a class="country-name" href="/pais/nigeria/" data-i18n="country_nga">Nigéria</a><span class="country-example-tag" data-i18n="example_tag">(exemplo)</span><span class="country-nstar">3.36</span></div><div class="zcard" style="background:#ffd60a"><span class="country-flag">🇲🇽</span><a class="country-name" href="/pais/mexico/" data-i18n="country_mex">México</a><span class="country-example-tag" data-i18n="example_tag">(exemplo)</span><span class="country-nstar">2.26</span></div></div><div class="zcol"><div class="zhead" data-i18n="zone_tp">Tensão Populacional</div><div class="zrange">1.40 – 2.00</div><div class="zcard" style="background:#fff3cd"><span class="country-flag">🇮🇳</span><a class="country-name" href="/pais/india/" data-i18n="country_ind">Índia</a><span class="country-nstar">1.71</span></div><div class="zcard" style="background:#fff3cd"><span class="country-flag">🇧🇷</span><a class="country-name" href="/pais/brasil/" data-i18n="country_bra">Brasil</a><span class="country-nstar">1.43</span></div></div><div class="zcol"><div class="zhead" data-i18n="zone_pea">Equilíbrio</div><div class="zrange">0.90 – 1.40</div><div class="zcard" style="background:#cfe2ff"><span class="country-flag">🇨🇷</span><a class="country-name" href="/pais/costa-rica/" data-i18n="country_cri">Costa Rica</a><span class="country-nstar">1.32</span></div><div class="zcard" style="background:#cfe2ff"><span class="country-flag">🇺🇸</span><a class="country-name" href="/pais/estados-unidos/" data-i18n="country_usa">Estados Unidos</a><span class="country-nstar">1.15</span></div><div class="zcard" style="background:#cfe2ff"><span class="country-flag">🇫🇷</span><a class="country-name" href="/pais/franca/" data-i18n="country_fra">França</a><span class="country-example-tag" data-i18n="example_tag">(exemplo)</span><span class="country-nstar">0.91</span></div><div class="zcard" style="background:#cfe2ff"><span class="country-flag">🇦🇷</span><a class="country-name" href="/pais/argentina/" data-i18n="country_arg">Argentina</a><span class="country-nstar">1.25</span></div></div><div class="zcol"><div class="zhead" data-i18n="zone_ta">Tensão Acelerada</div><div class="zrange">0.71 – 0.90</div><div class="zcard" style="background:#ffdba8"><span class="country-flag">🇨🇳</span><a class="country-name" href="/pais/china/" data-i18n="country_chn">China</a><span class="country-nstar">0.74</span></div></div><div class="zcol"><div class="zhead" data-i18n="zone_pec">Colapso de Narayama (PEC)</div><div class="zrange">&lt; 0.71</div><div class="zcard" style="background:#f5c2c7"><span class="country-flag">🇯🇵</span><a class="country-name" href="/pais/japao/" data-i18n="country_jpn">Japão</a><span class="country-nstar">0.54</span></div><div class="zcard" style="background:#f5c2c7"><span class="country-flag">🇮🇹</span><a class="country-name" href="/pais/italia/" data-i18n="country_ita">Itália</a><span class="country-nstar">0.61</span></div><div class="zcard" style="background:#f5c2c7"><span class="country-flag">🇰🇷</span><a class="country-name" href="/pais/coreia-do-sul/" data-i18n="country_kor">Coreia do Sul</a><span class="country-nstar">0.48</span></div></div></div>
+<!-- REGN-BEGIN --><p class="reg-n"><span data-i18n="reg_n">N*: dados de 2024 (ONU, WPP 2024) · atualizado em 20/12/2026 ·</span> <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/data/publicado/n_estrela.csv" target="_blank" rel="noopener" data-i18n="reg_n_csv">baixar os dados (CSV)</a> · <a href="/paises/" data-i18n="reg_n_todos">Todos os 30 países</a></p><!-- REGN-END -->
   <div class="btn-row cta-row">
     <div class="btn-group">
       <a class="btn-primary lang-link" data-base="https://narayama-live.onrender.com" href="https://narayama-live.onrender.com" target="_blank" rel="noopener" data-i18n="n_cta">Ver a Tabela Geracional completa</a>
@@ -881,6 +882,7 @@ const i18n = {
   pt: {
     reg_n: "N*: dados de 2024 (ONU, WPP 2024) · atualizado em 20/12/2026 ·", // REGN
     reg_n_csv: "baixar os dados (CSV)", // REGN
+    reg_n_todos: "Todos os 30 países", // REGN
     nov_ultima: "Última atualização: 03/12/2026", // NOV
     nov_novo: "Novo:", // NOV
     nov_lista: "<li>Publicações: Paper 3, “O emprego que nascerá”.</li><li>Renovação insuficiente (“Como ler o N*”) e, no app, “estoque não é fluxo”.</li>", // NOV
@@ -945,6 +947,7 @@ const i18n = {
   en: {
     reg_n: "N*: 2024 data (UN, WPP 2024) · updated 20 Dec 2026 ·", // REGN
     reg_n_csv: "download the data (CSV)", // REGN
+    reg_n_todos: "All 30 countries", // REGN
     nov_ultima: "Last updated: 3 Dec 2026", // NOV
     nov_novo: "New:", // NOV
     nov_lista: "<li>Publications: Paper 3, “The job that will be born”.</li><li>Insufficient renewal (“How to read N*”) and, in the app, “a stock is not a flow”.</li>", // NOV
@@ -1009,6 +1012,7 @@ const i18n = {
   es: {
     reg_n: "N*: datos de 2024 (ONU, WPP 2024) · actualizado el 20/12/2026 ·", // REGN
     reg_n_csv: "descargar los datos (CSV)", // REGN
+    reg_n_todos: "Los 30 países", // REGN
     nov_ultima: "Última actualización: 03/12/2026", // NOV
     nov_novo: "Novedades:", // NOV
     nov_lista: "<li>Publicaciones: Paper 3, «The job that will be born».</li><li>Renovación insuficiente («Cómo leer el N*») y, en la app, «el stock no es el flujo».</li>", // NOV
@@ -1073,6 +1077,7 @@ const i18n = {
   fr: {
     reg_n: "N* : données 2024 (ONU, WPP 2024) · mis à jour le 20/12/2026 ·", // REGN
     reg_n_csv: "télécharger les données (CSV)", // REGN
+    reg_n_todos: "Les 30 pays", // REGN
     nov_ultima: "Dernière mise à jour : 03/12/2026", // NOV
     nov_novo: "Nouveau :", // NOV
     nov_lista: "<li>Publications : Paper 3, « The job that will be born ».</li><li>Renouvellement insuffisant (« Comment lire le N* ») et, dans l’application, « un stock n’est pas un flux ».</li>", // NOV
@@ -1137,6 +1142,7 @@ const i18n = {
   ko: {
     reg_n: "N*: 2024년 데이터 (UN, WPP 2024) · 2026년 12월 20일 업데이트 ·", // REGN
     reg_n_csv: "데이터 다운로드 (CSV)", // REGN
+    reg_n_todos: "30개국 전체", // REGN
     nov_ultima: "최종 업데이트: 2026년 12월 3일", // NOV
     nov_novo: "새 소식:", // NOV
     nov_lista: "<li>출판물: Paper 3, ‘The job that will be born’.</li><li>불충분한 갱신(‘N* 읽는 법’)과, 앱의 ‘저량은 유량이 아니다’.</li>", // NOV
@@ -1201,6 +1207,7 @@ const i18n = {
   it: {
     reg_n: "N*: dati 2024 (ONU, WPP 2024) · aggiornato il 20/12/2026 ·", // REGN
     reg_n_csv: "scarica i dati (CSV)", // REGN
+    reg_n_todos: "Tutti i 30 paesi", // REGN
     nov_ultima: "Ultimo aggiornamento: 03/12/2026", // NOV
     nov_novo: "Novità:", // NOV
     nov_lista: "<li>Pubblicazioni: Paper 3, «The job that will be born».</li><li>Rinnovamento insufficiente («Come leggere l'N*») e, nell'app, «lo stock non è il flusso».</li>", // NOV
@@ -1265,6 +1272,7 @@ const i18n = {
   zh: {
     reg_n: "N*：2024年数据（联合国，WPP 2024）· 2026年12月20日更新 ·", // REGN
     reg_n_csv: "下载数据（CSV）", // REGN
+    reg_n_todos: "全部30个国家", // REGN
     nov_ultima: "最近更新：2026年12月3日", // NOV
     nov_novo: "新增：", // NOV
     nov_lista: "<li>出版物：Paper 3《The job that will be born》。</li><li>更新不足（“如何解读N*”），以及应用内的“存量不是流量”。</li>", // NOV
@@ -1329,6 +1337,7 @@ const i18n = {
   ja: {
     reg_n: "N*：2024年データ（国連、WPP 2024）· 2026年12月20日更新 ·", // REGN
     reg_n_csv: "データをダウンロード（CSV）", // REGN
+    reg_n_todos: "全30か国", // REGN
     nov_ultima: "最終更新：2026年12月3日", // NOV
     nov_novo: "新着：", // NOV
     nov_lista: "<li>出版物：Paper 3「The job that will be born」。</li><li>不十分な更新（「N*の読み方」）と、アプリ内の「ストックはフローではない」。</li>", // NOV
@@ -1393,6 +1402,7 @@ const i18n = {
   fi: {
     reg_n: "N*: vuoden 2024 tiedot (YK, WPP 2024) · päivitetty 20.12.2026 ·", // REGN
     reg_n_csv: "lataa tiedot (CSV)", // REGN
+    reg_n_todos: "Kaikki 30 maata", // REGN
     nov_ultima: "Viimeksi päivitetty: 3.12.2026", // NOV
     nov_novo: "Uutta:", // NOV
     nov_lista: "<li>Julkaisut: Paper 3, ”The job that will be born”.</li><li>Riittämätön uusiutuminen (”Näin luet N*:ää”) ja sovelluksessa ”kanta ei ole virta”.</li>", // NOV

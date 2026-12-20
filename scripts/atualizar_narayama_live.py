@@ -15,6 +15,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from src.registro_n import carregar  # noqa: E402
+sys.path.insert(0, str(RAIZ / "scripts" / "narayama_live"))
+from gerar_paises import T as TXT_PAISES, slug  # noqa: E402
 
 PAGINA = RAIZ / "landing" / "narayama-live" / "index.html"
 COLUNA = {"zone_peec": "PEEC", "zone_tp": "TP", "zone_pea": "PEA", "zone_ta": "TA", "zone_pec": "PEC"}
@@ -62,7 +64,8 @@ def linha_de_dados(s: str, atualizado: str) -> str:
     s = re.sub(r"^[ \t]*reg_n\w*: .*// REGN\n", "", s, flags=re.M)
     t, l = LINHA["pt"]
     html = (f'\n<!-- REGN-BEGIN --><p class="reg-n"><span data-i18n="reg_n">{t.format(d=data_fmt(atualizado, "pt"))}</span> '
-            f'<a href="{CSV_URL}" target="_blank" rel="noopener" data-i18n="reg_n_csv">{l}</a></p><!-- REGN-END -->')
+            f'<a href="{CSV_URL}" target="_blank" rel="noopener" data-i18n="reg_n_csv">{l}</a> · '
+            f'<a href="/paises/" data-i18n="reg_n_todos">{TXT_PAISES["todos"][0]}</a></p><!-- REGN-END -->')
     fim = re.search(r'<div class="zgrid">.*?</div></div></div>', s, re.S); s = s[:fim.end()] + html + s[fim.end():]
     css = "    .reg-n { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--muted, #667); text-align: center; } /* REGN */\n"
     i = s.index("    .zgrid {"); s = s[:i] + css + s[i:]
@@ -70,7 +73,8 @@ def linha_de_dados(s: str, atualizado: str) -> str:
         m = re.search(rf"^(\s*){lang}: \{{\n", s, flags=re.M); assert m, lang
         t, l = LINHA[lang]; ind = m.group(1) + "  "
         chaves = (f'{ind}reg_n: {json.dumps(t.format(d=data_fmt(atualizado, lang)), ensure_ascii=False)}, // REGN\n'
-                  f'{ind}reg_n_csv: {json.dumps(l, ensure_ascii=False)}, // REGN\n')
+                  f'{ind}reg_n_csv: {json.dumps(l, ensure_ascii=False)}, // REGN\n'
+                  f'{ind}reg_n_todos: {json.dumps(TXT_PAISES["todos"][["pt", "en", "es", "fr", "it", "zh", "ja", "ko", "fi"].index(lang)], ensure_ascii=False)}, // REGN\n')
         s = s[:m.end()] + chaves + s[m.end():]
     return s.replace("\n", nl)
 
@@ -85,6 +89,11 @@ def main() -> None:
     for _, iso, a, b in reversed(lista):
         s = s[:a] + f"{reg[iso]['n_estrela']:.2f}" + s[b:]
     s = linha_de_dados(s, registro["atualizado_em"])
+    # nome de cada cartão leva à página do país (/pais/<slug>/)
+    s = re.sub(r'<(?:span|a) class="country-name"(?: href="[^"]*")? data-i18n="country_(\w+)">([^<]*)</(?:span|a)>',
+               lambda m: f'<a class="country-name" href="/pais/{slug(reg[m.group(1).upper()]["nome"])}/" data-i18n="country_{m.group(1)}">{m.group(2)}</a>', s)
+    if "a.country-name" not in s:
+        s = s.replace("    .zgrid {", "    a.country-name { color: inherit; text-decoration: underline; text-decoration-color: rgba(13,27,42,.35); text-underline-offset: 2px; }\n    .zgrid {", 1)
     if s != bruto:
         PAGINA.write_bytes(s.encode("utf-8"))
     print(f"narayama.live: {len(lista)} cartões conferidos" + (", valores atualizados" if s != bruto else ", sem mudança"))
