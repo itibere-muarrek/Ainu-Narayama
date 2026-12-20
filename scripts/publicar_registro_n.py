@@ -19,7 +19,7 @@ from src.registro_n import publicar  # noqa: E402
 def main() -> None:
     mudou = publicar()
     print("registro do N*:", "atualizado" if mudou else "sem mudança")
-    passos = ["scripts/narayama_live/gerar_paises.py", "scripts/atualizar_narayama_live.py"]
+    passos = ["scripts/narayama_live/gerar_paises.py", "scripts/narayama_live/gerar_tabela_geracional.py", "scripts/atualizar_narayama_live.py"]
     if "--paginas" in sys.argv:
         passos += ["scripts/gerar_ranking_landing.py", "scripts/gerar_paginas_conceitos.py", "scripts/site_ainu/montar_site.py"]
     for p in passos:
