@@ -44,7 +44,26 @@ def test_saida():
     assert d.ivat_cadeia.between(0, 1).all()
 
 
+def test_setores():
+    """IVAT aplicado nos 7 grupos (src/ivat_aplicado_setores.py)."""
+    d = pd.read_csv("data/ivat/processed/ivat_aplicado_setores.csv")
+    assert d.setor.nunique() == 7 and d.pais_a.nunique() >= 23 and (d.pais_a != d.pais_b).all()
+    assert not d.duplicated(["pais_a", "pais_b", "setor"]).any()
+    assert (d[["falta_trabalho", "falta_automacao_pp", "ivat_direto", "ivat_cadeia"]] >= 0).all().all()
+    assert np.allclose(d.ivat_direto, d.parte_trabalho * d.falta_trabalho + d.parte_capital * d.falta_automacao_pp / 100, atol=1e-5)
+    assert np.allclose(d.ivat_cadeia - d.trabalho_cadeia, d.automacao, atol=3e-6)
+    # sem falta nos dois blocos, o IVAT é zero
+    z = d[(d.falta_trabalho == 0) & (d.falta_automacao_pp == 0)]
+    assert len(z) and (z.ivat_cadeia == 0).all()
+    # mesmas partes do setor C29 e mesmo bloco de automação do cálculo automotivo (Brasil × 3 parceiros)
+    k = d[(d.pais_a == "BRA") & (d.setor == "G3_autopecas")].set_index("pais_b")
+    a = ia.calcular({p: k.L_setor[p] for p in ("CHN", "USA", "ARG")}).query("setor == 'autopecas'").set_index("pais_b")
+    for p, (sl, va, sl_va) in ia.SETOR.items():
+        assert abs(k.parte_trabalho[p] - sl) < 1e-3 and abs(k.parte_capital[p] - va * (1 - sl_va)) < 2e-3, p
+        assert abs(k.automacao[p] - a.sobretaxa_automacao[p]) < 1e-3, p
+
+
 if __name__ == "__main__":
-    for f in (test_regras, test_arrecadacao, test_saida):
+    for f in (test_regras, test_arrecadacao, test_saida, test_setores):
         f()
         print(f"[ok] {f.__name__}")

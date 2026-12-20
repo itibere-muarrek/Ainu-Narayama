@@ -143,6 +143,11 @@ variável): IES_gap = (IES_A − IES_B)/(IES_A + IES_B), α = 1,0, teto de ±50%
 período; 72 cenários alternativos. Atenção: este τ(T) é a **taxa do IVAT ao longo do tempo**, não a alíquota de
 imputação τ da seção 2.
 
+**IVAT aplicado nos 7 grupos (20/12/2026).** `data/ivat/processed/ivat_aplicado_setores.csv` (`src/ivat_aplicado_setores.py`): blocos de
+trabalho e de automação, 24 países A × 22 parceiros B, em duas leituras (trabalho direto do setor e trabalho na cadeia). Usa deveres de fonte
+comparável entre 25 países; o automotivo detalhado (`ivat_aplicado_automotivo.csv`) usa o catálogo de deveres de 4 países, e os dois não se
+substituem. Sem ambiente, imposto de renda e imposto de importação por setor.
+
 **URSS — Unidade de Reprodução Social Sustentável.** Estrutura familiar e civil responsável pela formação de Capital
 Humano Relacional; destinatária prioritária da receita do IVAT (Anexo 7).
 

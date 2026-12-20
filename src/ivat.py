@@ -238,6 +238,12 @@ def main() -> None:
             print(f"[ok] trabalhista_pais.csv: custo dos deveres por hora em {pt.custo_dever_hora.notna().sum()} países")
             print(f"[ok] ivat_trabalhista.csv: {len(st)} pares A × B × grupo da Tabela 7.1")
 
+            # IVAT aplicado (trabalho + automação) nos 7 grupos (src/ivat_aplicado_setores.py)
+            from src import ivat_aplicado_setores as aps
+            ap = aps.calcular(st, s, pe, GRUPOS_7_1, ANO_SETOR)
+            ap.to_csv(OUT / "ivat_aplicado_setores.csv", **kw)
+            print(f"[ok] ivat_aplicado_setores.csv: {len(ap)} linhas, {ap.pais_b.nunique()} parceiros")
+
 
 
 if __name__ == "__main__":
