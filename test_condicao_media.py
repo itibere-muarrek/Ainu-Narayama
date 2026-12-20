@@ -51,7 +51,7 @@ def test_traducoes_da_pagina_completas():
             assert "N*" not in texto.replace("N\\*", ""), f"{chave}/{lg}: asterisco do N* sem escape"
         assert (tcm("cm_nota_idioma", lg) == "") == (lg == "pt"), lg
         assert tcm("cm_ler", lg).count("\n") == 3, f"cm_ler/{lg}: devem ser 4 itens"
-        assert "CRI = C50/D50" in tcm("cm_aviso", lg) and "2026-11-10" in tcm("cm_aviso", lg)
+        assert "CRI = C30/D70" in tcm("cm_aviso", lg) and "2026-11-10" in tcm("cm_aviso", lg)
 
 
 def test_sem_migracao_e_razao_de_sucessao():
