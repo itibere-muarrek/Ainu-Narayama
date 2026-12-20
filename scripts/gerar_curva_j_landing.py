@@ -23,7 +23,7 @@ sys.path.insert(0, str(RAIZ))
 
 from src.emprego_paper3 import PARAMETROS, curva_j  # noqa: E402
 
-PAGINA = RAIZ / "landing" / "ainu-systems" / "index.html"
+PAGINA = RAIZ / "site_ainu" / "home_base.html"  # fonte; depois rode scripts/site_ainu/montar_site.py
 PAISES = ["CRI", "ITA", "KOR"]
 ISO2 = {"CRI": "CR", "ITA": "IT", "KOR": "KR"}
 IDIOMAS = ["pt", "en", "es", "fr", "ko", "it", "zh", "ja", "fi"]

@@ -1229,10 +1229,71 @@
     .novidades .nov-lista li.nov-todas::before { content: ""; margin: 0; }
     .novidades .nov-lista li.nov-todas a { font-weight: 600; }
     /* NOV-CSS-END */
-  </style>
+  
+/* ─── home de 20/12/2026 ─── */
+.hero { min-height: 0; padding-bottom: 0; }
+.hero .stats-strip { width: 100%; }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; align-items: stretch; }
+.tema { background: var(--white); border: 1px solid var(--divider); border-top: 3px solid var(--sky); border-radius: var(--radius); padding: 1.3rem 1.2rem; display: grid; grid-template-rows: subgrid; grid-row: span 6; text-align: center; }
+.tres-topo { row-gap: 0; }
+.tema p.tema-sub { font-size: 1.02rem; font-weight: 600; line-height: 1.35; color: var(--ink); margin-top: 0.15rem; }
+.tema h2 { font-size: 1.9rem; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.tema svg { width: 100%; max-width: 320px; margin: 0.6rem auto; align-self: center; } .tema svg.ciclo { width: calc(100% + 1.2rem); max-width: 400px; margin-left: -0.6rem; margin-right: -0.6rem; justify-self: center; } .tema svg.ciclo text { font-size: 12.5px !important; } @media (max-width: 640px) { .tema svg.ciclo { width: 100%; margin-left: 0; margin-right: 0; } .tema svg.ciclo text { font-size: 0 !important; } }
+.tema svg text.c { font-weight: 700; font-size: 13px; fill: var(--ink); }
+.tema svg text { text-anchor: middle; font-size: 11.5px; fill: var(--ink-soft); } .tema svg text.t { font-weight: 600; fill: var(--ink); }
+.tema p { font-size: 0.9rem; line-height: 1.55; color: var(--ink-soft); } .tema p.tema-q { font-size: 1.02rem; font-weight: 600; color: var(--ink); margin-bottom: 0.4rem; }
+.tema-fig { align-self: center; } .tema-fig svg { display: block; margin-top: 0; margin-bottom: 0; } .tema p.tema-dado { margin-bottom: 0.8rem; font-size: 0.8rem; line-height: 1.4; color: var(--ink); }
+@media (max-width: 640px) { .tema p.tema-dado { font-size: 0.64rem; } }
+.tema .news-link { margin-top: auto; padding-top: 0.8rem; } .news-link.falta { color: var(--ink-soft); font-weight: 400; font-style: italic; }
+.tres-dados .news + .news { margin-top: 0; } .tres-dados .news { border-top-width: 1px; border-top-color: var(--divider); display: flex; flex-direction: column; }
+.tres-dados .rank { --rk-name: 6.3rem; }
+.tres-dados .news-link { margin-top: auto; padding-top: 0.8rem; }
+#n1-body .news-text + .news-text { display: none; } /* a segunda frase fica na página completa */
+#n1-body .news-tab { font-size: 0.76rem; } #n1-body .news-tab thead small { min-height: 3.9em; font-size: 0.66rem; }
+.passo { padding: 0.85rem 0; border-top: 1px solid var(--divider); } .passo:first-child { border-top: 0; padding-top: 0.2rem; }
+.passo h3 { font-size: 0.92rem; font-weight: 600; color: var(--ink); display: flex; gap: 0.5rem; align-items: center; }
+.passo h3 i { width: 0.7rem; height: 0.7rem; border-radius: 50%; flex: none; }
+.passo p { font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); margin-top: 0.3rem; }
+.passo .de-para { font-size: 1.5rem; font-weight: 600; color: var(--ink); margin-top: 0.2rem; } .de-para span { color: var(--ink-soft); font-weight: 400; }
+.bar { display: grid; grid-template-columns: 6.6rem minmax(0,1fr) 3.9rem; gap: 0.5rem; align-items: center; font-size: 0.76rem; color: var(--ink-soft); margin-top: 0.4rem; }
+.bar b { color: var(--ink); text-align: right; font-size: 0.86rem; white-space: nowrap; } .bar div { height: 0.8rem; background: var(--paper); border-radius: 3px; position: relative; }
+.bar div i { display: block; height: 100%; border-radius: 3px; } .bar div u { position: absolute; top: -3px; bottom: -3px; border-left: 2px dashed var(--ink); }
+#n1-body, #n3-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+#n1-body .news-tab th, #n1-body .news-tab td { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+#n3-body .passo { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+#publicacoes { padding-top: 2.5rem; padding-bottom: 1rem; max-width: 1180px; }
+#publicacoes .box > :not(.paper-top):not(.paper-t):not(.paper-m) { display: none; } /* só título e data; resumo e PDFs na página de cada paper */
+#publicacoes .trio { gap: 1.3rem; }
+/* 3 colunas sempre: os três conceitos lidos em paralelo */
+@media (max-width: 1080px) {
+  .hero-body { padding-left: 1rem; padding-right: 1rem; } .tres { gap: 0.7rem; }
+  .tema { padding: 1rem 0.8rem; } .tema h2 { font-size: 1.45rem; } .tema p { font-size: 0.82rem; } .tema p.tema-q { font-size: 0.92rem; } .tema p.tema-sub { font-size: 0.86rem; } .tema svg text { font-size: 11.5px; }
+  .tres-dados .rank { --rk-name: 5.4rem; --rk-val: 2.1rem; padding: 0.9rem 0.6rem; } .tres-dados .rk-row { font-size: 0.68rem; } .tres-dados .rk-val { font-size: 0.64rem; }
+  .tres-dados .news { padding: 0.9rem 0.7rem; } .tres-dados .news-title { font-size: 1rem; } .tres-dados .news-eyebrow { font-size: 0.62rem; letter-spacing: 0.06em; }
+  .tres-dados .cg-tab { font-size: 0.68rem; padding: 0.2rem 0.5rem; }
+  #n1-body .news-tab { font-size: 0.68rem; } #n1-body .news-tab thead small { font-size: 0.58rem; } #n1-body .news-text { font-size: 0.8rem; }
+  #n1-body .news-tab col.news-nome { width: 37%; } #n1-body .news-tab tbody th { font-size: 0.62rem; overflow-wrap: normal; } #n1-body .news-tab i { display: block; margin-bottom: 0.15rem; }
+  #publicacoes { padding-left: 1rem; padding-right: 1rem; } #publicacoes .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; } #publicacoes .box { padding: 1rem 0.9rem; } #publicacoes .paper-t { font-size: 0.86rem; }
+  .bar { grid-template-columns: minmax(0,1fr) auto; } .bar span { grid-column: 1 / 3; margin-bottom: -0.35rem; }
+}
+@media (max-width: 640px) {
+  .hero-body { padding-left: 0.6rem; padding-right: 0.6rem; }
+  .tres { gap: 0.35rem; } .tema { padding: 0.7rem 0.3rem; } .tema h2 { font-size: 0.95rem; } .tema svg text, .tema svg text.c { font-size: 0; } .tema p.tema-sub { font-size: 0.68rem; } .tres-topo { row-gap: 0; } .tema p.tema-q { font-size: 0.74rem; line-height: 1.35; } .tema p { font-size: 0.68rem; line-height: 1.4; } .tema .news-link { font-size: 0.7rem; }
+  #publicacoes .trio { grid-template-columns: minmax(0, 1fr); }
+  .tres-dados { min-width: 0; width: 100%; max-width: calc(100vw - 1.2rem); grid-template-columns: repeat(3, 86%); overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.7rem; padding-bottom: 0.6rem; } .tres-dados > * { scroll-snap-align: start; }
+}
+@media (max-width: 640px) { .stats-strip { flex-wrap: nowrap; } .stat-item { min-width: 0; padding: 1rem 0.4rem; } .stat-label { font-size: 0.6rem; letter-spacing: 0.05em; } }
+</style>
 </head>
 
 <body>
+<script>
+(function () {
+  var d = {'#contribuicao': 'contribuicao/', '#cg-quem': 'contribuicao/#cg-quem', '#pressao': 'pressao/', '#pesquisa': 'pesquisa/', '#simulacoes': 'simulacoes/', '#framework': 'framework/'}[location.hash];
+  if (d) location.replace(d.split('#')[0] + location.search + (d.split('#')[1] ? '#' + d.split('#')[1] : ''));
+})();
+</script>
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="flor-narayama" viewBox="0 0 120 120">
@@ -1256,9 +1317,9 @@
   <a class="nav-logo" href="#inicio">AINU.SYSTEMS</a>
   <div class="nav-menu">
     <a class="nav-link" href="#inicio" data-i18n="nav_inicio">Início</a>
-    <a class="nav-link" href="#pesquisa" data-i18n="nav_pesquisa">Pesquisa</a>
-    <a class="nav-link" href="#simulacoes" data-i18n="nav_simulacoes">Simulações</a>
-    <a class="nav-link" href="#framework" data-i18n="nav_framework">Framework</a>
+    <a class="nav-link" href="pesquisa/" data-i18n="nav_pesquisa">Pesquisa</a>
+    <a class="nav-link" href="simulacoes/" data-i18n="nav_simulacoes">Simulações</a>
+    <a class="nav-link" href="framework/" data-i18n="nav_framework">Framework</a>
     <a class="nav-link" href="#publicacoes" data-i18n="nav_publicacoes">Publicações</a>
   </div>
   <div class="nav-right">
@@ -1290,12 +1351,105 @@
     <!-- NOV-ANCHOR -->
     <!-- NOV-BEGIN -->
     <div class="novidades">
-      <p class="nov-data" data-i18n="nov_ultima">Última atualização: 08/12/2026</p>
+      <p class="nov-data" data-i18n="nov_ultima">Última atualização: 20/12/2026</p>
       <p class="nov-rotulo" data-i18n="nov_novo">Novo:</p>
-      <ul class="nov-lista" data-i18n="nov_lista"><li>Página inicial: quem paga o consumo dos Descendentes em quatro países (<a href="#cg-quem">ver</a>).</li><li>No app (colaboradores): razão de suporte em 21 países, Tendência e Meta.</li><li class="nov-todas"><a href="novidades/">Todas as novidades →</a></li></ul>
+      <ul class="nov-lista" data-i18n="nov_lista"><li>Nova página inicial: N*, URSS e circularidade.</li><li>Páginas novas: <a href="urss/">URSS</a> e <a href="circularidade/">circularidade</a>.</li><li class="nov-todas"><a href="novidades/">Todas as novidades →</a></li></ul>
     </div>
     <!-- NOV-END -->
-    <div class="hero-grid">
+<div class="tres tres-topo">
+  <article class="tema"><h2>N*</h2><p class="tema-sub" data-i18n="nv_n_sub">Índice de Narayama</p><div class="tema-fig"><svg viewBox="0 0 300 120">
+<rect x="20" y="52" width="97" height="16" rx="3" fill="#f5c2c7"/><rect x="119" y="46" width="64" height="28" rx="3" fill="#1B6CA8"/><rect x="185" y="52" width="95" height="16" rx="3" fill="#ffe9a8"/>
+<text x="118" y="92" class="r" data-i18n="nv_f_090">0,90</text><text x="184" y="92" class="r" data-i18n="nv_f_140">1,40</text><text x="151" y="34" class="t" data-max="74" data-i18n="nv_f_eq">equilíbrio</text><text x="66" y="34" class="r" data-max="92" data-i18n="nv_f_enc">encolhe</text><text x="234" y="34" class="r" data-max="90" data-i18n="nv_f_cre">cresce</text></svg><p class="tema-dado" data-i18n="nv_dado">Coreia do Sul, com a fecundidade de hoje: de 29,0 para 5,5 milhões de contribuintes até 2099 (cenário)</p></div>
+    <p class="tema-q" data-i18n="nv_n_q">Um país que não oferece condições de reprodução no nível mínimo de reposição sobreviverá por quanto tempo?</p>
+    <p data-i18n="nv_n_p">De 0,90 a 1,40 há equilíbrio. Abaixo, a base geracional encolhe; acima, cresce além do que a sociedade consegue absorver.</p>
+    <a class="news-link" href="indice-narayama/" data-i18n="nv_l_ind">O índice →</a></article>
+  <article class="tema"><h2>URSS</h2><p class="tema-sub" data-i18n="nv_u_sub">Unidade de Reprodução Social Sustentável</p><svg viewBox="0 0 300 150">
+<defs><marker id="sa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3D5166"/></marker><marker id="sv" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#1baf7a"/></marker></defs>
+<circle cx="52" cy="90" r="20" fill="#1baf7a"/><circle cx="150" cy="90" r="30" fill="#2a78d6"/><circle cx="248" cy="90" r="20" fill="#4a3aa7"/>
+<path d="M116 90H78" stroke="#3D5166" stroke-width="1.8" fill="none" marker-end="url(#sa)"/><path d="M222 90H186" stroke="#3D5166" stroke-width="1.8" fill="none" marker-end="url(#sa)"/>
+<path d="M64 70C78 54 108 52 126 66" stroke="#1baf7a" stroke-width="2.6" fill="none" marker-end="url(#sv)"/><path d="M46 68C50 4 250 4 252 67" stroke="#1baf7a" stroke-width="2.6" fill="none" marker-end="url(#sv)"/>
+<text x="150" y="14" class="t" data-i18n="nv_f_sus">sustento</text><text x="98" y="50" class="t" data-max="76" data-i18n="nv_f_ret">retorno</text>
+<text x="52" y="138" class="r" data-max="92" data-i18n="nv_f_fil">filhos crescem</text><text x="150" y="138" class="t" data-max="94" data-i18n="nv_f_pai">pais educam</text><text x="248" y="138" class="r" data-max="94" data-i18n="nv_f_ido">idosos transmitem</text></svg>
+    <p class="tema-q" data-i18n="nv_u_q">Uma URSS é uma unidade econômica em si, que se autoalimenta perpetuando o ciclo geracional.</p>
+    <p data-i18n="nv_u_p">Filhos não são gastos, são um investimento que garante empregos correntes e o sustento dos futuros idosos e devem dar aos seus estruturadores retorno desse esforço.</p>
+    <a class="news-link" href="urss/" data-i18n="nv_l_con">O conceito →</a></article>
+  <article class="tema"><h2 data-i18n="nv_c_nome">Circularidade</h2><p class="tema-sub" data-i18n="nv_c_sub">Economia e ecologia são um mesmo ciclo</p><svg class="ciclo" viewBox="-10 0 380 150">
+<path d="M180 75C150 22 62 22 62 75S150 128 180 75Z" stroke="#1baf7a" stroke-width="5" fill="#e6f6ef"/><path d="M180 75C210 22 298 22 298 75S210 128 180 75Z" stroke="#2a78d6" stroke-width="5" fill="#e7f0fb"/>
+<path d="M54 69L62 83L70 69Z" fill="#1baf7a"/><path d="M290 69L298 83L306 69Z" fill="#2a78d6"/>
+<circle cx="180" cy="75" r="21" fill="#fff" stroke="#0D1B2A" stroke-width="1.6"/><text x="180" y="79" class="t">oikos</text>
+<text x="113" y="79" class="c" data-max="84" data-i18n="nv_f_fert">Fertilização</text><text x="246" y="79" class="c" data-max="80" data-i18n="nv_f_repo">Reposição</text>
+<text x="110" y="23" class="r" data-max="150" data-i18n="nv_f_casa">voltam à casa</text><text x="21" y="79" class="t" data-max="62" data-i18n="nv_f_form">Formação</text><text x="110" y="137" class="r" data-max="150" data-i18n="nv_f_solo">volta ao solo</text>
+<text x="250" y="23" class="t" data-max="130" data-i18n="nv_f_repr">reprodução</text><text x="339" y="79" class="t" data-max="62" data-i18n="nv_f_inst">Instrução</text><text x="250" y="137" class="t" data-max="130" data-i18n="nv_f_real">realização</text></svg>
+    <p class="tema-q" data-i18n="nv_c_q">As unidades de vida geradas retribuem para manter a fonte de criação fértil e promissora?</p>
+    <p data-i18n="nv_c_p">O não-retorno do filho à casa ou do nutriente ao solo são fenômenos de resultados similares.</p>
+    <a class="news-link" href="circularidade/" data-i18n="nv_l_con">O conceito →</a></article>
+</div>
+</div>
+<div class="stats-strip">
+    <div class="stat-item"><span class="stat-num">30</span><span class="stat-label" data-i18n="stat_n">países · índice N*</span></div>
+    <div class="stat-item"><span class="stat-num">11</span><span class="stat-label" data-i18n="stat_nta">países · contas por nascimentos</span></div>
+    <div class="stat-item"><span class="stat-num">9</span><span class="stat-label" data-i18n="stat_langs">idiomas</span></div>
+  </div>
+<div class="hero-body"><div class="tres tres-dados">
+<figure class="rank" id="rank">
+        <figcaption>
+          <span class="rank-title" data-i18n="rank_title">N*_Obs 2024 · 30 países</span>
+          <span class="rank-sub" data-i18n="rank_sub"></span>
+        </figcaption>
+        <div class="rank-plot" id="rank-plot" role="list"></div>
+        <div class="rank-axis" id="rank-axis" aria-hidden="true"></div>
+        <div class="rank-legend" id="rank-legend"></div>
+        <p class="rank-src"><span data-i18n="rank_src"></span> <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/data/processed/n_index_2024.csv" target="_blank" rel="noopener" data-i18n="rank_csv">Dados (CSV)</a></p>
+        <details class="rank-details">
+          <summary data-i18n="rank_table">Ver a tabela de dados</summary>
+          <div id="rank-table"></div>
+        </details>
+        <!-- RANK-DATA-BEGIN -->
+        <script type="application/json" id="rank-data">{"ano":2024,"max":5.0,"limiares":[0.71,0.9,1.4,2.0],"paises":[{"iso":"COD","iso2":"CD","nome":"República Democrática do Congo","n":4.5831,"z":"PEEC"},{"iso":"SAU","iso2":"SA","nome":"Arábia Saudita","n":4.0495,"z":"PEEC"},{"iso":"ETH","iso2":"ET","nome":"Etiópia","n":3.9963,"z":"PEEC"},{"iso":"NGA","iso2":"NG","nome":"Nigéria","n":3.3614,"z":"PEEC"},{"iso":"EGY","iso2":"EG","nome":"Egito","n":3.2633,"z":"PEEC"},{"iso":"PRY","iso2":"PY","nome":"Paraguai","n":2.4001,"z":"PEEC"},{"iso":"MEX","iso2":"MX","nome":"México","n":2.2557,"z":"PEEC"},{"iso":"ZAF","iso2":"ZA","nome":"África do Sul","n":2.1103,"z":"PEEC"},{"iso":"IRN","iso2":"IR","nome":"Irã","n":2.0471,"z":"PEEC"},{"iso":"MAR","iso2":"MA","nome":"Marrocos","n":2.0395,"z":"PEEC"},{"iso":"VNM","iso2":"VN","nome":"Vietnã","n":1.7891,"z":"TP"},{"iso":"IDN","iso2":"ID","nome":"Indonésia","n":1.7817,"z":"TP"},{"iso":"IND","iso2":"IN","nome":"Índia","n":1.7118,"z":"TP"},{"iso":"BRA","iso2":"BR","nome":"Brasil","n":1.4278,"z":"TP"},{"iso":"AUS","iso2":"AU","nome":"Austrália","n":1.3267,"z":"PEA"},{"iso":"CRI","iso2":"CR","nome":"Costa Rica","n":1.3229,"z":"PEA","p3":1},{"iso":"ARG","iso2":"AR","nome":"Argentina","n":1.2529,"z":"PEA"},{"iso":"USA","iso2":"US","nome":"Estados Unidos","n":1.1465,"z":"PEA"},{"iso":"RUS","iso2":"RU","nome":"Rússia","n":0.978,"z":"PEA"},{"iso":"CHL","iso2":"CL","nome":"Chile","n":0.977,"z":"PEA"},{"iso":"GBR","iso2":"GB","nome":"Reino Unido","n":0.9667,"z":"PEA"},{"iso":"SWE","iso2":"SE","nome":"Suécia","n":0.9613,"z":"PEA"},{"iso":"FRA","iso2":"FR","nome":"França","n":0.9093,"z":"PEA"},{"iso":"DEU","iso2":"DE","nome":"Alemanha","n":0.7665,"z":"TA"},{"iso":"CHN","iso2":"CN","nome":"China","n":0.7368,"z":"TA"},{"iso":"POL","iso2":"PL","nome":"Polônia","n":0.7328,"z":"TA"},{"iso":"THA","iso2":"TH","nome":"Tailândia","n":0.6757,"z":"PEC"},{"iso":"ITA","iso2":"IT","nome":"Itália","n":0.6079,"z":"PEC","p3":1},{"iso":"JPN","iso2":"JP","nome":"Japão","n":0.5364,"z":"PEC"},{"iso":"KOR","iso2":"KR","nome":"Coreia do Sul","n":0.4842,"z":"PEC","p3":1}]}</script>
+        <!-- RANK-DATA-END -->
+      </figure>
+<article class="news" aria-labelledby="n1-titulo">
+          <p class="news-eyebrow" data-i18n="cg_eyebrow">Contribuição entre gerações</p>
+          <h2 class="news-title" id="n1-titulo" data-i18n="pg_n1_titulo"></h2>
+          <div class="cg-tabs" id="n1-tabs" role="tablist"></div>
+          <div id="n1-body"></div>
+          <a class="news-link" href="contribuicao/"><span data-i18n="pg_n1_link"></span> →</a>
+        </article>
+<article class="news" aria-labelledby="n3-titulo">
+  <p class="news-eyebrow" data-i18n="nv_d_eye">Glocalização e circularidade</p>
+  <h2 class="news-title" id="n3-titulo" data-i18n="nv_d_tit">O retorno: nutrientes, filhos, empregos</h2>
+  <div class="cg-tabs" id="n3-tabs" role="tablist" aria-label="País"></div>
+  <div id="n3-body"></div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- ─── CONTRIBUIÇÃO ENTRE GERAÇÕES ───────────────────────────── -->
+<section class="wrap" id="publicacoes">
+  <div class="sec-head">
+    <p class="section-eyebrow">AINU.Systems Research</p>
+    <h2 class="section-title" data-i18n="papers_title">Publicações</h2>
+    <p class="section-sub" data-i18n="pub_sub">Uma agenda científica em desenvolvimento.</p>
+  </div>
+  <div class="trio">
+    <div class="box paper"><div class="paper-top"><span class="box-tag">PAPER 3</span></div><h3 class="paper-t"><a href="papers/emprego-nascera/" style="color:inherit">O emprego que nascerá: ciclo geracional, URSS e retorno do investimento parental em Costa Rica, Coreia do Sul e Itália</a></h3><p class="paper-st">The job that will be born: generational cycle, URSS, and return on parental investment in Costa Rica, South Korea, and Italy</p><div class="box-lines"><p data-i18n="p3_l1">Cada criança adicional sustenta de 0,19 a 0,31 empregos brutos por ano (teto de demanda) em Costa Rica, Coreia do Sul e Itália.</p><p data-i18n="p3_l2">O custo recai sobretudo sobre os pais: na Costa Rica, as transferências privadas financiam 61% do consumo de quem tem de 0 a 22 anos.</p><p data-i18n="p3_l3">Estudo exploratório e condicional; o N* é o ponto de partida, não a evidência.</p></div><p class="paper-m">Itiberê L. G. C. Muarrek · Working Paper · 11/2026</p><div class="box-foot"><p class="paper-card-mirror" data-i18n="p3_metodo">Método (base lógica e matemática): <a href="metodo-paper3/">ler a página</a></p><p class="paper-card-mirror" data-i18n="p3_row_full">Texto integral (PDF):</p><div class="btn-row"><a class="btn-ghost" href="papers/paper-emprego-nascera-integral-pt.pdf" target="_blank" rel="noopener">Português</a><a class="btn-ghost" href="papers/paper-emprego-nascera-integral-en.pdf" target="_blank" rel="noopener">English</a></div><p class="paper-card-mirror" data-i18n="p3_row_abr">Versão resumida (PDF):</p><div class="btn-row"><a class="btn-ghost" href="papers/paper-emprego-nascera-resumido-pt.pdf" target="_blank" rel="noopener">Português</a><a class="btn-ghost" href="papers/paper-emprego-nascera-resumido-en.pdf" target="_blank" rel="noopener">English</a></div><p class="paper-card-mirror" data-i18n="p3_row_art">Artigo de divulgação (PDF):</p><div class="btn-row"><a class="btn-ghost" href="papers/paper-emprego-nascera-artigo-pt.pdf" target="_blank" rel="noopener">Português</a><a class="btn-ghost" href="papers/paper-emprego-nascera-artigo-en.pdf" target="_blank" rel="noopener">English</a></div><p class="paper-card-mirror" data-i18n="p3_academia_note">Também disponível no Academia.edu: <a href="https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia" target="_blank" rel="noopener">PT</a> · <a href="https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy" target="_blank" rel="noopener">EN</a></p><p class="paper-card-mirror" data-i18n="p3_doi_note">DOI do texto integral (versão em inglês, Zenodo): <a href="https://doi.org/10.5281/zenodo.24326808" target="_blank" rel="noopener">10.5281/zenodo.24326808</a></p></div></div>
+    <div class="box paper"><div class="paper-top"><span class="box-tag">PAPER 2</span></div><h3 class="paper-t"><a href="papers/indice-narayama/" style="color:inherit">Por que o Índice Narayama? Extensão da vida e redução do potencial geracional: custos da reprodução social e a necessidade de uma nova métrica demográfica</a></h3><p class="paper-st">Why the Narayama Index? Life Extension and the Reduction of Generational Potential: Costs of Social Reproduction and the Need for a New Demographic Metric</p><div class="box-lines"><p data-i18n="p2_l1">As sociedades prolongam a vida das gerações existentes enquanto perdem capacidade de produzir a seguinte.</p><p data-i18n="p2_l2">Introduz a Unidade de Reprodução Social Sustentável (URSS).</p><p data-i18n="p2_l3">Propõe o N* como hipótese testável de mensuração, não como medida definitiva.</p></div><p class="paper-m">Itiberê L. G. C. Muarrek · Working Paper · 10/2026</p><div class="box-foot"><div class="btn-row"><a class="btn-ghost" href="papers/paper-indice-narayama-pt.pdf" target="_blank" rel="noopener" data-i18n="paper_read_pt">Ler em Português (PDF)</a><a class="btn-ghost" href="papers/paper-indice-narayama-en.pdf" target="_blank" rel="noopener" data-i18n="paper_read_en">Read in English (PDF)</a></div><p class="paper-card-mirror" data-i18n="paper2_academia_note">Também disponível no Academia.edu: <a href="https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica" target="_blank" rel="noopener">PT</a> · <a href="https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric" target="_blank" rel="noopener">EN</a></p><p class="paper-card-mirror" data-i18n="paper_doi_note">ResearchGate: <a href="https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA" target="_blank" rel="noopener">PT</a> · <a href="https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX" target="_blank" rel="noopener">EN</a> · DOI da versão original em português: <a href="https://doi.org/10.13140/RG.2.2.16911.55206" target="_blank" rel="noopener">10.13140/RG.2.2.16911.55206</a></p></div></div>
+    <div class="box paper"><div class="paper-top"><span class="box-tag">PAPER 1</span></div><h3 class="paper-t"><a href="papers/floresta-italia/" style="color:inherit">Glocalização Destruída, Reprodução Geracional Colapsada: A Floresta como Lápide Demográfica nas Cidades Pequenas e Médias da Itália</a></h3><p class="paper-st">Glocalization Collapse and Generational Reproduction Failure in Small and Medium Italian Cities: The Narayama Systemic and the Forest as Demographic Tombstone</p><div class="box-lines"><p data-i18n="p1_l1">Aplica o Índice de Narayama Sistêmico ao caso italiano: TFR 1,21, N* 0,61, zona PEC.</p><p data-i18n="p1_l2">Propõe a expansão da floresta como marca territorial da perda de reprodução geracional.</p><p data-i18n="p1_l3">Propõe IVAT e glocalização ativa como reversão.</p></div><p class="paper-note" data-i18n="p1_note">O PDF está em revisão: a versão 2 trará os valores atuais do AINU.</p><p class="paper-m">Itiberê L. G. C. Muarrek · Working Paper · 09/2026</p><div class="box-foot"><div class="btn-row"><a class="btn-ghost" href="papers/paper-floresta-italia-pt.pdf" target="_blank" rel="noopener" data-i18n="paper_read_pt">Ler em Português (PDF)</a><a class="btn-ghost" href="papers/paper-floresta-italia-en.pdf" target="_blank" rel="noopener" data-i18n="paper_read_en">Read in English (PDF)</a></div><p class="paper-card-mirror" data-i18n="paper_academia_note">Também disponível no Academia.edu: <a href="https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia" target="_blank" rel="noopener">PT</a> · <a href="https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone" target="_blank" rel="noopener">EN</a></p><p class="paper-card-mirror" data-i18n="paper_floresta_doi_note">DOI da versão original em português: <a href="https://doi.org/10.13140/RG.2.2.29067.25122" target="_blank" rel="noopener">10.13140/RG.2.2.29067.25122</a></p></div></div>
+  </div>
+</section>
+<section class="wrap" id="aberta" style="padding-bottom:0">
+  <div class="collab-block" style="margin-top:0">
+    <p class="section-eyebrow" data-i18n="collab_eyebrow">Colaboração Internacional</p>
+    <h3 class="collab-title" data-i18n="o_title">Uma investigação aberta à crítica e à colaboração</h3>
+    <p class="collab-sub" data-i18n="o_text">O AINU.Systems e o Framework Narayama são iniciativas independentes e em evolução. Pesquisadores e instituições são convidados a contribuir com crítica, validação, reprodução de resultados e colaboração científica internacional.</p>
+    <p class="collab-end" data-i18n="o_end">A ciência avança quando suas hipóteses permanecem abertas à investigação.</p>
+    <div class="btn-row"><a class="btn-primary" href="mailto:narayama.live@gmail.com" data-i18n="o_btn">Participar da pesquisa</a></div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+<div hidden><div class="hero-grid">
       <div class="hero-text">
         <p class="hero-sub" data-i18n="hero_sub">O AINU.Systems investiga as relações entre demografia, economia, reprodução social e instituições. Desenvolve indicadores e instrumentos para compreender os desafios da sustentabilidade geracional e civilizacional.</p>
         <p class="hero-tag" data-i18n="hero_tag">Observar. Investigar. Simular.</p>
@@ -1319,13 +1473,7 @@
       </div>
       <!-- PG-NEWS-BEGIN -->
       <div class="hero-news">
-        <article class="news" aria-labelledby="n1-titulo">
-          <p class="news-eyebrow" data-i18n="cg_eyebrow">Contribuição entre gerações</p>
-          <h2 class="news-title" id="n1-titulo" data-i18n="pg_n1_titulo"></h2>
-          <div class="cg-tabs" id="n1-tabs" role="tablist"></div>
-          <div id="n1-body"></div>
-          <a class="news-link" href="#contribuicao"><span data-i18n="pg_n1_link"></span> →</a>
-        </article>
+        
         <article class="news" aria-labelledby="n2-titulo">
           <p class="news-eyebrow" data-i18n="pg_eyebrow">Pressão entre gerações</p>
           <h2 class="news-title" id="n2-titulo" data-i18n="pg_frase"></h2>
@@ -1335,35 +1483,7 @@
           <a class="news-link" href="#pressao"><span data-i18n="pg_n2_link"></span> →</a>
         </article>
       </div>
-      <!-- PG-NEWS-END -->
-      <figure class="rank" id="rank">
-        <figcaption>
-          <span class="rank-title" data-i18n="rank_title">N*_Obs 2024 · 30 países</span>
-          <span class="rank-sub" data-i18n="rank_sub"></span>
-        </figcaption>
-        <div class="rank-plot" id="rank-plot" role="list"></div>
-        <div class="rank-axis" id="rank-axis" aria-hidden="true"></div>
-        <div class="rank-legend" id="rank-legend"></div>
-        <p class="rank-src"><span data-i18n="rank_src"></span> <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/data/processed/n_index_2024.csv" target="_blank" rel="noopener" data-i18n="rank_csv">Dados (CSV)</a></p>
-        <details class="rank-details">
-          <summary data-i18n="rank_table">Ver a tabela de dados</summary>
-          <div id="rank-table"></div>
-        </details>
-        <!-- RANK-DATA-BEGIN -->
-        <script type="application/json" id="rank-data">{"ano":2024,"max":5.0,"limiares":[0.71,0.9,1.4,2.0],"paises":[{"iso":"COD","iso2":"CD","nome":"República Democrática do Congo","n":4.5831,"z":"PEEC"},{"iso":"SAU","iso2":"SA","nome":"Arábia Saudita","n":4.0495,"z":"PEEC"},{"iso":"ETH","iso2":"ET","nome":"Etiópia","n":3.9963,"z":"PEEC"},{"iso":"NGA","iso2":"NG","nome":"Nigéria","n":3.3614,"z":"PEEC"},{"iso":"EGY","iso2":"EG","nome":"Egito","n":3.2633,"z":"PEEC"},{"iso":"PRY","iso2":"PY","nome":"Paraguai","n":2.4001,"z":"PEEC"},{"iso":"MEX","iso2":"MX","nome":"México","n":2.2557,"z":"PEEC"},{"iso":"ZAF","iso2":"ZA","nome":"África do Sul","n":2.1103,"z":"PEEC"},{"iso":"IRN","iso2":"IR","nome":"Irã","n":2.0471,"z":"PEEC"},{"iso":"MAR","iso2":"MA","nome":"Marrocos","n":2.0395,"z":"PEEC"},{"iso":"VNM","iso2":"VN","nome":"Vietnã","n":1.7891,"z":"TP"},{"iso":"IDN","iso2":"ID","nome":"Indonésia","n":1.7817,"z":"TP"},{"iso":"IND","iso2":"IN","nome":"Índia","n":1.7118,"z":"TP"},{"iso":"BRA","iso2":"BR","nome":"Brasil","n":1.4278,"z":"TP"},{"iso":"AUS","iso2":"AU","nome":"Austrália","n":1.3267,"z":"PEA"},{"iso":"CRI","iso2":"CR","nome":"Costa Rica","n":1.3229,"z":"PEA","p3":1},{"iso":"ARG","iso2":"AR","nome":"Argentina","n":1.2529,"z":"PEA"},{"iso":"USA","iso2":"US","nome":"Estados Unidos","n":1.1465,"z":"PEA"},{"iso":"RUS","iso2":"RU","nome":"Rússia","n":0.978,"z":"PEA"},{"iso":"CHL","iso2":"CL","nome":"Chile","n":0.977,"z":"PEA"},{"iso":"GBR","iso2":"GB","nome":"Reino Unido","n":0.9667,"z":"PEA"},{"iso":"SWE","iso2":"SE","nome":"Suécia","n":0.9613,"z":"PEA"},{"iso":"FRA","iso2":"FR","nome":"França","n":0.9093,"z":"PEA"},{"iso":"DEU","iso2":"DE","nome":"Alemanha","n":0.7665,"z":"TA"},{"iso":"CHN","iso2":"CN","nome":"China","n":0.7368,"z":"TA"},{"iso":"POL","iso2":"PL","nome":"Polônia","n":0.7328,"z":"TA"},{"iso":"THA","iso2":"TH","nome":"Tailândia","n":0.6757,"z":"PEC"},{"iso":"ITA","iso2":"IT","nome":"Itália","n":0.6079,"z":"PEC","p3":1},{"iso":"JPN","iso2":"JP","nome":"Japão","n":0.5364,"z":"PEC"},{"iso":"KOR","iso2":"KR","nome":"Coreia do Sul","n":0.4842,"z":"PEC","p3":1}]}</script>
-        <!-- RANK-DATA-END -->
-      </figure>
-    </div>
-  </div>
-  <div class="stats-strip">
-    <div class="stat-item"><span class="stat-num">30</span><span class="stat-label" data-i18n="stat_n">países · índice N*</span></div>
-    <div class="stat-item"><span class="stat-num">11</span><span class="stat-label" data-i18n="stat_nta">países · contas por nascimentos</span></div>
-    <div class="stat-item"><span class="stat-num">9</span><span class="stat-label" data-i18n="stat_langs">idiomas</span></div>
-  </div>
-</section>
-
-<!-- ─── CONTRIBUIÇÃO ENTRE GERAÇÕES ───────────────────────────── -->
-<!-- CG-HTML-BEGIN -->
+      <!-- PG-NEWS-END --></div><!-- CG-HTML-BEGIN -->
 <section class="wrap cg" id="contribuicao">
   <p class="cg-eyebrow" data-i18n="cg_eyebrow">Contribuição entre gerações</p>
   <h2 class="cg-title" data-i18n="cg_title"></h2>
@@ -1451,7 +1571,7 @@
     <p class="section-sub" data-i18n="s3_sub">Medir a condição geracional e investigar a economia da continuidade entre gerações.</p>
   </div>
   <div class="pair">
-    <div class="box"><p class="box-tag">N*</p><a href="indice-narayama/" style="color:inherit;text-decoration:underline"><h3 class="box-sub" data-i18n="formula_label">Índice de Narayama Sistêmico</h3></a><div class="box-lines"><p data-i18n="b1_l1">Leitura da condição geracional das sociedades, a partir de dados oficiais.</p><p data-i18n="b1_l2">Valor observado (N*_Obs), sem ajustes; as zonas ainda são provisórias.</p><p data-i18n="b1_l3">Base comparativa de 30 países (UN WPP 2024).</p></div><div class="box-foot"><button type="button" class="btn-ghost" data-panel="panel-n" data-group="inv" aria-expanded="false" aria-controls="panel-n" data-i18n="b1_btn">Conhecer o índice N*</button></div></div>
+    <div class="box"><p class="box-tag">N*</p><a href="https://ainu.systems/indice-narayama/" style="color:inherit;text-decoration:underline"><h3 class="box-sub" data-i18n="formula_label">Índice de Narayama Sistêmico</h3></a><div class="box-lines"><p data-i18n="b1_l1">Leitura da condição geracional das sociedades, a partir de dados oficiais.</p><p data-i18n="b1_l2">Valor observado (N*_Obs), sem ajustes; as zonas ainda são provisórias.</p><p data-i18n="b1_l3">Base comparativa de 30 países (UN WPP 2024).</p></div><div class="box-foot"><button type="button" class="btn-ghost" data-panel="panel-n" data-group="inv" aria-expanded="false" aria-controls="panel-n" data-i18n="b1_btn">Conhecer o índice N*</button></div></div>
     <div class="box"><p class="box-tag" data-i18n="b2_tag">Contas Nacionais por Nascimentos</p><h3 class="box-sub" data-i18n="b2_sub">Economia da continuidade entre gerações</h3><div class="box-lines"><p data-i18n="b2_l1">Investiga a hipótese de que os nascimentos sustentam atividade econômica presente.</p><p data-i18n="b2_l2">Dados levantados e testados, com fonte e identificador de evidência.</p><p data-i18n="b2_l3">11 países da amostra; a cobertura de dados é desigual entre eles.</p><p data-i18n="b2_l4">Custo concentrado, benefício socializado: quem forma a geração seguinte paga; a sociedade inteira recebe.</p></div><div class="box-foot"><button type="button" class="btn-ghost" data-panel="panel-nta" data-group="inv" aria-expanded="false" aria-controls="panel-nta" data-i18n="b2_btn">Conhecer as contas por nascimentos</button></div></div>
   </div>
   <div class="panel" id="panel-n" data-group="inv">
@@ -1633,7 +1753,7 @@
   <div class="trio">
     <div class="box"><p class="box-tag">AINU.Systems</p><h3 class="box-sub" data-i18n="b5_sub">Infraestrutura científica</h3><div class="box-lines"><p data-i18n="b5_l1">Integra dados, indicadores e documentação metodológica.</p><p data-i18n="b5_l2">Disponibiliza análises, séries históricas e simulações.</p><p data-i18n="b5_l3">Código no GitHub e testes do protocolo documentados, inclusive os que falharam.</p></div><div class="box-foot"><div class="btn-group"><a class="btn-ghost lang-link" data-base="https://ainu-systems.onrender.com" href="https://ainu-systems.onrender.com" target="_blank" rel="noopener" data-i18n="b5_btn">Acessar AINU.Systems</a><span class="btn-caption" data-i18n="btn_access_caption">(colaboradores)</span></div></div></div>
     <div class="box"><p class="box-tag">Narayama.live</p><h3 class="box-sub" data-i18n="b_nar_sub">Observatório público do N*</h3><div class="box-lines"><p data-i18n="b_nar_l1">Publica o N*_Obs e a Tabela Geracional de forma aberta, sem necessidade de login.</p><p data-i18n="b_nar_l2">URL próprio (narayama.live), conteúdo em 9 idiomas.</p><p data-i18n="b_nar_l3">Mesma base de dados do AINU.Systems, numa leitura voltada ao público geral.</p></div><div class="box-foot"><div class="btn-group"><a class="btn-ghost lang-link" data-base="https://narayama.live" href="https://narayama.live" target="_blank" rel="noopener" data-i18n="b_nar_btn">Acessar Narayama.live</a><span class="btn-caption" data-i18n="btn_observatory_caption">(conteúdo aberto)</span></div></div></div>
-    <div class="box"><div class="box-head-flower"><svg class="flor-ico flor-mini" aria-hidden="true" focusable="false"><use href="#flor-narayama"></use></svg><div><p class="box-tag">Framework Narayama</p><a href="framework/" style="color:inherit;text-decoration:underline"><h3 class="box-sub" data-i18n="b6_sub">Flor de Narayama: cinco pilares</h3></a></div></div><div class="box-lines"><p data-i18n="b6_l1">Cinco pilares: potência geracional, coesão, autonomia institucional transferencial, capital social e glocalização.</p><p data-i18n="b6_l2">Hoje só o primeiro está implementado (N*); os outros quatro são agenda de pesquisa.</p><p data-i18n="b6_l3">Articula os instrumentos de análise da continuidade civilizacional.</p></div><div class="box-foot"><button type="button" class="btn-ghost" data-panel="panel-fw" data-group="fw" aria-expanded="false" aria-controls="panel-fw" data-i18n="b6_btn">Conhecer o Framework</button></div></div>
+    <div class="box"><div class="box-head-flower"><svg class="flor-ico flor-mini" aria-hidden="true" focusable="false"><use href="#flor-narayama"></use></svg><div><p class="box-tag">Framework Narayama</p><a href="https://ainu.systems/framework/" style="color:inherit;text-decoration:underline"><h3 class="box-sub" data-i18n="b6_sub">Flor de Narayama: cinco pilares</h3></a></div></div><div class="box-lines"><p data-i18n="b6_l1">Cinco pilares: potência geracional, coesão, autonomia institucional transferencial, capital social e glocalização.</p><p data-i18n="b6_l2">Hoje só o primeiro está implementado (N*); os outros quatro são agenda de pesquisa.</p><p data-i18n="b6_l3">Articula os instrumentos de análise da continuidade civilizacional.</p></div><div class="box-foot"><button type="button" class="btn-ghost" data-panel="panel-fw" data-group="fw" aria-expanded="false" aria-controls="panel-fw" data-i18n="b6_btn">Conhecer o Framework</button></div></div>
   </div>
   <div class="panel" id="panel-fw" data-group="fw">
     <svg class="flor-ico flor-grande" aria-hidden="true" focusable="false"><use href="#flor-narayama"></use></svg>
@@ -1648,31 +1768,10 @@
 </section>
 
 <!-- ─── PUBLICAÇÕES ───────────────────────────────────────────── -->
-<section class="wrap" id="publicacoes">
-  <div class="sec-head">
-    <p class="section-eyebrow">AINU.Systems Research</p>
-    <h2 class="section-title" data-i18n="papers_title">Publicações</h2>
-    <p class="section-sub" data-i18n="pub_sub">Uma agenda científica em desenvolvimento.</p>
-  </div>
-  <div class="trio">
-    <div class="box paper"><div class="paper-top"><span class="box-tag">PAPER 3</span></div><h3 class="paper-t"><a href="papers/emprego-nascera/" style="color:inherit">O emprego que nascerá: ciclo geracional, URSS e retorno do investimento parental em Costa Rica, Coreia do Sul e Itália</a></h3><p class="paper-st">The job that will be born: generational cycle, URSS, and return on parental investment in Costa Rica, South Korea, and Italy</p><div class="box-lines"><p data-i18n="p3_l1">Cada criança adicional sustenta de 0,19 a 0,31 empregos brutos por ano (teto de demanda) em Costa Rica, Coreia do Sul e Itália.</p><p data-i18n="p3_l2">O custo recai sobretudo sobre os pais: na Costa Rica, as transferências privadas financiam 61% do consumo de quem tem de 0 a 22 anos.</p><p data-i18n="p3_l3">Estudo exploratório e condicional; o N* é o ponto de partida, não a evidência.</p></div><p class="paper-m">Itiberê L. G. C. Muarrek · Working Paper · 11/2026</p><div class="box-foot"><p class="paper-card-mirror" data-i18n="p3_metodo">Método (base lógica e matemática): <a href="metodo-paper3/">ler a página</a></p><p class="paper-card-mirror" data-i18n="p3_row_full">Texto integral (PDF):</p><div class="btn-row"><a class="btn-ghost" href="papers/paper-emprego-nascera-integral-pt.pdf" target="_blank" rel="noopener">Português</a><a class="btn-ghost" href="papers/paper-emprego-nascera-integral-en.pdf" target="_blank" rel="noopener">English</a></div><p class="paper-card-mirror" data-i18n="p3_row_abr">Versão resumida (PDF):</p><div class="btn-row"><a class="btn-ghost" href="papers/paper-emprego-nascera-resumido-pt.pdf" target="_blank" rel="noopener">Português</a><a class="btn-ghost" href="papers/paper-emprego-nascera-resumido-en.pdf" target="_blank" rel="noopener">English</a></div><p class="paper-card-mirror" data-i18n="p3_row_art">Artigo de divulgação (PDF):</p><div class="btn-row"><a class="btn-ghost" href="papers/paper-emprego-nascera-artigo-pt.pdf" target="_blank" rel="noopener">Português</a><a class="btn-ghost" href="papers/paper-emprego-nascera-artigo-en.pdf" target="_blank" rel="noopener">English</a></div><p class="paper-card-mirror" data-i18n="p3_academia_note">Também disponível no Academia.edu: <a href="https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia" target="_blank" rel="noopener">PT</a> · <a href="https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy" target="_blank" rel="noopener">EN</a></p><p class="paper-card-mirror" data-i18n="p3_doi_note">DOI do texto integral (versão em inglês, Zenodo): <a href="https://doi.org/10.5281/zenodo.24326808" target="_blank" rel="noopener">10.5281/zenodo.24326808</a></p></div></div>
-    <div class="box paper"><div class="paper-top"><span class="box-tag">PAPER 2</span></div><h3 class="paper-t"><a href="papers/indice-narayama/" style="color:inherit">Por que o Índice Narayama? Extensão da vida e redução do potencial geracional: custos da reprodução social e a necessidade de uma nova métrica demográfica</a></h3><p class="paper-st">Why the Narayama Index? Life Extension and the Reduction of Generational Potential: Costs of Social Reproduction and the Need for a New Demographic Metric</p><div class="box-lines"><p data-i18n="p2_l1">As sociedades prolongam a vida das gerações existentes enquanto perdem capacidade de produzir a seguinte.</p><p data-i18n="p2_l2">Introduz a Unidade de Reprodução Social Sustentável (URSS).</p><p data-i18n="p2_l3">Propõe o N* como hipótese testável de mensuração, não como medida definitiva.</p></div><p class="paper-m">Itiberê L. G. C. Muarrek · Working Paper · 10/2026</p><div class="box-foot"><div class="btn-row"><a class="btn-ghost" href="papers/paper-indice-narayama-pt.pdf" target="_blank" rel="noopener" data-i18n="paper_read_pt">Ler em Português (PDF)</a><a class="btn-ghost" href="papers/paper-indice-narayama-en.pdf" target="_blank" rel="noopener" data-i18n="paper_read_en">Read in English (PDF)</a></div><p class="paper-card-mirror" data-i18n="paper2_academia_note">Também disponível no Academia.edu: <a href="https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica" target="_blank" rel="noopener">PT</a> · <a href="https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric" target="_blank" rel="noopener">EN</a></p><p class="paper-card-mirror" data-i18n="paper_doi_note">ResearchGate: <a href="https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA" target="_blank" rel="noopener">PT</a> · <a href="https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX" target="_blank" rel="noopener">EN</a> · DOI da versão original em português: <a href="https://doi.org/10.13140/RG.2.2.16911.55206" target="_blank" rel="noopener">10.13140/RG.2.2.16911.55206</a></p></div></div>
-    <div class="box paper"><div class="paper-top"><span class="box-tag">PAPER 1</span></div><h3 class="paper-t"><a href="papers/floresta-italia/" style="color:inherit">Glocalização Destruída, Reprodução Geracional Colapsada: A Floresta como Lápide Demográfica nas Cidades Pequenas e Médias da Itália</a></h3><p class="paper-st">Glocalization Collapse and Generational Reproduction Failure in Small and Medium Italian Cities: The Narayama Systemic and the Forest as Demographic Tombstone</p><div class="box-lines"><p data-i18n="p1_l1">Aplica o Índice de Narayama Sistêmico ao caso italiano: TFR 1,21, N* 0,61, zona PEC.</p><p data-i18n="p1_l2">Propõe a expansão da floresta como marca territorial da perda de reprodução geracional.</p><p data-i18n="p1_l3">Propõe IVAT e glocalização ativa como reversão.</p></div><p class="paper-note" data-i18n="p1_note">O PDF está em revisão: a versão 2 trará os valores atuais do AINU.</p><p class="paper-m">Itiberê L. G. C. Muarrek · Working Paper · 09/2026</p><div class="box-foot"><div class="btn-row"><a class="btn-ghost" href="papers/paper-floresta-italia-pt.pdf" target="_blank" rel="noopener" data-i18n="paper_read_pt">Ler em Português (PDF)</a><a class="btn-ghost" href="papers/paper-floresta-italia-en.pdf" target="_blank" rel="noopener" data-i18n="paper_read_en">Read in English (PDF)</a></div><p class="paper-card-mirror" data-i18n="paper_academia_note">Também disponível no Academia.edu: <a href="https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia" target="_blank" rel="noopener">PT</a> · <a href="https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone" target="_blank" rel="noopener">EN</a></p><p class="paper-card-mirror" data-i18n="paper_floresta_doi_note">DOI da versão original em português: <a href="https://doi.org/10.13140/RG.2.2.29067.25122" target="_blank" rel="noopener">10.13140/RG.2.2.29067.25122</a></p></div></div>
-  </div>
-</section>
+
 
 <!-- ─── PESQUISA ABERTA ───────────────────────────────────────── -->
-<section class="wrap" id="aberta" style="padding-bottom:0">
-  <div class="collab-block" style="margin-top:0">
-    <p class="section-eyebrow" data-i18n="collab_eyebrow">Colaboração Internacional</p>
-    <h3 class="collab-title" data-i18n="o_title">Uma investigação aberta à crítica e à colaboração</h3>
-    <p class="collab-sub" data-i18n="o_text">O AINU.Systems e o Framework Narayama são iniciativas independentes e em evolução. Pesquisadores e instituições são convidados a contribuir com crítica, validação, reprodução de resultados e colaboração científica internacional.</p>
-    <p class="collab-end" data-i18n="o_end">A ciência avança quando suas hipóteses permanecem abertas à investigação.</p>
-    <div class="btn-row"><a class="btn-primary" href="mailto:narayama.live@gmail.com" data-i18n="o_btn">Participar da pesquisa</a></div>
-  </div>
-</section>
-
-<!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+</div>
 <footer class="foot">
   <div class="foot-top">
     <div>
@@ -1682,9 +1781,9 @@
     </div>
     <div class="foot-nav">
       <a class="footer-link" href="#inicio" data-i18n="nav_inicio">Início</a>
-      <a class="footer-link" href="#pesquisa" data-i18n="nav_pesquisa">Pesquisa</a>
-      <a class="footer-link" href="#simulacoes" data-i18n="nav_simulacoes">Simulações</a>
-      <a class="footer-link" href="#framework" data-i18n="nav_framework">Framework</a>
+      <a class="footer-link" href="pesquisa/" data-i18n="nav_pesquisa">Pesquisa</a>
+      <a class="footer-link" href="simulacoes/" data-i18n="nav_simulacoes">Simulações</a>
+      <a class="footer-link" href="framework/" data-i18n="nav_framework">Framework</a>
       <a class="footer-link" href="#publicacoes" data-i18n="nav_publicacoes">Publicações</a>
     </div>
     <div class="foot-plat">
@@ -1707,9 +1806,9 @@
 <script>
 const i18n = {
   pt: {
-    nov_ultima: "Última atualização: 08/12/2026", // NOV
+    nov_ultima: "Última atualização: 20/12/2026", // NOV
     nov_novo: "Novo:", // NOV
-    nov_lista: "<li>Página inicial: quem paga o consumo dos Descendentes em quatro países (<a href=\"#cg-quem\">ver</a>).</li><li>No app (colaboradores): razão de suporte em 21 países, Tendência e Meta.</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas as novidades →</a></li>", // NOV
+    nov_lista: "<li>Nova página inicial: N*, URSS e circularidade.</li><li>Páginas novas: <a href=\"urss/\">URSS</a> e <a href=\"circularidade/\">circularidade</a>.</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas as novidades →</a></li>", // NOV
     pg_n1_titulo: "Quem cria filhos entrega mais. Quanto volta?", // PG
     pg_pz_pop: "Quem são", // PG
     pg_pz_renda: "Quem ganha", // PG
@@ -1777,6 +1876,17 @@ const i18n = {
     pg_n_ciclo: "Os ciclos de 25 anos acompanham as gerações de forma aproximada: em 2074, os Descendentes de hoje terão cerca de 50 a 74 anos.", // PG
     pg_n_esq: "O esquema com fecundidade 1,0 é ilustrativo, sem mortalidade nem migração; os totais vêm das gerações sem arredondar.", // PG
     pg_fontes: "Fontes: ", // PG
+    cj_title: "Ter mais filhos custa renda por mais de uma geração, e só depois devolve", // CJ
+    cj_sub: "Renda de quem forma o futuro (Estruturadores) na Meta (fecundidade a 2,1) menos na Tendência da ONU, já descontado o custo das crianças adicionais de 0 a 22 anos.", // CJ
+    cj_band_low: "sem retorno da demanda", // CJ
+    cj_band_high: "com retorno da demanda (teto)", // CJ
+    cj_fundo_label: "Fundo", // CJ
+    cj_cruza_label: "Volta a ficar positivo em", // CJ
+    cj_zero_label: "equilíbrio", // CJ
+    cj_note: "Estudo exploratório; não é previsão. O “retorno da demanda” é o teto: parte do custo que volta como renda de terceiros.", // CJ
+    cj_method: "Ver o método", // CJ
+    cj_stat_low: "Sem retorno: fundo de {fundo}% em {ano}, volta a ficar positivo em {cruza}.", // CJ
+    cj_stat_high: "Com retorno ({retorno}% do custo): fundo de {fundo}% em {ano}, volta a ficar positivo em {cruza}.", // CJ
     cg_eyebrow: "Contribuição entre gerações", // CG
     cg_title: "Quanto é a contribuição dos adultos que criam filhos, dos adultos avulsos (sem filhos) e dos ascendentes (idosos) no agregado da economia em relação a compartilhar seu trabalho com toda a sociedade, em especial com as futuras gerações? Quanto uma URSS contribui para o desenvolvimento social e econômico de sua sociedade e quanto recebe de retorno desse investimento?", // CG
     cg_urss: "URSS: Unidade de Reprodução Social Sustentável. Em “URSS com filhos” estão os adultos que têm ou tiveram filhos.", // CG
@@ -1862,17 +1972,6 @@ const i18n = {
     rank_col_zona: "Zona (provisória)", // RANK
     rank_prov: "provisória", // RANK
     rank_aria: "Ranking do N*_Obs 2024 de 30 países, do maior (acima) ao menor (abaixo).", // RANK
-    cj_title: "Ter mais filhos custa renda por mais de uma geração, e só depois devolve", // CJ
-    cj_sub: "Renda de quem forma o futuro (Estruturadores) na Meta (fecundidade a 2,1) menos na Tendência da ONU, já descontado o custo das crianças adicionais de 0 a 22 anos.", // CJ
-    cj_band_low: "sem retorno da demanda", // CJ
-    cj_band_high: "com retorno da demanda (teto)", // CJ
-    cj_fundo_label: "Fundo", // CJ
-    cj_cruza_label: "Volta a ficar positivo em", // CJ
-    cj_zero_label: "equilíbrio", // CJ
-    cj_note: "Estudo exploratório; não é previsão. O “retorno da demanda” é o teto: parte do custo que volta como renda de terceiros.", // CJ
-    cj_method: "Ver o método", // CJ
-    cj_stat_low: "Sem retorno: fundo de {fundo}% em {ano}, volta a ficar positivo em {cruza}.", // CJ
-    cj_stat_high: "Com retorno ({retorno}% do custo): fundo de {fundo}% em {ano}, volta a ficar positivo em {cruza}.", // CJ
     ai_translation_note: "Traduções feitas por IA, ainda sem revisão nativa; em caso de dúvida, vale o texto em português.",
     b1_btn: "Conhecer o índice N*",
     b1_l1: "Leitura da condição geracional das sociedades, a partir de dados oficiais.",
@@ -2016,9 +2115,9 @@ const i18n = {
     zones_eyebrow: "Os Cinco Regimes Geracionais",
   },
   en: {
-    nov_ultima: "Last updated: 8 Dec 2026", // NOV
+    nov_ultima: "Last updated: 20 Dec 2026", // NOV
     nov_novo: "New:", // NOV
-    nov_lista: "<li>Home page: who pays for the Descendants' consumption in four countries (<a href=\"#cg-quem\">see</a>).</li><li>In the app (collaborators): support ratio for 21 countries, Trend and Target.</li><li class=\"nov-todas\"><a href=\"novidades/\">All updates →</a></li>", // NOV
+    nov_lista: "<li>New home page: N*, URSS and circularity.</li><li>New pages: <a href=\"urss/en/\">URSS</a> and <a href=\"circularidade/en/\">circularity</a>.</li><li class=\"nov-todas\"><a href=\"novidades/\">All updates →</a></li>", // NOV
     pg_n1_titulo: "Those who raise children give more. How much comes back?", // PG
     pg_pz_pop: "Who they are", // PG
     pg_pz_renda: "Who earns", // PG
@@ -2086,6 +2185,17 @@ const i18n = {
     pg_n_ciclo: "The 25-year cycles track generations approximately: in 2074, today's Descendants will be about 50 to 74.", // PG
     pg_n_esq: "The fertility 1.0 scheme is illustrative, with no mortality or migration; totals come from the unrounded generations.", // PG
     pg_fontes: "Sources: ", // PG
+    cj_title: "Having more children costs income for more than a generation, and only then pays back", // CJ
+    cj_sub: "Income of those shaping the future (Structurers) under the Target (fertility at 2.1) minus the UN Trend, net of the cost of the additional children aged 0–22.", // CJ
+    cj_band_low: "no demand return", // CJ
+    cj_band_high: "with demand return (ceiling)", // CJ
+    cj_fundo_label: "Trough", // CJ
+    cj_cruza_label: "Turns positive again in", // CJ
+    cj_zero_label: "break-even", // CJ
+    cj_note: "Exploratory study; not a forecast. “Demand return” is the ceiling: the share of the cost that comes back as income for third parties.", // CJ
+    cj_method: "See the method", // CJ
+    cj_stat_low: "No return: trough of {fundo}% in {ano}, turns positive again in {cruza}.", // CJ
+    cj_stat_high: "With return ({retorno}% of the cost): trough of {fundo}% in {ano}, turns positive again in {cruza}.", // CJ
     cg_eyebrow: "Contribution between generations", // CG
     cg_title: "How much do adults who raise children, single adults (without children) and ascendants (older people) contribute to the economy as a whole by sharing their work with all of society, especially with future generations? How much does a URSS contribute to the social and economic development of its society, and how much does it get back from that investment?", // CG
     cg_urss: "URSS: Sustainable Social Reproduction Unit. “URSS with children” covers adults who have or have had children.", // CG
@@ -2171,17 +2281,6 @@ const i18n = {
     rank_col_zona: "Zone (provisional)", // RANK
     rank_prov: "provisional", // RANK
     rank_aria: "Ranking of N*_Obs 2024 for 30 countries, highest at the top.", // RANK
-    cj_title: "Having more children costs income for more than a generation, and only then pays back", // CJ
-    cj_sub: "Income of those shaping the future (Structurers) under the Target (fertility at 2.1) minus the UN Trend, net of the cost of the additional children aged 0–22.", // CJ
-    cj_band_low: "no demand return", // CJ
-    cj_band_high: "with demand return (ceiling)", // CJ
-    cj_fundo_label: "Trough", // CJ
-    cj_cruza_label: "Turns positive again in", // CJ
-    cj_zero_label: "break-even", // CJ
-    cj_note: "Exploratory study; not a forecast. “Demand return” is the ceiling: the share of the cost that comes back as income for third parties.", // CJ
-    cj_method: "See the method", // CJ
-    cj_stat_low: "No return: trough of {fundo}% in {ano}, turns positive again in {cruza}.", // CJ
-    cj_stat_high: "With return ({retorno}% of the cost): trough of {fundo}% in {ano}, turns positive again in {cruza}.", // CJ
     ai_translation_note: "Translations made by AI, not yet reviewed by native speakers; in case of doubt, the Portuguese text prevails.",
     b1_btn: "Explore the N* index",
     b1_l1: "A reading of societies' generational condition, based on official data.",
@@ -2325,9 +2424,9 @@ const i18n = {
     zones_eyebrow: "The Five Generational Regimes",
   },
   es: {
-    nov_ultima: "Última actualización: 08/12/2026", // NOV
+    nov_ultima: "Última actualización: 20/12/2026", // NOV
     nov_novo: "Novedades:", // NOV
-    nov_lista: "<li>Página inicial: quién paga el consumo de los Descendientes en cuatro países (<a href=\"#cg-quem\">ver</a>).</li><li>En la app (colaboradores): razón de apoyo en 21 países, Tendencia y Meta.</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas las novedades →</a></li>", // NOV
+    nov_lista: "<li>Nueva página inicial: N*, URSS y circularidad.</li><li>Páginas nuevas: <a href=\"urss/en/\">URSS</a> y <a href=\"circularidade/en/\">circularidad</a>.</li><li class=\"nov-todas\"><a href=\"novidades/\">Todas las novedades →</a></li>", // NOV
     pg_n1_titulo: "Quien cría hijos entrega más. ¿Cuánto vuelve?", // PG
     pg_pz_pop: "Quiénes son", // PG
     pg_pz_renda: "Quién gana", // PG
@@ -2395,6 +2494,17 @@ const i18n = {
     pg_n_ciclo: "Los ciclos de 25 años siguen a las generaciones de forma aproximada: en 2074, los Descendientes de hoy tendrán unos 50 a 74 años.", // PG
     pg_n_esq: "El esquema con fecundidad 1,0 es ilustrativo, sin mortalidad ni migración; los totales salen de las generaciones sin redondear.", // PG
     pg_fontes: "Fuentes: ", // PG
+    cj_title: "Tener más hijos cuesta ingresos por más de una generación, y solo después se recupera", // CJ
+    cj_sub: "Ingreso de quienes forman el futuro (Estructuradores) en la Meta (fecundidad a 2,1) menos en la Tendencia de la ONU, ya descontado el costo de los hijos adicionales de 0 a 22 años.", // CJ
+    cj_band_low: "sin retorno de la demanda", // CJ
+    cj_band_high: "con retorno de la demanda (techo)", // CJ
+    cj_fundo_label: "Fondo", // CJ
+    cj_cruza_label: "Vuelve a ser positivo en", // CJ
+    cj_zero_label: "equilibrio", // CJ
+    cj_note: "Estudio exploratorio; no es una previsión. El «retorno de la demanda» es el techo: parte del costo que vuelve como ingreso de terceros.", // CJ
+    cj_method: "Ver el método", // CJ
+    cj_stat_low: "Sin retorno: fondo de {fundo}% en {ano}, vuelve a ser positivo en {cruza}.", // CJ
+    cj_stat_high: "Con retorno ({retorno}% del costo): fondo de {fundo}% en {ano}, vuelve a ser positivo en {cruza}.", // CJ
     cg_eyebrow: "Contribución entre generaciones", // CG
     cg_title: "¿Cuál es la contribución de los adultos que crían hijos, de los adultos solos (sin hijos) y de los ascendientes (mayores) al conjunto de la economía al compartir su trabajo con toda la sociedad, en especial con las generaciones futuras? ¿Cuánto contribuye una URSS al desarrollo social y económico de su sociedad y cuánto recibe de retorno por esa inversión?", // CG
     cg_urss: "URSS: Unidad de Reproducción Social Sostenible. En “URSS con hijos” están los adultos que tienen o han tenido hijos.", // CG
@@ -2480,17 +2590,6 @@ const i18n = {
     rank_col_zona: "Zona (provisional)", // RANK
     rank_prov: "provisional", // RANK
     rank_aria: "Ranking del N*_Obs 2024 de 30 países, del mayor (arriba) al menor (abajo).", // RANK
-    cj_title: "Tener más hijos cuesta ingresos por más de una generación, y solo después se recupera", // CJ
-    cj_sub: "Ingreso de quienes forman el futuro (Estructuradores) en la Meta (fecundidad a 2,1) menos en la Tendencia de la ONU, ya descontado el costo de los hijos adicionales de 0 a 22 años.", // CJ
-    cj_band_low: "sin retorno de la demanda", // CJ
-    cj_band_high: "con retorno de la demanda (techo)", // CJ
-    cj_fundo_label: "Fondo", // CJ
-    cj_cruza_label: "Vuelve a ser positivo en", // CJ
-    cj_zero_label: "equilibrio", // CJ
-    cj_note: "Estudio exploratorio; no es una previsión. El «retorno de la demanda» es el techo: parte del costo que vuelve como ingreso de terceros.", // CJ
-    cj_method: "Ver el método", // CJ
-    cj_stat_low: "Sin retorno: fondo de {fundo}% en {ano}, vuelve a ser positivo en {cruza}.", // CJ
-    cj_stat_high: "Con retorno ({retorno}% del costo): fondo de {fundo}% en {ano}, vuelve a ser positivo en {cruza}.", // CJ
     ai_translation_note: "Traducciones hechas por IA, aún sin revisión de hablantes nativos; en caso de duda, prevalece el texto en portugués.",
     b1_btn: "Conocer el índice N*",
     b1_l1: "Lectura de la condición generacional de las sociedades, a partir de datos oficiales.",
@@ -2634,9 +2733,9 @@ const i18n = {
     zones_eyebrow: "Los Cinco Regímenes Generacionales",
   },
   fr: {
-    nov_ultima: "Dernière mise à jour : 08/12/2026", // NOV
+    nov_ultima: "Dernière mise à jour : 20/12/2026", // NOV
     nov_novo: "Nouveau :", // NOV
-    nov_lista: "<li>Page d’accueil : qui paie la consommation des Descendants dans quatre pays (<a href=\"#cg-quem\">voir</a>).</li><li>Dans l’application (collaborateurs) : ratio de soutien dans 21 pays, Tendance et Cible.</li><li class=\"nov-todas\"><a href=\"novidades/\">Toutes les nouveautés →</a></li>", // NOV
+    nov_lista: "<li>Nouvelle page d’accueil : N*, URSS et circularité.</li><li>Nouvelles pages : <a href=\"urss/en/\">URSS</a> et <a href=\"circularidade/en/\">circularité</a>.</li><li class=\"nov-todas\"><a href=\"novidades/\">Toutes les nouveautés →</a></li>", // NOV
     pg_n1_titulo: "Qui élève des enfants donne plus. Combien revient ?", // PG
     pg_pz_pop: "Qui ils sont", // PG
     pg_pz_renda: "Qui gagne", // PG
@@ -2704,6 +2803,17 @@ const i18n = {
     pg_n_ciclo: "Les cycles de 25 ans suivent les générations de façon approximative : en 2074, les Descendants d’aujourd’hui auront environ 50 à 74 ans.", // PG
     pg_n_esq: "Le schéma à fécondité 1,0 est illustratif, sans mortalité ni migration ; les totaux viennent des générations non arrondies.", // PG
     pg_fontes: "Sources : ", // PG
+    cj_title: "Avoir plus d’enfants coûte du revenu pendant plus d’une génération, et ne se rembourse qu’ensuite", // CJ
+    cj_sub: "Revenu de ceux qui forment l’avenir (Structurants) dans la Cible (fécondité à 2,1) moins dans la Tendance de l’ONU, net du coût des enfants supplémentaires de 0 à 22 ans.", // CJ
+    cj_band_low: "sans retour de la demande", // CJ
+    cj_band_high: "avec retour de la demande (plafond)", // CJ
+    cj_fundo_label: "Creux", // CJ
+    cj_cruza_label: "Redevient positif en", // CJ
+    cj_zero_label: "équilibre", // CJ
+    cj_note: "Étude exploratoire ; ce n’est pas une prévision. Le « retour de la demande » est le plafond : la part du coût qui revient en revenu pour des tiers.", // CJ
+    cj_method: "Voir la méthode", // CJ
+    cj_stat_low: "Sans retour : creux de {fundo}% en {ano}, redevient positif en {cruza}.", // CJ
+    cj_stat_high: "Avec retour ({retorno}% du coût) : creux de {fundo}% en {ano}, redevient positif en {cruza}.", // CJ
     cg_eyebrow: "Contribution entre générations", // CG
     cg_title: "Quelle est la contribution des adultes qui élèvent des enfants, des adultes seuls (sans enfants) et des ascendants (personnes âgées) à l’ensemble de l’économie lorsqu’ils partagent leur travail avec toute la société, en particulier avec les générations futures ? Combien une URSS contribue-t-elle au développement social et économique de sa société, et combien reçoit-elle en retour de cet investissement ?", // CG
     cg_urss: "URSS : Unité de Reproduction Sociale Durable. « URSS avec enfants » désigne les adultes qui ont ou ont eu des enfants.", // CG
@@ -2789,17 +2899,6 @@ const i18n = {
     rank_col_zona: "Zone (provisoire)", // RANK
     rank_prov: "provisoire", // RANK
     rank_aria: "Classement du N*_Obs 2024 de 30 pays, du plus élevé (en haut) au plus bas (en bas).", // RANK
-    cj_title: "Avoir plus d’enfants coûte du revenu pendant plus d’une génération, et ne se rembourse qu’ensuite", // CJ
-    cj_sub: "Revenu de ceux qui forment l’avenir (Structurants) dans la Cible (fécondité à 2,1) moins dans la Tendance de l’ONU, net du coût des enfants supplémentaires de 0 à 22 ans.", // CJ
-    cj_band_low: "sans retour de la demande", // CJ
-    cj_band_high: "avec retour de la demande (plafond)", // CJ
-    cj_fundo_label: "Creux", // CJ
-    cj_cruza_label: "Redevient positif en", // CJ
-    cj_zero_label: "équilibre", // CJ
-    cj_note: "Étude exploratoire ; ce n’est pas une prévision. Le « retour de la demande » est le plafond : la part du coût qui revient en revenu pour des tiers.", // CJ
-    cj_method: "Voir la méthode", // CJ
-    cj_stat_low: "Sans retour : creux de {fundo}% en {ano}, redevient positif en {cruza}.", // CJ
-    cj_stat_high: "Avec retour ({retorno}% du coût) : creux de {fundo}% en {ano}, redevient positif en {cruza}.", // CJ
     ai_translation_note: "Traductions réalisées par IA, pas encore relues par des locuteurs natifs ; en cas de doute, le texte portugais fait foi.",
     b1_btn: "Découvrir l'indice N*",
     b1_l1: "Lecture de la condition générationnelle des sociétés, à partir de données officielles.",
@@ -2943,9 +3042,9 @@ const i18n = {
     zones_eyebrow: "Les Cinq Régimes Générationnels",
   },
   ko: {
-    nov_ultima: "최종 업데이트: 2026년 12월 8일", // NOV
+    nov_ultima: "최종 업데이트: 2026년 12월 20일", // NOV
     nov_novo: "새 소식:", // NOV
-    nov_lista: "<li>첫 화면: 네 나라 후속 세대의 소비를 누가 부담하는가 (<a href=\"#cg-quem\">보기</a>).</li><li>앱(협력 연구자): 21개국의 경제적 지지비, 추세와 목표.</li><li class=\"nov-todas\"><a href=\"novidades/\">모든 새 소식 →</a></li>", // NOV
+    nov_lista: "<li>새 첫 화면: N*, URSS, 순환성.</li><li>새 페이지: <a href=\"urss/en/\">URSS</a>, <a href=\"circularidade/en/\">순환성</a>.</li><li class=\"nov-todas\"><a href=\"novidades/\">모든 새 소식 →</a></li>", // NOV
     pg_n1_titulo: "자녀를 기르는 사람이 더 많이 내놓습니다. 얼마가 돌아올까요?", // PG
     pg_pz_pop: "누가 있나", // PG
     pg_pz_renda: "누가 버나", // PG
@@ -3013,6 +3112,17 @@ const i18n = {
     pg_n_ciclo: "25년 주기는 세대를 대략적으로 따라갑니다. 2074년에 오늘의 후속 세대는 약 50~74세가 됩니다.", // PG
     pg_n_esq: "합계출산율 1.0 도식은 사망과 이주가 없는 예시이며, 합계는 반올림하기 전의 세대 값으로 계산합니다.", // PG
     pg_fontes: "출처: ", // PG
+    cj_title: "자녀가 늘면 소득은 한 세대 넘게 줄고, 그 후에야 회복됩니다", // CJ
+    cj_sub: "목표(출산율 2.1) 시나리오에서 미래를 만드는 세대(구조자)의 소득에서 UN 추세 시나리오의 소득을 뺀 값으로, 0~22세 추가 자녀 비용을 이미 뺀 수치입니다.", // CJ
+    cj_band_low: "수요 환류 없음", // CJ
+    cj_band_high: "수요 환류 포함(상한)", // CJ
+    cj_fundo_label: "최저점", // CJ
+    cj_cruza_label: "다시 플러스로 전환되는 시점", // CJ
+    cj_zero_label: "균형점", // CJ
+    cj_note: "탐색적 연구이며 예측이 아닙니다. “수요 환류”는 상한선으로, 비용 중 제3자의 소득으로 돌아오는 부분입니다.", // CJ
+    cj_method: "방법 보기", // CJ
+    cj_stat_low: "환류 없음: {ano}년에 {fundo}%로 최저점, {cruza}년에 다시 플러스로 전환.", // CJ
+    cj_stat_high: "환류 포함(비용의 {retorno}%): {ano}년에 {fundo}%로 최저점, {cruza}년에 다시 플러스로 전환.", // CJ
     cg_eyebrow: "세대 간 기여", // CG
     cg_title: "자녀를 키우는 성인, 자녀가 없는 성인, 그리고 선세대(노인)는 자신의 노동을 사회 전체, 특히 미래 세대와 나눔으로써 경제 전체에 얼마나 기여하는가? URSS는 사회의 사회·경제 발전에 얼마나 기여하며, 그 투자에서 얼마를 돌려받는가?", // CG
     cg_urss: "URSS: 지속가능한 사회적 재생산 단위. ‘자녀 있는 URSS’는 자녀가 있거나 있었던 성인입니다.", // CG
@@ -3098,17 +3208,6 @@ const i18n = {
     rank_col_zona: "구간(잠정)", // RANK
     rank_prov: "잠정", // RANK
     rank_aria: "30개국의 2024년 N*_Obs 순위. 위가 높고 아래가 낮음.", // RANK
-    cj_title: "자녀가 늘면 소득은 한 세대 넘게 줄고, 그 후에야 회복됩니다", // CJ
-    cj_sub: "목표(출산율 2.1) 시나리오에서 미래를 만드는 세대(구조자)의 소득에서 UN 추세 시나리오의 소득을 뺀 값으로, 0~22세 추가 자녀 비용을 이미 뺀 수치입니다.", // CJ
-    cj_band_low: "수요 환류 없음", // CJ
-    cj_band_high: "수요 환류 포함(상한)", // CJ
-    cj_fundo_label: "최저점", // CJ
-    cj_cruza_label: "다시 플러스로 전환되는 시점", // CJ
-    cj_zero_label: "균형점", // CJ
-    cj_note: "탐색적 연구이며 예측이 아닙니다. “수요 환류”는 상한선으로, 비용 중 제3자의 소득으로 돌아오는 부분입니다.", // CJ
-    cj_method: "방법 보기", // CJ
-    cj_stat_low: "환류 없음: {ano}년에 {fundo}%로 최저점, {cruza}년에 다시 플러스로 전환.", // CJ
-    cj_stat_high: "환류 포함(비용의 {retorno}%): {ano}년에 {fundo}%로 최저점, {cruza}년에 다시 플러스로 전환.", // CJ
     ai_translation_note: "번역은 AI로 작성되었으며 원어민 검수를 거치지 않았습니다. 의문이 있을 경우 포르투갈어 원문이 우선합니다.",
     b1_btn: "N* 지수 알아보기",
     b1_l1: "공식 자료에 근거해 사회의 세대적 조건을 읽어냅니다.",
@@ -3252,9 +3351,9 @@ const i18n = {
     zones_eyebrow: "다섯 가지 세대적 체제",
   },
   it: {
-    nov_ultima: "Ultimo aggiornamento: 08/12/2026", // NOV
+    nov_ultima: "Ultimo aggiornamento: 20/12/2026", // NOV
     nov_novo: "Novità:", // NOV
-    nov_lista: "<li>Pagina iniziale: chi paga i consumi dei Discendenti in quattro paesi (<a href=\"#cg-quem\">vedi</a>).</li><li>Nell’app (collaboratori): rapporto di sostegno in 21 paesi, Tendenza e Obiettivo.</li><li class=\"nov-todas\"><a href=\"novidades/\">Tutte le novità →</a></li>", // NOV
+    nov_lista: "<li>Nuova pagina iniziale: N*, URSS e circolarità.</li><li>Nuove pagine: <a href=\"urss/en/\">URSS</a> e <a href=\"circularidade/en/\">circolarità</a>.</li><li class=\"nov-todas\"><a href=\"novidades/\">Tutte le novità →</a></li>", // NOV
     pg_n1_titulo: "Chi cresce figli dà di più. Quanto torna?", // PG
     pg_pz_pop: "Chi sono", // PG
     pg_pz_renda: "Chi guadagna", // PG
@@ -3322,6 +3421,17 @@ const i18n = {
     pg_n_ciclo: "I cicli di 25 anni seguono le generazioni in modo approssimato: nel 2074 i Discendenti di oggi avranno circa 50–74 anni.", // PG
     pg_n_esq: "Lo schema con fecondità 1,0 è illustrativo, senza mortalità né migrazione; i totali derivano dalle generazioni non arrotondate.", // PG
     pg_fontes: "Fonti: ", // PG
+    cj_title: "Avere più figli costa reddito per più di una generazione, e solo dopo si ripaga", // CJ
+    cj_sub: "Reddito di chi forma il futuro (Strutturatori) nell'Obiettivo (fecondità a 2,1) meno nella Tendenza dell'ONU, già al netto del costo dei figli aggiuntivi da 0 a 22 anni.", // CJ
+    cj_band_low: "senza ritorno della domanda", // CJ
+    cj_band_high: "con ritorno della domanda (tetto)", // CJ
+    cj_fundo_label: "Minimo", // CJ
+    cj_cruza_label: "Torna positivo nel", // CJ
+    cj_zero_label: "equilibrio", // CJ
+    cj_note: "Studio esplorativo; non è una previsione. Il «ritorno della domanda» è il tetto: la quota del costo che torna come reddito di terzi.", // CJ
+    cj_method: "Vedi il metodo", // CJ
+    cj_stat_low: "Senza ritorno: minimo del {fundo}% nel {ano}, torna positivo nel {cruza}.", // CJ
+    cj_stat_high: "Con ritorno ({retorno}% del costo): minimo del {fundo}% nel {ano}, torna positivo nel {cruza}.", // CJ
     cg_eyebrow: "Contributo tra generazioni", // CG
     cg_title: "Qual è il contributo degli adulti che crescono figli, degli adulti singoli (senza figli) e degli ascendenti (anziani) all’insieme dell’economia nel condividere il proprio lavoro con tutta la società, in particolare con le generazioni future? Quanto contribuisce una URSS allo sviluppo sociale ed economico della sua società e quanto riceve in ritorno da questo investimento?", // CG
     cg_urss: "URSS: Unità di Riproduzione Sociale Sostenibile. In “URSS con figli” rientrano gli adulti che hanno o hanno avuto figli.", // CG
@@ -3407,17 +3517,6 @@ const i18n = {
     rank_col_zona: "Zona (provvisoria)", // RANK
     rank_prov: "provvisoria", // RANK
     rank_aria: "Classifica del N*_Obs 2024 di 30 paesi, dal più alto (in alto) al più basso (in basso).", // RANK
-    cj_title: "Avere più figli costa reddito per più di una generazione, e solo dopo si ripaga", // CJ
-    cj_sub: "Reddito di chi forma il futuro (Strutturatori) nell'Obiettivo (fecondità a 2,1) meno nella Tendenza dell'ONU, già al netto del costo dei figli aggiuntivi da 0 a 22 anni.", // CJ
-    cj_band_low: "senza ritorno della domanda", // CJ
-    cj_band_high: "con ritorno della domanda (tetto)", // CJ
-    cj_fundo_label: "Minimo", // CJ
-    cj_cruza_label: "Torna positivo nel", // CJ
-    cj_zero_label: "equilibrio", // CJ
-    cj_note: "Studio esplorativo; non è una previsione. Il «ritorno della domanda» è il tetto: la quota del costo che torna come reddito di terzi.", // CJ
-    cj_method: "Vedi il metodo", // CJ
-    cj_stat_low: "Senza ritorno: minimo del {fundo}% nel {ano}, torna positivo nel {cruza}.", // CJ
-    cj_stat_high: "Con ritorno ({retorno}% del costo): minimo del {fundo}% nel {ano}, torna positivo nel {cruza}.", // CJ
     ai_translation_note: "Traduzioni realizzate con IA, non ancora riviste da madrelingua; in caso di dubbio fa fede il testo in portoghese.",
     b1_btn: "Scopri l'indice N*",
     b1_l1: "Lettura della condizione generazionale delle società, a partire da dati ufficiali.",
@@ -3561,9 +3660,9 @@ const i18n = {
     zones_eyebrow: "I Cinque Regimi Generazionali",
   },
   zh: {
-    nov_ultima: "最近更新：2026年12月8日", // NOV
+    nov_ultima: "最近更新：2026年12月20日", // NOV
     nov_novo: "新增：", // NOV
-    nov_lista: "<li>首页：四个国家后代的消费由谁买单（<a href=\"#cg-quem\">查看</a>）。</li><li>应用内（协作者）：21国经济支持比，趋势与目标。</li><li class=\"nov-todas\"><a href=\"novidades/\">全部更新 →</a></li>", // NOV
+    nov_lista: "<li>全新首页：N*、URSS与循环性。</li><li>新页面：<a href=\"urss/en/\">URSS</a>与<a href=\"circularidade/en/\">循环性</a>。</li><li class=\"nov-todas\"><a href=\"novidades/\">全部更新 →</a></li>", // NOV
     pg_n1_titulo: "养育子女的人付出更多。能收回多少？", // PG
     pg_pz_pop: "谁是谁", // PG
     pg_pz_renda: "谁在挣钱", // PG
@@ -3631,6 +3730,17 @@ const i18n = {
     pg_n_ciclo: "25年周期只能大致跟踪各代人：到2074年，今天的后代约为50–74岁。", // PG
     pg_n_esq: "生育率1.0示意图仅为说明，不含死亡和迁移；合计值按未四舍五入的各代计算。", // PG
     pg_fontes: "来源：", // PG
+    cj_title: "多生一个孩子会让收入减少超过一代人，之后才会回报", // CJ
+    cj_sub: "在目标情景（生育率2.1）下，塑造未来者（中坚世代）的收入减去联合国趋势情景下的收入，已扣除0至22岁新增子女的成本。", // CJ
+    cj_band_low: "无需求回流", // CJ
+    cj_band_high: "含需求回流（上限）", // CJ
+    cj_fundo_label: "谷底", // CJ
+    cj_cruza_label: "转为正值的年份", // CJ
+    cj_zero_label: "收支平衡", // CJ
+    cj_note: "探索性研究，并非预测。“需求回流”为上限：成本中转化为他人收入的部分。", // CJ
+    cj_method: "查看方法", // CJ
+    cj_stat_low: "无回流：{ano}年谷底为{fundo}%，{cruza}年转为正值。", // CJ
+    cj_stat_high: "含回流（成本的{retorno}%）：{ano}年谷底为{fundo}%，{cruza}年转为正值。", // CJ
     cg_eyebrow: "代际贡献", // CG
     cg_title: "养育子女的成年人、无子女的单身成年人和长辈（老年人），在把自己的劳动分享给全社会、尤其是分享给后代时，对整个经济的贡献有多大？一个URSS对所在社会的社会与经济发展贡献多少，又从这项投资中得到多少回报？", // CG
     cg_urss: "URSS：可持续社会再生产单元。“有子女的URSS”指现在有或曾经有子女的成年人。", // CG
@@ -3716,17 +3826,6 @@ const i18n = {
     rank_col_zona: "分区（暂定）", // RANK
     rank_prov: "暂定", // RANK
     rank_aria: "30个国家2024年N*_Obs排名，由高（上）到低（下）。", // RANK
-    cj_title: "多生一个孩子会让收入减少超过一代人，之后才会回报", // CJ
-    cj_sub: "在目标情景（生育率2.1）下，塑造未来者（中坚世代）的收入减去联合国趋势情景下的收入，已扣除0至22岁新增子女的成本。", // CJ
-    cj_band_low: "无需求回流", // CJ
-    cj_band_high: "含需求回流（上限）", // CJ
-    cj_fundo_label: "谷底", // CJ
-    cj_cruza_label: "转为正值的年份", // CJ
-    cj_zero_label: "收支平衡", // CJ
-    cj_note: "探索性研究，并非预测。“需求回流”为上限：成本中转化为他人收入的部分。", // CJ
-    cj_method: "查看方法", // CJ
-    cj_stat_low: "无回流：{ano}年谷底为{fundo}%，{cruza}年转为正值。", // CJ
-    cj_stat_high: "含回流（成本的{retorno}%）：{ano}年谷底为{fundo}%，{cruza}年转为正值。", // CJ
     ai_translation_note: "译文由人工智能生成，尚未经母语者审校；如有疑义，以葡萄牙语原文为准。",
     b1_btn: "了解N*指数",
     b1_l1: "基于官方数据解读各社会的代际状况。",
@@ -3870,9 +3969,9 @@ const i18n = {
     zones_eyebrow: "五大代际区间",
   },
   ja: {
-    nov_ultima: "最終更新：2026年12月8日", // NOV
+    nov_ultima: "最終更新：2026年12月20日", // NOV
     nov_novo: "新着：", // NOV
-    nov_lista: "<li>トップページ：4か国で次世代の消費を誰が払うのか（<a href=\"#cg-quem\">見る</a>）。</li><li>アプリ（協力者向け）：21か国の経済的サポート比率、トレンドと目標。</li><li class=\"nov-todas\"><a href=\"novidades/\">すべての更新 →</a></li>", // NOV
+    nov_lista: "<li>新しいトップページ：N*、URSS、循環性。</li><li>新しいページ：<a href=\"urss/en/\">URSS</a>、<a href=\"circularidade/en/\">循環性</a>。</li><li class=\"nov-todas\"><a href=\"novidades/\">すべての更新 →</a></li>", // NOV
     pg_n1_titulo: "子を育てる人はより多く差し出しています。どれだけ戻るのでしょうか。", // PG
     pg_pz_pop: "誰がいるか", // PG
     pg_pz_renda: "誰が稼ぐか", // PG
@@ -3940,6 +4039,17 @@ const i18n = {
     pg_n_ciclo: "25年の周期は世代をおおまかに追います。今の次世代は2074年に約50～74歳です。", // PG
     pg_n_esq: "出生率1.0の模式図は説明用で、死亡と移動を含みません。合計は丸める前の世代から計算します。", // PG
     pg_fontes: "出典：", // PG
+    cj_title: "子どもが増えると所得は1世代以上減り、その後でようやく回収される", // CJ
+    cj_sub: "目標シナリオ（出生率2.1）における未来を形づくる世代（ストラクチャラー）の所得から、国連トレンドシナリオの所得を差し引いた値（0〜22歳の追加の子どもの費用を控除済み）。", // CJ
+    cj_band_low: "需要還元なし", // CJ
+    cj_band_high: "需要還元あり（上限）", // CJ
+    cj_fundo_label: "底", // CJ
+    cj_cruza_label: "再びプラスに転じる年", // CJ
+    cj_zero_label: "収支均衡", // CJ
+    cj_note: "探索的研究であり予測ではありません。「需要還元」は上限であり、費用のうち第三者の所得として戻る部分です。", // CJ
+    cj_method: "方法を見る", // CJ
+    cj_stat_low: "還元なし：{ano}年に{fundo}%で底、{cruza}年に再びプラスへ。", // CJ
+    cj_stat_high: "還元あり（費用の{retorno}%）：{ano}年に{fundo}%で底、{cruza}年に再びプラスへ。", // CJ
     cg_eyebrow: "世代間の貢献", // CG
     cg_title: "子を育てる大人、子のいない単身の大人、そして上の世代（高齢者）は、自らの労働を社会全体、とりわけ将来世代と分かち合うことで、経済全体にどれだけ貢献しているのか。URSSは社会の社会的・経済的発展にどれだけ貢献し、その投資からどれだけの見返りを受けているのか。", // CG
     cg_urss: "URSS：持続可能な社会的再生産単位。「子のいるURSS」は子がいる、またはいた大人を指します。", // CG
@@ -4025,17 +4135,6 @@ const i18n = {
     rank_col_zona: "区分（暫定）", // RANK
     rank_prov: "暫定", // RANK
     rank_aria: "30か国の2024年N*_Obsランキング。上が高く、下が低い。", // RANK
-    cj_title: "子どもが増えると所得は1世代以上減り、その後でようやく回収される", // CJ
-    cj_sub: "目標シナリオ（出生率2.1）における未来を形づくる世代（ストラクチャラー）の所得から、国連トレンドシナリオの所得を差し引いた値（0〜22歳の追加の子どもの費用を控除済み）。", // CJ
-    cj_band_low: "需要還元なし", // CJ
-    cj_band_high: "需要還元あり（上限）", // CJ
-    cj_fundo_label: "底", // CJ
-    cj_cruza_label: "再びプラスに転じる年", // CJ
-    cj_zero_label: "収支均衡", // CJ
-    cj_note: "探索的研究であり予測ではありません。「需要還元」は上限であり、費用のうち第三者の所得として戻る部分です。", // CJ
-    cj_method: "方法を見る", // CJ
-    cj_stat_low: "還元なし：{ano}年に{fundo}%で底、{cruza}年に再びプラスへ。", // CJ
-    cj_stat_high: "還元あり（費用の{retorno}%）：{ano}年に{fundo}%で底、{cruza}年に再びプラスへ。", // CJ
     ai_translation_note: "翻訳はAIによるもので、ネイティブによる校閲はまだ行われていません。疑義がある場合はポルトガル語の原文が優先されます。",
     b1_btn: "N*指数を知る",
     b1_l1: "公的データに基づき、各社会の世代的状況を読み解きます。",
@@ -4179,9 +4278,9 @@ const i18n = {
     zones_eyebrow: "5つの世代的体制",
   },
   fi: {
-    nov_ultima: "Viimeksi päivitetty: 8.12.2026", // NOV
+    nov_ultima: "Viimeksi päivitetty: 20.12.2026", // NOV
     nov_novo: "Uutta:", // NOV
-    nov_lista: "<li>Etusivu: kuka maksaa jälkeläisten kulutuksen neljässä maassa (<a href=\"#cg-quem\">katso</a>).</li><li>Sovelluksessa (yhteistyökumppanit): tukisuhde 21 maassa, Trendi ja Tavoite.</li><li class=\"nov-todas\"><a href=\"novidades/\">Kaikki päivitykset →</a></li>", // NOV
+    nov_lista: "<li>Uusi etusivu: N*, URSS ja kiertokulku.</li><li>Uudet sivut: <a href=\"urss/en/\">URSS</a> ja <a href=\"circularidade/en/\">kiertokulku</a>.</li><li class=\"nov-todas\"><a href=\"novidades/\">Kaikki päivitykset →</a></li>", // NOV
     pg_n1_titulo: "Lapsia kasvattavat antavat enemmän. Paljonko palaa takaisin?", // PG
     pg_pz_pop: "Keitä he ovat", // PG
     pg_pz_renda: "Kuka ansaitsee", // PG
@@ -4249,6 +4348,17 @@ const i18n = {
     pg_n_ciclo: "25 vuoden jaksot seuraavat sukupolvia likimäärin: vuonna 2074 nykyiset jälkeläiset ovat noin 50–74-vuotiaita.", // PG
     pg_n_esq: "Hedelmällisyyden 1,0 kaavio on havainnollinen, ilman kuolleisuutta ja muuttoliikettä; summat lasketaan pyöristämättömistä sukupolvista.", // PG
     pg_fontes: "Lähteet: ", // PG
+    cj_title: "Useampi lapsi maksaa tuloja yli sukupolven ajan, ja vasta sitten se maksaa itsensä takaisin", // CJ
+    cj_sub: "Tulevaisuuden rakentajien (Rakentajat) tulo Tavoitteessa (hedelmällisyys 2,1) miinus YK:n Trendissä, josta on jo vähennetty 0–22-vuotiaiden lisälasten kustannus.", // CJ
+    cj_band_low: "ilman kysynnän paluuta", // CJ
+    cj_band_high: "kysynnän paluun kanssa (katto)", // CJ
+    cj_fundo_label: "Pohja", // CJ
+    cj_cruza_label: "Muuttuu jälleen positiiviseksi", // CJ
+    cj_zero_label: "tasapaino", // CJ
+    cj_note: "Kokeellinen tutkimus; ei ennuste. ”Kysynnän paluu” on katto: osuus kustannuksesta, joka palautuu kolmansien osapuolten tulona.", // CJ
+    cj_method: "Katso menetelmä", // CJ
+    cj_stat_low: "Ilman paluuta: pohja {fundo} % vuonna {ano}, muuttuu positiiviseksi vuonna {cruza}.", // CJ
+    cj_stat_high: "Paluun kanssa ({retorno} % kustannuksesta): pohja {fundo} % vuonna {ano}, muuttuu positiiviseksi vuonna {cruza}.", // CJ
     cg_eyebrow: "Sukupolvien välinen panos", // CG
     cg_title: "Kuinka suuri on lapsia kasvattavien aikuisten, yksin elävien (lapsettomien) aikuisten ja edeltävien sukupolvien (iäkkäiden) panos koko talouteen, kun he jakavat työnsä koko yhteiskunnan, erityisesti tulevien sukupolvien, kanssa? Kuinka paljon URSS edistää yhteiskuntansa sosiaalista ja taloudellista kehitystä, ja kuinka paljon se saa tuosta sijoituksesta takaisin?", // CG
     cg_urss: "URSS: kestävän sosiaalisen uusintamisen yksikkö. ”URSS, jossa on lapsia” kattaa aikuiset, joilla on tai on ollut lapsia.", // CG
@@ -4334,17 +4444,6 @@ const i18n = {
     rank_col_zona: "Vyöhyke (alustava)", // RANK
     rank_prov: "alustava", // RANK
     rank_aria: "30 maan N*_Obs 2024 -järjestys, suurin ylhäällä.", // RANK
-    cj_title: "Useampi lapsi maksaa tuloja yli sukupolven ajan, ja vasta sitten se maksaa itsensä takaisin", // CJ
-    cj_sub: "Tulevaisuuden rakentajien (Rakentajat) tulo Tavoitteessa (hedelmällisyys 2,1) miinus YK:n Trendissä, josta on jo vähennetty 0–22-vuotiaiden lisälasten kustannus.", // CJ
-    cj_band_low: "ilman kysynnän paluuta", // CJ
-    cj_band_high: "kysynnän paluun kanssa (katto)", // CJ
-    cj_fundo_label: "Pohja", // CJ
-    cj_cruza_label: "Muuttuu jälleen positiiviseksi", // CJ
-    cj_zero_label: "tasapaino", // CJ
-    cj_note: "Kokeellinen tutkimus; ei ennuste. ”Kysynnän paluu” on katto: osuus kustannuksesta, joka palautuu kolmansien osapuolten tulona.", // CJ
-    cj_method: "Katso menetelmä", // CJ
-    cj_stat_low: "Ilman paluuta: pohja {fundo} % vuonna {ano}, muuttuu positiiviseksi vuonna {cruza}.", // CJ
-    cj_stat_high: "Paluun kanssa ({retorno} % kustannuksesta): pohja {fundo} % vuonna {ano}, muuttuu positiiviseksi vuonna {cruza}.", // CJ
     ai_translation_note: "Käännökset on tehty tekoälyllä, eikä äidinkielinen puhuja ole vielä tarkistanut niitä; epäselvissä tapauksissa portugalinkielinen teksti on ensisijainen.",
     b1_btn: "Tutustu N*-indeksiin",
     b1_l1: "Yhteiskuntien sukupolvitilan tulkinta virallisten tietojen pohjalta.",
@@ -4905,6 +5004,47 @@ function setLang(lang) {
   localStorage.setItem('ainu_lang', lang);
 }
 
+
+const NV = {"pt": {"nv_n_sub": "Índice de Narayama", "nv_u_sub": "Unidade de Reprodução Social Sustentável", "nv_c_nome": "Circularidade", "nv_c_sub": "Economia e ecologia são um mesmo ciclo", "nv_n_q": "Um país que não oferece condições de reprodução no nível mínimo de reposição sobreviverá por quanto tempo?", "nv_n_p": "De 0,90 a 1,40 há equilíbrio. Abaixo, a base geracional encolhe; acima, cresce além do que a sociedade consegue absorver.", "nv_u_q": "Uma URSS é uma unidade econômica em si, que se autoalimenta perpetuando o ciclo geracional.", "nv_u_p": "Filhos não são gastos, são um investimento que garante empregos correntes e o sustento dos futuros idosos e devem dar aos seus estruturadores retorno desse esforço.", "nv_c_q": "As unidades de vida geradas retribuem para manter a fonte de criação fértil e promissora?", "nv_c_p": "O não-retorno do filho à casa ou do nutriente ao solo são fenômenos de resultados similares.", "nv_l_ind": "O índice →", "nv_l_con": "O conceito →", "nv_f_enc": "encolhe", "nv_f_eq": "equilíbrio", "nv_f_cre": "cresce", "nv_f_090": "0,90", "nv_f_140": "1,40", "nv_f_sus": "sustento", "nv_f_ret": "retorno", "nv_f_fil": "filhos crescem", "nv_f_pai": "pais educam", "nv_f_ido": "idosos transmitem", "nv_f_fert": "Fertilização", "nv_f_repo": "Reposição", "nv_f_casa": "voltam à casa", "nv_f_form": "Formação", "nv_f_solo": "volta ao solo", "nv_f_repr": "reprodução", "nv_f_inst": "Instrução", "nv_f_real": "realização", "nv_d_eye": "Glocalização e circularidade", "nv_d_tit": "O retorno: nutrientes, filhos, empregos", "nv_d_1": "O nutriente volta ao solo", "nv_d_1h": "hoje", "nv_d_1p": "Esterco devolvido, em % do nitrogênio que a colheita retira (2024). Tracejado: 100%.", "nv_d_2": "Os filhos voltam a nascer", "nv_d_2p": "Filhos por mulher: hoje e na reposição.", "nv_d_3": "Os empregos voltam", "nv_d_3h": "como hoje", "nv_d_3r": "com 2,1 filhos", "nv_d_3p": "Pessoas ocupadas em 2099, nos dois cenários.", "nv_d_nd": "n/d", "nv_d_3n": "Pessoas ocupadas em 2099: ainda não calculado para este país.", "nv_d_src": "Fontes: FAOSTAT; ONU WPP 2024; OIT. 2099 é cenário simulado (2,1 em 25 anos), não previsão.", "nv_dado": "Coreia do Sul, com a fecundidade de hoje: de 29,0 para 5,5 milhões de contribuintes até 2099 (cenário)", "nv_veja": "Veja também:"}, "en": {"nv_n_sub": "Narayama Index", "nv_u_sub": "Sustainable Social Reproduction Unit", "nv_c_nome": "Circularity", "nv_c_sub": "Economy and ecology are one and the same cycle", "nv_n_q": "How long will a country survive if it does not offer the conditions for reproduction at the minimum replacement level?", "nv_n_p": "From 0.90 to 1.40 there is equilibrium. Below it, the generational base shrinks; above it, it grows beyond what society can absorb.", "nv_u_q": "A URSS is an economic unit in itself, one that feeds itself by perpetuating the generational cycle.", "nv_u_p": "Children are not an expense; they are an investment that secures current jobs and the support of future older people, and they should give their structurers a return on that effort.", "nv_c_q": "Do the units of life that are generated give back, so that the source of creation stays fertile and promising?", "nv_c_p": "The child who does not return home and the nutrient that does not return to the soil are phenomena with similar results.", "nv_l_ind": "The index →", "nv_l_con": "The concept →", "nv_f_enc": "shrinks", "nv_f_eq": "equilibrium", "nv_f_cre": "grows", "nv_f_090": "0.90", "nv_f_140": "1.40", "nv_f_sus": "support", "nv_f_ret": "return", "nv_f_fil": "children grow", "nv_f_pai": "parents educate", "nv_f_ido": "elders pass on", "nv_f_fert": "Fertilization", "nv_f_repo": "Replacement", "nv_f_casa": "return home", "nv_f_form": "Formation", "nv_f_solo": "returns to the soil", "nv_f_repr": "reproduction", "nv_f_inst": "Instruction", "nv_f_real": "fulfilment", "nv_d_eye": "Glocalization and circularity", "nv_d_tit": "The return: nutrients, children, jobs", "nv_d_1": "The nutrient returns to the soil", "nv_d_1h": "today", "nv_d_1p": "Manure returned, as % of the nitrogen removed by the harvest (2024). Dashed line: 100%.", "nv_d_2": "Children are born again", "nv_d_2p": "Children per woman: today and at replacement.", "nv_d_3": "Jobs return", "nv_d_3h": "as today", "nv_d_3r": "with 2.1 children", "nv_d_3p": "People employed in 2099, in the two scenarios.", "nv_d_nd": "n/a", "nv_d_3n": "People employed in 2099: not yet calculated for this country.", "nv_d_src": "Sources: FAOSTAT; UN WPP 2024; ILO. 2099 is a simulated scenario (2.1 within 25 years), not a forecast.", "nv_dado": "South Korea, at today’s fertility: from 29.0 to 5.5 million contributors by 2099 (scenario)", "nv_veja": "See also:"}, "es": {"nv_n_sub": "Índice de Narayama", "nv_u_sub": "Unidad de Reproducción Social Sostenible", "nv_c_nome": "Circularidad", "nv_c_sub": "Economía y ecología son un mismo ciclo", "nv_n_q": "¿Cuánto tiempo sobrevivirá un país que no ofrece condiciones de reproducción en el nivel mínimo de reemplazo?", "nv_n_p": "De 0,90 a 1,40 hay equilibrio. Por debajo, la base generacional se reduce; por encima, crece más allá de lo que la sociedad puede absorber.", "nv_u_q": "Una URSS es una unidad económica en sí, que se autoalimenta perpetuando el ciclo generacional.", "nv_u_p": "Los hijos no son un gasto, son una inversión que garantiza empleos corrientes y el sustento de los futuros mayores, y deben dar a sus estructuradores un retorno de ese esfuerzo.", "nv_c_q": "¿Las unidades de vida generadas retribuyen para mantener la fuente de creación fértil y prometedora?", "nv_c_p": "El no retorno del hijo a la casa o del nutriente al suelo son fenómenos de resultados similares.", "nv_l_ind": "El índice →", "nv_l_con": "El concepto →", "nv_f_enc": "se reduce", "nv_f_eq": "equilibrio", "nv_f_cre": "crece", "nv_f_090": "0,90", "nv_f_140": "1,40", "nv_f_sus": "sustento", "nv_f_ret": "retorno", "nv_f_fil": "hijos crecen", "nv_f_pai": "padres educan", "nv_f_ido": "mayores transmiten", "nv_f_fert": "Fertilización", "nv_f_repo": "Reemplazo", "nv_f_casa": "vuelven a casa", "nv_f_form": "Formación", "nv_f_solo": "vuelve al suelo", "nv_f_repr": "reproducción", "nv_f_inst": "Instrucción", "nv_f_real": "realización", "nv_d_eye": "Glocalización y circularidad", "nv_d_tit": "El retorno: nutrientes, hijos, empleos", "nv_d_1": "El nutriente vuelve al suelo", "nv_d_1h": "hoy", "nv_d_1p": "Estiércol devuelto, en % del nitrógeno que retira la cosecha (2024). Línea discontinua: 100 %.", "nv_d_2": "Vuelven a nacer hijos", "nv_d_2p": "Hijos por mujer: hoy y en el reemplazo.", "nv_d_3": "Vuelven los empleos", "nv_d_3h": "como hoy", "nv_d_3r": "con 2,1 hijos", "nv_d_3p": "Personas ocupadas en 2099, en los dos escenarios.", "nv_d_nd": "n/d", "nv_d_3n": "Personas ocupadas en 2099: aún no calculado para este país.", "nv_d_src": "Fuentes: FAOSTAT; ONU WPP 2024; OIT. 2099 es un escenario simulado (2,1 en 25 años), no una previsión.", "nv_dado": "Corea del Sur, con la fecundidad de hoy: de 29,0 a 5,5 millones de contribuyentes hasta 2099 (escenario)", "nv_veja": "Véase también:"}, "fr": {"nv_n_sub": "Indice de Narayama", "nv_u_sub": "Unité de Reproduction Sociale Durable", "nv_c_nome": "Circularité", "nv_c_sub": "Économie et écologie sont un même cycle", "nv_n_q": "Combien de temps survivra un pays qui n’offre pas les conditions de reproduction au niveau minimal de remplacement ?", "nv_n_p": "De 0,90 à 1,40, il y a équilibre. En dessous, la base générationnelle se réduit ; au-dessus, elle croît au-delà de ce que la société peut absorber.", "nv_u_q": "Une URSS est une unité économique en soi, qui s’autoalimente en perpétuant le cycle générationnel.", "nv_u_p": "Les enfants ne sont pas une dépense, ils sont un investissement qui garantit des emplois courants et la subsistance des futurs aînés, et ils doivent donner à leurs structurateurs un retour de cet effort.", "nv_c_q": "Les unités de vie engendrées rendent-elles ce qu’elles ont reçu pour que la source de création reste fertile et prometteuse ?", "nv_c_p": "Le non-retour de l’enfant à la maison ou du nutriment au sol sont des phénomènes aux résultats similaires.", "nv_l_ind": "L’indice →", "nv_l_con": "Le concept →", "nv_f_enc": "se réduit", "nv_f_eq": "équilibre", "nv_f_cre": "croît", "nv_f_090": "0,90", "nv_f_140": "1,40", "nv_f_sus": "subsistance", "nv_f_ret": "retour", "nv_f_fil": "enfants grandissent", "nv_f_pai": "parents éduquent", "nv_f_ido": "aînés transmettent", "nv_f_fert": "Fertilisation", "nv_f_repo": "Remplacement", "nv_f_casa": "reviennent à la maison", "nv_f_form": "Formation", "nv_f_solo": "retourne au sol", "nv_f_repr": "reproduction", "nv_f_inst": "Instruction", "nv_f_real": "accomplissement", "nv_d_eye": "Glocalisation et circularité", "nv_d_tit": "Le retour : nutriments, enfants, emplois", "nv_d_1": "Le nutriment retourne au sol", "nv_d_1h": "aujourd’hui", "nv_d_1p": "Fumier restitué, en % de l’azote prélevé par la récolte (2024). Pointillé : 100 %.", "nv_d_2": "Des enfants naissent à nouveau", "nv_d_2p": "Enfants par femme : aujourd’hui et au niveau de remplacement.", "nv_d_3": "Les emplois reviennent", "nv_d_3h": "comme aujourd’hui", "nv_d_3r": "avec 2,1 enfants", "nv_d_3p": "Personnes en emploi en 2099, dans les deux scénarios.", "nv_d_nd": "n/d", "nv_d_3n": "Personnes en emploi en 2099 : pas encore calculé pour ce pays.", "nv_d_src": "Sources : FAOSTAT ; ONU WPP 2024 ; OIT. 2099 est un scénario simulé (2,1 en 25 ans), pas une prévision.", "nv_dado": "Corée du Sud, avec la fécondité d’aujourd’hui : de 29,0 à 5,5 millions de cotisants d’ici 2099 (scénario)", "nv_veja": "Voir aussi :"}, "ko": {"nv_n_sub": "나라야마 지수", "nv_u_sub": "지속가능한 사회적 재생산 단위", "nv_c_nome": "순환성", "nv_c_sub": "경제와 생태는 하나의 같은 순환입니다", "nv_n_q": "최소한의 대체 수준에서 재생산할 수 있는 조건을 제공하지 않는 나라는 얼마나 오래 존속할 수 있을까요?", "nv_n_p": "0.90~1.40은 균형입니다. 그보다 낮으면 세대의 기반이 줄어들고, 높으면 사회가 감당할 수 있는 범위를 넘어 늘어납니다.", "nv_u_q": "URSS는 그 자체로 하나의 경제 단위이며, 세대 순환을 이어 가며 스스로를 유지합니다.", "nv_u_p": "자녀는 지출이 아니라 현재의 일자리와 미래 노인의 부양을 보장하는 투자이며, 자녀를 길러 낸 구조 형성 세대에게 그 노력에 대한 환원이 있어야 합니다.", "nv_c_q": "태어난 생명의 단위들은 창조의 원천이 비옥하고 희망차게 유지되도록 되돌려주고 있을까요?", "nv_c_p": "자녀가 집으로 돌아오지 않는 것과 양분이 흙으로 돌아가지 않는 것은 비슷한 결과를 낳는 현상입니다.", "nv_l_ind": "지수 →", "nv_l_con": "개념 →", "nv_f_enc": "축소", "nv_f_eq": "균형", "nv_f_cre": "증가", "nv_f_090": "0.90", "nv_f_140": "1.40", "nv_f_sus": "부양", "nv_f_ret": "환원", "nv_f_fil": "자녀는 자라고", "nv_f_pai": "부모는 가르치고", "nv_f_ido": "노인은 전수하고", "nv_f_fert": "비옥화", "nv_f_repo": "대체", "nv_f_casa": "집으로 돌아옴", "nv_f_form": "형성", "nv_f_solo": "흙으로 돌아감", "nv_f_repr": "재생산", "nv_f_inst": "교육", "nv_f_real": "실현", "nv_d_eye": "글로컬화와 순환성", "nv_d_tit": "돌아옴: 양분, 자녀, 일자리", "nv_d_1": "양분이 흙으로 돌아갑니다", "nv_d_1h": "현재", "nv_d_1p": "수확으로 빠져나간 질소 대비 되돌린 분뇨의 비율(%, 2024년). 점선: 100%.", "nv_d_2": "자녀가 다시 태어납니다", "nv_d_2p": "여성 1명당 자녀 수: 현재와 대체 수준.", "nv_d_3": "일자리가 돌아옵니다", "nv_d_3h": "현재 수준", "nv_d_3r": "자녀 2.1명", "nv_d_3p": "두 시나리오에서 2099년의 취업자 수.", "nv_d_nd": "자료 없음", "nv_d_3n": "2099년 취업자 수: 이 나라는 아직 계산되지 않았습니다.", "nv_d_src": "출처: FAOSTAT, 유엔 WPP 2024, ILO. 2099년은 모의 시나리오(25년 안에 2.1)이며 예측이 아닙니다.", "nv_dado": "한국, 현재 출산율 기준: 2099년까지 기여자 2,900만 명에서 550만 명으로(시나리오)", "nv_veja": "함께 보기:"}, "it": {"nv_n_sub": "Indice di Narayama", "nv_u_sub": "Unità di Riproduzione Sociale Sostenibile", "nv_c_nome": "Circolarità", "nv_c_sub": "Economia ed ecologia sono uno stesso ciclo", "nv_n_q": "Per quanto tempo sopravviverà un paese che non offre condizioni di riproduzione al livello minimo di sostituzione?", "nv_n_p": "Da 0,90 a 1,40 c’è equilibrio. Al di sotto, la base generazionale si restringe; al di sopra, cresce oltre ciò che la società riesce ad assorbire.", "nv_u_q": "Una URSS è un’unità economica in sé, che si autoalimenta perpetuando il ciclo generazionale.", "nv_u_p": "I figli non sono una spesa, sono un investimento che garantisce posti di lavoro correnti e il sostentamento dei futuri anziani, e devono dare ai loro strutturatori un ritorno di questo sforzo.", "nv_c_q": "Le unità di vita generate restituiscono, per mantenere fertile e promettente la fonte della creazione?", "nv_c_p": "Il mancato ritorno del figlio a casa o del nutriente al suolo sono fenomeni dai risultati simili.", "nv_l_ind": "L’indice →", "nv_l_con": "Il concetto →", "nv_f_enc": "si restringe", "nv_f_eq": "equilibrio", "nv_f_cre": "cresce", "nv_f_090": "0,90", "nv_f_140": "1,40", "nv_f_sus": "sostentamento", "nv_f_ret": "ritorno", "nv_f_fil": "i figli crescono", "nv_f_pai": "i genitori educano", "nv_f_ido": "gli anziani trasmettono", "nv_f_fert": "Fertilizzazione", "nv_f_repo": "Ricambio", "nv_f_casa": "tornano a casa", "nv_f_form": "Formazione", "nv_f_solo": "torna al suolo", "nv_f_repr": "riproduzione", "nv_f_inst": "Istruzione", "nv_f_real": "realizzazione", "nv_d_eye": "Glocalizzazione e circolarità", "nv_d_tit": "Il ritorno: nutrienti, figli, lavoro", "nv_d_1": "Il nutriente torna al suolo", "nv_d_1h": "oggi", "nv_d_1p": "Letame restituito, in % dell’azoto asportato dal raccolto (2024). Tratteggio: 100%.", "nv_d_2": "I figli tornano a nascere", "nv_d_2p": "Figli per donna: oggi e al livello di sostituzione.", "nv_d_3": "Il lavoro torna", "nv_d_3h": "come oggi", "nv_d_3r": "con 2,1 figli", "nv_d_3p": "Persone occupate nel 2099, nei due scenari.", "nv_d_nd": "n/d", "nv_d_3n": "Persone occupate nel 2099: non ancora calcolato per questo paese.", "nv_d_src": "Fonti: FAOSTAT; ONU WPP 2024; OIL. Il 2099 è uno scenario simulato (2,1 in 25 anni), non una previsione.", "nv_dado": "Corea del Sud, con la fecondità di oggi: da 29,0 a 5,5 milioni di contribuenti entro il 2099 (scenario)", "nv_veja": "Vedi anche:"}, "zh": {"nv_n_sub": "Narayama指数", "nv_u_sub": "可持续社会再生产单元", "nv_c_nome": "循环性", "nv_c_sub": "经济与生态是同一个循环", "nv_n_q": "一个不能在最低更替水平上提供生育条件的国家，还能存续多久？", "nv_n_p": "0.90至1.40为均衡。低于该区间，世代基础萎缩；高于该区间，增长超出社会的承载能力。", "nv_u_q": "URSS本身就是一个经济单元，通过延续世代循环而自我维系。", "nv_u_p": "子女不是开支，而是一种投资，保障当前的就业和未来老年人的生计，并应使养育他们的构建者从这份付出中得到回报。", "nv_c_q": "所生成的生命单元是否予以回馈，使创造之源保持肥沃而充满希望？", "nv_c_p": "子女不归家与养分不归土，是结果相似的现象。", "nv_l_ind": "指数 →", "nv_l_con": "概念 →", "nv_f_enc": "萎缩", "nv_f_eq": "均衡", "nv_f_cre": "增长", "nv_f_090": "0.90", "nv_f_140": "1.40", "nv_f_sus": "赡养", "nv_f_ret": "回报", "nv_f_fil": "子女成长", "nv_f_pai": "父母教育", "nv_f_ido": "老人传承", "nv_f_fert": "肥沃化", "nv_f_repo": "更替", "nv_f_casa": "回到家中", "nv_f_form": "形成", "nv_f_solo": "回到土壤", "nv_f_repr": "生育", "nv_f_inst": "教导", "nv_f_real": "实现", "nv_d_eye": "全球在地化与循环性", "nv_d_tit": "回归：养分、子女、就业", "nv_d_1": "养分回到土壤", "nv_d_1h": "目前", "nv_d_1p": "归还的粪肥占收获所带走氮素的百分比（2024年）。虚线：100%。", "nv_d_2": "子女重新诞生", "nv_d_2p": "每名妇女的子女数：目前与更替水平。", "nv_d_3": "就业回归", "nv_d_3h": "维持现状", "nv_d_3r": "2.1个子女", "nv_d_3p": "两种情景下2099年的就业人数。", "nv_d_nd": "无数据", "nv_d_3n": "2099年就业人数：该国尚未计算。", "nv_d_src": "来源：FAOSTAT；联合国WPP 2024；国际劳工组织。2099年为模拟情景（25年内达到2.1），并非预测。", "nv_dado": "韩国，按目前生育率：到2099年缴费者从2,900万降至550万（情景）", "nv_veja": "另请参阅："}, "ja": {"nv_n_sub": "ナラヤマ指数", "nv_u_sub": "持続可能な社会的再生産単位", "nv_c_nome": "循環性", "nv_c_sub": "経済と生態は同じひとつの循環です", "nv_n_q": "最低限の人口置換水準で子を産み育てる条件を提供しない国は、どれだけ存続できるのでしょうか。", "nv_n_p": "0.90〜1.40は均衡です。それより低いと世代の基盤が縮み、高いと社会が吸収できる範囲を超えて増えます。", "nv_u_q": "URSSはそれ自体がひとつの経済単位であり、世代の循環を続けることで自らを支えます。", "nv_u_p": "子どもは支出ではなく、現在の雇用と将来の高齢者の暮らしを保障する投資であり、育てた世代にはその努力への還元があるべきです。", "nv_c_q": "生み出された生命の単位は、創造の源を肥沃で希望あるものに保つために、還元しているでしょうか。", "nv_c_p": "子が家に戻らないことと、養分が土に戻らないことは、似た結果をもたらす現象です。", "nv_l_ind": "指数 →", "nv_l_con": "概念 →", "nv_f_enc": "縮小", "nv_f_eq": "均衡", "nv_f_cre": "増加", "nv_f_090": "0.90", "nv_f_140": "1.40", "nv_f_sus": "扶養", "nv_f_ret": "還元", "nv_f_fil": "子は育つ", "nv_f_pai": "親は教える", "nv_f_ido": "高齢者は伝える", "nv_f_fert": "施肥", "nv_f_repo": "置換", "nv_f_casa": "家に戻る", "nv_f_form": "形成", "nv_f_solo": "土に戻る", "nv_f_repr": "生殖", "nv_f_inst": "教育", "nv_f_real": "実現", "nv_d_eye": "グローカル化と循環性", "nv_d_tit": "戻ってくるもの：養分、子ども、雇用", "nv_d_1": "養分が土に戻る", "nv_d_1h": "現在", "nv_d_1p": "収穫で失われた窒素に対する、還元された家畜ふん尿の割合（%、2024年）。破線：100%。", "nv_d_2": "子どもが再び生まれる", "nv_d_2p": "女性1人当たりの子どもの数：現在と置換水準。", "nv_d_3": "雇用が戻る", "nv_d_3h": "現状のまま", "nv_d_3r": "子ども2.1人", "nv_d_3p": "2つのシナリオにおける2099年の就業者数。", "nv_d_nd": "データなし", "nv_d_3n": "2099年の就業者数：この国はまだ計算されていません。", "nv_d_src": "出典：FAOSTAT、国連WPP 2024、ILO。2099年はシミュレーション（25年で2.1）であり、予測ではありません。", "nv_dado": "韓国、現在の出生率のまま：2099年までに拠出者は2,900万人から550万人へ（シナリオ）", "nv_veja": "関連ページ："}, "fi": {"nv_n_sub": "Narayama-indeksi", "nv_u_sub": "Kestävän sosiaalisen uusintamisen yksikkö", "nv_c_nome": "Kiertokulku", "nv_c_sub": "Talous ja ekologia ovat yksi ja sama kierto", "nv_n_q": "Kuinka kauan selviää maa, joka ei tarjoa edellytyksiä uusiutumiselle edes vähimmäistasolla?", "nv_n_p": "Välillä 0,90–1,40 vallitsee tasapaino. Sen alapuolella sukupolvien perusta kapenee, yläpuolella se kasvaa yli sen, mitä yhteiskunta pystyy omaksumaan.", "nv_u_q": "URSS on itsessään taloudellinen yksikkö, joka ruokkii itseään pitämällä sukupolvien kiertoa yllä.", "nv_u_p": "Lapset eivät ole menoerä vaan sijoitus, joka turvaa nykyiset työpaikat ja tulevien vanhusten toimeentulon, ja heidän tulee antaa rakentajilleen vastinetta tästä ponnistuksesta.", "nv_c_q": "Antavatko syntyneet elämän yksiköt takaisin, jotta luomisen lähde pysyy hedelmällisenä ja lupaavana?", "nv_c_p": "Lapsen palaamattomuus kotiin ja ravinteen palaamattomuus maahan ovat ilmiöitä, joiden seuraukset ovat samankaltaiset.", "nv_l_ind": "Indeksi →", "nv_l_con": "Käsite →", "nv_f_enc": "kapenee", "nv_f_eq": "tasapaino", "nv_f_cre": "kasvaa", "nv_f_090": "0,90", "nv_f_140": "1,40", "nv_f_sus": "toimeentulo", "nv_f_ret": "vastine", "nv_f_fil": "lapset kasvavat", "nv_f_pai": "vanhemmat opettavat", "nv_f_ido": "vanhukset välittävät", "nv_f_fert": "Lannoitus", "nv_f_repo": "Uusiutuminen", "nv_f_casa": "palaavat kotiin", "nv_f_form": "Muodostus", "nv_f_solo": "palaa maahan", "nv_f_repr": "lisääntyminen", "nv_f_inst": "Opetus", "nv_f_real": "toteutuminen", "nv_d_eye": "Glokalisaatio ja kiertokulku", "nv_d_tit": "Paluu: ravinteet, lapset, työpaikat", "nv_d_1": "Ravinne palaa maahan", "nv_d_1h": "nyt", "nv_d_1p": "Palautettu lanta, % sadon poistamasta typestä (2024). Katkoviiva: 100 %.", "nv_d_2": "Lapsia syntyy jälleen", "nv_d_2p": "Lapsia naista kohti: nyt ja uusiutumistasolla.", "nv_d_3": "Työpaikat palaavat", "nv_d_3h": "kuten nyt", "nv_d_3r": "2,1 lasta", "nv_d_3p": "Työlliset vuonna 2099 kahdessa skenaariossa.", "nv_d_nd": "ei tietoa", "nv_d_3n": "Työlliset vuonna 2099: ei vielä laskettu tälle maalle.", "nv_d_src": "Lähteet: FAOSTAT; YK WPP 2024; ILO. Vuosi 2099 on simuloitu skenaario (2,1 25 vuodessa), ei ennuste.", "nv_dado": "Etelä-Korea, nykyisellä hedelmällisyydellä: 29,0 miljoonasta 5,5 miljoonaan maksajaan vuoteen 2099 mennessä (skenaario)", "nv_veja": "Katso myös:"}};
+// Coluna da circularidade. n = esterco devolvido / N removido pela colheita, % (FAOSTAT 2024); tft = ONU 2024 (pg-data);
+// emp = empregos ocupados em 2099, milhões, soma das coortes [Tendência, Meta 2,1] (Tabela_Ciclos_Empregos_prototipo, B2.1). CRI: n/d.
+const N3 = { ITA: {n: 91.9, emp: [12.11, 18.17]}, KOR: {n: 109.8, emp: [11.03, 18.42]}, JPN: {n: 57.0, emp: [38.82, 55.65]}, CRI: {n: 96.3, emp: null} };
+function renderCirc(lang) {
+  const t = i18n[lang];
+  const D = JSON.parse(document.getElementById('pg-data').textContent), C = JSON.parse(document.getElementById('cg-data').textContent);
+  const P = D.paises.find(p => p.iso === cgPais) || D.paises[0], d = N3[P.iso], f = (v, c) => v.toLocaleString(lang, {minimumFractionDigits: c, maximumFractionDigits: c});
+  const mi = v => t.pg_mi.replace('{v}', f(v, 1));
+  const reg = new Intl.DisplayNames([lang], {type: 'region'});
+  abasPais(document.getElementById('n3-tabs'), D.paises, P.iso, p => reg.of(C.paises.find(x => x.iso === p.iso).iso2));
+  const bar = (r, v, max, cor, txt, marca) => '<div class="bar"><span>' + r + '</span><div><i style="width:' + (100 * v / max) + '%;background:' + cor + '"></i>' + (marca ? '<u style="left:' + (100 * marca / max) + '%"></u>' : '') + '</div><b>' + txt + '</b></div>';
+  const cab = (cor, t) => '<h3><i style="background:' + cor + '"></i>' + t + '</h3>';
+  document.getElementById('n3-body').innerHTML =
+    '<div class="passo">' + cab('#1baf7a', t.nv_d_1) + bar(t.nv_d_1h, d.n, 125, '#1baf7a', f(d.n, 0) + '%', 100)
+    + '<p>' + t.nv_d_1p + '</p></div>'
+    + '<div class="passo">' + cab('#2a78d6', t.nv_d_2) + '<p class="de-para">' + f(P.tfr, 2) + ' <span>→</span> ' + f(2.1, 1) + '</p><p>' + t.nv_d_2p + '</p></div>'
+    + '<div class="passo">' + cab('#eda100', t.nv_d_3) + (d.emp
+        ? bar(t.nv_d_3h, d.emp[0], d.emp[1], '#b9c4ce', mi(d.emp[0])) + bar(t.nv_d_3r, d.emp[1], d.emp[1], '#eda100', mi(d.emp[1])) + '<p>' + t.nv_d_3p + '</p>'
+        : '<p class="de-para">' + t.nv_d_nd + '</p><p>' + t.nv_d_3n + '</p>') + '</div>'
+    + '<p class="news-sim">' + t.nv_d_src + '</p>';
+}
+const renderPressaoBase = renderPressao;
+renderPressao = function (lang) { renderPressaoBase(lang); renderCirc(lang); ajustaRotulos(); };
+// rótulo comprido demais no desenho: diminui a letra até caber
+function ajustaRotulos() {
+  document.querySelectorAll('.tema svg text[data-max]').forEach(e => { e.style.removeProperty('font-size'); const w = e.getComputedTextLength(), m = +e.dataset.max; if (w > m) e.style.setProperty('font-size', (parseFloat(getComputedStyle(e).fontSize) * m / w).toFixed(2) + 'px', 'important'); });
+}
+window.addEventListener('resize', ajustaRotulos);
+for (const l in NV) Object.assign(i18n[l], NV[l]);
+function ligaIdioma(lang) {
+  document.querySelectorAll('a[href*="indice-narayama/"], a[href*="urss/"], a[href*="circularidade/"], a[href*="framework/"]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (/^https?:/.test(h)) return;
+    a.setAttribute('href', h.replace(/(indice-narayama|urss|circularidade|framework)\/(en\/)?/, '$1/' + (lang === 'pt' ? '' : 'en/')));
+  });
+}
+const setLangBase = setLang;
+setLang = function (lang) { setLangBase(lang); ligaIdioma(lang); };
+
 // Init
 (function() {
   const saved = localStorage.getItem('ainu_lang');
@@ -4937,6 +5077,7 @@ document.querySelectorAll('[data-panel]').forEach(btn => {
 });
 
 </script>
+
 
 <!-- Contador de visitas sem cookies (GoatCounter) -->
 <script data-goatcounter="https://ainu.goatcounter.com/count"

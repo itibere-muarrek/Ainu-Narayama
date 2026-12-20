@@ -138,7 +138,7 @@ def test_quem_paga_na_pagina_inicial():
     import re
     from pathlib import Path
 
-    s = (Path(__file__).resolve().parent / "landing" / "ainu-systems" / "index.html").read_text(encoding="utf-8")
+    s = (Path(__file__).resolve().parent / "site_ainu" / "home_base.html").read_text(encoding="utf-8")
     dados = json.loads(re.search(r'<script type="application/json" id="cg-data">(.*?)</script>', s, flags=re.S).group(1))
     assert len(dados["paises"]) == 4
     for p in dados["paises"]:

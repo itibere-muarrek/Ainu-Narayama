@@ -16,12 +16,12 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 PAGINAS = {
-    "ainu-systems": RAIZ / "landing" / "ainu-systems" / "index.html",
+    "ainu-systems": RAIZ / "site_ainu" / "home_base.html",  # fonte; depois rode scripts/site_ainu/montar_site.py
     "narayama-live": RAIZ / "landing" / "narayama-live" / "index.html",
 }
 
 # data por site: cada um só muda de data quando muda de fato
-DATA_SITE = {"ainu-systems": date(2026, 12, 8), "narayama-live": date(2026, 12, 3)}
+DATA_SITE = {"ainu-systems": date(2026, 12, 20), "narayama-live": date(2026, 12, 3)}
 IDIOMAS = ["pt", "en", "es", "fr", "ko", "it", "zh", "ja", "fi"]
 
 # --------------------------------------------------------------------------- textos fixos
@@ -57,6 +57,8 @@ def data_fmt(lang: str, site: str) -> str:
 ITENS = {
     "ainu-systems": {
         "pt": [
+            "Nova página inicial: N*, URSS e circularidade.",
+            "Páginas novas: <a href=\"urss/\">URSS</a> e <a href=\"circularidade/\">circularidade</a>.",
             "Página inicial: quadro <a href=\"?lang=pt#cg-quem\">Quem paga o consumo dos Descendentes</a> (família, Estado já descontados os tributos, trabalho próprio, ativos e outros), para Itália, Coreia do Sul, Japão e Costa Rica; os anos das contas diferem entre os países. Leitura complementar, fora do working paper.",
             "No app (colaboradores): na Condição média, razão de suporte econômica (renda do trabalho ÷ consumo, perfis NTA constantes) em 21 países, Tendência e Meta, em 2024, 2050 e 2099. Cenário condicional, não previsão.",
             "No app (colaboradores): na ficha econômica da URSS, a parte do consumo dos filhos paga pela família passa a ser a medida nas contas de transferências (Itália 57,7%, Japão 40,8%, Coreia do Sul 51,1%, Costa Rica 61,4%); parte da renda do casal para um filho: 20%, 12%, 22% e 21%. Leitura complementar, fora do working paper.",
@@ -88,6 +90,8 @@ ITENS = {
             "A simulação por coorte inclui Costa Rica e Paraguai.",
         ],
         "en": [
+            "New home page: N*, URSS and circularity.",
+            "New pages: <a href=\"urss/en/\">URSS</a> and <a href=\"circularidade/en/\">circularity</a>.",
             "Home page: <a href=\"?lang=en#cg-quem\">Who pays for the Descendants' consumption</a> chart (family, State net of taxes, own work, assets and other), for Italy, South Korea, Japan and Costa Rica; account years differ between countries. Complementary reading, not part of the working paper.",
             "In the app (collaborators): in Average condition, the economic support ratio (labour income ÷ consumption, constant NTA profiles) for 21 countries, Trend and Target, in 2024, 2050 and 2099. A conditional scenario, not a forecast.",
             "In the app (collaborators): in the URSS economic sheet, the share of children's consumption paid by the family is now the one measured in the transfer accounts (Italy 57.7%, Japan 40.8%, South Korea 51.1%, Costa Rica 61.4%); share of the couple's income for one child: 20%, 12%, 22% and 21%. Complementary reading, not part of the working paper.",
@@ -163,6 +167,7 @@ ITENS = {
 # datas dos commits que publicaram cada item). A lista completa vai para ainu.systems/novidades/ (só PT e EN, como as
 # demais subpáginas); a landing mostra apenas o RESUMO abaixo (2 linhas) e o link para essa página.
 DATAS_AINU = [
+    date(2026, 12, 20), date(2026, 12, 20),
     date(2026, 12, 8), date(2026, 12, 8), date(2026, 12, 8),
     date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5),
     date(2026, 12, 3), date(2026, 12, 3),
@@ -175,24 +180,24 @@ assert len(DATAS_AINU) == len(ITENS["ainu-systems"]["pt"]) == len(ITENS["ainu-sy
 # RESUMO: o que aparece sob o logo da landing (2 itens curtos); links relativos à landing
 RESUMO = {
     "ainu-systems": {
-        "pt": ["Página inicial: quem paga o consumo dos Descendentes em quatro países (<a href=\"#cg-quem\">ver</a>).",
-               "No app (colaboradores): razão de suporte em 21 países, Tendência e Meta."],
-        "en": ["Home page: who pays for the Descendants' consumption in four countries (<a href=\"#cg-quem\">see</a>).",
-               "In the app (collaborators): support ratio for 21 countries, Trend and Target."],
-        "es": ["Página inicial: quién paga el consumo de los Descendientes en cuatro países (<a href=\"#cg-quem\">ver</a>).",
-               "En la app (colaboradores): razón de apoyo en 21 países, Tendencia y Meta."],
-        "fr": ["Page d’accueil : qui paie la consommation des Descendants dans quatre pays (<a href=\"#cg-quem\">voir</a>).",
-               "Dans l’application (collaborateurs) : ratio de soutien dans 21 pays, Tendance et Cible."],
-        "ko": ["첫 화면: 네 나라 후속 세대의 소비를 누가 부담하는가 (<a href=\"#cg-quem\">보기</a>).",
-               "앱(협력 연구자): 21개국의 경제적 지지비, 추세와 목표."],
-        "it": ["Pagina iniziale: chi paga i consumi dei Discendenti in quattro paesi (<a href=\"#cg-quem\">vedi</a>).",
-               "Nell’app (collaboratori): rapporto di sostegno in 21 paesi, Tendenza e Obiettivo."],
-        "zh": ["首页：四个国家后代的消费由谁买单（<a href=\"#cg-quem\">查看</a>）。",
-               "应用内（协作者）：21国经济支持比，趋势与目标。"],
-        "ja": ["トップページ：4か国で次世代の消費を誰が払うのか（<a href=\"#cg-quem\">見る</a>）。",
-               "アプリ（協力者向け）：21か国の経済的サポート比率、トレンドと目標。"],
-        "fi": ["Etusivu: kuka maksaa jälkeläisten kulutuksen neljässä maassa (<a href=\"#cg-quem\">katso</a>).",
-               "Sovelluksessa (yhteistyökumppanit): tukisuhde 21 maassa, Trendi ja Tavoite."],
+        "pt": ["Nova página inicial: N*, URSS e circularidade.",
+               "Páginas novas: <a href=\"urss/\">URSS</a> e <a href=\"circularidade/\">circularidade</a>."],
+        "en": ["New home page: N*, URSS and circularity.",
+               "New pages: <a href=\"urss/en/\">URSS</a> and <a href=\"circularidade/en/\">circularity</a>."],
+        "es": ["Nueva página inicial: N*, URSS y circularidad.",
+               "Páginas nuevas: <a href=\"urss/en/\">URSS</a> y <a href=\"circularidade/en/\">circularidad</a>."],
+        "fr": ["Nouvelle page d’accueil : N*, URSS et circularité.",
+               "Nouvelles pages : <a href=\"urss/en/\">URSS</a> et <a href=\"circularidade/en/\">circularité</a>."],
+        "ko": ["새 첫 화면: N*, URSS, 순환성.",
+               "새 페이지: <a href=\"urss/en/\">URSS</a>, <a href=\"circularidade/en/\">순환성</a>."],
+        "it": ["Nuova pagina iniziale: N*, URSS e circolarità.",
+               "Nuove pagine: <a href=\"urss/en/\">URSS</a> e <a href=\"circularidade/en/\">circolarità</a>."],
+        "zh": ["全新首页：N*、URSS与循环性。",
+               "新页面：<a href=\"urss/en/\">URSS</a>与<a href=\"circularidade/en/\">循环性</a>。"],
+        "ja": ["新しいトップページ：N*、URSS、循環性。",
+               "新しいページ：<a href=\"urss/en/\">URSS</a>、<a href=\"circularidade/en/\">循環性</a>。"],
+        "fi": ["Uusi etusivu: N*, URSS ja kiertokulku.",
+               "Uudet sivut: <a href=\"urss/en/\">URSS</a> ja <a href=\"circularidade/en/\">kiertokulku</a>."],
     },
 }
 VER_TODAS = {  # link para a lista completa, só no ainu.systems
@@ -294,10 +299,12 @@ def aplicar(site: str, caminho: Path) -> None:
     caminho.write_bytes(s.replace("\n", nl).encode("utf-8"))
 
     # sitemap.xml: a data de modificação acompanha a data das novidades
-    mapa = caminho.parent / "sitemap.xml"
+    mapa = RAIZ / "landing" / site / "sitemap.xml"
     if mapa.exists():
         x = mapa.read_bytes().decode("utf-8")
-        x = re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{DATA_SITE[site].isoformat()}</lastmod>", x)
+        # ainu.systems: só a página de novidades (a home é datada por montar_site.py; as demais têm data própria)
+        alvo = r"(<loc>https://ainu\.systems/novidades/</loc>\s*<lastmod>)[^<]*" if site == "ainu-systems" else r"(<lastmod>)[^<]*"
+        x = re.sub(alvo, rf"\g<1>{DATA_SITE[site].isoformat()}", x)
         mapa.write_bytes(x.encode("utf-8"))
     print("ok", site, caminho.relative_to(RAIZ))
 

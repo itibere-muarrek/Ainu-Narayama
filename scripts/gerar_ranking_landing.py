@@ -28,7 +28,7 @@ sys.path.insert(0, str(RAIZ))
 from src.config import LIMIARES_5_ZONAS_NORMALIZADOS, PAISES  # noqa: E402
 
 CSV_N = RAIZ / "data" / "processed" / "n_index_2024.csv"
-PAGINA = RAIZ / "landing" / "ainu-systems" / "index.html"
+PAGINA = RAIZ / "site_ainu" / "home_base.html"  # fonte; depois rode scripts/site_ainu/montar_site.py
 ANO = 2024
 EIXO_MAX = 5.0
 PAPER3 = {"ITA", "KOR", "CRI"}  # países do Paper 3 (em destaque)

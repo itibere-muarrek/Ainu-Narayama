@@ -1,22 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Índice de Narayama Sistêmico (N*): metodologia, zonas e valores de 30 países | AINU.Systems</title>
-  <meta name="description" content="O N* mede se uma sociedade renova suas gerações: estrutura etária, nascimentos frente a mortes e variação da fecundidade em 25 anos. Fórmula, cinco zonas e o N*_Obs 2024 de 30 países (UN WPP 2024).">
-  <meta name="robots" content="index, follow">
-  <link rel="icon" type="image/png" href="../Ainu.png">
-  <link rel="canonical" href="https://ainu.systems/indice-narayama/">
-  <link rel="alternate" hreflang="pt" href="https://ainu.systems/indice-narayama/">
-  <link rel="alternate" hreflang="en" href="https://ainu.systems/indice-narayama/en/">
-  <link rel="alternate" hreflang="x-default" href="https://ainu.systems/indice-narayama/en/">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://ainu.systems/indice-narayama/">
-  <meta property="og:title" content="Índice de Narayama Sistêmico (N*): metodologia, zonas e valores de 30 países | AINU.Systems">
-  <meta property="og:description" content="O N* mede se uma sociedade renova suas gerações: estrutura etária, nascimentos frente a mortes e variação da fecundidade em 25 anos. Fórmula, cinco zonas e o N*_Obs 2024 de 30 países (UN WPP 2024).">
-  <meta property="og:image" content="https://ainu.systems/og-image.jpg">
-  <script type="application/ld+json">
+<html lang="pt"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Índice de Narayama (N*): 30 países | AINU.Systems</title>
+<link rel="icon" type="image/png" href="../Ainu.png">
+<link rel="canonical" href="https://ainu.systems/indice-narayama/">
+<link rel="alternate" hreflang="pt" href="https://ainu.systems/indice-narayama/">
+<link rel="alternate" hreflang="en" href="https://ainu.systems/indice-narayama/en/">
+<link rel="alternate" hreflang="x-default" href="https://ainu.systems/indice-narayama/en/">
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
@@ -43,8 +34,15 @@
     "contentUrl": "https://raw.githubusercontent.com/itibere-muarrek/Ainu-Narayama/main/data/processed/n_index_2024.csv"
   }
 }
-  </script>
-  <style>
+</script>
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ainu.systems/indice-narayama/">
+<meta property="og:title" content="Índice de Narayama (N*): 30 países | AINU.Systems">
+<meta property="og:description" content="Índice de Narayama (N*): o que mede, como se lê, as cinco zonas e os valores de 30 países.">
+<meta property="og:image" content="https://ainu.systems/og-image.jpg">
+
+<meta name="description" content="Índice de Narayama (N*): o que mede, como se lê, as cinco zonas e os valores de 30 países.">
+<style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
     :root { --ink:#0D1B2A; --ink-soft:#3D5166; --sky:#1B6CA8; --glow:#6E92A8; --paper:#F7F9FB; --divider:#D8E4EE; --white:#FFFFFF;
             --f-body:'Inter', system-ui, sans-serif; --f-mono:'JetBrains Mono','Courier New',monospace; }
@@ -72,42 +70,65 @@
     a { color:var(--sky); }
     .nota { font-size:.88rem; }
     footer { max-width:900px; margin:0 auto; padding:0 1.2rem 3rem; font-size:.85rem; color:var(--ink-soft); }
-  </style>
-</head>
+  
+nav .nav-right a { white-space: nowrap; }
+.ciclo { display:block; width:100%; max-width:560px; margin:1.2rem auto; } .ciclo text { text-anchor:middle; font-size:12.5px; fill:var(--ink-soft); } .ciclo text.t { font-weight:600; fill:var(--ink); } .ciclo text.c { font-weight:700; fill:var(--ink); }
+.destaque { font-size:1.25rem; font-weight:600; line-height:1.4; color:var(--ink); text-align:center; max-width:36rem; margin:0 auto .5rem; } .sub { text-align:center; max-width:36rem; margin:0 auto; }
+.par { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; } .par > div, .trio > div { background:var(--white); border:1px solid var(--divider); border-radius:6px; padding:1rem; }
+.par h3, .trio h3 { margin:0 0 .4rem; font-size:1rem; } .par svg { width:100%; } .par svg text { text-anchor:middle; font-size:13px; fill:var(--ink); } .par svg text.s { fill:var(--ink-soft); font-size:12px; } .par svg text.o { font-weight:600; }
+.par p, .trio p { margin:.3rem 0 0; font-size:.9rem; line-height:1.5; }
+.trio { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1rem 0; } .ruim { border-top:3px solid #b3261e !important; } .meio { border-top:3px solid #eda100 !important; } .bom { border-top:3px solid #1baf7a !important; }
+@media (max-width:640px) { nav { flex-wrap:wrap; gap:.3rem 1rem; } .nav-right a:first-child { margin-left:0; } .par, .trio { grid-template-columns:1fr; } .nav-right a { margin-left:.7rem; font-size:.78rem; } }
+
+.ciclo { max-width:480px; margin-bottom:.4rem; }
+.zona { background:var(--white); border:1px solid var(--divider); border-left:8px solid; border-radius:6px; padding:.8rem 1rem; margin:.6rem 0; }
+.zona h3 { margin:0; font-size:1rem; } .zona h3 small { font-weight:500; color:var(--ink-soft); margin-left:.6rem; white-space:nowrap; } .zona p { margin:.3rem 0 0; font-size:.9rem; line-height:1.5; }
+.paises { display:flex; flex-wrap:wrap; gap:.35rem; } .zona .paises { margin-top:.6rem; } .paises span { font-size:.8rem; color:var(--ink); padding:.1rem .5rem; border-radius:4px; }
+details { margin:1rem 0; } summary { cursor:pointer; color:var(--sky); font-weight:600; }
+</style></head>
 <body>
-<nav>
-  <a class="nav-logo" href="../">AINU.SYSTEMS</a>
-  <div class="nav-right">
-    <a href="../framework/">Framework</a>
-    <a href="../indice-narayama/en/" hreflang="en" lang="en">Read in English</a>
-  </div>
-</nav>
-<main>
-  <article>
-    <p class="eyebrow">AINU.Systems · N*</p>
-    <h1>Índice de Narayama Sistêmico (N*)</h1>
-    <p class="lead">Leitura da condição geracional das sociedades, a partir de dados oficiais.</p>
-    <ul><li><strong>O que mede:</strong> se uma sociedade renova suas gerações. Combina a razão entre quem forma o futuro e quem já cumpriu o ciclo, os nascimentos frente às mortes e a variação da fecundidade em 25 anos.</li><li><strong>Como ler:</strong> não é “quanto maior, melhor”. A faixa de equilíbrio vai de 0,90 a 1,40; abaixo, a base geracional encolhe; acima, cresce além do que a sociedade consegue absorver.</li><li><strong>Limites:</strong> é o valor observado, sem ajustes, e as zonas são provisórias: em vários países mudam com pequenas escolhas (teste F4). Não é previsão.</li></ul>
+<nav><a class="nav-logo" href="../">AINU.SYSTEMS</a><div class="nav-right"><a href="../urss/">URSS</a><a href="../circularidade/">Circularidade</a><a href="en/" hreflang="en" lang="en">Read in English</a></div></nav>
+<main><article>
+<p class="eyebrow">AINU.Systems · Conceito</p>
+<h1>N*</h1>
+<p class="lead">Índice de Narayama</p>
+<svg class="ciclo" viewBox="0 0 300 120">
+<rect x="20" y="52" width="97" height="16" rx="3" fill="#f5c2c7"/><rect x="119" y="46" width="64" height="28" rx="3" fill="#1B6CA8"/><rect x="185" y="52" width="95" height="16" rx="3" fill="#ffe9a8"/>
+<text x="118" y="92" class="r">0,90</text><text x="184" y="92" class="r">1,40</text><text x="151" y="34" class="t">equilíbrio</text><text x="66" y="34" class="r">encolhe</text><text x="234" y="34" class="r">cresce</text></svg>
+<p class="destaque">Um país que não oferece condições de reprodução no nível mínimo de reposição sobreviverá por quanto tempo?</p>
+<p class="sub">De 0,90 a 1,40 há equilíbrio. Abaixo, a base geracional encolhe; acima, cresce além do que a sociedade consegue absorver.</p>
 
-    <h2>Fórmula</h2>
-    <p>O N* combina duas medidas demográficas da mesma natureza, uma de estoque e uma de trajetória, e tira a raiz quadrada do produto, de modo que N* = 1 é o ponto fixo da reposição.</p>
-    <p class="formula">N* = √(NGII_Obs × Fator_Geracional)<br>NGII_Obs = (Pop_Base / Pop_Topo) × (Nascimentos / Óbitos)<br>Fator_Geracional = TFT(t) / TFT(t − 25)</p>
-    <ul><li><strong>NGII_Obs (estoque):</strong> força reprodutiva endógena no momento presente. Pop_Base é a coorte formadora e Pop_Topo a coorte que já cumpriu o ciclo, com cortes etários definidos pelo perfil estrutural de cada país.</li><li><strong>Fator_Geracional (trajetória):</strong> direção do movimento geracional num ciclo de 25 anos. Acima de 1, a fecundidade melhorou em relação à geração anterior; abaixo de 1, piorou.</li></ul>
+<h2>O que é</h2>
+<p>O N* mede se uma sociedade renova suas gerações. Combina a razão entre quem forma o futuro e quem já cumpriu o ciclo, os nascimentos frente às mortes e a variação da fecundidade em 25 anos.</p>
+<p>O nome vem do Dilema de Narayama: processo civilizacional pelo qual uma sociedade passa a consumir recursos, atenção política e capacidade produtiva em ritmo superior à sua capacidade de formar as gerações responsáveis por sustentar seu futuro.</p>
 
-    <h2>As cinco zonas</h2>
-    <div class="tw"><table><thead><tr><th>Zona</th><th>Faixa do N*</th></tr></thead><tbody><tr><td><span class="z" style="background:#f5c2c7"></span>Colapso de Narayama (PEC)</td><td class="num">< 0,71</td></tr><tr><td><span class="z" style="background:#ffdba8"></span>Tensão Acelerada</td><td class="num">0,71 – 0,90</td></tr><tr><td><span class="z" style="background:#cfe2ff"></span>Ponto de Equilíbrio Autossustentável (PEA)</td><td class="num">0,90 – 1,40</td></tr><tr><td><span class="z" style="background:#fff3cd"></span>Tensão Populacional</td><td class="num">1,40 – 2,00</td></tr><tr><td><span class="z" style="background:#ffd60a"></span>Saturação por Excesso de Contingente (PEEC)</td><td class="num">≥ 2,00</td></tr></tbody></table></div>
-    <p class="nota">Zonas provisórias: o teste F4 do protocolo PQDF-N* mostrou que a ordenação dos países é estável, mas a zona de vários deles muda com pequenas escolhas de especificação.</p>
+<h2>Por quanto tempo?</h2>
+<p>Com a fecundidade de hoje, quantas pessoas em idade de contribuir restam em cada ciclo de 25 anos, em milhões:</p>
+<div class="tw"><table><thead><tr><th>País</th><th>Filhos por mulher</th><th>2024</th><th>2049</th><th>2074</th><th>2099</th><th>Contribuintes por aposentado, 2024 → 2099</th></tr></thead><tbody><tr><td>Itália</td><td class="num">1,21</td><td class="num">29,5</td><td class="num">21,6</td><td class="num">16,4</td><td class="num">12,5</td><td class="num">1,63 → 0,84</td></tr><tr><td>Coreia do Sul</td><td class="num">0,73</td><td class="num">29,0</td><td class="num">19,3</td><td class="num">10,1</td><td class="num">5,5</td><td class="num">2,17 → 0,51</td></tr><tr><td>Japão</td><td class="num">1,22</td><td class="num">58,0</td><td class="num">43,3</td><td class="num">34,5</td><td class="num">27,5</td><td class="num">1,46 → 0,91</td></tr><tr><td>Costa Rica</td><td class="num">1,32</td><td class="num">2,7</td><td class="num">2,7</td><td class="num">1,9</td><td class="num">1,4</td><td class="num">3,26 → 0,79</td></tr></tbody></table></div>
+<p class="nota">Reposição: 2,1 filhos por mulher. Cenário simulado com a fecundidade de hoje, a partir da ONU (World Population Prospects 2024); não é previsão. <a href="../pressao/">Ver a conta completa: pressão entre gerações</a></p>
 
-    <h2>N*_Obs 2024 dos 30 países</h2>
-    <div class="tw"><table><thead><tr><th>País</th><th>N*_Obs</th><th>Zona</th><th>Farol</th></tr></thead>
-    <tbody><tr><td>República Democrática do Congo</td><td class="num">4,58</td><td><span class="z" style="background:#ffd60a"></span>Saturação por Excesso de Contingente (PEEC)</td><td class="num">s/d</td></tr><tr><td>Arábia Saudita</td><td class="num">4,05</td><td><span class="z" style="background:#ffd60a"></span>Saturação por Excesso de Contingente (PEEC)</td><td class="num">s/d</td></tr><tr><td>Etiópia</td><td class="num">4,00</td><td><span class="z" style="background:#ffd60a"></span>Saturação por Excesso de Contingente (PEEC)</td><td class="num">+</td></tr><tr><td>Nigéria</td><td class="num">3,36</td><td><span class="z" style="background:#ffd60a"></span>Saturação por Excesso de Contingente (PEEC)</td><td class="num">+</td></tr><tr><td>Egito</td><td class="num">3,26</td><td><span class="z" style="background:#ffd60a"></span>Saturação por Excesso de Contingente (PEEC)</td><td class="num">s/d</td></tr><tr><td>Paraguai</td><td class="num">2,40</td><td><span class="z" style="background:#ffd60a"></span>Saturação por Excesso de Contingente (PEEC)</td><td class="num">+</td></tr><tr><td>México</td><td class="num">2,26</td><td><span class="z" style="background:#ffd60a"></span>Saturação por Excesso de Contingente (PEEC)</td><td class="num">+</td></tr><tr><td>África do Sul</td><td class="num">2,11</td><td><span class="z" style="background:#ffd60a"></span>Saturação por Excesso de Contingente (PEEC)</td><td class="num">+</td></tr><tr><td>Irã</td><td class="num">2,05</td><td><span class="z" style="background:#ffd60a"></span>Saturação por Excesso de Contingente (PEEC)</td><td class="num">s/d</td></tr><tr><td>Marrocos</td><td class="num">2,04</td><td><span class="z" style="background:#ffd60a"></span>Saturação por Excesso de Contingente (PEEC)</td><td class="num">s/d</td></tr><tr><td>Vietnã</td><td class="num">1,79</td><td><span class="z" style="background:#fff3cd"></span>Tensão Populacional</td><td class="num">+</td></tr><tr><td>Indonésia</td><td class="num">1,78</td><td><span class="z" style="background:#fff3cd"></span>Tensão Populacional</td><td class="num">+</td></tr><tr><td>Índia</td><td class="num">1,71</td><td><span class="z" style="background:#fff3cd"></span>Tensão Populacional</td><td class="num">+</td></tr><tr><td>Brasil</td><td class="num">1,43</td><td><span class="z" style="background:#fff3cd"></span>Tensão Populacional</td><td class="num">+</td></tr><tr><td>Austrália</td><td class="num">1,33</td><td><span class="z" style="background:#cfe2ff"></span>Ponto de Equilíbrio Autossustentável (PEA)</td><td class="num">+</td></tr><tr><td>Costa Rica</td><td class="num">1,32</td><td><span class="z" style="background:#cfe2ff"></span>Ponto de Equilíbrio Autossustentável (PEA)</td><td class="num">+</td></tr><tr><td>Argentina</td><td class="num">1,25</td><td><span class="z" style="background:#cfe2ff"></span>Ponto de Equilíbrio Autossustentável (PEA)</td><td class="num">+</td></tr><tr><td>Estados Unidos</td><td class="num">1,15</td><td><span class="z" style="background:#cfe2ff"></span>Ponto de Equilíbrio Autossustentável (PEA)</td><td class="num">n</td></tr><tr><td>Rússia</td><td class="num">0,98</td><td><span class="z" style="background:#cfe2ff"></span>Ponto de Equilíbrio Autossustentável (PEA)</td><td class="num">+</td></tr><tr><td>Chile</td><td class="num">0,98</td><td><span class="z" style="background:#cfe2ff"></span>Ponto de Equilíbrio Autossustentável (PEA)</td><td class="num">+</td></tr><tr><td>Reino Unido</td><td class="num">0,97</td><td><span class="z" style="background:#cfe2ff"></span>Ponto de Equilíbrio Autossustentável (PEA)</td><td class="num">s/d</td></tr><tr><td>Suécia</td><td class="num">0,96</td><td><span class="z" style="background:#cfe2ff"></span>Ponto de Equilíbrio Autossustentável (PEA)</td><td class="num">+</td></tr><tr><td>França</td><td class="num">0,91</td><td><span class="z" style="background:#cfe2ff"></span>Ponto de Equilíbrio Autossustentável (PEA)</td><td class="num">n</td></tr><tr><td>Alemanha</td><td class="num">0,77</td><td><span class="z" style="background:#ffdba8"></span>Tensão Acelerada</td><td class="num">−</td></tr><tr><td>China</td><td class="num">0,74</td><td><span class="z" style="background:#ffdba8"></span>Tensão Acelerada</td><td class="num">+</td></tr><tr><td>Polônia</td><td class="num">0,73</td><td><span class="z" style="background:#ffdba8"></span>Tensão Acelerada</td><td class="num">n</td></tr><tr><td>Tailândia</td><td class="num">0,68</td><td><span class="z" style="background:#f5c2c7"></span>Colapso de Narayama (PEC)</td><td class="num">+</td></tr><tr><td>Itália</td><td class="num">0,61</td><td><span class="z" style="background:#f5c2c7"></span>Colapso de Narayama (PEC)</td><td class="num">−</td></tr><tr><td>Japão</td><td class="num">0,54</td><td><span class="z" style="background:#f5c2c7"></span>Colapso de Narayama (PEC)</td><td class="num">−</td></tr><tr><td>Coreia do Sul</td><td class="num">0,48</td><td><span class="z" style="background:#f5c2c7"></span>Colapso de Narayama (PEC)</td><td class="num">+</td></tr></tbody></table></div>
-    <p class="nota">Valor observado (N*_Obs), sem ajustes, calculado das fontes oficiais (UN World Population Prospects 2024, variante média). Farol: sinal do Fator_Alocativo (prioridade entre a coorte formadora e a idosa, por proxy de perfis NTA): + favorece a coorte formadora, n neutro, − favorece a coorte idosa, s/d sem perfil NTA (9 países).</p>
-    <p class="nota"><a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/data/processed/n_index_2024.csv">Dados (CSV)</a> · <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/testes_pqdf_n_estrela.md">Testes do protocolo PQDF-N*</a></p>
+<h2>As três perguntas do N*</h2>
+<div class="trio"><div style="border-top:3px solid #1B6CA8"><h3>Quem forma o futuro?</h3><p>Quantos jovens (coorte formadora) existem para cada idoso (coorte do topo).</p></div>
+<div style="border-top:3px solid #1B6CA8"><h3>Nasce mais do que morre?</h3><p>Quantos nascimentos ocorrem para cada morte.</p></div>
+<div style="border-top:3px solid #1B6CA8"><h3>Melhora ou piora?</h3><p>Se a fecundidade de hoje está melhor ou pior do que a de uma geração atrás.</p></div></div>
+<p class="formula">N* = √(NGII_Obs × Fator_Geracional)<br>NGII_Obs = (Pop_Base / Pop_Topo) × (Nascimentos / Óbitos)<br>Fator_Geracional = TFT(t) / TFT(t − 25)</p>
+<p><strong>Exemplo, Brasil 2024:</strong> NGII_Obs 2,95 × Fator_Geracional 0,69; a raiz quadrada do produto dá N* = 1,43. N* = 1 é o ponto fixo da reposição.</p>
 
-    <h2>Para saber mais</h2>
-    <ul><li><a href="../papers/indice-narayama/">Paper: Por que o Índice Narayama?</a></li><li><a href="../framework/">Framework Narayama: os cinco pilares</a></li><li><a href="https://narayama.live">Narayama.live, observatório público do N*</a></li></ul>
-  </article>
-</main>
-<footer><p>Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · Atualizado em 13/12/2026. <a href="../">ainu.systems</a></p></footer>
-</body>
-</html>
+<h2>As cinco zonas e os 30 países</h2>
+<div class="zona" style="border-left-color:#f5c2c7"><h3>Colapso de Narayama (PEC)<small>menos de 0,71</small></h3><p>Limite crítico a partir do qual o declínio demográfico, a pressão fiscal e a deterioração institucional passam a reforçar-se mutuamente.</p><p class="paises"><span style="background:#f5c2c7">Coreia do Sul <b>0,48</b></span><span style="background:#f5c2c7">Japão <b>0,54</b></span><span style="background:#f5c2c7">Itália <b>0,61</b></span><span style="background:#f5c2c7">Tailândia <b>0,68</b></span></p></div><div class="zona" style="border-left-color:#ffdba8"><h3>Tensão Acelerada<small>0,71 a 0,90</small></h3><p>Envelhecimento acelerado, com a janela de reversibilidade ainda aberta, mas com urgência crescente de intervenção.</p><p class="paises"><span style="background:#ffdba8">Polônia <b>0,73</b></span><span style="background:#ffdba8">China <b>0,74</b></span><span style="background:#ffdba8">Alemanha <b>0,77</b></span></p></div><div class="zona" style="border-left-color:#cfe2ff"><h3>Ponto de Equilíbrio Autossustentável (PEA)<small>0,90 a 1,40</small></h3><p>Faixa de estabilidade na qual a sociedade ainda mantém condições de adaptação e recuperação demográfica.</p><p class="paises"><span style="background:#cfe2ff">França <b>0,91</b></span><span style="background:#cfe2ff">Suécia <b>0,96</b></span><span style="background:#cfe2ff">Reino Unido <b>0,97</b></span><span style="background:#cfe2ff">Chile <b>0,98</b></span><span style="background:#cfe2ff">Rússia <b>0,98</b></span><span style="background:#cfe2ff">Estados Unidos <b>1,15</b></span><span style="background:#cfe2ff">Argentina <b>1,25</b></span><span style="background:#cfe2ff">Costa Rica <b>1,32</b></span><span style="background:#cfe2ff">Austrália <b>1,33</b></span></p></div><div class="zona" style="border-left-color:#fff3cd"><h3>Tensão Populacional<small>1,40 a 2,00</small></h3><p>Estrutura etária ainda jovem e crescimento populacional acelerado, mas dentro da capacidade de absorção do sistema.</p><p class="paises"><span style="background:#fff3cd">Brasil <b>1,43</b></span><span style="background:#fff3cd">Índia <b>1,71</b></span><span style="background:#fff3cd">Indonésia <b>1,78</b></span><span style="background:#fff3cd">Vietnã <b>1,79</b></span></p></div><div class="zona" style="border-left-color:#ffd60a"><h3>Saturação por Excesso de Contingente (PEEC)<small>2,00 ou mais</small></h3><p>Contingente juvenil crescendo mais rápido do que a capacidade do sistema de educá-lo e integrá-lo economicamente.</p><p class="paises"><span style="background:#ffd60a">Marrocos <b>2,04</b></span><span style="background:#ffd60a">Irã <b>2,05</b></span><span style="background:#ffd60a">África do Sul <b>2,11</b></span><span style="background:#ffd60a">México <b>2,26</b></span><span style="background:#ffd60a">Paraguai <b>2,40</b></span><span style="background:#ffd60a">Egito <b>3,26</b></span><span style="background:#ffd60a">Nigéria <b>3,36</b></span><span style="background:#ffd60a">Etiópia <b>4,00</b></span><span style="background:#ffd60a">Arábia Saudita <b>4,05</b></span><span style="background:#ffd60a">República Democrática do Congo <b>4,58</b></span></p></div>
+<p class="nota">Valor observado em 2024 (N*_Obs), sem ajustes. As zonas são provisórias: a ordenação dos países é estável, mas a zona de vários deles muda com pequenas escolhas de especificação (teste F4).</p>
+
+<h2>Farol: para onde vão os recursos</h2>
+<p>O Farol informa se o presente institucional está reforçando (+) ou revertendo (−) o destino projetado pela demografia. Não altera o valor do N*.</p>
+<div class="trio"><div class="bom"><h3>+</h3><p>A sociedade prioriza o investimento na coorte formadora.</p></div><div class="meio"><h3>n</h3><p>Equilíbrio entre a coorte formadora e a idosa.</p></div><div class="ruim"><h3>−</h3><p>Pressão gerontocrática predominante.</p></div></div>
+<details><summary>Ver a tabela completa dos 30 países</summary>
+<div class="tw"><table><thead><tr><th>País</th><th>N*_Obs</th><th>NGII_Obs</th><th>Fator_Geracional</th><th>Farol</th></tr></thead><tbody><tr><td>República Democrática do Congo</td><td class="num">4,58</td><td class="num">23,50</td><td class="num">0,89</td><td class="num">s/d</td></tr><tr><td>Arábia Saudita</td><td class="num">4,05</td><td class="num">30,94</td><td class="num">0,53</td><td class="num">s/d</td></tr><tr><td>Etiópia</td><td class="num">4,00</td><td class="num">27,46</td><td class="num">0,58</td><td class="num">+</td></tr><tr><td>Nigéria</td><td class="num">3,36</td><td class="num">15,68</td><td class="num">0,72</td><td class="num">+</td></tr><tr><td>Egito</td><td class="num">3,26</td><td class="num">14,01</td><td class="num">0,76</td><td class="num">s/d</td></tr><tr><td>Paraguai</td><td class="num">2,40</td><td class="num">8,75</td><td class="num">0,66</td><td class="num">+</td></tr><tr><td>México</td><td class="num">2,26</td><td class="num">7,43</td><td class="num">0,68</td><td class="num">+</td></tr><tr><td>África do Sul</td><td class="num">2,11</td><td class="num">5,17</td><td class="num">0,86</td><td class="num">+</td></tr><tr><td>Irã</td><td class="num">2,05</td><td class="num">5,20</td><td class="num">0,81</td><td class="num">s/d</td></tr><tr><td>Marrocos</td><td class="num">2,04</td><td class="num">5,43</td><td class="num">0,77</td><td class="num">s/d</td></tr><tr><td>Vietnã</td><td class="num">1,79</td><td class="num">3,38</td><td class="num">0,95</td><td class="num">+</td></tr><tr><td>Indonésia</td><td class="num">1,78</td><td class="num">3,85</td><td class="num">0,82</td><td class="num">+</td></tr><tr><td>Índia</td><td class="num">1,71</td><td class="num">5,05</td><td class="num">0,58</td><td class="num">+</td></tr><tr><td>Brasil</td><td class="num">1,43</td><td class="num">2,95</td><td class="num">0,69</td><td class="num">+</td></tr><tr><td>Austrália</td><td class="num">1,33</td><td class="num">1,90</td><td class="num">0,93</td><td class="num">+</td></tr><tr><td>Costa Rica</td><td class="num">1,32</td><td class="num">3,29</td><td class="num">0,53</td><td class="num">+</td></tr><tr><td>Argentina</td><td class="num">1,25</td><td class="num">2,76</td><td class="num">0,57</td><td class="num">+</td></tr><tr><td>Estados Unidos</td><td class="num">1,15</td><td class="num">1,61</td><td class="num">0,81</td><td class="num">n</td></tr><tr><td>Rússia</td><td class="num">0,98</td><td class="num">0,78</td><td class="num">1,23</td><td class="num">+</td></tr><tr><td>Chile</td><td class="num">0,98</td><td class="num">1,74</td><td class="num">0,55</td><td class="num">+</td></tr><tr><td>Reino Unido</td><td class="num">0,97</td><td class="num">1,01</td><td class="num">0,92</td><td class="num">s/d</td></tr><tr><td>Suécia</td><td class="num">0,96</td><td class="num">0,97</td><td class="num">0,96</td><td class="num">+</td></tr><tr><td>França</td><td class="num">0,91</td><td class="num">0,91</td><td class="num">0,91</td><td class="num">n</td></tr><tr><td>Alemanha</td><td class="num">0,77</td><td class="num">0,56</td><td class="num">1,06</td><td class="num">−</td></tr><tr><td>China</td><td class="num">0,74</td><td class="num">0,82</td><td class="num">0,66</td><td class="num">+</td></tr><tr><td>Polônia</td><td class="num">0,73</td><td class="num">0,57</td><td class="num">0,95</td><td class="num">n</td></tr><tr><td>Tailândia</td><td class="num">0,68</td><td class="num">0,67</td><td class="num">0,68</td><td class="num">+</td></tr><tr><td>Itália</td><td class="num">0,61</td><td class="num">0,38</td><td class="num">0,98</td><td class="num">−</td></tr><tr><td>Japão</td><td class="num">0,54</td><td class="num">0,32</td><td class="num">0,91</td><td class="num">−</td></tr><tr><td>Coreia do Sul</td><td class="num">0,48</td><td class="num">0,47</td><td class="num">0,50</td><td class="num">+</td></tr></tbody></table></div>
+<p class="nota">s/d: sem perfil NTA para o cálculo (6 países).</p></details>
+<p class="nota">Fontes: UN World Population Prospects 2024, variante média; National Transfer Accounts. <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/data/processed/n_index_2024.csv">Dados (CSV)</a> · <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/testes_pqdf_n_estrela.md">Testes do protocolo PQDF-N*</a></p>
+
+<h2>Para saber mais</h2>
+<ul><li><a href="../papers/indice-narayama/">Paper 2: Por que o Índice Narayama?</a></li>
+<li><a href="../urss/">URSS: Unidade de Reprodução Social Sustentável</a></li><li><a href="../circularidade/">Circularidade: economia e ecologia são um mesmo ciclo</a></li><li><a href="../framework/">Framework Narayama: os cinco pilares</a></li></ul>
+</article></main>
+<footer><p>Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · 20/12/2026. <a href="../">← Voltar à página inicial</a></p></footer>
+</body></html>

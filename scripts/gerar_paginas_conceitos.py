@@ -33,7 +33,7 @@ from src.i18n import nome_pais, nome_zona  # noqa: E402
 
 SITE = RAIZ / "landing" / "ainu-systems"
 BASE = "https://ainu.systems"
-HOJE = date(2026, 12, 13)
+HOJE = date(2026, 12, 20)
 AUTOR = "Itiberê L. G. C. Muarrek"
 GITHUB = "https://github.com/itibere-muarrek/Ainu-Narayama/blob/main"
 CSV_N = RAIZ / "data" / "processed" / "n_index_2024.csv"
@@ -257,18 +257,18 @@ PILARES = {  # sigla: (nome PT, nome EN, mede PT, mede EN, estado PT, estado EN)
     "NCII": ("Coesão Civilizacional Intergeracional", "Intergenerational Civilizational Cohesion",
              "A confiança institucional, a legitimidade do Pacto Ético-Geracional e o grau de atomização social: a condição de vontade para sustentar a URSS.",
              "Institutional trust, the legitimacy of the Ethical-Generational Pact and the degree of social atomisation: the condition of will to sustain the URSS.",
-             "Dados coletados (World Values Survey 7 e EVS 2017, 25 países); índice em definição.",
-             "Data collected (World Values Survey 7 and EVS 2017, 25 countries); index being defined."),
+             "Calculado para 27 países (World Values Survey 7, EVS 2017 e Latinobarómetro); Costa Rica e Paraguai provisórios.",
+             "Computed for 27 countries (World Values Survey 7, EVS 2017 and Latinobarómetro); Costa Rica and Paraguay provisional."),
     "NTAI": ("Transferência Intergeracional", "Intergenerational Transfer",
              "A escolha real que a sociedade faz entre futuro e presente: fluxo de transferências à coorte formadora frente à coorte idosa.",
              "The actual choice a society makes between future and present: flow of transfers to the formative cohort relative to the elderly cohort.",
-             "Implementado por proxy: Fator_Alocativo e Farol (+/n/−), 21 países com perfil NTA.",
-             "Implemented by proxy: Allocative Factor and Signal (+/n/−), 21 countries with NTA profiles."),
+             "Implementado por proxy: Fator_Alocativo e Farol (+/n/−), 24 países com perfil NTA.",
+             "Implemented by proxy: Allocative Factor and Signal (+/n/−), 24 countries with NTA profiles."),
     "NSII": ("Sustentabilidade Institucional", "Institutional Sustainability",
              "A qualidade institucional, o ideário cultural e a capacidade de execução do Pacto: a condição de execução para políticas de longo prazo.",
              "Institutional quality, cultural ideals and the capacity to execute the Pact: the condition of execution for long-term policies.",
-             "Dados coletados (Worldwide Governance Indicators, 30 países); índice em definição.",
-             "Data collected (Worldwide Governance Indicators, 30 countries); index being defined."),
+             "Calculado para 30 países (Worldwide Governance Indicators).",
+             "Computed for 30 countries (Worldwide Governance Indicators)."),
     "NGIO": ("Glocalização", "Glocalization",
              "Retenção local de valor, autonomia alimentar e resiliência territorial, operacionalizada pelo Fator L (com o NIH como componente bioeconômico).",
              "Local value retention, food autonomy and territorial resilience, operationalised by Factor L (with the NIH as a bio-economic component).",
@@ -288,9 +288,9 @@ TXT_F = {
         "h_inst": "Instrumentos que articulam os pilares", "inst": "Instrumento", "func": "Função",
         "instrumentos": [
             ("N*", "N* = √(NGII_Obs × Fator_Geracional)", "Métrica observável central da renovação geracional.", "Implementado (30 países)."),
-            ("Farol (Fator_Alocativo)", "NTA(0–25) / NTA(65+)", "Condicionante direto do N*: indica se a alocação favorece a coorte formadora (+) ou a idosa (−).", "Implementado por proxy (21 países)."),
+            ("Farol (Fator_Alocativo)", "C(0–25) / C(65+)", "Condicionante direto do N*: indica se a alocação favorece a coorte formadora (+) ou a idosa (−).", "Implementado por proxy (24 países)."),
             ("EIS (Equação de Isonomia Sistêmica)", "[I_HC(0–25) / C(65+)] × L × 1/(1 + λ)", "Instrumento diagnóstico operacional: identifica gargalos e orienta o IVAT.", "Calculado para 23 países; limiares ainda não calibrados (teste F8)."),
-            ("IES (Índice de Equilíbrio Sistêmico)", "L × (NGII × NCII × NSII)^(1/3)", "Condição estrutural em que o N* opera; base do IVAT.", "Não implementado; base de dados em construção."),
+            ("IES (Índice de Equilíbrio Sistêmico)", "L × (NGII × NCII × NSII)^(1/3)", "Condição estrutural em que o N* opera; base do IVAT.", "Implementado: por país para 26 países e por setor para 24; teste F8 ainda não executado para o IES."),
         ],
         "h_urss": "URSS",
         "urss": "A Unidade de Reprodução Social Sustentável (URSS) é a estrutura funcional, de caráter privado, familiar e civil, que assume a responsabilidade efetiva pela formação de Capital Humano Relacional e pela continuidade geracional. É o objeto que os cinco pilares protegem ou expõem.",
@@ -312,9 +312,9 @@ TXT_F = {
         "h_inst": "Instruments that connect the pillars", "inst": "Instrument", "func": "Role",
         "instrumentos": [
             ("N*", "N* = √(NGII_Obs × Generational_Factor)", "Central observable metric of generational renewal.", "Implemented (30 countries)."),
-            ("Signal (Allocative Factor)", "NTA(0–25) / NTA(65+)", "Direct conditioner of N*: shows whether allocation favours the formative cohort (+) or the elderly (−).", "Implemented by proxy (21 countries)."),
+            ("Signal (Allocative Factor)", "C(0–25) / C(65+)", "Direct conditioner of N*: shows whether allocation favours the formative cohort (+) or the elderly (−).", "Implemented by proxy (24 countries)."),
             ("EIS (Systemic Isonomy Equation)", "[I_HC(0–25) / C(65+)] × L × 1/(1 + λ)", "Operational diagnostic instrument: identifies bottlenecks and guides the IVAT.", "Computed for 23 countries; thresholds not yet calibrated (test F8)."),
-            ("IES (Systemic Equilibrium Index)", "L × (NGII × NCII × NSII)^(1/3)", "Structural condition in which N* operates; basis of the IVAT.", "Not implemented; database under construction."),
+            ("IES (Systemic Equilibrium Index)", "L × (NGII × NCII × NSII)^(1/3)", "Structural condition in which N* operates; basis of the IVAT.", "Implemented: by country for 26 countries and by sector for 24; test F8 not yet run for the IES."),
         ],
         "h_urss": "URSS",
         "urss": "The Sustainable Social Reproduction Unit (URSS, from the Portuguese acronym) is the functional structure, private, familial and civil in nature, that takes effective responsibility for forming Relational Human Capital and for generational continuity. It is what the five pillars protect or expose.",
@@ -379,14 +379,12 @@ def atualiza_sitemap() -> None:
 
 
 def main() -> None:
-    for slug, fn in (("indice-narayama", pagina_indice), ("framework", pagina_framework)):
-        for lang in ("pt", "en"):
-            destino = SITE / slug / ("en" if lang == "en" else "") / "index.html"
-            destino.parent.mkdir(parents=True, exist_ok=True)
-            destino.write_bytes(fn(lang).encode("utf-8"))
-            print("ok:", destino.relative_to(RAIZ))
-    atualiza_sitemap()
-    print("ok: sitemap.xml")
+    """Grava a fonte da página do Framework. Desde 20/12/2026 a página do N* e o bloco CONCEITOS do sitemap são montados por
+    scripts/site_ainu/montar_site.py (rode-o depois deste)."""
+    for lang in ("pt", "en"):
+        destino = RAIZ / "site_ainu" / f"framework_{lang}.html"
+        destino.write_bytes(pagina_framework(lang).encode("utf-8"))
+        print("ok:", destino.relative_to(RAIZ))
 
 
 if __name__ == "__main__":

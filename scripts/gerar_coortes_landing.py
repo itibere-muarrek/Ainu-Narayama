@@ -23,7 +23,7 @@ sys.path.insert(0, str(RAIZ))
 
 from src import contas_coorte as C  # noqa: E402
 
-PAGINA = RAIZ / "landing" / "ainu-systems" / "index.html"
+PAGINA = RAIZ / "site_ainu" / "home_base.html"  # fonte; depois rode scripts/site_ainu/montar_site.py
 IDIOMAS = ["pt", "en", "es", "fr", "ko", "it", "zh", "ja", "fi"]
 ORDEM = ["ITA", "KOR", "JPN", "CRI"]
 ISO2 = {"ITA": "IT", "KOR": "KR", "JPN": "JP", "CRI": "CR"}

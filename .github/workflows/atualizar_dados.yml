@@ -65,6 +65,7 @@ jobs:
         run: |
           python -c "from src.data_pipeline import executar_pipeline_completo, executar_pipeline_historico; executar_pipeline_completo(2024); executar_pipeline_historico()"
           python scripts/gerar_ranking_landing.py
+          python scripts/site_ainu/montar_site.py
 
       - name: Testes (PQDF-N* e ranking)
         id: testes
@@ -73,6 +74,7 @@ jobs:
         run: |
           python scripts/testes_pqdf.py > /dev/null
           python test_ranking_landing.py
+          python test_site_ainu.py
 
       - name: Resumo do impacto no N*
         id: resumo
@@ -82,7 +84,7 @@ jobs:
       - name: Abrir ou atualizar o pedido de autorização (Pull Request)
         id: pr
         run: |
-          git add -A -- data docs landing
+          git add -A -- data docs landing site_ainu
           if git diff --cached --quiet; then echo "Nada mudou: sem pedido de autorização."; exit 0; fi
           git diff --cached --name-only > "$RUNNER_TEMP/arquivos.txt"
           args=(--dia 1 --vigia "$RUNNER_TEMP/vigia.md" --nivel-vigia "${{ steps.vigia.outputs.nivel || 'verde' }}" --arquivos "$RUNNER_TEMP/arquivos.txt" --saida "$RUNNER_TEMP/corpo.md")

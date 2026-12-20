@@ -1,0 +1,26 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Índice de Narayama Sistêmico (N*) — N*_Obs 2024",
+  "description": "O N* mede se uma sociedade renova suas gerações: estrutura etária, nascimentos frente a mortes e variação da fecundidade em 25 anos. Fórmula, cinco zonas e o N*_Obs 2024 de 30 países (UN WPP 2024).",
+  "url": "https://ainu.systems/indice-narayama/",
+  "inLanguage": "pt",
+  "creator": {
+    "@type": "Person",
+    "name": "Itiberê L. G. C. Muarrek"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "temporalCoverage": "2024",
+  "variableMeasured": [
+    "N*_Obs",
+    "NGII_Obs",
+    "Fator_Geracional",
+    "Fator_Alocativo"
+  ],
+  "isBasedOn": "https://population.un.org/wpp/",
+  "distribution": {
+    "@type": "DataDownload",
+    "encodingFormat": "text/csv",
+    "contentUrl": "https://raw.githubusercontent.com/itibere-muarrek/Ainu-Narayama/main/data/processed/n_index_2024.csv"
+  }
+}
