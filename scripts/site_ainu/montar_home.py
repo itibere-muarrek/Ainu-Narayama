@@ -115,7 +115,7 @@ css = '''
 .passo h3 { font-size: 0.92rem; font-weight: 600; color: var(--ink); display: flex; gap: 0.5rem; align-items: center; }
 .passo h3 i { width: 0.7rem; height: 0.7rem; border-radius: 50%; flex: none; }
 .passo p { font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); margin-top: 0.3rem; }
-.passo .de-para { font-size: 1.5rem; font-weight: 600; color: var(--ink); margin-top: 0.2rem; } .de-para span { color: var(--ink-soft); font-weight: 400; }
+.passo .de-para { font-size: 1.5rem; font-weight: 600; color: var(--ink); margin-top: 0.2rem; } .de-para span { color: var(--ink-soft); font-weight: 400; } .de-para small { font-size: 0.8rem; font-weight: 400; color: var(--ink-soft); }
 .bar { display: grid; grid-template-columns: 6.6rem minmax(0,1fr) 3.9rem; gap: 0.5rem; align-items: center; font-size: 0.76rem; color: var(--ink-soft); margin-top: 0.4rem; }
 .bar b { color: var(--ink); text-align: right; font-size: 0.86rem; white-space: nowrap; } .bar div { height: 0.8rem; background: var(--paper); border-radius: 3px; position: relative; }
 .bar div i { display: block; height: 100%; border-radius: 3px; } .bar div u { position: absolute; top: -3px; bottom: -3px; border-left: 2px dashed var(--ink); }
@@ -149,8 +149,8 @@ i = s.index('</style>'); s = s[:i] + css + s[i:]
 
 js = '''
 // Coluna da circularidade. n = esterco devolvido / N removido pela colheita, % (FAOSTAT 2024); tft = ONU 2024 (pg-data);
-// emp = empregos ocupados em 2099, milhões, soma das coortes [Tendência, Meta 2,1] (Tabela_Ciclos_Empregos_prototipo, B2.1). CRI: n/d.
-const N3 = { ITA: {n: 91.9, emp: [12.11, 18.17]}, KOR: {n: 109.8, emp: [11.03, 18.42]}, JPN: {n: 57.0, emp: [38.82, 55.65]}, CRI: {n: 96.3, emp: null} };
+// emp = pessoas ocupadas em 2099, milhões [Tendência, 2,1 em 25 anos]: scripts/site_ainu/calcular_empregos_2099.py (ONU WPP 2024 x taxa de emprego por idade da OIT, 2025).
+const N3 = { ITA: {n: 91.9, emp: [12.102, 18.171]}, KOR: {n: 109.8, emp: [11.028, 18.425]}, JPN: {n: 57.0, emp: [38.822, 55.642]}, CRI: {n: 96.3, emp: [1.378, 2.117]} };
 function renderCirc(lang) {
   const t = i18n[lang];
   const D = JSON.parse(document.getElementById('pg-data').textContent), C = JSON.parse(document.getElementById('cg-data').textContent);
@@ -163,10 +163,9 @@ function renderCirc(lang) {
   document.getElementById('n3-body').innerHTML =
     '<div class="passo">' + cab('#1baf7a', t.nv_d_1) + bar(t.nv_d_1h, d.n, 125, '#1baf7a', f(d.n, 0) + '%', 100)
     + '<p>' + t.nv_d_1p + '</p></div>'
-    + '<div class="passo">' + cab('#2a78d6', t.nv_d_2) + '<p class="de-para">' + f(P.tfr, 2) + ' <span>→</span> ' + f(2.1, 1) + '</p><p>' + t.nv_d_2p + '</p></div>'
-    + '<div class="passo">' + cab('#eda100', t.nv_d_3) + (d.emp
-        ? bar(t.nv_d_3h, d.emp[0], d.emp[1], '#b9c4ce', mi(d.emp[0])) + bar(t.nv_d_3r, d.emp[1], d.emp[1], '#eda100', mi(d.emp[1])) + '<p>' + t.nv_d_3p + '</p>'
-        : '<p class="de-para">' + t.nv_d_nd + '</p><p>' + t.nv_d_3n + '</p>') + '</div>'
+    + '<div class="passo">' + cab('#2a78d6', t.nv_d_2) + '<p class="de-para">' + f(2.1, 1) + ' <small>' + t.nv_d_2m + '</small> <span>–</span> ' + f(P.tfr, 2) + ' <small>' + t.nv_d_2a + '</small></p><p>' + t.nv_d_2p + '</p></div>'
+    + '<div class="passo">' + cab('#eda100', t.nv_d_3)
+    + bar(t.nv_d_3h, d.emp[0], d.emp[1], '#b9c4ce', mi(d.emp[0])) + bar(t.nv_d_3r, d.emp[1], d.emp[1], '#eda100', mi(d.emp[1])) + '<p>' + t.nv_d_3p + '</p>' + '</div>'
     + '<p class="news-sim">' + t.nv_d_src + '</p>';
 }
 const renderPressaoBase = renderPressao;
