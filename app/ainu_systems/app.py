@@ -318,10 +318,10 @@ if not df_historico.empty:
         fig_linha = px.line(
             df_historico_filtrado,
             x="ano",
-            y="n_base",
+            y="n_estrela",
             color="nome_exibicao",
             title=t("serie_historica_header", lang).replace("\\*", "*"),
-            labels={"ano": "Ano", "n_base": "N*", "nome_exibicao": t("col_pais", lang)},
+            labels={"ano": "Ano", "n_estrela": "N*", "nome_exibicao": t("col_pais", lang)},
         )
         st.plotly_chart(fig_linha, use_container_width=True)
     else:
