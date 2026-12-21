@@ -13,13 +13,13 @@ def test_regras():
     # custo por hora dos deveres
     assert np.isclose(ia.custo_hora(0.618, 42), 1.618 / 42)
     d = ia.calcular({"CHN": 0.9, "USA": 0.9, "ARG": 0.9})
-    # sem desconto: nenhuma falta negativa
-    assert (d.falta_trabalho >= 0).all() and (d.falta_automacao_pp >= 0).all()
+    # regra única (21/12/2026): falta com sinal; positiva quando B cumpre menos
+    assert np.allclose(d.falta_trabalho, d.custo_hora_brasil / d.custo_hora_b - 1)
     # IVAT = trabalho + automação
     assert np.allclose(d.ivat_direto, d.sobretaxa_trabalho_direta + d.sobretaxa_automacao)
     assert np.allclose(d.ivat_cadeia, d.sobretaxa_trabalho_cadeia + d.sobretaxa_automacao)
     # a leitura da cadeia nunca fica abaixo da leitura só da montagem
-    assert (d.ivat_cadeia >= d.ivat_direto - 1e-9).all()
+    assert (d[d.falta_trabalho >= 0].ivat_cadeia >= d[d.falta_trabalho >= 0].ivat_direto - 1e-9).all()
     # com o imposto de importação: cobra só o que falta, nunca devolve
     assert np.isclose(ia.complemento(0.30, 0.12), 0.18) and ia.complemento(0.30, 0.45) == 0
     assert (d.complemento_cadeia + d.imposto_importacao_brasil >= d.ivat_cadeia - 1e-9).all()
@@ -49,12 +49,12 @@ def test_setores():
     d = pd.read_csv("data/ivat/processed/ivat_aplicado_setores.csv")
     assert d.setor.nunique() == 7 and d.pais_a.nunique() >= 23 and (d.pais_a != d.pais_b).all()
     assert not d.duplicated(["pais_a", "pais_b", "setor"]).any()
-    assert (d[["falta_trabalho", "falta_automacao_pp", "ivat_direto", "ivat_cadeia"]] >= 0).all().all()
+    # regra única (autor, 21/12/2026): sinal nos dois sentidos; a falta de automação é antissimétrica
+    assert (d.falta_automacao_pp < 0).any() and (d.falta_trabalho < 0).any()
+    m = d.merge(d, left_on=["pais_a", "pais_b", "setor"], right_on=["pais_b", "pais_a", "setor"])
+    assert np.allclose(m.falta_automacao_pp_x, -m.falta_automacao_pp_y, atol=1e-6)
     assert np.allclose(d.ivat_direto, d.parte_trabalho * d.falta_trabalho + d.parte_capital * d.falta_automacao_pp / 100, atol=1e-5)
     assert np.allclose(d.ivat_cadeia - d.trabalho_cadeia, d.automacao, atol=3e-6)
-    # sem falta nos dois blocos, o IVAT é zero
-    z = d[(d.falta_trabalho == 0) & (d.falta_automacao_pp == 0)]
-    assert len(z) and (z.ivat_cadeia == 0).all()
     # mesmas partes do setor C29 e mesmo bloco de automação do cálculo automotivo (Brasil × 3 parceiros)
     k = d[(d.pais_a == "BRA") & (d.setor == "G3_autopecas")].set_index("pais_b")
     a = ia.calcular({p: k.L_setor[p] for p in ("CHN", "USA", "ARG")}).query("setor == 'autopecas'").set_index("pais_b")

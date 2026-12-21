@@ -21,7 +21,7 @@ PAGINAS = {
 }
 
 # data por site: cada um só muda de data quando muda de fato
-DATA_SITE = {"ainu-systems": date(2026, 12, 20), "narayama-live": date(2026, 12, 3)}
+DATA_SITE = {"ainu-systems": date(2026, 12, 21), "narayama-live": date(2026, 12, 3)}
 IDIOMAS = ["pt", "en", "es", "fr", "ko", "it", "zh", "ja", "fi"]
 
 # --------------------------------------------------------------------------- textos fixos
@@ -57,6 +57,7 @@ def data_fmt(lang: str, site: str) -> str:
 ITENS = {
     "ainu-systems": {
         "pt": [
+            "Página nova: <a href=\"ivat/?lang=pt\">IVAT, paridade setorial em calçados e vestuário</a> (Brasil, Itália, Japão, Coreia do Sul e Costa Rica): razão VP/SI, índice de paridade, alíquota de equalização e polos do Brasil, com os dados em CSV.",
             "Nova página inicial: N*, URSS e circularidade.",
             "Páginas novas: <a href=\"urss/\">URSS</a> e <a href=\"circularidade/\">circularidade</a>.",
             "Página inicial: quadro <a href=\"?lang=pt#cg-quem\">Quem paga o consumo dos Descendentes</a> (família, Estado já descontados os tributos, trabalho próprio, ativos e outros), para Itália, Coreia do Sul, Japão e Costa Rica; os anos das contas diferem entre os países. Leitura complementar, fora do working paper.",
@@ -90,6 +91,7 @@ ITENS = {
             "A simulação por coorte inclui Costa Rica e Paraguai.",
         ],
         "en": [
+            "New page: <a href=\"ivat/?lang=en\">IVAT, sector parity in footwear and apparel</a> (Brazil, Italy, Japan, South Korea and Costa Rica): VP/SI ratio, parity index, equalization rate and Brazil's hubs, with the data as CSV.",
             "New home page: N*, URSS and circularity.",
             "New pages: <a href=\"urss/en/\">URSS</a> and <a href=\"circularidade/en/\">circularity</a>.",
             "Home page: <a href=\"?lang=en#cg-quem\">Who pays for the Descendants' consumption</a> chart (family, State net of taxes, own work, assets and other), for Italy, South Korea, Japan and Costa Rica; account years differ between countries. Complementary reading, not part of the working paper.",
@@ -167,6 +169,7 @@ ITENS = {
 # datas dos commits que publicaram cada item). A lista completa vai para ainu.systems/novidades/ (só PT e EN, como as
 # demais subpáginas); a landing mostra apenas o RESUMO abaixo (2 linhas) e o link para essa página.
 DATAS_AINU = [
+    date(2026, 12, 21),
     date(2026, 12, 20), date(2026, 12, 20),
     date(2026, 12, 8), date(2026, 12, 8), date(2026, 12, 8),
     date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5), date(2026, 12, 5),
@@ -180,23 +183,23 @@ assert len(DATAS_AINU) == len(ITENS["ainu-systems"]["pt"]) == len(ITENS["ainu-sy
 # RESUMO: o que aparece sob o logo da landing (2 itens curtos); links relativos à landing
 RESUMO = {
     "ainu-systems": {
-        "pt": ["Nova página inicial: N*, URSS e circularidade.",
+        "pt": ["Página nova: <a href=\"ivat/?lang=pt\">IVAT, paridade setorial em calçados e vestuário</a>.",
                "Páginas novas: <a href=\"urss/\">URSS</a> e <a href=\"circularidade/\">circularidade</a>."],
-        "en": ["New home page: N*, URSS and circularity.",
+        "en": ["New page: <a href=\"ivat/?lang=en\">IVAT, sector parity in footwear and apparel</a>.",
                "New pages: <a href=\"urss/en/\">URSS</a> and <a href=\"circularidade/en/\">circularity</a>."],
-        "es": ["Nueva página inicial: N*, URSS y circularidad.",
+        "es": ["Página nueva: <a href=\"ivat/?lang=en\">IVAT, paridad sectorial en calzado y vestuario</a>.",
                "Páginas nuevas: <a href=\"urss/en/\">URSS</a> y <a href=\"circularidade/en/\">circularidad</a>."],
-        "fr": ["Nouvelle page d’accueil : N*, URSS et circularité.",
+        "fr": ["Nouvelle page : <a href=\"ivat/?lang=en\">IVAT, parité sectorielle chaussures et habillement</a>.",
                "Nouvelles pages : <a href=\"urss/en/\">URSS</a> et <a href=\"circularidade/en/\">circularité</a>."],
-        "ko": ["새 첫 화면: N*, URSS, 순환성.",
+        "ko": ["새 페이지: <a href=\"ivat/?lang=en\">IVAT, 신발·의류 부문 패리티</a>.",
                "새 페이지: <a href=\"urss/en/\">URSS</a>, <a href=\"circularidade/en/\">순환성</a>."],
-        "it": ["Nuova pagina iniziale: N*, URSS e circolarità.",
+        "it": ["Nuova pagina: <a href=\"ivat/?lang=en\">IVAT, parità settoriale in calzature e abbigliamento</a>.",
                "Nuove pagine: <a href=\"urss/en/\">URSS</a> e <a href=\"circularidade/en/\">circolarità</a>."],
-        "zh": ["全新首页：N*、URSS与循环性。",
+        "zh": ["新页面：<a href=\"ivat/?lang=en\">IVAT：鞋类与服装行业平价</a>。",
                "新页面：<a href=\"urss/en/\">URSS</a>与<a href=\"circularidade/en/\">循环性</a>。"],
-        "ja": ["新しいトップページ：N*、URSS、循環性。",
+        "ja": ["新しいページ：<a href=\"ivat/?lang=en\">IVAT：履物・衣料部門のパリティ</a>。",
                "新しいページ：<a href=\"urss/en/\">URSS</a>、<a href=\"circularidade/en/\">循環性</a>。"],
-        "fi": ["Uusi etusivu: N*, URSS ja kiertokulku.",
+        "fi": ["Uusi sivu: <a href=\"ivat/?lang=en\">IVAT, jalkineiden ja vaatetuksen toimialapariteetti</a>.",
                "Uudet sivut: <a href=\"urss/en/\">URSS</a> ja <a href=\"circularidade/en/\">kiertokulku</a>."],
     },
 }
@@ -412,3 +415,4 @@ if __name__ == "__main__":
     for site, caminho in PAGINAS.items():
         aplicar(site, caminho)
     gerar_pagina_lista()
+    # "Todas as novidades" é restrita (autor, 21/12/2026): rode depois scripts/site_ainu/montar_site.py, que a leva ao app

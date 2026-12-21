@@ -1,0 +1,7 @@
+Agente NTA · log de 2026-12-21
+Registro inicial criado a partir dos arquivos do repositório (data/raw/nta_perfis_C_YL_S.csv, data/raw/nta_transferencias_ihc.csv; docs/nta_perfis_fonte.md).
+Países: 32 (30 do painel + Espanha e Colômbia, da lista prioritária do autor).
+Consolidados (atualizado): BRA, ITA, JPN, KOR, CRI.
+Parcial: 20 países com perfil no repositório, ano a confirmar no portal NTA e na fonte nacional.
+n/d: ESP, COL, COD, SAU, EGY, IRN, MAR.
+Nenhuma consulta ao portal NTA nesta data.

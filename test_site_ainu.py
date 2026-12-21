@@ -17,12 +17,25 @@ PAGINAS = m.paginas()
 def test_site_atualizado():
     """O que está em landing/ é o que a fonte produz."""
     for rel, texto in PAGINAS.items():
-        assert (m.SITE / rel).read_text(encoding="utf-8") == texto, f"{rel} desatualizado: rode scripts/site_ainu/montar_site.py"
+        destino = m.R["DESTINO"] if m.R["restrita"](rel) else m.SITE   # páginas restritas ficam no app (21/12/2026)
+        assert (destino / rel).read_text(encoding="utf-8") == texto, f"{rel} desatualizado: rode scripts/site_ainu/montar_site.py"
+
+
+def test_restritas():
+    """URSS, circularidade, IVAT e novidades: no site só a página curta; nenhum link público aponta para elas."""
+    for pasta in m.R["RESTRITAS"]:
+        assert m.R["MARCA"] in (m.SITE / pasta / "index.html").read_text(encoding="utf-8"), pasta
+        assert (m.R["DESTINO"] / pasta / "index.html").is_file(), pasta
+    for rel, texto in PAGINAS.items():
+        if not m.R["restrita"](rel):
+            assert not re.search(r'href=\\?["\'](?:\.\./)*(?:urss|circularidade|novidades|ivat)/', texto), rel
 
 
 def test_links_locais():
     n = 0
     for rel, texto in PAGINAS.items():
+        if m.R["restrita"](rel):
+            continue
         pasta = (m.SITE / rel).parent
         for h in set(re.findall(r'(?:href|src)=\\?["\']([^"\'\\]+)', texto)):
             if re.match(r"(https?:|mailto:|data:|//|\$|' )", h):

@@ -21,7 +21,7 @@ def links(h):
     for x in ('pesquisa', 'simulacoes', 'framework', 'contribuicao', 'pressao'): h = re.sub(rf'(href=\\?["\'])#{x}(\\?["\'])', rf'\1../{x}/index.html\2', h)
     h = re.sub(r'(href=\\?["\'])#(inicio|publicacoes)(\\?["\'])', r'\1../index.html#\2\3', h)
     h = re.sub(r'(href=\\?["\'])(indice-narayama|framework|urss|circularidade)/(?:en/)?(\\?["\'])', r'\1../\2/index.html\3', h)
-    h = re.sub(r'(href=\\?["\'])(papers|novidades|metodo-paper3|perfis-nta)/', r'\1https://ainu.systems/\2/', h)
+    h = re.sub(r'(href=\\?["\'])(papers|novidades|metodo-paper3|perfis-nta|ivat)/', r'\1https://ainu.systems/\2/', h)
     h = re.sub(r'(href=\\?["\'])#cg-quem', r'\1../contribuicao/index.html#cg-quem', h)
     return h.replace('href="Ainu.png"', 'href="https://ainu.systems/Ainu.png"')
 

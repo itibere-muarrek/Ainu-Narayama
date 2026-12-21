@@ -1,0 +1,5 @@
+país,fonte,moeda,sp,valor da produção,contribuições (de sp para vp),subsídios,impostos s/ produtos (parte nacional),vp,sp/vp,M,IVAT (M Brasil ÷ M país)
+Brasil,"2021, IBGE (TRU 68 atividades)",R$ mi,34792,214220,7857,6,49597,271680,0.1281,1.1281,
+China,"2020, NBS (matriz 42 setores, setores 07 e 08)",¥ 100 mi,6808,75739,999,0,0,76737,0.0887,1.0887,1.0362
+Itália,"2021, Eurostat (tabelas de recursos e usos)",€ mi,9377,83586,3490,0,7713,94789,0.0989,1.0989,1.0266
+Estados Unidos,"2021, OCDE (Tab. 6 e recursos e usos)",US$ mi,16380,70010,3240,0,16617,89867,0.1823,1.1823,0.9542

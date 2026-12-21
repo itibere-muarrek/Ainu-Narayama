@@ -15,7 +15,7 @@ desconto quando B cumpre mais (decisão 8). Base comum: % do custo de produção
    13º        pendente (sem fonte gratuita comparável): 0 para todos, marcado
    horas      horas semanais efetivamente trabalhadas na indústria (OIT); sem o dado, total da economia; sem ele,
               jornada legal = jornada diária × 5 (EW20); coluna fonte_horas
-2. Falta de B diante de A (por hora):  gap(A,B) = max(0, C(A) ÷ C(B) − 1)
+2. Falta de B diante de A (por hora):  gap(A,B) = C(A) ÷ C(B) − 1  (regra única do autor, 21/12/2026: sinal nos dois sentidos; negativo = B cumpre mais)
    TRIANGULAÇÃO DAS HORAS (decisão do autor de 14/12/2026: medir a prática real, não a lei; mesmo método para
    todos os países). data/ivat/raw/horas_triangulacao.csv reúne quatro camadas: 1 oficial, 2 auditorias de
    compradores, 3 investigações independentes (denúncias documentadas), 4 pesquisas com microdados.
@@ -111,7 +111,7 @@ def sobretaxa(p: pd.DataFrame, sL: pd.Series, setores: list[str], bilateral: pd.
         hb = np.where(np.isnan(hset), hb, hset)
         out["horas_b_setor"] = hset
     cb = (1 + k["deveres_sobre_salario"].reindex(out.pais_b).to_numpy()) / hb
-    out["gap"] = (c.reindex(out.pais_a).to_numpy() / cb - 1).clip(min=0)
+    out["gap"] = c.reindex(out.pais_a).to_numpy() / cb - 1  # regra única do autor, 21/12/2026: sinal nos dois sentidos
     out["s_L_b"] = sL.reindex(pd.MultiIndex.from_frame(out[["pais_b", "setor"]])).to_numpy()
     out["sobretaxa_trabalhista"] = out["s_L_b"] * out["gap"]
     if bilateral is not None:

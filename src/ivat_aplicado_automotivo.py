@@ -9,12 +9,12 @@ fato), não a lei de B; o parâmetro de A é a exigência legal brasileira.
 Blocos calculados (deveres de ORIGEM; os tributos indiretos IPI, PIS/Cofins e ICMS já incidem na importação, então a
 isonomia deles já existe na fronteira e o bloco vale zero):
   1. Trabalho: custo dos deveres por hora de trabalho, sem o salário: C = (1 + encargos sobre a folha) ÷ horas.
-     falta = max(0, C_A / C_B − 1). Sobretaxa = parte do trabalho no custo × falta, em duas leituras:
+     falta = C_A / C_B − 1 (regra única do autor, 21/12/2026: sinal nos dois sentidos). Sobretaxa = parte do trabalho no custo × falta, em duas leituras:
        direta  = só a montagem (remuneração do trabalho ÷ produção do setor C29, OCDE 2022): limite inferior
        cadeia  = montagem + fornecedores nacionais (participação do trabalho na renda, OIT × conteúdo nacional do setor,
                  L setorial da OCDE): estimativa, porque os deveres brasileiros recaem sobre toda a cadeia nacional
-  2. Automação: carga efetiva sobre investimento em máquinas e software (EMTR médio, OCDE). falta = max(0, EMTR_A −
-     EMTR_B). Sobretaxa ≈ renda do capital ÷ produção (VA/produção × (1 − parte do trabalho no VA)) × falta.
+  2. Automação: carga efetiva sobre investimento em máquinas e software (EMTR médio, OCDE). falta = EMTR_A −
+     EMTR_B (com sinal). Sobretaxa ≈ renda do capital ÷ produção (VA/produção × (1 − parte do trabalho no VA)) × falta.
      Aproximação: o EMTR é a carga sobre o retorno marginal do investimento.
 Fora do cálculo por enquanto: imposto de renda (falta a margem de lucro do setor), ambiente (falta dado), tempo de
 conformidade tributária (não monetizado).
@@ -100,10 +100,10 @@ def calcular(L_setor: dict[str, float]) -> pd.DataFrame:
     linhas = []
     for (p, setor), b in PARCEIROS.items():
         sl, va, sl_va = SETOR[p]
-        falta = max(0.0, ca / custo_hora(b["encargos"], b["horas"]) - 1)
+        falta = ca / custo_hora(b["encargos"], b["horas"]) - 1
         cadeia = RENDA_TRAB[p] * L_setor[p]
-        falta_pico = max(0.0, ca / custo_hora(b["encargos"], b["horas_pico"]) - 1) if "horas_pico" in b else None
-        aut = va * (1 - sl_va) * max(0.0, BRASIL["emtr"] - b["emtr"]) / 100
+        falta_pico = ca / custo_hora(b["encargos"], b["horas_pico"]) - 1 if "horas_pico" in b else None
+        aut = va * (1 - sl_va) * (BRASIL["emtr"] - b["emtr"]) / 100
         ii = 0.0 if p in ORIGEM_SEM_IMPOSTO else IMPOSTO_IMPORTACAO_BR[setor]
         linhas.append({
             "pais_b": p, "setor": setor,
@@ -112,7 +112,7 @@ def calcular(L_setor: dict[str, float]) -> pd.DataFrame:
             "trabalho_direto": sl, "trabalho_cadeia": cadeia,
             "sobretaxa_trabalho_direta": sl * falta, "sobretaxa_trabalho_cadeia": cadeia * falta,
             "falta_trabalho_horas_pico": falta_pico,
-            "emtr_b": b["emtr"], "falta_automacao_pp": max(0.0, BRASIL["emtr"] - b["emtr"]),
+            "emtr_b": b["emtr"], "falta_automacao_pp": BRASIL["emtr"] - b["emtr"],
             "sobretaxa_automacao": aut,
             "ivat_direto": sl * falta + aut, "ivat_cadeia": cadeia * falta + aut,
             "imposto_importacao_brasil": ii,

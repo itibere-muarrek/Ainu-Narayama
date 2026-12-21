@@ -1,0 +1,5 @@
+codigo,setor,ano,moeda,valor_producao,impostos_produtos_parte_nacional,outros_impostos_liquidos,carga_T,fonte
+BRA,G2_vestuario,2021,R$ mi,214220,49597,1753.0,0.239707,IBGE (TRU 68 atividades)
+CHN,G2_vestuario,2020,¥ 100 mi,75739,0,105.5,0.001393,"NBS (matriz 42 setores, setores 07 e 08)"
+ITA,G2_vestuario,2021,€ mi,83586,7713,-274.1,0.088997,Eurostat (tabelas de recursos e usos)
+USA,G2_vestuario,2021,US$ mi,70010,16617,-660.0,0.227925,OCDE (Tab. 6 e recursos e usos)

@@ -90,3 +90,6 @@ docs/privado/
 data/glocalizacao_urbana/fonte/*
 !data/glocalizacao_urbana/fonte/FONTES.md
 data/glocalizacao_urbana/*.log
+
+# Base Territorial: dados brutos baixados (IBGE, Comex Stat), refeitos por scripts/territorial/
+data/territorial/*/raw/

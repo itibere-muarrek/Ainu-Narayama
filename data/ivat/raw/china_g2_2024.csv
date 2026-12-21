@@ -1,0 +1,11 @@
+item,valor,unidade,fonte
+receita_textil_17,4953.21,bilhoes de yuan,"MIIT, Departamento de Bens de Consumo, via China Industrial News (cinn.cn, 11/02/2025): receita das empresas acima do porte mínimo, 2024"
+receita_vestuario_18,1269.92,bilhoes de yuan,"NBS, via Zhiyan Consulting (chyxx.com/shuju/1215695.html): receita 2024"
+receita_couro_calcados_19,853.32,bilhoes de yuan,"NBS, via Zhiyan Consulting (chyxx.com): receita 2024"
+emprego_textil_17,5.51,milhoes de pessoas,"MIIT/CINN: emprego médio 2024"
+emprego_vestuario_18,2.067,milhoes de pessoas,"NBS via Zhiyan Consulting: emprego médio 2024"
+emprego_couro_calcados_19,1.41,milhoes de pessoas,"NBS via Zhiyan Consulting: emprego médio 2024"
+salario_independente_min,72000,yuan por ano,"Public Eye (2024), entrevistas em fábricas de Guangzhou, verão de 2023: 6.000 yuan/mês efetivamente pagos, com horas extras (semanas de 75 h)"
+salario_independente_max,120000,yuan por ano,"Public Eye (2024): 10.000 yuan/mês efetivamente pagos, com horas extras"
+salario_oficial_operarios_industria,76940,yuan por ano,"NBS, 2024年城镇单位就业人员年平均工资情况, tabela 7, manufatura, 生产制造及有关人员 (empresas acima do porte mínimo)"
+salario_oficial_privadas_industria,71467,yuan por ano,"NBS, mesma publicação, tabela 5, unidades privadas urbanas, manufatura"

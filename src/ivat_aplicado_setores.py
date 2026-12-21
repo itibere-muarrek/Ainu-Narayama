@@ -7,7 +7,7 @@ operar sob os deveres que A exige da própria indústria, bloco a bloco, sem des
   1. Trabalho: gap(A,B,X) de ivat_trabalhista.csv (custo dos deveres por hora; fonte comparável para 25 países).
        direto = remuneração do trabalho ÷ produção do setor em B (OCDE, 2022) × gap      (limite inferior)
        cadeia = participação do trabalho na renda de B (OIT) × conteúdo nacional do setor em B (L setorial, OCDE) × gap
-  2. Automação: (VA − remuneração do trabalho) ÷ produção do setor em B × max(0, EMTR_A − EMTR_B)
+  2. Automação: (VA − remuneração do trabalho) ÷ produção do setor em B × (EMTR_A − EMTR_B)  (regra única do autor, 21/12/2026: sinal nos dois sentidos)
        EMTR = média de máquinas e software (OCDE, Corporate Tax Statistics).
   IVAT = trabalho + automação, nas duas leituras.
 
@@ -44,7 +44,7 @@ def calcular(trab: pd.DataFrame, s: pd.DataFrame, enc: pd.DataFrame, grupos: dic
     d = trab[["pais_a", "pais_b", "setor", "gap", "imgr_a_de_b_musd"]].rename(columns={"gap": "falta_trabalho"})
     d = d.join(b, on=["pais_b", "setor"])
     d["renda_trabalho_b"] = e.renda_trabalho_pib.reindex(d.pais_b).to_numpy() / 100
-    d["falta_automacao_pp"] = (e.automacao_emtr.reindex(d.pais_a).to_numpy() - e.automacao_emtr.reindex(d.pais_b).to_numpy()).clip(min=0)
+    d["falta_automacao_pp"] = (e.automacao_emtr.reindex(d.pais_a).to_numpy() - e.automacao_emtr.reindex(d.pais_b).to_numpy())
     d["trabalho_direto"] = d.parte_trabalho * d.falta_trabalho
     d["trabalho_cadeia"] = d.renda_trabalho_b * d.L_setor * d.falta_trabalho
     d["automacao"] = d.parte_capital * d.falta_automacao_pp / 100

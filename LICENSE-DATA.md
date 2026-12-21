@@ -8,6 +8,7 @@ https://creativecommons.org/licenses/by/4.0/ (texto legal: https://creativecommo
 
 ## O que está coberto
 - `data/processed/` (série do N*_Obs e insumos da projeção, calculados pelo autor);
+- `data/publicado/` (registro único do N*: `n_estrela.json` e `n_estrela.csv`);
 - `data/diretorio/publicavel/` (fichas por país, glossário, evidências, referências e catálogo de fontes, na parte autoral do projeto);
 - `docs/` (documentação técnica e metodológica).
 

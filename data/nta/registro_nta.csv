@@ -1,0 +1,33 @@
+pais,ano,cobertura,fonte,data_acesso,status,observacao
+BRA,2008,consumo / renda do trabalho / poupança / transferências,https://ntaccounts.org/,2026-12-21,atualizado,"consolidado; anos por variável: C 2008, IHC 2008, S 1996, TGI 2008, TGO 2008, YL 2008; obtido em novembro de 2026 (docs/nta_perfis_fonte.md)"
+ITA,2008,consumo / renda do trabalho / poupança / transferências,https://ntaccounts.org/,2026-12-21,atualizado,consolidado; obtido em novembro de 2026 (docs/nta_perfis_fonte.md)
+JPN,2019,consumo / renda do trabalho / poupança / transferências,"IPSS, The Japanese NTA Data FY2019 v3.0 (C, YL); ntaccounts.org (S 2004, transferências)",2026-12-21,atualizado,"consolidado; anos por variável: C 2019, IHC 2019, S 2004, TGI 2019, TGO 2019, YL 2019; obtido em C e YL em 2026-12-05"
+KOR,2024,consumo / renda do trabalho / poupança / transferências,"KOSIS DT_1NTA2003 (C, YL 2024); ntaccounts.org (S 2000, transferências)",2026-12-21,atualizado,"consolidado; anos por variável: C 2024, IHC 2024, S 2000, TGN 2024, YL 2024; obtido em C e YL em 2026-11-15"
+CRI,2013,consumo / renda do trabalho / poupança / transferências,"ntaccounts.org (perfil enviado por Pamela Jiménez-Fontana, CCP-UCR)",2026-12-21,atualizado,consolidado; obtido em 2026-11-18
+DEU,2008,consumo / renda do trabalho / poupança / transferências,https://ntaccounts.org/,2026-12-21,parcial,"prioritário; anos por variável: C 2008, CTG 2003, IHC 2008, S 2003, TGI 2003, TGO 2003, YL 2008; obtido em 2026-11-18; ano a confirmar no portal NTA e na fonte nacional"
+FRA,2011,consumo / renda do trabalho / transferências,https://ntaccounts.org/,2026-12-21,parcial,prioritário; obtido em novembro de 2026 (docs/nta_perfis_fonte.md); ano a confirmar no portal NTA e na fonte nacional
+ESP,,,,2026-12-21,n/d,prioritário; sem perfil no repositório; verificar ntaccounts.org e fonte nacional
+USA,2011,consumo / renda do trabalho / transferências,https://ntaccounts.org/,2026-12-21,parcial,prioritário; obtido em novembro de 2026 (docs/nta_perfis_fonte.md); ano a confirmar no portal NTA e na fonte nacional
+CHN,2014,consumo / renda do trabalho / transferências,https://ntaccounts.org/,2026-12-21,parcial,"prioritário; anos por variável: C 2014, CTG 2009, IHC 2014, TGI 2009, TGO 2009, YL 2014; obtido em novembro de 2026 (docs/nta_perfis_fonte.md); ano a confirmar no portal NTA e na fonte nacional"
+IND,2004,consumo / renda do trabalho / poupança / transferências,https://ntaccounts.org/,2026-12-21,parcial,prioritário; obtido em novembro de 2026 (docs/nta_perfis_fonte.md); ano a confirmar no portal NTA e na fonte nacional
+MEX,2014,consumo / renda do trabalho / poupança / transferências,https://ntaccounts.org/,2026-12-21,parcial,"prioritário; anos por variável: C 2014, IHC 2014, S 2004, TGI 2004, TGO 2004, YL 2014; obtido em novembro de 2026 (docs/nta_perfis_fonte.md); ano a confirmar no portal NTA e na fonte nacional"
+CHL,2018,consumo / renda do trabalho / poupança / transferências,https://ntaccounts.org/,2026-12-21,parcial,"prioritário; anos por variável: C 2018, CTG 1997, IHC 2018, S 1997, TGI 1997, TGO 1997, YL 2018; obtido em 2026-11-18; ano a confirmar no portal NTA e na fonte nacional"
+COL,,,,2026-12-21,n/d,prioritário; sem perfil no repositório; verificar ntaccounts.org e fonte nacional
+ARG,2016,consumo / renda do trabalho / transferências,https://ntaccounts.org/,2026-12-21,parcial,prioritário; obtido em novembro de 2026 (docs/nta_perfis_fonte.md); ano a confirmar no portal NTA e na fonte nacional
+COD,,,,2026-12-21,n/d,painel; sem perfil no repositório; verificar ntaccounts.org e fonte nacional
+SAU,,,,2026-12-21,n/d,painel; sem perfil no repositório; verificar ntaccounts.org e fonte nacional
+ETH,2005,consumo / renda do trabalho,https://ntaccounts.org/,2026-12-21,parcial,painel; sem transferências; obtido em novembro de 2026 (docs/nta_perfis_fonte.md); ano a confirmar no portal NTA e na fonte nacional
+NGA,2016,consumo / renda do trabalho,https://ntaccounts.org/,2026-12-21,parcial,painel; sem transferências; obtido em novembro de 2026 (docs/nta_perfis_fonte.md); ano a confirmar no portal NTA e na fonte nacional
+EGY,,,,2026-12-21,n/d,painel; sem perfil no repositório; verificar ntaccounts.org e fonte nacional
+PRY,2012,consumo / renda do trabalho,https://ntaccounts.org/,2026-12-21,parcial,painel; sem transferências; obtido em novembro de 2026 (docs/nta_perfis_fonte.md); ano a confirmar no portal NTA e na fonte nacional
+ZAF,2005,consumo / renda do trabalho / transferências,https://ntaccounts.org/,2026-12-21,parcial,painel; obtido em 2026-11-18; ano a confirmar no portal NTA e na fonte nacional
+IRN,,,,2026-12-21,n/d,painel; sem perfil no repositório; verificar ntaccounts.org e fonte nacional
+MAR,,,,2026-12-21,n/d,painel; sem perfil no repositório; verificar ntaccounts.org e fonte nacional
+VNM,2008,consumo / renda do trabalho,https://ntaccounts.org/,2026-12-21,parcial,painel; sem transferências; obtido em novembro de 2026 (docs/nta_perfis_fonte.md); ano a confirmar no portal NTA e na fonte nacional
+IDN,2005,consumo / renda do trabalho / transferências,https://ntaccounts.org/,2026-12-21,parcial,painel; obtido em 2026-11-18; ano a confirmar no portal NTA e na fonte nacional
+AUS,2016,consumo / renda do trabalho / transferências,https://ntaccounts.org/,2026-12-21,parcial,painel; obtido em 2026-11-18; ano a confirmar no portal NTA e na fonte nacional
+RUS,2016,consumo / renda do trabalho / transferências,https://ntaccounts.org/,2026-12-21,parcial,painel; obtido em 2026-11-18; ano a confirmar no portal NTA e na fonte nacional
+GBR,2015,transferências,https://ntaccounts.org/,2026-12-21,parcial,"painel; sem consumo, renda do trabalho; obtido em novembro de 2026 (docs/nta_perfis_fonte.md); ano a confirmar no portal NTA e na fonte nacional"
+SWE,2006,consumo / renda do trabalho / poupança / transferências,https://ntaccounts.org/,2026-12-21,parcial,"painel; anos por variável: C 2006, IHC 2006, S 2003, TGI 2006, TGO 2006, YL 2006; obtido em 2026-11-18; ano a confirmar no portal NTA e na fonte nacional"
+POL,2012,consumo / renda do trabalho / poupança / transferências,https://ntaccounts.org/,2026-12-21,parcial,painel; obtido em 2026-11-18; ano a confirmar no portal NTA e na fonte nacional
+THA,2017,consumo / renda do trabalho / transferências,https://ntaccounts.org/,2026-12-21,parcial,painel; obtido em 2026-11-18; ano a confirmar no portal NTA e na fonte nacional

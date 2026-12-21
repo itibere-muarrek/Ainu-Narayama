@@ -28,6 +28,7 @@ SITE = RAIZ / "landing" / "ainu-systems"
 URL = "https://ainu.systems/"
 DATA = date(2026, 12, 20)  # data desta versão das páginas (sitemap); atualizar ao publicar mudança de conteúdo
 CONCEITOS = ("indice-narayama", "urss", "circularidade", "framework")
+R = runpy.run_path(str(Path(__file__).resolve().parent / "restringir.py"), run_name="restringir")   # páginas restritas (21/12/2026)
 SECOES = ("contribuicao", "pressao", "pesquisa", "simulacoes")
 DESCR = {
     "contribuicao": "Quanto contribuem os adultos que criam filhos, os adultos sem filhos e os ascendentes, e quanto volta: conta completa por país (Itália, Coreia do Sul, Japão e Costa Rica).",
@@ -88,7 +89,7 @@ def finalizar(rota: str, h: str, contador: str) -> str:
     # links: pasta/index.html -> pasta/ ; https://ainu.systems/x/ -> relativo
     h = re.sub(r'(href=\\?["\'])((?:\./|(?:\.\./)*)(?:[\w-]+/)*)index\.html', lambda m: m.group(1) + (m.group(2) or "./"), h)
     h = h.replace('href="./', 'href="').replace('href=\\"./', 'href=\\"')
-    h = re.sub(r'(href=\\?["\'])https://ainu\.systems/((?:papers|novidades|metodo-paper3|perfis-nta)/|Ainu\.png)', rf"\g<1>{raiz}\2", h)
+    h = re.sub(r'(href=\\?["\'])https://ainu\.systems/((?:papers|novidades|metodo-paper3|perfis-nta|ivat)/|Ainu\.png)', rf"\g<1>{raiz}\2", h)
     h = h.replace("(en\\/)?index\\.html/, '$1/' + (lang === 'pt' ? '' : 'en/') + 'index.html')", "(en\\/)?/, '$1/' + (lang === 'pt' ? '' : 'en/'))")
     if rota:
         h = h.replace("</title>", "</title>\n" + cabeca(rota, h), 1)
@@ -111,11 +112,12 @@ def paginas() -> dict:
     rotas = [""] + list(SECOES) + [c + e for c in CONCEITOS for e in ("", "/en")]
     with tempfile.TemporaryDirectory() as t:
         construir(Path(t))
-        return {(f"{r}/" if r else "") + "index.html": finalizar(r, (Path(t) / r / "index.html").read_text(encoding="utf-8"), contador) for r in rotas}
+        return {(f"{r}/" if r else "") + "index.html": R["reescrever"](finalizar(r, (Path(t) / r / "index.html").read_text(encoding="utf-8"), contador))
+                for r in rotas}
 
 
 def sitemap(x: str) -> str:
-    rotas = [(f"{c}/{e}", "0.8") for c in CONCEITOS for e in ("", "en/")] + [(f"{s}/", "0.7") for s in SECOES]
+    rotas = [(f"{c}/{e}", "0.8") for c in CONCEITOS if c not in R["RESTRITAS"] for e in ("", "en/")] + [(f"{s}/", "0.7") for s in SECOES]
     urls = "".join(f"  <url>\n    <loc>{URL}{r}</loc>\n    <lastmod>{DATA.isoformat()}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{p}</priority>\n  </url>\n" for r, p in rotas)
     x = re.sub(r"  <!-- CONCEITOS-BEGIN -->.*?<!-- CONCEITOS-END -->\n", lambda _: f"  <!-- CONCEITOS-BEGIN -->\n{urls}  <!-- CONCEITOS-END -->\n", x, flags=re.S)
     return re.sub(rf"(<loc>{re.escape(URL)}</loc>\s*<lastmod>)[^<]*", rf"\g<1>{DATA.isoformat()}", x)
@@ -130,10 +132,16 @@ def gravar(destino: Path, texto: str) -> None:
 
 def main() -> None:
     for rel, texto in paginas().items():
-        gravar(SITE / rel, texto)
+        if R["restrita"](rel):            # vai para o app (com login); no site fica a página curta de acesso restrito
+            gravar(R["DESTINO"] / rel, texto)
+            R["escrever_stub"](rel.split("/")[0], Path(rel).relative_to(rel.split("/")[0]))
+        else:
+            gravar(SITE / rel, texto)
         print("ok:", rel)
     gravar(SITE / "sitemap.xml", sitemap((SITE / "sitemap.xml").read_text(encoding="utf-8")))
     print("ok: sitemap.xml")
+    # páginas restritas (autor, 21/12/2026): URSS, circularidade, IVAT e novidades só no app, com login
+    R["aplicar"]()
 
 
 if __name__ == "__main__":

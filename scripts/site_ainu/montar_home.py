@@ -179,7 +179,7 @@ for (const l in NV) Object.assign(i18n[l], NV[l]);
 '''
 troca('// Init\n(function() {', '\nconst NV = ' + json.dumps(NV, ensure_ascii=False) + ';' + js + LIGA + '\n// Init\n(function() {')
 for x in ('pesquisa', 'simulacoes', 'framework'): s = s.replace(f'href="#{x}"', f'href="./{x}/index.html"')
-s = re.sub(r'(href=\\?["\'])(papers|novidades|indice-narayama|framework|metodo-paper3|perfis-nta)/', r'\1https://ainu.systems/\2/', s)
+s = re.sub(r'(href=\\?["\'])(papers|novidades|indice-narayama|framework|metodo-paper3|perfis-nta|ivat)/', r'\1https://ainu.systems/\2/', s)
 s = re.sub(r'(href=\\?["\'])#cg-quem', r'\1https://ainu.systems/#cg-quem', s)
 for img in ('Ainu-transparente.png', 'framework-icon.png'):
     s = s.replace(f'src="{img}"', f'src="@@{img}"')

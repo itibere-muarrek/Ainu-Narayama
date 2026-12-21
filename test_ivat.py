@@ -188,14 +188,15 @@ def test_trabalhista():
     assert np.allclose(v.custo_dever_hora, (1 + soma) / v.horas, atol=1e-3)
     assert v.horas.between(20, 70).all(), "horas semanais fora do plausível"
     s = pd.read_csv(OUT / "ivat_trabalhista.csv")
-    assert (s.gap >= 0).all(), "sem desconto: a falta nunca é negativa"
+    # regra única (autor, 21/12/2026): falta com sinal nos dois sentidos
+    assert (s.gap > 0).any() and (s.gap < 0).any(), "falta com sinal nos dois sentidos"
     k = s.dropna(subset=["s_L_b"])
     assert np.allclose(k.sobretaxa_trabalhista, k.s_L_b * k.gap, atol=1e-5)
     k = p.set_index("codigo")
     x = s[s.horas_b_setor.isna()] if "horas_b_setor" in s else s
     cc = (1 + k.deveres_sobre_salario) / k.horas  # sem o arredondamento da coluna gravada
     esperado = (cc.reindex(x.pais_a).to_numpy() / cc.reindex(x.pais_b).to_numpy() - 1)
-    assert np.allclose(x.gap, esperado.clip(min=0), atol=1e-3)
+    assert np.allclose(x.gap, esperado, atol=1e-3)
     # triangulação: horas nunca abaixo da OIT nem das médias oficiais/pesquisas
     assert (p.horas.dropna() >= p.horas_oit.fillna(0)[p.horas.notna()] - 1e-6).all()
     if "horas_b_setor" in s:

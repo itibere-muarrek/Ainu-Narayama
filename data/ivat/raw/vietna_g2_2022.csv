@@ -1,0 +1,6 @@
+item,valor,unidade,fonte
+producao_2022,109378.503,milhoes de US$,"OCDE TiVA/TiM 2025, PROD, setor C13T15, 2022 (data/ivat/raw/fornecedores_setores.csv)"
+salarios_2022,14921.822773,milhoes de US$,"UNIDO INDSTAT 2026, salários, ISIC 13+14+15, 2022 (347.248,9 bilhões de dong, conversão da UNIDO)"
+renda_media_textil,10830000,dong por mes,"GSO, Anuário Estatístico 2023, citado por Dân Trí e Tuổi Trẻ (21/02/2025): empresas têxteis"
+renda_media_confeccao,9140000,dong por mes,"GSO, idem: empresas de confecção"
+renda_media_sindicatos,10400000,dong por mes,"VGCL (Confederação Geral do Trabalho), pesquisa em 735 empresas, citada por Dân Trí (21/02/2025)"

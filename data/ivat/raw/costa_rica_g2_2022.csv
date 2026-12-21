@@ -1,0 +1,6 @@
+item,valor,unidade,fonte
+producao_precos_basicos,224225.4,milhoes de colones,"BCCR, matriz simétrica de insumo-produto 2022, 163x163, a preços básicos (CEPAL, repositório COU-MIP, CRI_COU_2022.zip): produtos têxteis, prendas de vestir, couro e calçado (controle doméstico e estrangeiro)"
+remuneracao_assalariados,41798.8,milhoes de colones,"BCCR, idem: remuneração dos assalariados (inclui contribuições sociais patronais)"
+ingresso_misto_bruto,46174.9,milhoes de colones,"BCCR, idem (conta própria; fora do SI)"
+assalariados,5868.8,pessoas,"BCCR, idem"
+pessoal_ocupado,18320.2,pessoas,"BCCR, idem"
