@@ -18,12 +18,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
-    <loc>https://ainu.systems/perfis-nta/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
   <!-- PAPERS-BEGIN -->
   <url>
     <loc>https://ainu.systems/papers/emprego-nascera/</loc>

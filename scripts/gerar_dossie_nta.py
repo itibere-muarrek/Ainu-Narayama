@@ -164,3 +164,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    # Perfis NTA é página restrita (autor, 21/12/2026): os PDFs vão para app/ainu_systems/restritas/perfis-nta/
+    import runpy
+    runpy.run_path(str(Path(__file__).resolve().parent / "site_ainu" / "restringir.py"), run_name="restringir")["aplicar"]()

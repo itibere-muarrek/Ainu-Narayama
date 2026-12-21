@@ -22,7 +22,7 @@ SITE = RAIZ / "landing" / "ainu-systems"
 DESTINO = RAIZ / "app" / "ainu_systems" / "restritas"
 APP = "https://ainu-systems.onrender.com"
 # pasta do site -> página do app (nome do arquivo em app/ainu_systems/pages/, sem número)
-RESTRITAS = {"ivat": "IVAT", "urss": "URSS", "circularidade": "Circularidade", "novidades": "Novidades"}
+RESTRITAS = {"ivat": "IVAT", "urss": "URSS", "circularidade": "Circularidade", "novidades": "Novidades", "perfis-nta": "Perfis_NTA"}
 MARCA = "<!-- AINU-RESTRITA -->"
 
 STUB = """<!DOCTYPE html>
@@ -53,7 +53,7 @@ a.botao {{ display:inline-block; margin:.6rem .6rem 0 0; padding:.55rem 1rem; bo
 </body>
 </html>
 """
-TITULO = {"ivat": "IVAT", "urss": "URSS", "circularidade": "Circularidade", "novidades": "Novidades / Updates"}
+TITULO = {"ivat": "IVAT", "urss": "URSS", "circularidade": "Circularidade", "novidades": "Novidades / Updates", "perfis-nta": "Perfis NTA / NTA profiles"}
 
 
 def mover() -> list[str]:

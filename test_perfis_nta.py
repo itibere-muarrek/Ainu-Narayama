@@ -14,7 +14,9 @@ import gerar_perfis_nta as g
 from src.i18n import nome_pais
 from src.nta_derivados import cfcc_por_coorte
 
-PAGINA = g.PAGINA
+import runpy  # noqa: E402
+R = runpy.run_path(str(RAIZ / "scripts" / "site_ainu" / "restringir.py"), run_name="restringir")
+PAGINA = R["DESTINO"] / "perfis-nta"   # página restrita, no app (autor, 21/12/2026)
 
 
 def test_vinte_e_um_paises_com_valores_coerentes():
@@ -29,7 +31,7 @@ def test_vinte_e_um_paises_com_valores_coerentes():
 
 def test_pagina_gerada_esta_em_dia_e_traz_a_atribuicao():
     html = (PAGINA / "index.html").read_text(encoding="utf-8")
-    assert html == g.pagina(g.calcular()), "rode scripts/gerar_perfis_nta.py"
+    assert html == R["reescrever"](g.pagina(g.calcular())), "rode scripts/gerar_perfis_nta.py"
     for iso in g.PAISES:
         assert nome_pais(iso, "pt") in html and nome_pais(iso, "en") in html, iso
     for trecho in ("Denisenko", "Adjei", "Lee, R.; Mason, A.", "ntaccounts.org", "IPSS", "KOSIS", "estimativas", "estimates", "Costa Rica"):
@@ -46,8 +48,9 @@ def test_json_derivado_e_pdfs():
         assert pdf.exists() and 100_000 < pdf.stat().st_size < 3_000_000 and pdf.read_bytes()[:4] == b"%PDF"
 
 
-def test_sitemap_inclui_a_pagina():
-    assert "https://ainu.systems/perfis-nta/" in (RAIZ / "landing" / "ainu-systems" / "sitemap.xml").read_text(encoding="utf-8")
+def test_restrita_fora_do_sitemap():
+    assert "https://ainu.systems/perfis-nta/" not in (RAIZ / "landing" / "ainu-systems" / "sitemap.xml").read_text(encoding="utf-8")
+    assert R["MARCA"] in (RAIZ / "landing" / "ainu-systems" / "perfis-nta" / "index.html").read_text(encoding="utf-8")
 
 
 if __name__ == "__main__":

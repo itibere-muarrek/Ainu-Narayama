@@ -28,7 +28,7 @@ def test_restritas():
         assert (m.R["DESTINO"] / pasta / "index.html").is_file(), pasta
     for rel, texto in PAGINAS.items():
         if not m.R["restrita"](rel):
-            assert not re.search(r'href=\\?["\'](?:\.\./)*(?:urss|circularidade|novidades|ivat)/', texto), rel
+            assert not re.search(r'href=\\?["\'](?:\.\./)*(?:' + "|".join(m.R["RESTRITAS"]) + r')/', texto), rel
 
 
 def test_links_locais():

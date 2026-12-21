@@ -328,3 +328,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    # página restrita (autor, 21/12/2026: NTA só com login): vai para app/ainu_systems/restritas/perfis-nta/
+    import runpy
+    runpy.run_path(str(RAIZ / "scripts" / "site_ainu" / "restringir.py"), run_name="restringir")["aplicar"]()
