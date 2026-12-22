@@ -16,14 +16,17 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[2]
 REG = RAIZ / "data/ivat/registro"
 LISTA = RAIZ / "data/ivat/raw/fornecedores_lista.csv"
-REFERENCIAS = ["BRA", "ITA", "JPN", "KOR", "CRI"]
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import referencias_ivat as _R  # noqa: E402
+REFERENCIAS = _R.referencias()   # ativos em data/ivat/registro/referencias.csv (ordem do autor, 22/12/2026)
 CAMBIO_BRL_2024 = 5.3895   # R$/US$, média de 2024 (Banco Central, SGS 3698)
 
 
 def calcular() -> tuple[pd.DataFrame, pd.DataFrame]:
     r = pd.read_csv(REG / "vp_si.csv")
     r = r[r.principal].set_index("pais")
-    l = pd.read_csv(LISTA)
+    l = _R.lista()
     l = l[l.pais.isin(REFERENCIAS)].rename(columns={"pais": "referencia", "parceiro": "concorrente", "imgr_musd": "importacoes_musd"})
     d = l.copy()
     d["ano_referencia"] = d.referencia.map(r.ano)

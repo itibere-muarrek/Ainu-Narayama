@@ -29,3 +29,11 @@ JPN,nutrientes,lodos e resíduos,国土交通省 下水汚泥; 環境省 一般�
 KOR,todos,estabelecimentos e emprego por 시군구,KOSIS 전국사업체조사,https://kosis.kr/,,vocação regional (QL)
 KOR,energia_distribuida,geração distribuída por região,한국에너지공단 신재생에너지 보급통계,https://www.knrec.or.kr/,,
 KOR,nutrientes,lodos e resíduos,환경부 하수도통계; 전국 폐기물 발생 및 처리현황,https://www.me.go.kr/,,
+todos,todos,importações por origem,"UN Comtrade (API pública, sem login)",https://comtradeapi.un.org/public/v1/preview/C/A/HS,SH 31; 854143; 850440; 850760,cinco referências com 2025 completo; peso do SH 31 pela soma dos SH6; acesso 2026-12-22
+BRA,nutrientes,VP e SI,"IBGE PIA-Empresa, SIDRA tabelas 10473 (2024), 7241 e 7244 (2007 a 2023)",https://sidra.ibge.gov.br/tabela/10473,CNAE 20.13-4,empresas com 30 ou mais pessoas ocupadas; acesso 2026-12-22
+BRA,todos,emprego por município,"IBGE CEMPRE, SIDRA tabela 9528 (2022 a 2024)",https://sidra.ibge.gov.br/tabela/9528,CNAE 20.13-4; 26.10-8; 27.10-4; 27.21-0,municípios com valor protegido por sigilo aparecem como X; acesso 2026-12-22
+BRA,nutrientes,entregas produção e importação nacionais,"ANDA, Principais Indicadores 2025",https://anda.org.br/wp-content/uploads/2026/04/Principais_Indicadores_2025.pdf,,totais nacionais mensais; sem abertura por UF; acesso 2026-12-22
+JPN,todos,VP e SI,"METI 経済構造実態調査 2025, 産業別統計表, 第1表 (e-Stat)",https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480530,JSIC 161; 28; 291; 295,códigos usados na coleta de 2024; acesso 2026-12-22
+CRI,todos,VP e SI,"BCCR, matriz insumo-produto 2022 (CEPAL, repositório COU-MIP)",https://statistics.cepal.org/repository/cou-mip/Files/CRI_Costa%20Rica/COU/CRI_COU_2022.zip,,163 x 163 produtos; acesso 2026-12-22
+origens europeias,todos,VP e SI,Eurostat SBS (sbs_ovw_act),https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act,NACE C2015; C261; C271; C272,WAGE_MEUR e VAL_OUT_MEUR; 2021 a 2024; acesso 2026-12-22
+PHL,energia_distribuida,VP e SI,PSA ASPBI (OpenSTAT),https://openstat.psa.gov.ph/,PSIC C261; C271; C272,2015 a 2017 na base aberta; acesso 2026-12-22

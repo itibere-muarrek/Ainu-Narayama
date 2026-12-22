@@ -1,0 +1,72 @@
+AGENTE DAS CADEIAS DE OIKOBIONOMIA — 22/12/2026 (primeira rodada; início 18:16)
+
+1. COLETADO
+
+1.1 Importações por origem, 2025 (importacoes_cadeias.csv, 1.114 linhas; uma linha por origem e código SH)
+Fonte: UN Comtrade, API pública. A soma das origens é igual ao total mundial nos cinco países. US$ milhões:
+  BRA  nutrientes 16.725,9 (RUS 4.363; CHN 3.153; CAN 1.755; MAR 1.203; NGA 750; SAU 692)   energia 3.768,5
+  CRI  nutrientes 221,7 (RUS 75; CAN 34; NOR 26; CHN 20)                                   energia 99,8
+  JPN  nutrientes 881,6 (CHN 414; CAN 111; MYS 98)                                         energia 6.646,3
+  KOR  nutrientes 720,7 (CHN 266; CAN 182; VNM 57)                                         energia 7.955,2
+  ITA  nutrientes 1.398,1 (EGY 334; RUS 104; DEU 96)                                       energia 5.281,6
+Peso do SH 31 = soma dos SH6. Peso n/d em 144 linhas (não publicado, estimado pelo Comtrade ou SH6 sem fechar com o capítulo).
+Parceiro 490 do Comtrade (Other Asia, nes) gravado como TWN, com a indicação na fonte. Códigos _X e E19 = áreas não especificadas.
+
+1.2 VP/SI nacional das referências (nacionais_cadeias.csv)
+  BRA nutrientes 2024: VP R$ 116.620,440 mi; SI R$ 3.791,007 mi; VP/SI 30,76 (IBGE PIA, SIDRA 10473, CNAE 20.13-4, empresas com 30+)
+      mesma fonte em 2023 (SIDRA 7241 e 7244): VP 126.703,159; SI 3.483,115; VP/SI 36,38 (não gravado; fica o último ano)
+  JPN nutrientes 2024: VP 339.869 mi de ienes; SI 22.419 mi; VP/SI 15,16 (METI, JSIC 161). UNIDO 2010 = 21,92
+  JPN energia 2024: VP 25.608.317 mi de ienes; SI 3.480.026 mi; VP/SI 7,36 (METI, JSIC 28+291+295). UNIDO 2010 = 8,23
+      No METI, SI = custo de pessoal, inclui agências de trabalho temporário.
+  Os códigos JSIC em fontes_cadeias.csv (1631; 2814; 2911; 2961) não são os de adubos e baterias: na tabela do METI, 1631 é petroquímica
+  básica, adubos são 161 e baterias 295. Linha original mantida; linha nova com os códigos usados.
+
+1.3 VP/SI das origens (nacionais_cadeias.csv)
+  Eurostat SBS (WAGE_MEUR e VAL_OUT_MEUR), 2024 ou 2023: BEL, BGR, CZE, DNK, IRL, GRC, HRV, LVA, LTU, HUN, AUT, PRT, SVN, SVK, FIN, SWE,
+  NOR (nutrientes), SRB, UKR, EST; cada país só na cadeia com todas as classes publicadas no mesmo ano.
+  PHL energia 2017: 9,96 (PSA ASPBI, OpenSTAT).
+  Conferência da Itália (UNIDO 2023 x Eurostat 2023): nutrientes VP 2.088,97 e SI 138,70 mi de euros nas duas; SI energia 3.769,27 nas duas.
+  Eurostat 2024 para a Itália: nutrientes 14,27; energia 7,48 (não gravado; o registro segue com a UNIDO 2023: 15,06 e 7,92).
+  unido_cadeias.csv: nenhuma linha nova; stat.unido.org exige verificação de navegador e não foi acessado.
+
+1.4 Polos do Brasil (polos_cadeias.csv, 20 linhas; substituem as duas linhas BRA que estavam em n/d)
+  Critério: municípios com QL > 1 e maior número de assalariados na classe: 10 em nutrientes (20.13-4); até 5 por classe em energia
+  (27.10-4, 26.10-8, 27.21-0). QL calculado com IBGE CEMPRE 2024 (SIDRA 9528).
+  Nutrientes: Uberaba 19,25; Curitiba 1,95; Candeias 83,08; Catalão 44,51; São Luís 2,89; São Joaquim da Barra 68,10; Patos de Minas 21,17;
+  Araxá 31,92; Paulínia 16,56; Toledo 9,37.
+  Energia: Jaraguá do Sul 120,39; Jundiaí 8,55; Mandaguari 101,32; Blumenau 9,84; Itajaí 10,76; Manaus 23,46; Bragança Paulista 65,79;
+  Guaíba 92,99; Campinas 4,09; Guarulhos 4,20 (26.10-8) e 31,63 (27.21-0).
+  Municípios com valor sob sigilo (X) no CEMPRE não entram: 732 (20.13-4), 252 (26.10-8), 409 (27.10-4), 24 (27.21-0).
+  Demanda local em energia = potência fotovoltaica de geração distribuída conectada até 31/12/2025 no município (ANEEL, base de 21/12/2026).
+  Total Brasil até 31/12/2025: 49.367.383 kW em 4.176.304 empreendimentos.
+  ANDA 2025: entregas 49.115.642 t; produção 7.220.196 t; importação 43.329.387 t. Por UF só Mato Grosso: 11,40 milhões de t.
+
+2. RESULTADO DO CÁLCULO (paridade_cadeias.csv)
+  Cobertura das importações com VP/SI dos dois lados | alíquota x importações, US$ milhões
+  BRA energia 94,9% | 1.055,9      BRA nutrientes 39,2% | 18,0
+  JPN energia 91,3% | 2.954,9      JPN nutrientes 81,3% | 239,5
+  KOR energia 81,0% | 1.455,5      KOR nutrientes 74,0% | 167,0
+  ITA energia 74,6% | 772,6        ITA nutrientes 43,0% | 57,1
+  CRI 0% nas duas (VP/SI da referência n/d)
+  VP/SI da China usado: UNIDO 2015.
+
+3. FICOU N/D
+  CRI VP/SI, nas duas cadeias. A matriz do BCCR 2022 foi lida, mas os produtos são mais largos que as classes ISIC da cadeia:
+    "Sustancias químicas, pinturas y fibras artificiales" (inclui abonos): produção 558.110,8 e remuneração 63.318,9 milhões de colones; razão 8,81
+    eletrônicos e painéis solares + baterias e cabos + motores e outro equipamento elétrico: 548.017,1 e 69.989,9; razão 7,83
+    Não gravado em nacionais_cadeias.csv; depende de decisão do autor.
+  Origens sem VP/SI de maior peso: nutrientes RUS, MAR, NGA, SAU, EGY, ISR, OMN, QAT, VNM, TUN, DZA, JOR; energia IDN, NLD, SVN, VNM, TWN, CHE, MEX, SGP.
+    NLD, SVN, POL, FIN e CHE (energia): Eurostat não publica todas as classes.
+    RUS (Rosstat) e MAR: uma busca cada, sem VP e SI do setor. IDN (BPS) e páginas da PSA: acesso automatizado recusado.
+  Polos: volume no raio, controle sanitário, distância, resíduo, contaminantes, energia e água, perdas, destino, comparação e status_escala = n/d.
+  Polos de CRI, JPN, KOR e ITA: não iniciados.
+
+4. TESTE
+  scripts/ivat/registro_cadeias.py: executado. test_registro_cadeias.py: ok. Nenhum script alterado; sem commit e sem push.
+
+5. PRÓXIMO DIA
+  a) VP/SI de RUS, MAR, SAU, EGY, NGA, ISR, QAT (nutrientes) e IDN, VNM, TWN, MEX, SGP, THA, GBR (energia).
+  b) CHN: ano mais recente que 2015 (NBS).
+  c) CRI: INEC e BCCR com classe mais próxima de ISIC 2012 e 2610+2710+2720.
+  d) Polos do Brasil: entregas por UF (Conab), lodos e resíduos, bioinsumos (Embrapa e MAPA).
+  e) Coreia: KOSIS para conferir a UNIDO 2023. Depois, polos de CRI, JPN, KOR e ITA.

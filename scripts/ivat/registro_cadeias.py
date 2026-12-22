@@ -17,6 +17,8 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[2]
 PASTA = RAIZ / "data/ivat/cadeias"
 REFERENCIAS = ["BRA", "CRI", "JPN", "KOR", "ITA"]   # Itália incluída pelo autor em 22/12/2026
+# Regra do autor (22/12/2026): outros países do painel de 30 só viram referência (e são publicados) depois de dados completos e
+# compatíveis com os dos selecionados e de liberados por ele; os agentes podem coletar os dados deles, mas não mudam esta lista.
 SETORES = {"nutrientes": "Nutrientes (fertilizantes, bioinsumos e recuperação de nutrientes; ISIC 2012)",
            "energia_distribuida": "Energia distribuída (módulos, inversores, armazenamento; ISIC 2610+2710+2720)"}
 MOEDA = {"BRA": "BRL", "CRI": "CRC", "JPN": "JPY", "KOR": "KRW", "CHN": "CNY", "RUS": "RUB", "CAN": "CAD", "MAR": "MAD",
@@ -40,6 +42,7 @@ def paridade(v: pd.DataFrame) -> pd.DataFrame:
     if not len(imp):
         return pd.DataFrame(columns=["referencia", "setor", "ano", "concorrente", "valor_usd", "parte", "vp_si_referencia",
                                      "vp_si_concorrente", "indice_paridade", "aliquota", "arrecadacao_usd", "status"])
+    imp = imp[imp.pais.isin(REFERENCIAS)]   # só referências liberadas pelo autor entram na paridade publicada (22/12/2026)
     imp = imp.groupby(["pais", "setor", "origem"], as_index=False).agg(ano=("ano", "max"), valor_usd=("valor_usd", "sum"))
     imp["parte"] = imp.valor_usd / imp.groupby(["pais", "setor"]).valor_usd.transform("sum")
     k = v.set_index(["pais", "setor"]).VP_SI

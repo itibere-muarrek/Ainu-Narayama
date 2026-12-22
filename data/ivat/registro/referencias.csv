@@ -1,0 +1,31 @@
+pais,nome,fase,ativo,completo_compativel,liberado_pelo_autor
+BRA,Brasil,selecionado,sim,sim,sim
+CRI,Costa Rica,selecionado,sim,sim,sim
+ITA,Itália,selecionado,sim,sim,sim
+JPN,Japão,selecionado,sim,sim,sim
+KOR,Coreia do Sul,selecionado,sim,sim,sim
+COD,República Democrática do Congo,ampliacao,nao,nao,nao
+SAU,Arábia Saudita,ampliacao,nao,nao,nao
+ETH,Etiópia,ampliacao,nao,nao,nao
+NGA,Nigéria,ampliacao,nao,nao,nao
+EGY,Egito,ampliacao,nao,nao,nao
+PRY,Paraguai,ampliacao,nao,nao,nao
+MEX,México,ampliacao,nao,nao,nao
+ZAF,África do Sul,ampliacao,nao,nao,nao
+IRN,Irã,ampliacao,nao,nao,nao
+MAR,Marrocos,ampliacao,nao,nao,nao
+VNM,Vietnã,ampliacao,nao,nao,nao
+IDN,Indonésia,ampliacao,nao,nao,nao
+IND,Índia,ampliacao,nao,nao,nao
+AUS,Austrália,ampliacao,nao,nao,nao
+ARG,Argentina,ampliacao,nao,nao,nao
+USA,Estados Unidos,ampliacao,nao,nao,nao
+RUS,Rússia,ampliacao,nao,nao,nao
+CHL,Chile,ampliacao,nao,nao,nao
+GBR,Reino Unido,ampliacao,nao,nao,nao
+SWE,Suécia,ampliacao,nao,nao,nao
+FRA,França,ampliacao,nao,nao,nao
+DEU,Alemanha,ampliacao,nao,nao,nao
+CHN,China,ampliacao,nao,nao,nao
+POL,Polônia,ampliacao,nao,nao,nao
+THA,Tailândia,ampliacao,nao,nao,nao

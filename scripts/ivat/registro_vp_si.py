@@ -15,7 +15,10 @@ RAW = RAIZ / "data/ivat/raw"
 SAIDA = RAIZ / "data/ivat/registro/vp_si.csv"
 DATA = "2026-12-21"
 SETOR = "G2 calçados e vestuário (ISIC 13+14+15)"
-REFERENCIAS = ["BRA", "ITA", "JPN", "KOR", "CRI"]          # países iniciais da v9
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import referencias_ivat as _R  # noqa: E402
+REFERENCIAS = _R.referencias()   # ativos em data/ivat/registro/referencias.csv (selecionados primeiro; ordem do autor, 22/12/2026)
 LISTA = RAW / "fornecedores_lista.csv"   # exportadores que cobrem 90% das importações de cada referência (OCDE TiVA 2024)
 MOEDA = {"BRA": "BRL", "CHN": "CNY", "ITA": "EUR", "USA": "USD", "IND": "INR", "BGD": "BDT", "IDN": "IDR", "TUR": "TRY",
          "PER": "PEN", "KOR": "KRW", "JPN": "JPY", "CRI": "CRC", "VNM": "VND", "ARG": "ARS", "NGA": "NGN", "FRA": "EUR",
@@ -53,7 +56,7 @@ def linhas() -> list[dict]:
     out.append({"pais": "VNM", "ano": 2022, "VP": vn.producao_2022 * 1e6, "SI": vn.salarios_2022 * 1e6, "principal": True, "moeda": "USD",
                 "fonte": "VP: OCDE TiVA/TiM 2022; SI: UNIDO INDSTAT 2026 (2022), ambos em US$",
                 "nota": "fontes diferentes para VP e SI; no Brasil e na Itália a mesma combinação dá VP/SI até 10% acima da medida só da UNIDO. Renda média (GSO 2023): têxteis 10,83 e confecção 9,14 milhões de dong/mês"})
-    l = pd.read_csv(LISTA)
+    l = _R.lista()
     tem = {o["pais"] for o in out}
     for p in sorted((set(l.parceiro) | set(REFERENCIAS)) - tem):
         out.append({"pais": p, "ano": np.nan, "VP": np.nan, "SI": np.nan, "principal": True,
@@ -68,7 +71,7 @@ def montar() -> pd.DataFrame:
     d["VP_SI"] = d.VP / d.SI
     d["status"] = np.where(d.VP_SI.notna(), "realizado", "n/d")
     d.loc[d.pais.eq("CRI") & ~d.principal, "nota"] = "UNIDO sem salários do setor; usada a matriz do BCCR 2022"
-    conc = set(pd.read_csv(LISTA).parceiro)
+    conc = set(_R.lista().parceiro)
     d["papel"] = np.where(d.pais.isin(REFERENCIAS), "referência", "concorrente")
     d.loc[d.pais.isin(conc) & d.pais.isin(REFERENCIAS), "papel"] = "referência e concorrente"
     d["data"] = DATA

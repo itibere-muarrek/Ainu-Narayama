@@ -1,10 +1,7 @@
 pais,setor,ano,VP_SI,comparado,indice_paridade,polo,fluxo_disponivel,status_escala,fonte,data_acesso,status,nota,papel
-BRA,nutrientes,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,n/d,,referência
 BRA,energia_distribuida,2023.0,11.118821732339134,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,referência
 CRI,nutrientes,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,n/d,,referência
 CRI,energia_distribuida,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,n/d,,referência
-JPN,nutrientes,2010.0,21.922172710510143,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,referência
-JPN,energia_distribuida,2010.0,8.227692652284135,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,referência
 KOR,nutrientes,2023.0,13.029705381056733,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,referência
 KOR,energia_distribuida,2023.0,12.105316415681411,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,referência
 CHN,nutrientes,2015.0,30.25670823688544,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
@@ -25,7 +22,6 @@ VNM,nutrientes,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,n/d,,comparado
 VNM,energia_distribuida,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,n/d,,comparado
 IND,nutrientes,2022.0,44.12463980079855,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
 IND,energia_distribuida,2022.0,15.284838641835153,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
-NOR,nutrientes,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,n/d,,comparado
 NOR,energia_distribuida,2023.0,5.319130384235308,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
 ITA,nutrientes,2023.0,15.061067051189617,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,referência
 ITA,energia_distribuida,2023.0,7.9222395848533,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,referência
@@ -37,8 +33,796 @@ NLD,nutrientes,2023.0,12.555416687496875,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",20
 NLD,energia_distribuida,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,n/d,,comparado
 POL,nutrientes,2017.0,11.286728806036395,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
 POL,energia_distribuida,2019.0,9.028304697586652,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
-BRA,nutrientes,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
-BRA,energia_distribuida,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
+BRA,nutrientes,2024.0,30.762391100834158,,,,,,"IBGE, Pesquisa Industrial Anual-Empresa 2024, SIDRA tabela 10473, CNAE 20.13-4, https://sidra.ibge.gov.br/tabela/10473",2026-12-22,realizado,"SI = total de salários, retiradas e outras remunerações (variável 822); VP = valor bruto da produção (variável 634); empresas com 30 ou mais pessoas ocupadas; acesso 2026-12-22",referência
+JPN,nutrientes,2024.0,15.159864400731522,,,,,,"METI, 2025年経済構造実態調査 製造業事業所調査, 産業別統計表, 第1表, JSIC 161 (化学肥料製造業), e-Stat statInfId 000040480530, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480530",2026-12-22,realizado,"SI = custo de pessoal, inclui pagamentos a agências de trabalho temporário (事業に従事する者の人件費及び派遣受入者に係る人材派遣会社への支払額); VP = 製造品出荷額等; todos os estabelecimentos; acesso 2026-12-22",referência
+JPN,energia_distribuida,2024.0,7.358656803138827,,,,,,"METI, 2025年経済構造実態調査 製造業事業所調査, 産業別統計表, 第1表, JSIC 28 + 291 + 295, e-Stat statInfId 000040480530, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480530",2026-12-22,realizado,"SI = custo de pessoal, inclui pagamentos a agências de trabalho temporário; VP = 製造品出荷額等; todos os estabelecimentos; acesso 2026-12-22",referência
+BEL,nutrientes,2024.0,12.759473831514134,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+BEL,energia_distribuida,2024.0,8.57864788508217,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+BGR,nutrientes,2024.0,15.620754129012154,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+BGR,energia_distribuida,2024.0,6.9368290098143115,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+CZE,nutrientes,2024.0,12.572910311165344,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+CZE,energia_distribuida,2024.0,7.599064099013076,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+DNK,nutrientes,2023.0,17.003115264797508,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+DNK,energia_distribuida,2024.0,4.117802699291193,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+IRL,nutrientes,2024.0,18.828629032258064,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+GRC,nutrientes,2024.0,36.01574803149607,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+GRC,energia_distribuida,2024.0,8.682277318640955,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+HRV,nutrientes,2024.0,4.9829837752275425,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+HRV,energia_distribuida,2024.0,6.356450472188709,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+LVA,nutrientes,2024.0,13.893034825870647,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+LTU,nutrientes,2024.0,7.521890922815626,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+LTU,energia_distribuida,2023.0,6.18017316017316,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+HUN,nutrientes,2024.0,12.395398230088496,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+HUN,energia_distribuida,2024.0,10.518145280018844,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+AUT,nutrientes,2024.0,7.720611051438119,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+AUT,energia_distribuida,2024.0,5.132267021151145,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+PRT,nutrientes,2024.0,13.441350210970464,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+PRT,energia_distribuida,2024.0,6.100577119985107,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+SVN,nutrientes,2024.0,4.0285714285714285,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+SVK,energia_distribuida,2024.0,7.703259221829207,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+FIN,nutrientes,2023.0,17.81420492348636,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+SWE,nutrientes,2024.0,14.584037792143212,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+SWE,energia_distribuida,2024.0,6.378218892407507,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+NOR,nutrientes,2024.0,25.105294735263236,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+SRB,nutrientes,2024.0,19.261904761904763,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+SRB,energia_distribuida,2024.0,5.209002691021773,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+UKR,nutrientes,2024.0,6.305340314136125,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+UKR,energia_distribuida,2024.0,9.006280843427547,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 26.1 + 27.1 + 27.2, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+EST,nutrientes,2024.0,8.444444444444445,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-22,comparado
+PHL,energia_distribuida,2017.0,9.964000846035873,,,,,,"PSA, Annual Survey of Philippine Business and Industry 2017, PSIC C261 + C271 + C272, OpenSTAT, https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/2G/MNFG/ASPBI/0032G4CASC2.px",2026-12-22,realizado,SI = Compensation; VP = Value of output; todos os portes; último ano na base aberta OpenSTAT; acesso 2026-12-22,comparado
+BRA,energia_distribuida,2025.0,11.118821732339134,ARE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,ARG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,AUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,AUT,2.1664542562801476,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,BEL,1.2961042207681932,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,BGR,1.602868070786823,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,BIH,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,BOL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,BRA,1.0,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,CAN,2.164351690444514,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,CHE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,CHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,CHN,0.6748029540478536,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,COL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,CRI,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,CZE,1.4631830429990957,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,DEU,2.415187497045942,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,DNK,2.700183215250464,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,DOM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,EGY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,ESP,1.4948845813180827,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,EST,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,FIN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,FRA,1.8615112078526928,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,GRC,1.2806342534656074,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,HND,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,HRV,1.7492186529238547,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,HUN,1.0571085905669495,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,IDN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,IND,0.7274412241360874,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,IOT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,IRL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,ISL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,ISR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,ITA,1.4034947584263227,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,JOR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,JPN,1.510985228662439,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,KAZ,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,KHM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,KOR,0.9185073194729254,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,LKA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,LTU,1.7991116824997828,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,LVA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,MAC,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,MHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,MKD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,MLT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,MOZ,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,MUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,MWI,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,MYS,0.6642355839457018,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,NLD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,NOR,2.090345776312006,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,NZL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,PAK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,PAN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,PER,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,PHL,1.1158993163637376,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,POL,1.231551449001416,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,PRT,1.8225852265541524,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,PRY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,PSE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,QAT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,ROU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,RWA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,SGP,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,SHN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,SLE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,SRB,2.1345394486939915,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,SVK,1.443391869876459,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,SVN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,SWE,1.743248690567007,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,SWZ,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,SYC,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,THA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,TKL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,UKR,1.2345630705546164,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,URY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,USA,2.114210004050638,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,VGB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,VNM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,ZAF,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,ARE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,ARG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,AUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,BEL,2.410945114747233,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,BGR,1.9693281673065774,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,BHR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,BLR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,BOL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,BRA,1.0,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,CAN,3.0794865115674503,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,CHE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,CHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,CHN,1.0167130825993902,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,COL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,CRI,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,CZE,2.4467199987512585,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,DEU,5.176522873346886,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,DZA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,EGY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,ESP,2.7121761609771804,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,FIN,1.7268461451387496,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,FRA,3.958135837691572,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,GRC,0.8541372255806597,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,GTM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,HUN,2.4817589987679267,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,IND,0.697170361949956,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,IRL,1.6338093999372247,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,IRN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,ISR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,ITA,2.042510732890227,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,JOR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,JPN,2.0291996212940897,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,KAZ,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,KOR,2.360942953135236,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,LAO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,LBN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,LTU,4.089715128349542,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,NGA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,NLD,2.4501290452166695,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,NOR,1.2253347919323523,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,OMN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,PER,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,POL,2.7255364800101995,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,PRT,2.2886384639935007,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,PRY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,QAT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,RUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,SAU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,SGP,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,SVK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,SVN,7.636054528575855,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,SWE,2.109319211817089,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,TKM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,TTO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,UKR,4.87878362915116,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,URY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,USA,2.1007107604681954,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,UZB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,VEN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,ZAF,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,ARE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,ARG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,AUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,AUT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,BEL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,BGD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,BGR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,BIH,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,BLZ,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,BOL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,BRA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,CAN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,CHE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,CHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,CHN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,COL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,CZE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,DEU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,DMA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,DNK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,DOM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,ECU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,ESP,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,EST,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,FIN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,FRA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,GNB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,GTM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,HND,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,HTI,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,HUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,IDN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,IND,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,IRL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,ISL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,ISR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,ITA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,JPN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,KHM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,KOR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,LTU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,LVA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,MKD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,MLT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,MNG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,MYS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,NIC,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,NLD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,NZL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,PAN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,PER,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,PHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,POL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,PRT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,PRY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,ROU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,SGP,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,SLV,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,SVK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,SVN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,SWE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,THA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,UKR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,URY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,USA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,VEN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,VNM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,,ZAF,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,ARG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,AUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,AUT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,BEL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,BLR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,BRA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,CAN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,CHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,CHN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,COL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,CZE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,DEU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,DNK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,ECU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,EGY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,ESP,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,FIN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,FRA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,GEO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,GTM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,IND,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,ISR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,ITA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,JPN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,KOR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,LTU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,NIC,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,NLD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,NOR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,PAN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,POL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,PRT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,RUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,SLV,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,SRB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,SVK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,TTO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,URY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,,USA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,AFG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,AGO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,ALB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,AND,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,ARE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,ARG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,ARM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,AUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,AUT,1.5436140700014427,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,BEL,0.9234834779300909,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,BGR,1.1420549034212633,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,BHR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,BHS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,BIH,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,BOL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,BRA,0.7125071141136688,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,BRB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,CAN,1.5421159768856614,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,CHE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,CHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,CHN,0.48080190538401485,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,CIV,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,CMR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,COG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,COL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,CRI,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,CZE,1.0425283273873418,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,DEU,1.7208382735636194,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,DMA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,DNK,1.9238997502762756,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,DOM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,DZA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,E19,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,EGY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,ESP,1.0651158989679672,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,EST,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,FIN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,FRA,1.326339978597372,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,GAB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,GEO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,GHA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,GIB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,GRC,0.9124610161718926,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,GUY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,HND,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,HRV,1.246330734348575,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,HUN,0.7531973911696251,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,IDN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,IND,0.5183070472965181,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,IRL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,IRN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,ISL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,ISR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,JOR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,JPN,1.0765877247426565,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,KAZ,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,KHM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,KOR,0.6544429994899357,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,KWT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,LKA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,LTU,1.2818798728661076,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,LUX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,LVA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,MKD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,MLT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,MMR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,MYS,0.4732725790087596,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,NGA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,NIU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,NLD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,NOR,1.489386236579764,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,NZL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,OMN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,PAK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,PAN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,PER,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,PHL,0.7950862015437427,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,POL,0.8774891688105063,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,PRT,1.2986049399983064,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,QAT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,ROU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,SAU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,SEN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,SGP,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,SRB,1.5208745425507375,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,SVK,1.028426975740808,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,SVN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,SWE,1.2420770936983303,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,SYR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,THA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,TZA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,UGA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,UKR,0.8796349705921795,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,USA,1.5063896686163682,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,UZB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,VGB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,VNM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,ZAF,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,ARE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,ARG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,AUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,AUT,1.9507610150085453,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,BEL,1.1803830824113504,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,BGR,0.9641702908067006,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,BIH,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,BLR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,BRA,0.489593510524649,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,CAN,1.507696611811613,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,CHE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,CHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,CHN,0.4977761273061729,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,CYP,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,CZE,1.1978982334594936,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,DEU,2.5343920058730447,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,DNK,0.885782800189056,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,DOM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,DZA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,E19,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,EGY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,ESP,1.3278638478140834,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,EST,1.7835474139566652,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,FIN,0.845452666334438,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,FRA,1.9378776199088392,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,GEO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,GRC,0.41818004274181925,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,HRV,3.022499717150267,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,HUN,1.2150531004829275,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,IND,0.3413300849408191,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,IRL,0.7999024796434362,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,ISR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,JOR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,JPN,0.9934829661446618,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,KAZ,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,KOR,1.1559023485739122,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,LBN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,LKA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,LTU,2.0022979867344177,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,LVA,1.084073223738268,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,MLT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,MNE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,MYS,0.6976554891803168,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,NGA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,NLD,1.1995672804860358,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,NOR,0.5999159623501508,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,NZL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,OMN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,PAK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,POL,1.3344049733111885,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,PRT,1.1205025399083184,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,PRY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,ROU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,RUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,SRB,0.7819095378862347,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,SVK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,SVN,3.738562743203097,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,SWE,1.0327089977306143,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,TZA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,UKR,2.3886208040863037,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,USA,1.028494355814529,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,UZB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,VEN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,VNM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,ZAF,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,ARE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,ARG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,ASM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,AUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,AUT,1.4338024059956864,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,BEL,0.85778748606003,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,BGD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,BGR,1.0608098877351178,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,BIH,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,BRA,0.6618198384938709,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,CAN,1.4324108862139247,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,CHE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,CHN,0.44659798206313744,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,CRI,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,CZE,0.9683635652046321,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,DEU,1.5984189992273616,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,DMA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,DNK,1.7870348194209231,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,DOM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,EGY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,ESP,0.9893442721749113,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,EST,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,FIN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,FRA,1.2319850469355997,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,GHA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,GRC,0.8475491547983272,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,HRV,1.1576676063685318,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,HUN,0.6996154366795021,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,IDN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,IND,0.48143503347152905,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,IRL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,ISL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,ISR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,ITA,0.9288606743487032,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,KHM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,KOR,0.6078863658290098,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,LKA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,LTU,1.1906878031444426,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,LVA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,MAC,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,MKD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,MYS,0.43960428688882636,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,NIU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,NLD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,NOR,1.383432304075157,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,NZL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,PHL,0.7385243053312698,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,POL,0.8150651810750099,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,PRT,1.2062230602793842,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,ROU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,RUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,SAU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,SGP,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,SRB,1.4126805531934536,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,SVK,0.9552653742050043,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,SVN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,SWE,1.1537165668457086,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,THA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,TON,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,UKR,0.8170583319649537,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,UMI,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,USA,1.3992261234229193,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,VNM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,ZAF,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,AUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,AUT,1.963557586275207,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,BEL,1.18812614069467,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,BGR,0.9704950398377611,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,BRA,0.49280513829500217,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,BRN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,CAN,1.5175867762105912,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,CHE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,CHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,CHN,0.5010414312767305,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,CZE,1.2057561873537617,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,DEU,2.551017070486954,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,DNK,0.8915933441983911,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,EGY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,ESP,1.3365743480907675,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,FRA,1.9505896788839994,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,IDN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,IND,0.3435691366359248,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,IRL,0.8051496672837386,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,ISR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,ITA,1.0065597841909946,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,JOR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,KOR,1.1634848185264208,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,LAO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,LTU,2.0154326294134584,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,MYS,0.7022319586290025,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,NLD,1.2074361829686024,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,NOR,0.6038512815959006,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,OMN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,PHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,POL,1.3431583819594999,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,PRT,1.1278527947555783,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,ROU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,RUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,SAU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,SGP,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,SVK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,SWE,1.0394833458878254,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,THA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,TKM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,USA,1.0352410568303283,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,UZB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,VNM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,ARE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,ARM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,AUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,AUT,2.358668472585871,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,AZE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,BEL,1.411098412924948,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,BGD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,BGR,1.7450792571872047,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,BHS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,BRA,1.0887229516840848,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,BRN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,CAF,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,CAN,2.35637936090319,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,CCK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,CHE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,CHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,CHN,0.734673463936119,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,CMR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,COG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,COL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,CRI,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,CUW,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,CYP,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,CZE,1.5930009614280767,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,DEU,2.6294700606543553,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,DMA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,DNK,2.939751440195308,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,DOM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,EGY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,ESP,1.6275151537996502,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,EST,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,ETH,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,FIN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,FRA,2.0266699768063896,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,GRC,1.3942559044608205,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,GUM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,HRV,1.9044144949521178,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,HUN,1.1508983849726522,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,IDN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,IND,0.7919819567181249,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,IRL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,IRQ,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,ISL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,ISR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,ITA,1.5280169560670476,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,JOR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,JPN,1.6450442981004225,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,KAZ,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,KHM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,KWT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,LAO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,LKA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,LTU,1.9587341813804837,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,LUX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,LVA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,MAC,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,MHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,MKD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,MLT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,MMR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,MNE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,MNG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,MYS,0.7231685255669662,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,NCL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,NGA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,NIC,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,NLD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,NOR,2.275807423626767,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,NPL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,NZL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,OMN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,PAK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,PAN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,PER,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,PHL,1.2149051974937808,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,POL,1.3408183287076336,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,PRT,1.9842903675498431,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,PRY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,QAT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,ROU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,RUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,SAU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,SDN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,SGP,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,SRB,2.3239220890682417,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,SVK,1.5714538570087089,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,SVN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,SWE,1.8979148599135278,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,TGO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,THA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,TKL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,TUV,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,UGA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,UKR,1.3440971502143892,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,USA,2.3017889560900318,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,UZB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,VCT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,VNM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,ZAF,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,_X,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,ARE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,AUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,AUT,1.6876520905206962,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,BEL,1.0211788944521494,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,BLR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,BRA,0.4235595776136991,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,BRN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,CAN,1.304346006106593,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,CHE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,CHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,CHN,0.4306385638201197,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,CZE,1.0363316892100736,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,DEU,2.192565841742459,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,DNK,0.7663128302160519,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,EGY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,ESP,1.1487681891574386,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,FIN,0.7314222238388134,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,FRA,1.6765063435502874,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,GRC,0.3617780024910811,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,IDN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,IND,0.2952931840323131,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,IRL,0.6920156193387021,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,IRQ,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,ISR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,ITA,0.8651249832944317,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,JOR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,JPN,0.8594869344892029,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,LAO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,LTU,1.732238012324087,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,LVA,0.9378588295765097,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,MKD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,MYS,0.6035591934223901,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,NGA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,NLD,1.0377756234910285,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,NOR,0.5190022869062371,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,NZL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,OMN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,PHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,POL,1.1544270802438483,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,PRT,0.9693747411195522,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,QAT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,RUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,SAU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,SGP,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,SVK,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,SVN,3.2343240307587635,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,SWE,0.893422354409707,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,THA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,UKR,2.0664555332318955,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,USA,0.8897761623924615,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,UZB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,VNM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,ZAF,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,,,,,Uberaba - MG,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
+BRA,nutrientes,,,,,Curitiba - PR,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
+BRA,nutrientes,,,,,Candeias - BA,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
+BRA,nutrientes,,,,,Catalão - GO,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
+BRA,nutrientes,,,,,São Luís - MA,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
+BRA,nutrientes,,,,,São Joaquim da Barra - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
+BRA,nutrientes,,,,,Patos de Minas - MG,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
+BRA,nutrientes,,,,,Araxá - MG,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
+BRA,nutrientes,,,,,Paulínia - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
+BRA,nutrientes,,,,,Toledo - PR,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
+BRA,energia_distribuida,,,,,Jaraguá do Sul - SC,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
+BRA,energia_distribuida,,,,,Jundiaí - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
+BRA,energia_distribuida,,,,,Mandaguari - PR,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
+BRA,energia_distribuida,,,,,Blumenau - SC,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
+BRA,energia_distribuida,,,,,Itajaí - SC,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
+BRA,energia_distribuida,,,,,Manaus - AM,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
+BRA,energia_distribuida,,,,,Bragança Paulista - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
+BRA,energia_distribuida,,,,,Guaíba - RS,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
+BRA,energia_distribuida,,,,,Campinas - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
+BRA,energia_distribuida,,,,,Guarulhos - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
 CRI,nutrientes,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
 CRI,energia_distribuida,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
 JPN,nutrientes,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
