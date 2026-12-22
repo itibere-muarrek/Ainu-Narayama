@@ -101,7 +101,7 @@ T = {
         "e_h": "E. Fontes",
         "e_li": [
             "UNIDO, INDSTAT 2026 (ISIC Rev. 4, divisões 13, 14 e 15), <a href='https://stat.unido.org/' target='_blank' rel='noopener'>stat.unido.org</a>.",
-            "China 2024: receita e emprego das empresas acima do porte mínimo (MIIT; NBS); salário efetivamente pago (Public Eye, 2024).",
+            "China 2024: receita e emprego das empresas acima do porte mínimo (NBS); salário efetivamente pago (Public Eye, 2024).",
             "Japão 2024: METI, 経済構造実態調査 2025, 産業別統計表 (e-Stat). Costa Rica 2022: BCCR, matriz insumo-produto (CEPAL, repositório COU-MIP). Vietnã 2022: produção OCDE TiVA/TiM e salários UNIDO.",
             "Importações bilaterais: OCDE TiVA (2024). Emprego por região: IBGE, CEMPRE 2024. Câmbio: Banco Central do Brasil (SGS 3698).",
             "Cada linha dos CSV traz a fonte, a data e a nota de definição. UNIDO: ISIC Rev. 4, divisões 13+14+15, consulta de 21/12/2026.",
@@ -132,7 +132,7 @@ T = {
         "e_h": "E. Sources",
         "e_li": [
             "UNIDO, INDSTAT 2026 (ISIC Rev. 4, divisions 13, 14 and 15), <a href='https://stat.unido.org/' target='_blank' rel='noopener'>stat.unido.org</a>.",
-            "China 2024: revenue and employment of enterprises above designated size (MIIT; NBS); wage actually paid (Public Eye, 2024).",
+            "China 2024: revenue and employment of enterprises above designated size (NBS); wage actually paid (Public Eye, 2024).",
             "Japan 2024: METI, Economic Structure Survey 2025, tables by industry (e-Stat). Costa Rica 2022: BCCR input-output table (ECLAC SUT-IOT repository). Viet Nam 2022: OECD TiVA/TiM output and UNIDO wages.",
             "Bilateral imports: OECD TiVA (2024). Employment by region: IBGE, CEMPRE 2024. Exchange rate: Central Bank of Brazil (SGS 3698).",
             "Every CSV row carries its source, date and definition note. UNIDO: ISIC Rev. 4, divisions 13+14+15, accessed 21 Dec 2026.",
@@ -146,7 +146,7 @@ EN = {
     "UNIDO INDSTAT 2026": "UNIDO INDSTAT 2026",
     "METI, 経済構造実態調査 2025, 産業別統計表 第4表 (divisões JSIC 11 e 20), resultados de 2024": "METI, Economic Structure Survey 2025, tables by industry, table 4 (JSIC divisions 11 and 20), 2024 results",
     "BCCR, matriz insumo-produto 2022 (CEPAL, repositório COU-MIP)": "BCCR, input-output table 2022 (ECLAC SUT-IOT repository)",
-    "MIIT/NBS (receita e emprego das empresas acima do porte mínimo, 2024); salário: Public Eye 2024, ponto médio de 6.000–10.000 yuan/mês": "MIIT/NBS (revenue and employment of enterprises above designated size, 2024); wage: Public Eye 2024, midpoint of 6,000–10,000 yuan/month",
+    "NBS (receita e emprego das empresas acima do porte mínimo, 2024); salário: Public Eye 2024, ponto médio de 6.000–10.000 yuan/mês": "NBS (revenue and employment of enterprises above designated size, 2024); wage: Public Eye 2024, midpoint of 6,000–10,000 yuan/month",
     "VP: OCDE TiVA/TiM 2022; SI: UNIDO INDSTAT 2026 (2022), ambos em US$": "VP: OECD TiVA/TiM 2022; SI: UNIDO INDSTAT 2026 (2022), both in US$",
     "SI = custo de pessoal (人件費) mais pagamentos a agências de trabalho temporário; conceito mais amplo que salários": "SI = personnel cost (人件費) plus payments to temporary-staff agencies; broader than wages",
     "SI = remuneração dos assalariados (inclui contribuições patronais); renda dos trabalhadores por conta própria fora do SI": "SI = compensation of employees (includes employer contributions); self-employed income outside SI",

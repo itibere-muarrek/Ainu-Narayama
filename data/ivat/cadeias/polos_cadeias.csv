@@ -1,0 +1,11 @@
+pais,setor,polo,vocacao_ql,volume_disponivel_raio,demanda_local,controle_sanitario_rastreabilidade,distancia_maxima_km,quantidade_qualidade_residuo,contaminantes_tratamento,energia_agua_processamento,perdas_transporte_processo,destino_material_rejeitos,comparacao_alternativa,status_escala,status_circularidade,fonte,data_acesso
+BRA,nutrientes,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,,2026-12-22
+BRA,energia_distribuida,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,,2026-12-22
+CRI,nutrientes,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,,2026-12-22
+CRI,energia_distribuida,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,,2026-12-22
+JPN,nutrientes,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,,2026-12-22
+JPN,energia_distribuida,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,,2026-12-22
+KOR,nutrientes,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,,2026-12-22
+KOR,energia_distribuida,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,,2026-12-22
+ITA,nutrientes,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,,2026-12-22
+ITA,energia_distribuida,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,n/d,,2026-12-22

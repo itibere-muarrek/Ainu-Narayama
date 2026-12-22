@@ -39,7 +39,7 @@ def montar() -> pd.DataFrame:
         s[f"aliquota_{i}"] = r.aliquota
     s["parte_pme_local"] = np.nan
     s["status_pme"] = "n/d"
-    s["fonte"] = ("IVAT camadas 1 e 2 (UNIDO, MIIT/NBS, Public Eye, BCCR, OCDE TiVA); emprego: IBGE CEMPRE 2024 (CNAE 14 e 15) "
+    s["fonte"] = ("IVAT camadas 1 e 2 (UNIDO, NBS, Public Eye, BCCR, OCDE TiVA); emprego: IBGE CEMPRE 2024 (CNAE 14 e 15) "
                   "por região imediata; rateio pelo emprego do setor")
     s["data"] = data
     cols = ["regiao_imediata", "principais_municipios_do_setor", "ql_setor", "emprego_setor", "parte_emprego_nacional",

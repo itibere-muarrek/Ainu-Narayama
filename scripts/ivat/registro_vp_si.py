@@ -43,7 +43,7 @@ def linhas() -> list[dict]:
     emp = (c.emprego_textil_17 + c.emprego_vestuario_18 + c.emprego_couro_calcados_19) * 1e6
     w = (c.salario_independente_min + c.salario_independente_max) / 2
     out.append({"pais": "CHN", "ano": 2024, "VP": vp, "SI": emp * w, "principal": True,
-                "fonte": "MIIT/NBS (receita e emprego das empresas acima do porte mínimo, 2024); salário: Public Eye 2024, ponto médio de 6.000–10.000 yuan/mês",
+                "fonte": "NBS (receita e emprego das empresas acima do porte mínimo, 2024); salário: Public Eye 2024, ponto médio de 6.000–10.000 yuan/mês",
                 "nota": "SI = emprego × salário efetivamente pago com horas extras (publicação independente)"})
     cr = pd.read_csv(RAW / "costa_rica_g2_2022.csv").set_index("item").valor
     out.append({"pais": "CRI", "ano": 2022, "VP": cr.producao_precos_basicos * 1e6, "SI": cr.remuneracao_assalariados * 1e6, "principal": True,

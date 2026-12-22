@@ -32,7 +32,7 @@ ENCARGOS_PIA_2024 = 11549.637  # R$ milhões, encargos sociais e trabalhistas do
 OBRIGACOES_TRU_2021 = 49597 + 1753 + 7857  # R$ milhões: impostos sobre produtos (parte nacional) + outros líquidos + contribuições
 CODIGO = {"Brasil": "BRA", "China": "CHN", "Itália": "ITA", "Estados Unidos": "USA"}
 # medida uniforme (autor, 21/12/2026): VP/SI = produção ÷ salários, mesma fonte para todos (UNIDO INDSTAT 2026, ISIC 13+14+15);
-# China por publicações independentes (2024): receita e emprego (MIIT/NBS) e salário efetivamente pago (Public Eye, ponto médio)
+# China por publicações independentes (2024): receita e emprego (NBS) e salário efetivamente pago (Public Eye, ponto médio)
 UNIDO = RAIZ / "data/ivat/raw/unido_indstat4_g2.csv"
 CHINA = RAIZ / "data/ivat/raw/china_g2_2024.csv"
 NOME = {"BRA": "Brasil", "CHN": "China", "ITA": "Itália", "USA": "Estados Unidos", "IND": "Índia", "BGD": "Bangladesh",
@@ -107,7 +107,7 @@ def externo_uniforme() -> pd.DataFrame:
     vp = (c.receita_textil_17 + c.receita_vestuario_18 + c.receita_couro_calcados_19) * 1e9
     emp = (c.emprego_textil_17 + c.emprego_vestuario_18 + c.emprego_couro_calcados_19) * 1e6
     w = (c.salario_independente_min + c.salario_independente_max) / 2
-    d.loc["CHN"] = [2024, "yuan", vp, emp * w, "MIIT/NBS (receita e emprego 2024); salário: Public Eye 2024 (ponto médio de 6.000–10.000 yuan/mês efetivamente pagos)"]
+    d.loc["CHN"] = [2024, "yuan", vp, emp * w, "NBS (receita e emprego 2024); salário: Public Eye 2024 (ponto médio de 6.000–10.000 yuan/mês efetivamente pagos)"]
     d["VP_SI"] = d.VP / d.SI
     d.index = [NOME[i] for i in d.index]
     x = comparar(d, "Brasil")
@@ -151,7 +151,7 @@ NOTAS = [
     ("Cd", f"(1 + juro da referência) ÷ (1 + juro do comparado), por perfil de empresa: PME e grande (autor: os juros são por perfil de crédito). Juro efetivo dos empréstimos, % ao ano, {ANO_JUROS}, OCDE, Financing SMEs and Entrepreneurs Scoreboard (mesmo método em 46 países). Aba 'Cd por porte': cada perfil brasileiro diante de cada perfil de cada país. Nas abas por estado, Cd n/d (sem juro por estado)"),
     ("Tc", "n/d nesta versão (tarifas ainda não coletadas)"),
     ("Equalização", f"Compêndio Simplificado v5 e autor (21/12/2026): Índice de Paridade = (VP/SI) Brasil ÷ (VP/SI) concorrente; alíquota = max(0, 1 − Índice) sobre as importações do setor vindas de cada concorrente (OCDE TiVA, 2024, US$); arrecadação em R$ ao câmbio médio de 2024 ({CAMBIO_2024}, Banco Central SGS 3698). O valor arrecadado é deduzido das obrigações das empresas internas; recalculado todo ano, porque os concorrentes mudam seus custos. Redução sobre os encargos sociais e trabalhistas do setor (PIA 2024) e sobre as obrigações totais (impostos + contribuições, TRU 2021). Concorrente sem VP/SI: n/d"),
-    ("Externo BRA", "medida uniforme (autor, 21/12/2026): VP/SI = produção ÷ salários, UNIDO INDSTAT 2026 (ISIC Rev. 4, divisões 13+14+15), último ano com os dois dados de cada país; China 2024 por publicações independentes: receita e emprego das empresas acima do porte mínimo (MIIT; NBS via Zhiyan) e salário efetivamente pago (Public Eye 2024, entrevistas de 2023: 6.000–10.000 yuan/mês com horas extras; ponto médio 96.000 yuan/ano). Referências oficiais da China em data/ivat/raw/china_g2_2024.csv (NBS 2024: operários da indústria 76.940; privadas 71.467 yuan/ano). Vietnã (sem produção desde 2012), Argentina e Nigéria: n/d"),
+    ("Externo BRA", "medida uniforme (autor, 21/12/2026): VP/SI = produção ÷ salários, UNIDO INDSTAT 2026 (ISIC Rev. 4, divisões 13+14+15), último ano com os dois dados de cada país; China 2024 por publicações independentes: receita e emprego das empresas acima do porte mínimo (NBS via Zhiyan) e salário efetivamente pago (Public Eye 2024, entrevistas de 2023: 6.000–10.000 yuan/mês com horas extras; ponto médio 96.000 yuan/ano). Referências oficiais da China em data/ivat/raw/china_g2_2024.csv (NBS 2024: operários da indústria 76.940; privadas 71.467 yuan/ano). Vietnã (sem produção desde 2012), Argentina e Nigéria: n/d"),
     ("Externo BRA contas nacionais", "calçados e vestuário (ISIC C13T15): Brasil (IBGE TRU 2021), China (NBS 2020), Itália (Eurostat 2021), EUA (OCDE 2021); cada país na sua moeda (a razão dispensa o câmbio); China: SI = remuneração × (1 − τ efetivo)"),
     ("Interno", "CNAE 13, 14 e 15 por estado, IBGE, PIA 2024 (empresas com 5 ou mais pessoas ocupadas): VP = valor bruto da produção industrial + encargos sociais e trabalhistas; SI = salários, retiradas e outras remunerações; uma aba por estado de referência"),
     ("Aplicação", "referência para a comparação CNPJ × CNPJ"),

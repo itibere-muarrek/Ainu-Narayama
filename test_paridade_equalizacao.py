@@ -16,8 +16,8 @@ def test_paridade():
     assert np.allclose(ok.indice_paridade, ok.vp_si_referencia / ok.vp_si_concorrente)
     assert d[d.status == "n/d"].aliquota.isna().all()
     b = res.set_index("referencia")
-    # Brasil igual à planilha v3 (R$ 7.172 mi)
-    assert b.loc["BRA", "arrecadacao_moeda_ref"] >= 7172.1 - 1   # o Vietnã entra a partir de 21/12
+    # Brasil igual à planilha v3 (R$ 6.478 mi)
+    assert b.loc["BRA", "arrecadacao_moeda_ref"] >= 6477.9 - 1   # o Vietnã entra a partir de 21/12
     assert b.loc["CRI", "status"] == "realizado"
 
 

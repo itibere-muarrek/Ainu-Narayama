@@ -1,0 +1,49 @@
+pais,setor,ano,VP_SI,comparado,indice_paridade,polo,fluxo_disponivel,status_escala,fonte,data_acesso,status,nota,papel
+BRA,nutrientes,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,n/d,,referência
+BRA,energia_distribuida,2023.0,11.118821732339134,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,referência
+CRI,nutrientes,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,n/d,,referência
+CRI,energia_distribuida,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,n/d,,referência
+JPN,nutrientes,2010.0,21.922172710510143,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,referência
+JPN,energia_distribuida,2010.0,8.227692652284135,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,referência
+KOR,nutrientes,2023.0,13.029705381056733,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,referência
+KOR,energia_distribuida,2023.0,12.105316415681411,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,referência
+CHN,nutrientes,2015.0,30.25670823688544,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
+CHN,energia_distribuida,2015.0,16.477138497456316,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
+RUS,nutrientes,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,n/d,,comparado
+RUS,energia_distribuida,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,n/d,,comparado
+CAN,nutrientes,2021.0,9.989454730612275,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
+CAN,energia_distribuida,2024.0,5.137252777091672,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
+MAR,nutrientes,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,n/d,,comparado
+MAR,energia_distribuida,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,n/d,,comparado
+USA,nutrientes,2021.0,14.643801364628606,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
+USA,energia_distribuida,2021.0,5.259090492920032,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
+DEU,nutrientes,2023.0,5.942674620298685,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
+DEU,energia_distribuida,2023.0,4.603709544678729,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
+MYS,nutrientes,2022.0,21.588115172554627,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
+MYS,energia_distribuida,2022.0,16.739274439786783,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
+VNM,nutrientes,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,n/d,,comparado
+VNM,energia_distribuida,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,n/d,,comparado
+IND,nutrientes,2022.0,44.12463980079855,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
+IND,energia_distribuida,2022.0,15.284838641835153,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
+NOR,nutrientes,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,n/d,,comparado
+NOR,energia_distribuida,2023.0,5.319130384235308,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
+ITA,nutrientes,2023.0,15.061067051189617,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,referência
+ITA,energia_distribuida,2023.0,7.9222395848533,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,referência
+FRA,nutrientes,2023.0,7.771939206304531,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
+FRA,energia_distribuida,2023.0,5.973008212593583,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
+ESP,nutrientes,2023.0,11.342327811682651,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
+ESP,energia_distribuida,2023.0,7.437913181588474,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
+NLD,nutrientes,2023.0,12.555416687496875,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
+NLD,energia_distribuida,,,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,n/d,,comparado
+POL,nutrientes,2017.0,11.286728806036395,,,,,,"UNIDO INDSTAT 2026, ISIC 2012",2026-12-22,realizado,,comparado
+POL,energia_distribuida,2019.0,9.028304697586652,,,,,,"UNIDO INDSTAT 2026, ISIC 2610+2710+2720",2026-12-22,realizado,,comparado
+BRA,nutrientes,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
+BRA,energia_distribuida,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
+CRI,nutrientes,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
+CRI,energia_distribuida,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
+JPN,nutrientes,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
+JPN,energia_distribuida,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
+KOR,nutrientes,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
+KOR,energia_distribuida,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
+ITA,nutrientes,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
+ITA,energia_distribuida,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo

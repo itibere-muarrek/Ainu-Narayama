@@ -1,0 +1,31 @@
+Agente NTA · log de 2026-12-22
+Fontes consultadas: portal NTA (Browse database, grade por país; NTA Lab, arquivo mestre "NTA master per capita", de 11/11/2026), IPSS, KOSIS, DANE, FEDEA, COR/CTN (França), Cadernos de Finanças Públicas (Brasil).
+
+Consolidados verificados (5):
+BRA: último ano no portal 2008. Publicação com NTA 2018: C. H. Correa, Cadernos de Finanças Públicas, 2023 (consumo, renda do trabalho, transferências públicas), https://publicacoes.tesouro.gov.br/index.php/cadernos/article/download/202/210/833. Ano do registro mantido em 2008.
+ITA: último ano no portal 2008.
+JPN: IPSS mantém o ano fiscal 2019, v3.0 (25/12/2025). Arquivo mestre do NTA Lab traz poupança de 2009.
+KOR: KOSIS DT_1NTA2003 com série 2010 a 2024. Sem ano novo.
+CRI: último ano no portal 2013.
+
+Rodízio verificado (10): DEU, FRA, ESP, USA, CHN, IND, MEX, CHL, COL, ARG.
+Novos dados encontrados:
+USA: 2024 (série 1990 a 2024), consumo / renda do trabalho / poupança / transferências, NTA Lab, atualização de abril de 2026. Status: atualizado.
+COL: 2024 provisório (e 2021, 2017), consumo / renda do trabalho / poupança / transferências, DANE, boletim de 25/06/2026. Status: atualizado (antes n/d).
+ESP: 2022, consumo / renda do trabalho / poupança / transferências, FEDEA, documento eee2026-09. Status: parcial (antes n/d).
+FRA: 2019 (série 1979 a 2019), consumo / renda do trabalho / poupança / transferências, CTN, d'Albis, Navaux e Pelletan. Status: parcial; site do INED sem resposta.
+CHN: 2014, poupança e transferências públicas no arquivo mestre do NTA Lab. Status: parcial.
+DEU: 2008, transferências públicas no arquivo mestre do NTA Lab. Status: parcial.
+CHL: 2018, transferências públicas no arquivo mestre do NTA Lab. Status: parcial.
+Sem ano novo no registro:
+IND: 2004 confirmado no portal, com todas as variáveis. Status: atualizado. 2011-12 publicado só para consumo e renda do trabalho.
+MEX: 2014 no portal (consumo e renda do trabalho); transferências 2004. Status: parcial.
+ARG: 2016 no portal (consumo, renda do trabalho, transferências públicas). Status: parcial.
+
+Permanências em n/d (não verificados hoje): COD, SAU, EGY, IRN, MAR.
+
+Acessos não concluídos: CEPAL, "Cuentas Nacionales de Transferencia México 2024" (verificação de segurança do site); INED, ctn.site.ined.fr (endereço não respondeu).
+
+Para o próximo dia (data de acesso mais antiga, ordem do arquivo): COD, SAU, ETH, NGA, EGY, PRY, ZAF, IRN, MAR, VNM.
+Depois: IDN, AUS, RUS, GBR, SWE, POL, THA.
+Perfis em data/raw/ não alterados.

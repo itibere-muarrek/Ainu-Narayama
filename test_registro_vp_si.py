@@ -18,7 +18,7 @@ def test_registro():
     assert (ok.VP_SI > 1).all() and ok.ano.le(2025).all()
     assert (d[d.status == "n/d"].VP_SI.isna()).all()
     b = p.set_index("pais")
-    assert abs(b.loc["BRA", "VP_SI"] - 6.2795) < 1e-3 and abs(b.loc["CHN", "VP_SI"] - 8.2023) < 1e-3
+    assert abs(b.loc["BRA", "VP_SI"] - 6.2795) < 1e-3 and abs(b.loc["CHN", "VP_SI"] - 7.8955) < 1e-3
     assert b.loc["CRI", "status"] == "realizado" and b.loc["VNM", "status"] == "realizado"
 
 

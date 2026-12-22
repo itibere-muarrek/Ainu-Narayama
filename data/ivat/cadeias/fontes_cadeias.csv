@@ -1,0 +1,31 @@
+pais,setor,variavel,fonte,endereco,codigos,observacao
+todos,nutrientes,VP e SI,UNIDO INDSTAT 2026 (ISIC Rev. 4),https://stat.unido.org/,ISIC 2012,último ano com salários e produção do mesmo ano
+todos,energia_distribuida,VP e SI,UNIDO INDSTAT 2026 (ISIC Rev. 4),https://stat.unido.org/,ISIC 2610+2710+2720,classes que contêm módulos e células (2610) inversores (2710) e baterias (2720); mais amplas que a cadeia
+BRA,nutrientes,VP e SI,IBGE Pesquisa Industrial Anual-Empresa,https://sidra.ibge.gov.br/,CNAE 20.13-4,UNIDO só publica o grupo 201 para o Brasil
+BRA,nutrientes,importações por origem,MDIC Comex Stat,https://comexstat.mdic.gov.br/,SH 31,valor FOB e peso por país de origem
+BRA,nutrientes,produção entregas e consumo,ANDA; Conab,https://anda.org.br/ ; https://www.conab.gov.br/,,entregas de fertilizantes por UF
+BRA,nutrientes,bioinsumos e recuperação de nutrientes,Embrapa; MAPA,https://www.embrapa.br/,,registro de bioinsumos; tecnologias de recuperação de fósforo e nitrogênio
+BRA,energia_distribuida,importações por origem,MDIC Comex Stat,https://comexstat.mdic.gov.br/,SH 854143; 850440; 850760,módulos fotovoltaicos; inversores; baterias de lítio
+BRA,energia_distribuida,geração distribuída por município,ANEEL,https://dadosabertos.aneel.gov.br/,,potência instalada e unidades por município
+BRA,energia_distribuida,mercado e cadeia,Greener,https://www.greener.com.br/,,estudos de mercado fotovoltaico
+BRA,energia_distribuida,emprego por município,IBGE CEMPRE,https://sidra.ibge.gov.br/,CNAE 26.10; 27.10; 27.22,vocação municipal (QL)
+CRI,todos,VP e SI,INEC; BCCR (matriz insumo-produto),https://inec.cr/ ; https://statistics.cepal.org/repository/cou-mip/,,UNIDO sem salários da Costa Rica
+CRI,todos,importações por origem,PROCOMER; UN Comtrade,https://www.procomer.com/ ; https://comtradeplus.un.org/,SH 31; 854143; 850440; 850760,
+JPN,todos,VP e SI,METI 経済構造実態調査 (e-Stat),https://www.e-stat.go.jp/,JSIC 1631; 2814; 2911; 2961,UNIDO defasada (2010) para o Japão
+JPN,todos,importações por origem,財務省 貿易統計 (Japan Customs); JETRO,https://www.customs.go.jp/toukei/ ; https://www.jetro.go.jp/,SH 31; 854143; 850440; 850760,
+KOR,todos,VP e SI,KOSIS (광업·제조업조사),https://kosis.kr/,KSIC 2031; 2621; 2811; 2820,
+KOR,todos,importações por origem,KITA; UN Comtrade,https://stat.kita.net/ ; https://comtradeplus.un.org/,SH 31; 854143; 850440; 850760,
+ITA,todos,VP e SI,Eurostat SBS (sbs_ovw_act) e ISTAT,https://ec.europa.eu/eurostat/ ; https://www.istat.it/,NACE 20.15; 26.11; 27.11; 27.20,UNIDO 2023 disponível
+ITA,todos,importações por origem,ISTAT Coeweb; Eurostat Comext,https://www.coeweb.istat.it/ ; https://ec.europa.eu/eurostat/comext/,SH 31; 854143; 850440; 850760,
+ITA,todos,emprego e unidades locais por comune,ISTAT ASIA Unità locali,https://www.istat.it/,ATECO 20.15; 26.11; 27.11; 27.20,vocação municipal (QL)
+ITA,energia_distribuida,geração distribuída por comune,GSE Atlaimpianti; Terna,https://atla.gse.it/ ; https://www.terna.it/,,potência fotovoltaica e armazenamento por comune
+ITA,nutrientes,resíduos lodos e compostagem,ISPRA Catasto rifiuti; Assofertilizzanti,https://www.catasto-rifiuti.isprambiente.it/ ; https://www.assofertilizzanti.it/,,lodos de depuração e composto por região e comune
+CRI,todos,unidades e emprego por cantón,INEC Directorio de Empresas (DEE); CCSS,https://inec.cr/,,vocação por cantón
+CRI,energia_distribuida,geração distribuída,ICE; ARESEP; MINAE,https://www.grupoice.com/ ; https://aresep.go.cr/,,
+CRI,nutrientes,resíduos e fertilizantes,MAG; SFE; MINSA,https://www.mag.go.cr/ ; https://www.sfe.go.cr/,,registro de fertilizantes e resíduos
+JPN,todos,estabelecimentos e emprego por município,e-Stat 経済センサス; 経済構造実態調査 (市区町村別),https://www.e-stat.go.jp/,,vocação municipal (QL)
+JPN,energia_distribuida,geração distribuída por município,資源エネルギー庁 FIT/FIP 公表情報,https://www.fit-portal.go.jp/,,potência instalada por município
+JPN,nutrientes,lodos e resíduos,国土交通省 下水汚泥; 環境省 一般廃棄物処理実態調査,https://www.mlit.go.jp/ ; https://www.env.go.jp/,,
+KOR,todos,estabelecimentos e emprego por 시군구,KOSIS 전국사업체조사,https://kosis.kr/,,vocação regional (QL)
+KOR,energia_distribuida,geração distribuída por região,한국에너지공단 신재생에너지 보급통계,https://www.knrec.or.kr/,,
+KOR,nutrientes,lodos e resíduos,환경부 하수도통계; 전국 폐기물 발생 및 처리현황,https://www.me.go.kr/,,

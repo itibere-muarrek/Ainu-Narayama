@@ -1,0 +1,67 @@
+AGENTE IVAT — LOG DE 2026-12-22 (início 15:03)
+Setor: G2 calçados e vestuário (ISIC 13+14+15)
+
+1. FONTES VERIFICADAS
+- UNIDO INDSTAT Rev. 4 (stat.unido.org): edição "INDSTAT 2026, ISIC Revision 4", dat_ins 07 May 2026. Sem mudança.
+- Japão, METI (e-Stat): publicação mais recente localizada = pesquisa de 2025, 29/07/2026, resultados de 2024 (já em uso). Consulta pelo calendário do e-Stat e por busca; a página do METI recusou o acesso (HTTP 403).
+- China, NBS: há ano novo (2025). Ver item 2.
+- China, MIIT: total anual de 2025 do setor têxtil não localizado; n/d.
+- China, salário efetivamente pago (Public Eye): nenhuma pesquisa salarial nova localizada; a de 2024 (entrevistas de 2023) segue a mais recente. Página sobre o IPO da Shein atualizada em 25/08/2026, sem salário em yuan.
+- Costa Rica, BCCR / CEPAL COU-MIP: não verificado na fonte (endereços testados: HTTP 404 e 403); a busca não localizou matriz posterior a 2022. Mantido 2022.
+- Vietnã, OCDE TiVA (PROD, C13T15): 2022 = 109.378,503 mi US$ (igual ao arquivo); publicados também 2023 = 112.980,203 e 2024 = 125.307,919.
+- Vietnã, salários UNIDO: mesma edição; sem mudança.
+- Vietnã, GSO/NSO: Anuário Estatístico resumido 2025 (PDF de 09/2026). Ver item 2.
+- IBGE PIA-Empresa: 2024 publicada em 24/06/2026 (série nova, tabelas 10451 a 10459); o arquivo de 2024 da tabela 10457 já está no repositório.
+- IBGE CEMPRE (tabelas 9418 e 9509): último ano 2024, modificado em 25/06/2026 (já em uso).
+- OCDE TiVA, importações bilaterais (IMGR 1.2): último ano 2024; Brasil–China 4.331,417 e Brasil–Itália 117,655 mi US$, iguais ao arquivo. Demais pares não comparados.
+- OCDE Financing SMEs Scoreboard (1.1): dados até 2025; o arquivo de juros já vai até 2025. Valores não comparados um a um.
+- Banco Central, SGS 3698: série mensal até 11/2026 (5,6645). A camada 2 usa a média de 2024 (5,3895).
+
+2. MUDANÇAS ENCONTRADAS (não aplicadas aos arquivos de dados)
+- China, receita das empresas acima do porte mínimo, 2025 (NBS, 27/01/2026, conferida na tabela oficial), bilhões de yuan:
+  têxtil (17) 2.232,26; vestuário (18) 1.111,99; couro e calçados (19) 731,08.
+- China, emprego médio 2025 (NBS via Zhiyan Consulting, chyxx.com/shuju 1266266, 1266454, 1265167), milhões de pessoas:
+  têxtil 2,456; vestuário 1,981; couro e calçados 1,325.
+  Motivo de não aplicar: o arquivo e o script registro_vp_si.py têm o ano 2024 fixo; valores de 2025 sairiam rotulados como 2024.
+- China, têxtil (17), 2024: NBS via Zhiyan (chyxx.com/shuju/1214976.html) = receita 2.398,80 bilhões de yuan e emprego 2,489 milhões.
+  O arquivo china_g2_2024.csv traz, para a mesma linha, 4.953,21 bilhões e 5,51 milhões (MIIT/CINN). Mantido.
+- Vietnã, renda média mensal 2024 (NSO, Anuário resumido 2025, p. 279): indústria de transformação 11.434 mil dong (2023: 10.569).
+  Têxtil e confecção em separado: não constam da tabela; n/d.
+- Vietnã, produção 2023 e 2024 (OCDE): não aplicada; salários UNIDO do arquivo são de 2022.
+
+3. ARQUIVOS ATUALIZADOS
+- data/ivat/raw/: nenhum.
+- data/ivat/registro/: vp_si.csv, paridade.csv, paridade_resumo.csv e saida_territorial_BRA_G2.csv refeitos; conteúdo idêntico ao anterior (sem diferença no git). O campo "data" permanece 2026-12-21, fixo no script.
+
+4. TESTES (executados diretamente; pytest não instalado)
+- test_registro_vp_si.py: ok
+- test_paridade_equalizacao.py: ok
+- test_saida_territorial.py: ok
+
+5. CAMADA 2 — TOTAIS POR REFERÊNCIA
+ref  VP/SI   importações (mi US$)  cobertura  concorrentes com dado  arrecadação (mi US$)
+BRA  6,280    5.816,3               87,6%      9 de 11                1.372,3  (R$ 7.395,8 mi)
+CRI  5,364      627,2               89,3%      8 de 9                   175,7
+ITA  8,745   24.743,4               84,4%      21 de 23                 509,4
+JPN  5,673   31.331,7               85,9%      6 de 8                 8.881,9
+KOR  8,503   18.754,3               90,0%      8 de 8                   288,7
+
+6. SEGUNDA RODADA (22/12) — decisão do autor: "Usar NBS" na linha têxtil da China de 2024
+Os itens 3, 4 e 5 acima descrevem a primeira rodada; valem os valores abaixo.
+- Arquivo atualizado: data/ivat/raw/china_g2_2024.csv, duas linhas (NBS via Zhiyan, chyxx.com/shuju/1214976.html):
+  receita_textil_17: 4.953,21 -> 2.398,80 bilhões de yuan; emprego_textil_17: 5,51 -> 2,489 milhões de pessoas.
+- VP/SI da China 2024: 8,202 -> 7,896.
+- Camadas 1, 2 e 3 refeitas.
+- Testes: test_saida_territorial.py ok; test_registro_vp_si.py FALHA (valor esperado da China fixo em 8,2023);
+  test_paridade_equalizacao.py FALHA (arrecadação mínima do Brasil fixa em R$ 7.171,1 mi; agora R$ 6.701,6 mi). Código não alterado.
+- registro_vp_si.py mantém fixo o rótulo de fonte "MIIT/NBS" para a China.
+- Alíquota sobre a China: BRA 23,4% -> 20,5%; CRI 34,6% -> 32,1%; JPN 30,8% -> 28,1%; ITA e KOR 0 -> 0.
+- Arrecadação (mi US$): BRA 1.372,3 -> 1.243,5 (R$ 7.395,8 -> 6.701,6 mi); CRI 175,7 -> 166,3; JPN 8.881,9 -> 8.357,3;
+  ITA 509,4 e KOR 288,7 sem mudança. Cobertura sem mudança.
+
+7. TERCEIRA RODADA (22/12) — decisão do autor: "Atualizar tudo"
+- Rótulo da fonte da China: "MIIT/NBS" -> "NBS" em registro_vp_si.py, saida_territorial.py, ivat_v3_planilha.py e gerar_pagina_ivat.py. Fórmulas sem mudança.
+- Valores esperados dos testes: VP/SI da China 8,2023 -> 7,8955; base do Brasil (planilha v3, sem o Vietnã) R$ 7.172,1 -> 6.477,9 mi.
+- Refeitas: planilha v3 (data/ivat/processed/planilhas/), camadas 1 a 3 e página restrita (app/ainu_systems/restritas/ivat/).
+- Resultado dos testes desta rodada: ver a linha seguinte.
+  Os 7 testes do IVAT passaram: registro_vp_si paridade_equalizacao saida_territorial ivat_base ivat ivat_aplicado ivat_planilha.
