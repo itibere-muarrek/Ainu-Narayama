@@ -70,3 +70,11 @@ Parceiro 490 do Comtrade (Other Asia, nes) gravado como TWN, com a indicação n
   c) CRI: INEC e BCCR com classe mais próxima de ISIC 2012 e 2610+2710+2720.
   d) Polos do Brasil: entregas por UF (Conab), lodos e resíduos, bioinsumos (Embrapa e MAPA).
   e) Coreia: KOSIS para conferir a UNIDO 2023. Depois, polos de CRI, JPN, KOR e ITA.
+
+6. ADENDO DE 23/12/2026 — COSTA RICA (decisão do autor)
+  Autor: usar o BCCR com asterisco explicativo, continuar a busca e substituir quando houver o dado do setor específico.
+  Gravado em nacionais_cadeias.csv (2022, nota iniciada por "*"): nutrientes 8,81; energia 7,83. Os itens 2 e 3 acima ficam atualizados:
+    CRI energia: cobertura 86,0% | US$ 24,4 milhões      CRI nutrientes: cobertura 54,5% | US$ 49,1 milhões
+  Registro refeito; teste ok; página 16 mostra o asterisco.
+  PARA O PRÓXIMO DIA: manter a busca na Costa Rica (INEC, BCCR) por ISIC 2012 e 2610+2710+2720; ao encontrar, substituir as duas linhas CRI
+  de nacionais_cadeias.csv (nota nova sem "*").
