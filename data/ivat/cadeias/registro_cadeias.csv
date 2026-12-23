@@ -70,6 +70,13 @@ EST,nutrientes,2024.0,8.444444444444445,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 2
 PHL,energia_distribuida,2017.0,9.964000846035873,,,,,,"PSA, Annual Survey of Philippine Business and Industry 2017, PSIC C261 + C271 + C272, OpenSTAT, https://openstat.psa.gov.ph/PXWeb/api/v1/en/DB/2G/MNFG/ASPBI/0032G4CASC2.px",2026-12-22,realizado,SI = Compensation; VP = Value of output; todos os portes; último ano na base aberta OpenSTAT; acesso 2026-12-22,comparado
 CRI,nutrientes,2022.0,8.814285593751165,,,,,,"BCCR, matriz insumo-produto 2022, 163x163, a preços básicos (CEPAL, repositório COU-MIP, CRI_COU_2022.zip), produtos NP081-NP083-NP085",2026-12-22,realizado,"* Setor mais largo que o da cadeia: substâncias químicas, pinturas e fibras artificiais (inclui adubos e compostos de nitrogênio). SI = remuneração dos assalariados; VP = produção a preços básicos; controle doméstico e participação estrangeira. Será substituído quando houver dado do setor específico; acesso 2026-12-22",referência
 CRI,energia_distribuida,2022.0,7.8299422865231225,,,,,,"BCCR, matriz insumo-produto 2022, 163x163, a preços básicos (CEPAL, repositório COU-MIP, CRI_COU_2022.zip), produtos NP096 a NP102 + NP103 + NP106",2026-12-22,realizado,"* Setor mais largo que o da cadeia: equipamentos eletrônicos, painéis solares, computadores e instrumentos ópticos; pilhas, baterias, cabos e dispositivos de cabeamento; motores, geradores, transformadores e outro equipamento elétrico. SI = remuneração dos assalariados; VP = produção a preços básicos; controle doméstico e participação estrangeira. Será substituído quando houver dado do setor específico; acesso 2026-12-22",referência
+GBR,nutrientes,2024.0,12.747826086956522,,,,,,"ONS, Annual Business Survey 2024 (publicação de 26/05/2026), Section C, SIC 20.15, https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/datasets/uknonfinancialbusinesseconomyannualbusinesssurveysectionsas",2026-12-22,realizado,SI = total employment costs (inclui contribuições do empregador); VP = total turnover; acesso 2026-12-23,comparado
+GBR,energia_distribuida,2024.0,4.0962962962962965,,,,,,"ONS, Annual Business Survey 2024 (publicação de 26/05/2026), Section C, SIC 26.1 + 27.1 + 27.2, https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/datasets/uknonfinancialbusinesseconomyannualbusinesssurveysectionsas",2026-12-22,realizado,SI = total employment costs (inclui contribuições do empregador); VP = total turnover; acesso 2026-12-23,comparado
+MEX,nutrientes,2023.0,18.41385135800675,,,,,,"INEGI, Censos Económicos 2024 (ano de referência 2023), datos abiertos, SCIAN 325310, https://www.inegi.org.mx/programas/ce/2024/",2026-12-22,realizado,SI = total de remuneraciones (J000A) menos contribuciones patronales a la seguridad social (J300A); VP = producción bruta total (A111A); todos os portes; acesso 2026-12-23,comparado
+MEX,energia_distribuida,2023.0,4.863393716369499,,,,,,"INEGI, Censos Económicos 2024 (ano de referência 2023), datos abiertos, SCIAN 3344 + 3353 + 335910, https://www.inegi.org.mx/programas/ce/2024/",2026-12-22,realizado,SI = total de remuneraciones (J000A) menos contribuciones patronales a la seguridad social (J300A); VP = producción bruta total (A111A); todos os portes; acesso 2026-12-23,comparado
+TWN,nutrientes,2021.0,12.487229138771923,,,,,,"DGBAS, 110年工業及服務業普查 (censo da indústria e serviços, ano de referência 2021), tabelas 6 e 12, 肥料及氮化合物製造業, https://www.stat.gov.tw/News_Content.aspx?n=2740&s=233298",2026-12-22,realizado,SI = salários anuais dos empregados (僱用員工全年薪資); VP = valor bruto da produção (生產總額); todas as empresas; censo quinquenal; acesso 2026-12-23,comparado
+TWN,energia_distribuida,2021.0,8.78410856700037,,,,,,"DGBAS, 110年工業及服務業普查 (censo da indústria e serviços, ano de referência 2021), tabelas 6 e 12, 電子零組件製造業 + 發電、輸電及配電機械製造業 + 電池製造業, https://www.stat.gov.tw/News_Content.aspx?n=2740&s=233298",2026-12-22,realizado,SI = salários anuais dos empregados (僱用員工全年薪資); VP = valor bruto da produção (生產總額); todas as empresas; censo quinquenal; acesso 2026-12-23,comparado
+BIH,nutrientes,2024.0,12.533333333333333,,,,,,"Eurostat SBS (sbs_ovw_act), NACE 20.15, https://ec.europa.eu/eurostat/databrowser/view/sbs_ovw_act",2026-12-22,realizado,SI = Wages and salaries (WAGE_MEUR); VP = Value of output (VAL_OUT_MEUR); acesso 2026-12-23,comparado
 BRA,energia_distribuida,2025.0,11.118821732339134,ARE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,ARG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,AUS,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -94,7 +101,7 @@ BRA,energia_distribuida,2025.0,11.118821732339134,ESP,1.4948845813180827,,,,impo
 BRA,energia_distribuida,2025.0,11.118821732339134,EST,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,FIN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,FRA,1.8615112078526928,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
-BRA,energia_distribuida,2025.0,11.118821732339134,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,GBR,2.714359735742826,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,GRC,1.2806342534656074,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,HND,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -117,7 +124,7 @@ BRA,energia_distribuida,2025.0,11.118821732339134,LTU,1.7991116824997828,,,,impo
 BRA,energia_distribuida,2025.0,11.118821732339134,LVA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,MAC,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-BRA,energia_distribuida,2025.0,11.118821732339134,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,MEX,2.286226939619292,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,MHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,MKD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,MLT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -152,7 +159,7 @@ BRA,energia_distribuida,2025.0,11.118821732339134,THA,,,,,importações por orig
 BRA,energia_distribuida,2025.0,11.118821732339134,TKL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-BRA,energia_distribuida,2025.0,11.118821732339134,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,energia_distribuida,2025.0,11.118821732339134,TWN,1.2657882866008372,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,UKR,1.2345630705546164,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,URY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,energia_distribuida,2025.0,11.118821732339134,USA,2.114210004050638,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -181,7 +188,7 @@ BRA,nutrientes,2025.0,30.762391100834158,EGY,,,,,importações por origem (impor
 BRA,nutrientes,2025.0,30.762391100834158,ESP,2.7121761609771804,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,FIN,1.7268461451387496,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,FRA,3.958135837691572,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
-BRA,nutrientes,2025.0,30.762391100834158,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,GBR,2.4131480058635253,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,GRC,0.8541372255806597,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,GTM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -199,7 +206,7 @@ BRA,nutrientes,2025.0,30.762391100834158,LAO,,,,,importações por origem (impor
 BRA,nutrientes,2025.0,30.762391100834158,LBN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,LTU,4.089715128349542,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-BRA,nutrientes,2025.0,30.762391100834158,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,MEX,1.6706114599680415,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,NGA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,NLD,2.4501290452166695,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,NOR,1.2253347919323523,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -219,7 +226,7 @@ BRA,nutrientes,2025.0,30.762391100834158,TKM,,,,,importações por origem (impor
 BRA,nutrientes,2025.0,30.762391100834158,TTO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-BRA,nutrientes,2025.0,30.762391100834158,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+BRA,nutrientes,2025.0,30.762391100834158,TWN,2.4635081777525176,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,UKR,4.87878362915116,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,URY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 BRA,nutrientes,2025.0,30.762391100834158,USA,2.1007107604681954,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -252,7 +259,7 @@ CRI,energia_distribuida,2025.0,7.8299422865231225,ESP,1.0527068675532625,,,,impo
 CRI,energia_distribuida,2025.0,7.8299422865231225,EST,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,FIN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,FRA,1.3108875809034302,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
-CRI,energia_distribuida,2025.0,7.8299422865231225,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,7.8299422865231225,GBR,1.911468731791359,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,GNB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,GTM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -270,7 +277,7 @@ CRI,energia_distribuida,2025.0,7.8299422865231225,KHM,,,,,importações por orig
 CRI,energia_distribuida,2025.0,7.8299422865231225,KOR,0.646818473607191,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,LTU,1.266945453402755,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,LVA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-CRI,energia_distribuida,2025.0,7.8299422865231225,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,7.8299422865231225,MEX,1.6099749975348774,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,MKD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,MLT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,MNG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -293,7 +300,7 @@ CRI,energia_distribuida,2025.0,7.8299422865231225,SWE,1.2276063927256737,,,,impo
 CRI,energia_distribuida,2025.0,7.8299422865231225,THA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-CRI,energia_distribuida,2025.0,7.8299422865231225,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,energia_distribuida,2025.0,7.8299422865231225,TWN,0.8913758552504913,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,UKR,0.8693868670814465,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,URY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 CRI,energia_distribuida,2025.0,7.8299422865231225,USA,1.4888396191440438,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -318,7 +325,7 @@ CRI,nutrientes,2025.0,8.814285593751165,EGY,,,,,importações por origem (import
 CRI,nutrientes,2025.0,8.814285593751165,ESP,0.7771143402038169,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,nutrientes,2025.0,8.814285593751165,FIN,0.4947897271648849,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,nutrientes,2025.0,8.814285593751165,FRA,1.134116641905934,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
-CRI,nutrientes,2025.0,8.814285593751165,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,8.814285593751165,GBR,0.6914344087867558,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,nutrientes,2025.0,8.814285593751165,GEO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 CRI,nutrientes,2025.0,8.814285593751165,GTM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 CRI,nutrientes,2025.0,8.814285593751165,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -328,7 +335,7 @@ CRI,nutrientes,2025.0,8.814285593751165,ITA,0.5852364619182117,,,,importações 
 CRI,nutrientes,2025.0,8.814285593751165,JPN,0.5814224560825123,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,nutrientes,2025.0,8.814285593751165,KOR,0.6764762008023477,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,nutrientes,2025.0,8.814285593751165,LTU,1.1718177894624089,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
-CRI,nutrientes,2025.0,8.814285593751165,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+CRI,nutrientes,2025.0,8.814285593751165,MEX,0.47867691676127927,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,nutrientes,2025.0,8.814285593751165,NIC,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 CRI,nutrientes,2025.0,8.814285593751165,NLD,0.7020305110644987,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 CRI,nutrientes,2025.0,8.814285593751165,NOR,0.35109269525406134,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -381,7 +388,7 @@ ITA,energia_distribuida,2025.0,7.9222395848533,EST,,,,,importações por origem 
 ITA,energia_distribuida,2025.0,7.9222395848533,FIN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,FRA,1.326339978597372,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,GAB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-ITA,energia_distribuida,2025.0,7.9222395848533,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,GBR,1.934000621980462,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,GEO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,GHA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,GIB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -408,7 +415,7 @@ ITA,energia_distribuida,2025.0,7.9222395848533,LTU,1.2818798728661076,,,,importa
 ITA,energia_distribuida,2025.0,7.9222395848533,LUX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,LVA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-ITA,energia_distribuida,2025.0,7.9222395848533,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,MEX,1.6289529589570666,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,MKD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,MLT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,MMR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -438,7 +445,7 @@ ITA,energia_distribuida,2025.0,7.9222395848533,SYR,,,,,importações por origem 
 ITA,energia_distribuida,2025.0,7.9222395848533,THA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-ITA,energia_distribuida,2025.0,7.9222395848533,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,energia_distribuida,2025.0,7.9222395848533,TWN,0.9018831591648481,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,TZA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,UGA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,energia_distribuida,2025.0,7.9222395848533,UKR,0.8796349705921795,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -453,7 +460,7 @@ ITA,nutrientes,2025.0,15.061067051189617,AUS,,,,,importações por origem (impor
 ITA,nutrientes,2025.0,15.061067051189617,AUT,1.9507610150085453,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,BEL,1.1803830824113504,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,BGR,0.9641702908067006,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
-ITA,nutrientes,2025.0,15.061067051189617,BIH,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,BIH,1.2016808817438525,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,BLR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,BRA,0.489593510524649,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,CAN,1.507696611811613,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -472,7 +479,7 @@ ITA,nutrientes,2025.0,15.061067051189617,ESP,1.3278638478140834,,,,importações
 ITA,nutrientes,2025.0,15.061067051189617,EST,1.7835474139566652,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,FIN,0.845452666334438,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,FRA,1.9378776199088392,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
-ITA,nutrientes,2025.0,15.061067051189617,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,GBR,1.1814616036062797,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,GEO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,GRC,0.41818004274181925,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -490,7 +497,7 @@ ITA,nutrientes,2025.0,15.061067051189617,LKA,,,,,importações por origem (impor
 ITA,nutrientes,2025.0,15.061067051189617,LTU,2.0022979867344177,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,LVA,1.084073223738268,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-ITA,nutrientes,2025.0,15.061067051189617,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,MEX,0.8179205294084626,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,MLT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,MNE,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,MYS,0.6976554891803168,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -511,7 +518,7 @@ ITA,nutrientes,2025.0,15.061067051189617,SVN,3.738562743203097,,,,importações 
 ITA,nutrientes,2025.0,15.061067051189617,SWE,1.0327089977306143,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-ITA,nutrientes,2025.0,15.061067051189617,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+ITA,nutrientes,2025.0,15.061067051189617,TWN,1.206117616952036,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,TZA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,UKR,2.3886208040863037,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 ITA,nutrientes,2025.0,15.061067051189617,USA,1.028494355814529,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -543,7 +550,7 @@ JPN,energia_distribuida,2025.0,7.358656803138827,ESP,0.9893442721749113,,,,impor
 JPN,energia_distribuida,2025.0,7.358656803138827,EST,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,FIN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,FRA,1.2319850469355997,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
-JPN,energia_distribuida,2025.0,7.358656803138827,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,GBR,1.7964171219235834,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,GHA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,GRC,0.8475491547983272,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -562,7 +569,7 @@ JPN,energia_distribuida,2025.0,7.358656803138827,LTU,1.1906878031444426,,,,impor
 JPN,energia_distribuida,2025.0,7.358656803138827,LVA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,MAC,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-JPN,energia_distribuida,2025.0,7.358656803138827,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,MEX,1.5130703439391764,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,MKD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,MYS,0.43960428688882636,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,NIU,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -584,7 +591,7 @@ JPN,energia_distribuida,2025.0,7.358656803138827,THA,,,,,importações por orige
 JPN,energia_distribuida,2025.0,7.358656803138827,TON,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-JPN,energia_distribuida,2025.0,7.358656803138827,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,energia_distribuida,2025.0,7.358656803138827,TWN,0.8377237994055996,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,UKR,0.8170583319649537,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,UMI,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,energia_distribuida,2025.0,7.358656803138827,USA,1.3992261234229193,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -606,7 +613,7 @@ JPN,nutrientes,2025.0,15.159864400731522,DNK,0.8915933441983911,,,,importações
 JPN,nutrientes,2025.0,15.159864400731522,EGY,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,ESP,1.3365743480907675,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,FRA,1.9505896788839994,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
-JPN,nutrientes,2025.0,15.159864400731522,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,GBR,1.1892117367558834,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,IDN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,IND,0.3435691366359248,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,IRL,0.8051496672837386,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -617,7 +624,7 @@ JPN,nutrientes,2025.0,15.159864400731522,KOR,1.1634848185264208,,,,importações
 JPN,nutrientes,2025.0,15.159864400731522,LAO,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,LTU,2.0154326294134584,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-JPN,nutrientes,2025.0,15.159864400731522,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,MEX,0.8232859115667662,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,MYS,0.7022319586290025,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,NLD,1.2074361829686024,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,NOR,0.6038512815959006,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -633,7 +640,7 @@ JPN,nutrientes,2025.0,15.159864400731522,SVK,,,,,importações por origem (impor
 JPN,nutrientes,2025.0,15.159864400731522,SWE,1.0394833458878254,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,THA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,TKM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-JPN,nutrientes,2025.0,15.159864400731522,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+JPN,nutrientes,2025.0,15.159864400731522,TWN,1.2140294882281981,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,USA,1.0352410568303283,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,UZB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 JPN,nutrientes,2025.0,15.159864400731522,VNM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -671,7 +678,7 @@ KOR,energia_distribuida,2025.0,12.105316415681411,EST,,,,,importações por orig
 KOR,energia_distribuida,2025.0,12.105316415681411,ETH,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,FIN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,FRA,2.0266699768063896,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
-KOR,energia_distribuida,2025.0,12.105316415681411,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,GBR,2.9551857434303623,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,GRC,1.3942559044608205,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,GUM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -696,7 +703,7 @@ KOR,energia_distribuida,2025.0,12.105316415681411,LUX,,,,,importações por orig
 KOR,energia_distribuida,2025.0,12.105316415681411,LVA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,MAC,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-KOR,energia_distribuida,2025.0,12.105316415681411,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,MEX,2.4890677419219873,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,MHL,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,MKD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,MLT,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -735,7 +742,7 @@ KOR,energia_distribuida,2025.0,12.105316415681411,TKL,,,,,importações por orig
 KOR,energia_distribuida,2025.0,12.105316415681411,TUN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,TUV,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-KOR,energia_distribuida,2025.0,12.105316415681411,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,energia_distribuida,2025.0,12.105316415681411,TWN,1.3780927595952037,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,UGA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,UKR,1.3440971502143892,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,energia_distribuida,2025.0,12.105316415681411,USA,2.3017889560900318,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
@@ -762,7 +769,7 @@ KOR,nutrientes,2025.0,13.029705381056733,EGY,,,,,importações por origem (impor
 KOR,nutrientes,2025.0,13.029705381056733,ESP,1.1487681891574386,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,FIN,0.7314222238388134,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,FRA,1.6765063435502874,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
-KOR,nutrientes,2025.0,13.029705381056733,GBR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,GBR,1.022111950082895,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,GRC,0.3617780024910811,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,HKG,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,IDN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -777,7 +784,7 @@ KOR,nutrientes,2025.0,13.029705381056733,LAO,,,,,importações por origem (impor
 KOR,nutrientes,2025.0,13.029705381056733,LTU,1.732238012324087,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,LVA,0.9378588295765097,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,MAR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-KOR,nutrientes,2025.0,13.029705381056733,MEX,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,MEX,0.7076034843406689,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,MKD,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,MYS,0.6035591934223901,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,NGA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
@@ -797,37 +804,92 @@ KOR,nutrientes,2025.0,13.029705381056733,SVN,3.2343240307587635,,,,importações
 KOR,nutrientes,2025.0,13.029705381056733,SWE,0.893422354409707,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,THA,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,TUR,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-KOR,nutrientes,2025.0,13.029705381056733,TWN,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
+KOR,nutrientes,2025.0,13.029705381056733,TWN,1.04344248321675,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,UKR,2.0664555332318955,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,USA,0.8897761623924615,,,,importações por origem (importacoes_cadeias.csv),,realizado,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,UZB,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,VNM,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
 KOR,nutrientes,2025.0,13.029705381056733,ZAF,,,,,importações por origem (importacoes_cadeias.csv),,n/d,,paridade
-BRA,nutrientes,,,,,Uberaba - MG,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
-BRA,nutrientes,,,,,Curitiba - PR,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
-BRA,nutrientes,,,,,Candeias - BA,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
-BRA,nutrientes,,,,,Catalão - GO,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
-BRA,nutrientes,,,,,São Luís - MA,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
-BRA,nutrientes,,,,,São Joaquim da Barra - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
-BRA,nutrientes,,,,,Patos de Minas - MG,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
-BRA,nutrientes,,,,,Araxá - MG,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
-BRA,nutrientes,,,,,Paulínia - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
-BRA,nutrientes,,,,,Toledo - PR,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528",2026-12-22,realizado,,polo
-BRA,energia_distribuida,,,,,Jaraguá do Sul - SC,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
-BRA,energia_distribuida,,,,,Jundiaí - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
-BRA,energia_distribuida,,,,,Mandaguari - PR,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
-BRA,energia_distribuida,,,,,Blumenau - SC,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
-BRA,energia_distribuida,,,,,Itajaí - SC,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
-BRA,energia_distribuida,,,,,Manaus - AM,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
-BRA,energia_distribuida,,,,,Bragança Paulista - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
-BRA,energia_distribuida,,,,,Guaíba - RS,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
-BRA,energia_distribuida,,,,,Campinas - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
-BRA,energia_distribuida,,,,,Guarulhos - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida",2026-12-22,realizado,,polo
+BRA,nutrientes,,,,,Uberaba - MG,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; SINISA 2026 (ano de referência 2025), esgoto, base municipal e ETEs, valores declarados pelo prestador, https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE PPM 2025, SIDRA tabela 3939, https://sidra.ibge.gov.br/tabela/3939; IBGE PAM 2025, SIDRA tabela 5457, https://sidra.ibge.gov.br/tabela/5457; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,nutrientes,,,,,Curitiba - PR,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; SINISA 2026 (ano de referência 2025), esgoto, base municipal e ETEs, valores declarados pelo prestador, https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE PPM 2025, SIDRA tabela 3939, https://sidra.ibge.gov.br/tabela/3939; IBGE PAM 2025, SIDRA tabela 5457, https://sidra.ibge.gov.br/tabela/5457; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,nutrientes,,,,,Candeias - BA,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; SINISA 2026 (ano de referência 2025), esgoto, base municipal e ETEs, valores declarados pelo prestador, https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE PPM 2025, SIDRA tabela 3939, https://sidra.ibge.gov.br/tabela/3939; IBGE PAM 2025, SIDRA tabela 5457, https://sidra.ibge.gov.br/tabela/5457; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,nutrientes,,,,,Catalão - GO,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; SINISA 2026 (ano de referência 2025), esgoto, base municipal e ETEs, valores declarados pelo prestador, https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE PPM 2025, SIDRA tabela 3939, https://sidra.ibge.gov.br/tabela/3939; IBGE PAM 2025, SIDRA tabela 5457, https://sidra.ibge.gov.br/tabela/5457; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,nutrientes,,,,,São Luís - MA,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; SINISA 2026 (ano de referência 2025), esgoto, base municipal e ETEs, valores declarados pelo prestador, https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE PPM 2025, SIDRA tabela 3939, https://sidra.ibge.gov.br/tabela/3939; IBGE PAM 2025, SIDRA tabela 5457, https://sidra.ibge.gov.br/tabela/5457; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,nutrientes,,,,,São Joaquim da Barra - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; SINISA 2026 (ano de referência 2025), esgoto, base municipal e ETEs, valores declarados pelo prestador, https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE PPM 2025, SIDRA tabela 3939, https://sidra.ibge.gov.br/tabela/3939; IBGE PAM 2025, SIDRA tabela 5457, https://sidra.ibge.gov.br/tabela/5457; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,nutrientes,,,,,Patos de Minas - MG,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE PPM 2025, SIDRA tabela 3939, https://sidra.ibge.gov.br/tabela/3939; IBGE PAM 2025, SIDRA tabela 5457, https://sidra.ibge.gov.br/tabela/5457; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,nutrientes,,,,,Araxá - MG,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; SINISA 2026 (ano de referência 2025), esgoto, base municipal e ETEs, valores declarados pelo prestador, https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE PPM 2025, SIDRA tabela 3939, https://sidra.ibge.gov.br/tabela/3939; IBGE PAM 2025, SIDRA tabela 5457, https://sidra.ibge.gov.br/tabela/5457; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,nutrientes,,,,,Paulínia - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; SINISA 2026 (ano de referência 2025), esgoto, base municipal e ETEs, valores declarados pelo prestador, https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE PPM 2025, SIDRA tabela 3939, https://sidra.ibge.gov.br/tabela/3939; IBGE PAM 2025, SIDRA tabela 5457, https://sidra.ibge.gov.br/tabela/5457; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,nutrientes,,,,,Toledo - PR,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; SINISA 2026 (ano de referência 2025), esgoto, base municipal e ETEs, valores declarados pelo prestador, https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/saneamento/sinisa/resultados-sinisa/2026; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE PPM 2025, SIDRA tabela 3939, https://sidra.ibge.gov.br/tabela/3939; IBGE PAM 2025, SIDRA tabela 5457, https://sidra.ibge.gov.br/tabela/5457; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,energia_distribuida,,,,,Jaraguá do Sul - SC,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE CEMPRE 2024, SIDRA tabela 9528, CNAE 33.13-9, 38.3 e 43.21-5; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,energia_distribuida,,,,,Jundiaí - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE CEMPRE 2024, SIDRA tabela 9528, CNAE 33.13-9, 38.3 e 43.21-5; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,energia_distribuida,,,,,Mandaguari - PR,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida; IBGE CEMPRE 2024, SIDRA tabela 9528, CNAE 33.13-9, 38.3 e 43.21-5; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,energia_distribuida,,,,,Blumenau - SC,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE CEMPRE 2024, SIDRA tabela 9528, CNAE 33.13-9, 38.3 e 43.21-5; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,energia_distribuida,,,,,Itajaí - SC,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE CEMPRE 2024, SIDRA tabela 9528, CNAE 33.13-9, 38.3 e 43.21-5; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,energia_distribuida,,,,,Manaus - AM,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE CEMPRE 2024, SIDRA tabela 9528, CNAE 33.13-9, 38.3 e 43.21-5; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,energia_distribuida,,,,,Bragança Paulista - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE CEMPRE 2024, SIDRA tabela 9528, CNAE 33.13-9, 38.3 e 43.21-5; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,energia_distribuida,,,,,Guaíba - RS,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida; IBGE CEMPRE 2024, SIDRA tabela 9528, CNAE 33.13-9, 38.3 e 43.21-5; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,energia_distribuida,,,,,Campinas - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE CEMPRE 2024, SIDRA tabela 9528, CNAE 33.13-9, 38.3 e 43.21-5; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
+BRA,energia_distribuida,,,,,Guarulhos - SP,n/d,n/d,"IBGE CEMPRE 2024, SIDRA tabela 9528, pessoal ocupado assalariado, https://sidra.ibge.gov.br/tabela/9528; ANEEL, relação de empreendimentos de geração distribuída (base de 21/12/2026), https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-de-geracao-distribuida; SINISA 2026 (ano de referência 2025), resíduos sólidos, valores declarados pelo município, mesmo endereço; IBGE CEMPRE 2024, SIDRA tabela 9528, CNAE 33.13-9, 38.3 e 43.21-5; MDIC Comex Stat 2025, importações por município do importador e SH4, https://balanca.economia.gov.br/balanca/bd/comexstat-bd/mun/IMP_2025_MUN.csv",2026-12-23,realizado,,polo
 CRI,nutrientes,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
 CRI,energia_distribuida,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
-JPN,nutrientes,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
-JPN,energia_distribuida,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
-KOR,nutrientes,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
-KOR,energia_distribuida,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
-ITA,nutrientes,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
-ITA,energia_distribuida,,,,,n/d,n/d,n/d,,2026-12-22,n/d,,polo
+JPN,nutrientes,,,,,Hokkaido (北海道),n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 第6表 e 産業別統計表 第1表, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; MAFF 令和7年耕地及び作付面積統計, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040506864",2026-12-23,realizado,,polo
+JPN,nutrientes,,,,,Yamaguchi (山口県),n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 第6表 e 産業別統計表 第1表, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; MAFF 令和7年耕地及び作付面積統計, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040506864",2026-12-23,realizado,,polo
+JPN,nutrientes,,,,,Fukushima (福島県),n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 第6表 e 産業別統計表 第1表, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; MAFF 令和7年耕地及び作付面積統計, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040506864",2026-12-23,realizado,,polo
+JPN,nutrientes,,,,,Niigata (新潟県),n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 第6表 e 産業別統計表 第1表, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; MAFF 令和7年耕地及び作付面積統計, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040506864",2026-12-23,realizado,,polo
+JPN,nutrientes,,,,,Fukuoka (福岡県),n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 第6表 e 産業別統計表 第1表, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; MAFF 令和7年耕地及び作付面積統計, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040506864",2026-12-23,realizado,,polo
+JPN,nutrientes,,,,,Kumamoto (熊本県),n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 第6表 e 産業別統計表 第1表, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; MAFF 令和7年耕地及び作付面積統計, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040506864",2026-12-23,realizado,,polo
+JPN,nutrientes,,,,,Ibaraki (茨城県),n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 第6表 e 産業別統計表 第1表, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; MAFF 令和7年耕地及び作付面積統計, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040506864",2026-12-23,realizado,,polo
+JPN,nutrientes,,,,,Ishikawa (石川県),n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 第6表 e 産業別統計表 第1表, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; MAFF 令和7年耕地及び作付面積統計, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040506864",2026-12-23,realizado,,polo
+JPN,nutrientes,,,,,Iwate (岩手県),n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 第6表 e 産業別統計表 第1表, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; MAFF 令和7年耕地及び作付面積統計, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040506864",2026-12-23,realizado,,polo
+JPN,nutrientes,,,,,Hiroshima (広島県),n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 第6表 e 産業別統計表 第1表, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; MAFF 令和7年耕地及び作付面積統計, https://www.e-stat.go.jp/stat-search/files?stat_infid=000040506864",2026-12-23,realizado,,polo
+JPN,energia_distribuida,,,,,"Yokkaichi, Mie (三重県四日市市)",n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 参考表 (市区町村別), https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; 資源エネルギー庁 FIT/FIP 公表情報, B表 (2025年12月末), https://www.fit-portal.go.jp/PublicInfoSummary",2026-12-23,realizado,,polo
+JPN,energia_distribuida,,,,,"Kirishima, Kagoshima (鹿児島県霧島市)",n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 参考表 (市区町村別), https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; 資源エネルギー庁 FIT/FIP 公表情報, B表 (2025年12月末), https://www.fit-portal.go.jp/PublicInfoSummary",2026-12-23,realizado,,polo
+JPN,energia_distribuida,,,,,"Anan, Tokushima (徳島県阿南市)",n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 参考表 (市区町村別), https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; 資源エネルギー庁 FIT/FIP 公表情報, B表 (2025年12月末), https://www.fit-portal.go.jp/PublicInfoSummary",2026-12-23,realizado,,polo
+JPN,energia_distribuida,,,,,"Echizen, Fukui (福井県越前市)",n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 参考表 (市区町村別), https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; 資源エネルギー庁 FIT/FIP 公表情報, B表 (2025年12月末), https://www.fit-portal.go.jp/PublicInfoSummary",2026-12-23,realizado,,polo
+JPN,energia_distribuida,,,,,"Izumo, Shimane (島根県出雲市)",n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 参考表 (市区町村別), https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; 資源エネルギー庁 FIT/FIP 公表情報, B表 (2025年12月末), https://www.fit-portal.go.jp/PublicInfoSummary",2026-12-23,realizado,,polo
+JPN,energia_distribuida,,,,,"Himeji, Hyogo (兵庫県姫路市)",n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 参考表 (市区町村別), https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; 資源エネルギー庁 FIT/FIP 公表情報, B表 (2025年12月末), https://www.fit-portal.go.jp/PublicInfoSummary",2026-12-23,realizado,,polo
+JPN,energia_distribuida,,,,,"Hitachi, Ibaraki (茨城県日立市)",n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 参考表 (市区町村別), https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; 資源エネルギー庁 FIT/FIP 公表情報, B表 (2025年12月末), https://www.fit-portal.go.jp/PublicInfoSummary",2026-12-23,realizado,,polo
+JPN,energia_distribuida,,,,,"Kusatsu, Shiga (滋賀県草津市)",n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 参考表 (市区町村別), https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; 資源エネルギー庁 FIT/FIP 公表情報, B表 (2025年12月末), https://www.fit-portal.go.jp/PublicInfoSummary",2026-12-23,realizado,,polo
+JPN,energia_distribuida,,,,,"Hitachinaka, Ibaraki (茨城県ひたちなか市)",n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 参考表 (市区町村別), https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; 資源エネルギー庁 FIT/FIP 公表情報, B表 (2025年12月末), https://www.fit-portal.go.jp/PublicInfoSummary",2026-12-23,realizado,,polo
+JPN,energia_distribuida,,,,,"Kosai, Shizuoka (静岡県湖西市)",n/d,n/d,"METI 経済構造実態調査 2025 製造業事業所調査, 地域別統計表 参考表 (市区町村別), https://www.e-stat.go.jp/stat-search/files?stat_infid=000040480531; 資源エネルギー庁 FIT/FIP 公表情報, B表 (2025年12月末), https://www.fit-portal.go.jp/PublicInfoSummary",2026-12-23,realizado,,polo
+KOR,nutrientes,,,,,Jeolla do Sul (전남),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; KOSIS 농업면적조사 2025, 경지면적, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EB001",2026-12-23,realizado,,polo
+KOR,nutrientes,,,,,Gyeongsang do Norte (경북),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; KOSIS 농업면적조사 2025, 경지면적, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EB001",2026-12-23,realizado,,polo
+KOR,nutrientes,,,,,Chungcheong do Sul (충남),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; KOSIS 농업면적조사 2025, 경지면적, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EB001",2026-12-23,realizado,,polo
+KOR,nutrientes,,,,,Chungcheong do Norte (충북),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; KOSIS 농업면적조사 2025, 경지면적, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EB001",2026-12-23,realizado,,polo
+KOR,nutrientes,,,,,Gyeongsang do Sul (경남),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; KOSIS 농업면적조사 2025, 경지면적, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EB001",2026-12-23,realizado,,polo
+KOR,nutrientes,,,,,Jeolla do Norte (전북),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; KOSIS 농업면적조사 2025, 경지면적, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EB001",2026-12-23,realizado,,polo
+KOR,nutrientes,,,,,Ulsan (울산),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; KOSIS 농업면적조사 2025, 경지면적, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EB001",2026-12-23,realizado,,polo
+KOR,nutrientes,,,,,Jeju (제주),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; KOSIS 농업면적조사 2025, 경지면적, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EB001",2026-12-23,realizado,,polo
+KOR,nutrientes,,,,,Sejong (세종),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; KOSIS 농업면적조사 2025, 경지면적, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1EB001",2026-12-23,realizado,,polo
+KOR,energia_distribuida,,,,,Gyeonggi (경기),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; 한국에너지공단 기초지자체별 신재생에너지 보급 현황 (31/12/2024), https://www.data.go.kr/data/15086292/fileData.do",2026-12-23,realizado,,polo
+KOR,energia_distribuida,,,,,Gyeongsang do Sul (경남),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; 한국에너지공단 기초지자체별 신재생에너지 보급 현황 (31/12/2024), https://www.data.go.kr/data/15086292/fileData.do",2026-12-23,realizado,,polo
+KOR,energia_distribuida,,,,,Incheon (인천),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; 한국에너지공단 기초지자체별 신재생에너지 보급 현황 (31/12/2024), https://www.data.go.kr/data/15086292/fileData.do",2026-12-23,realizado,,polo
+KOR,energia_distribuida,,,,,Busan (부산),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; 한국에너지공단 기초지자체별 신재생에너지 보급 현황 (31/12/2024), https://www.data.go.kr/data/15086292/fileData.do",2026-12-23,realizado,,polo
+KOR,energia_distribuida,,,,,Chungcheong do Norte (충북),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; 한국에너지공단 기초지자체별 신재생에너지 보급 현황 (31/12/2024), https://www.data.go.kr/data/15086292/fileData.do",2026-12-23,realizado,,polo
+KOR,energia_distribuida,,,,,Chungcheong do Sul (충남),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; 한국에너지공단 기초지자체별 신재생에너지 보급 현황 (31/12/2024), https://www.data.go.kr/data/15086292/fileData.do",2026-12-23,realizado,,polo
+KOR,energia_distribuida,,,,,Gyeongsang do Norte (경북),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; 한국에너지공단 기초지자체별 신재생에너지 보급 현황 (31/12/2024), https://www.data.go.kr/data/15086292/fileData.do",2026-12-23,realizado,,polo
+KOR,energia_distribuida,,,,,Ulsan (울산),n/d,n/d,"KOSIS 전국사업체조사 2024, 시도·산업·사업체구분별 종사자수, https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1K52F01; 한국에너지공단 기초지자체별 신재생에너지 보급 현황 (31/12/2024), https://www.data.go.kr/data/15086292/fileData.do",2026-12-23,realizado,,polo
+ITA,nutrientes,,,,,Província de Chieti,n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); ISTAT Fertilizzanti distribuiti 2024 (104_466); ISPRA Catasto rifiuti 2025, produção e coleta por comune e lista de instalações, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,nutrientes,,,,,Província de Cremona,n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); ISTAT Fertilizzanti distribuiti 2024 (104_466); ISPRA Catasto rifiuti 2025, produção e coleta por comune e lista de instalações, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,nutrientes,,,,,Província de Bologna,n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); ISTAT Fertilizzanti distribuiti 2024 (104_466); ISPRA Catasto rifiuti 2025, produção e coleta por comune e lista de instalações, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,nutrientes,,,,,Província de Verona,n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); ISTAT Fertilizzanti distribuiti 2024 (104_466); ISPRA Catasto rifiuti 2025, produção e coleta por comune e lista de instalações, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,nutrientes,,,,,Província de Ravenna,n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); ISTAT Fertilizzanti distribuiti 2024 (104_466); ISPRA Catasto rifiuti 2025, produção e coleta por comune e lista de instalações, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,nutrientes,,,,,Província de Ferrara,n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); ISTAT Fertilizzanti distribuiti 2024 (104_466); ISPRA Catasto rifiuti 2025, produção e coleta por comune e lista de instalações, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,nutrientes,,,,,Província de Modena,n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); ISTAT Fertilizzanti distribuiti 2024 (104_466); ISPRA Catasto rifiuti 2025, produção e coleta por comune e lista de instalações, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,nutrientes,,,,,Província de Cuneo,n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); ISTAT Fertilizzanti distribuiti 2024 (104_466); ISPRA Catasto rifiuti 2025, produção e coleta por comune e lista de instalações, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,nutrientes,,,,,Província de Rovigo,n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); ISTAT Fertilizzanti distribuiti 2024 (104_466); ISPRA Catasto rifiuti 2025, produção e coleta por comune e lista de instalações, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,nutrientes,,,,,Província de Ragusa,n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); ISTAT Fertilizzanti distribuiti 2024 (104_466); ISPRA Catasto rifiuti 2025, produção e coleta por comune e lista de instalações, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Varese (Varese),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Frosinone (Frosinone),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Marostica (Vicenza),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Sesto San Giovanni (Milano),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Genova (Genova),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Agrate Brianza (Monza e della Brianza),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Catania (Catania),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Avezzano (L'Aquila),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Cernusco Lombardone (Lecco),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Cornaredo (Milano),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Romano di Lombardia (Bergamo),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Soave (Verona),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Reggio nell'Emilia (Reggio nell'Emilia),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo
+ITA,energia_distribuida,,,,,Veronella (Verona),n/d,n/d,"ISTAT ASIA unità locali 2024, addetti, https://esploradati.istat.it/ (183_1163); GSE Solare Fotovoltaico Rapporto Statistico 2025, tabela 9, https://www.gse.it/; ISPRA Catasto rifiuti 2025, RAEE por comune, https://www.catasto-rifiuti.isprambiente.it/",2026-12-23,realizado,,polo

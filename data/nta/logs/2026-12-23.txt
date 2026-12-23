@@ -1,0 +1,31 @@
+Agente NTA · log de 2026-12-23
+Fontes consultadas: portal NTA (grade por país; NTA Lab, arquivo mestre "NTA master per capita", de 11/11/2026), Cadernos de Finanças Públicas (Brasil), IPSS, KDI (divulgação oficial coreana de 17/09/2026), GSO/UNFPA (Vietnã), UNU-WIDER (África do Sul), NTA Asia (Irã), reunião NTA15 (Egito), buscas em fontes nacionais.
+
+varredura dos selecionados concluída em 2026-12-23
+
+Selecionados (5), ano mais recente por variável:
+BRA: consumo, renda do trabalho e transferências públicas 2018 (C. H. Correa, 2023); no portal 2008. Realocações públicas e privadas 2018 por grupo etário; poupança pública 2018 só no total. Transferências privadas e poupança por idade: 1996 no portal; 2018 n/d. Ano do registro mantido em 2008.
+ITA: todas as variáveis 2008 (portal e publicação nacional). Sem ano novo encontrado.
+JPN: consumo, renda do trabalho, transferências públicas e privadas, poupança privada e pública 2019 (arquivo mestre do NTA Lab, fonte JNTA). No repositório, poupança 2004.
+KOR: consumo e renda do trabalho 2024; transferências e realocação de ativos 2024 por grupo etário (divulgação de 17/09/2026) e por idade até 2023 (arquivo mestre). Poupança total por idade 2000; poupança privada 2012.
+CRI: todas as variáveis 2013 (portal). Consumo e renda do trabalho com a ENIGH 2018 citados em apresentações da equipe CCP-UCR; documento não acessado.
+
+Rodízio verificado (10): COD, SAU, ETH, NGA, EGY, PRY, ZAF, IRN, MAR, VNM.
+Novos dados encontrados:
+VNM: 2022, consumo / renda do trabalho, GSO e UNFPA, ficha de 06/12/2023. Status: parcial (antes 2008).
+ZAF: 2015, NTA completa por grupo populacional segundo o resumo, UNU-WIDER WP 2019/24. Status: parcial (antes 2005).
+IRN: 2011, consumo / renda do trabalho, apresentação da equipe nacional, 2017. Status: parcial (antes n/d).
+NGA: 2004, transferências e poupança (privada e pública), arquivo mestre do NTA Lab. Status: parcial; consumo e renda do trabalho 2016.
+PRY: 2012, transferências públicas e privadas, arquivo mestre do NTA Lab. Status: parcial.
+Sem ano novo no registro:
+ETH: 2005 no portal, só consumo e renda do trabalho. Status: parcial.
+
+Permanências em n/d: COD, SAU, EGY, MAR. EGY: resumo de estudo NTA da CAPMAS e UNFPA, sem ano-base nem perfis.
+
+Países do painel com as quatro variáveis (consumo, renda do trabalho, poupança, transferências) no ano mais recente e status atualizado no registro, para decisão do autor: USA (2024), IND (2004).
+
+Acessos não concluídos: KOSIS (a tabela não carregou no navegador; o ano de 2024 foi conferido na divulgação oficial); CEPAL (verificação de segurança do site); CCP-UCR (documento não encontrado no endereço); UNU-WIDER, texto integral do WP 2019/24.
+
+Para o próximo dia (data de acesso mais antiga): IDN, AUS, RUS, GBR, SWE, POL, THA (acesso em 2026-12-21); depois MEX, IND, ARG (acesso em 2026-12-22, ordem de referencias.csv).
+Visto hoje no arquivo mestre, a verificar: RUS 2019, consumo / renda do trabalho, "RUS team (Sep 2026)".
+Perfis em data/raw/ não alterados.

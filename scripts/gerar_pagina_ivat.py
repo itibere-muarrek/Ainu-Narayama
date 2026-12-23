@@ -101,6 +101,7 @@ T = {
         "e_h": "E. Fontes",
         "e_li": [
             "UNIDO, INDSTAT 2026 (ISIC Rev. 4, divisões 13, 14 e 15), <a href='https://stat.unido.org/' target='_blank' rel='noopener'>stat.unido.org</a>.",
+            "Itália 2024: Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15). Coreia do Sul 2024: KOSIS, Mining and Manufacturing Survey (KSIC 13+14+15).",
             "China 2024: receita e emprego das empresas acima do porte mínimo (NBS); salário efetivamente pago (Public Eye, 2024).",
             "Japão 2024: METI, 経済構造実態調査 2025, 産業別統計表 (e-Stat). Costa Rica 2022: BCCR, matriz insumo-produto (CEPAL, repositório COU-MIP). Vietnã 2022: produção OCDE TiVA/TiM e salários UNIDO.",
             "Importações bilaterais: OCDE TiVA (2024). Emprego por região: IBGE, CEMPRE 2024. Câmbio: Banco Central do Brasil (SGS 3698).",
@@ -132,6 +133,7 @@ T = {
         "e_h": "E. Sources",
         "e_li": [
             "UNIDO, INDSTAT 2026 (ISIC Rev. 4, divisions 13, 14 and 15), <a href='https://stat.unido.org/' target='_blank' rel='noopener'>stat.unido.org</a>.",
+            "Italy 2024: Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15). South Korea 2024: KOSIS, Mining and Manufacturing Survey (KSIC 13+14+15).",
             "China 2024: revenue and employment of enterprises above designated size (NBS); wage actually paid (Public Eye, 2024).",
             "Japan 2024: METI, Economic Structure Survey 2025, tables by industry (e-Stat). Costa Rica 2022: BCCR input-output table (ECLAC SUT-IOT repository). Viet Nam 2022: OECD TiVA/TiM output and UNIDO wages.",
             "Bilateral imports: OECD TiVA (2024). Employment by region: IBGE, CEMPRE 2024. Exchange rate: Central Bank of Brazil (SGS 3698).",
@@ -143,6 +145,8 @@ T = {
 }
 UNIDO_LONGA = "UNIDO INDSTAT 2026, ISIC Rev. 4, divisões 13+14+15 (stat.unido.org, consulta de 21/12/2026)"
 EN = {
+    "Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15, atualizada em 30/09/2026), resultados de 2024; consulta de 23/12/2026": "Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15, updated 30 Sep 2026), 2024 results; accessed 23 Dec 2026",
+    "KOSIS, Mining and Manufacturing Survey (DT_1FS1101 e DT_1FS1104, KSIC 13+14+15, 10+ pessoas, atualizadas em 10/04/2026), resultados de 2024; consulta de 23/12/2026": "KOSIS, Mining and Manufacturing Survey (DT_1FS1101 and DT_1FS1104, KSIC 13+14+15, 10+ persons, updated 10 Apr 2026), 2024 results; accessed 23 Dec 2026",
     "UNIDO INDSTAT 2026": "UNIDO INDSTAT 2026",
     "METI, 経済構造実態調査 2025, 産業別統計表 第4表 (divisões JSIC 11 e 20), resultados de 2024": "METI, Economic Structure Survey 2025, tables by industry, table 4 (JSIC divisions 11 and 20), 2024 results",
     "BCCR, matriz insumo-produto 2022 (CEPAL, repositório COU-MIP)": "BCCR, input-output table 2022 (ECLAC SUT-IOT repository)",
@@ -260,6 +264,10 @@ def main() -> None:
     (PAGINA / "index.html").write_text(pagina(), encoding="utf-8")
     for a in ARQS:
         shutil.copyfile(REG / a, PAGINA / a)
+    # só as referências e os concorrentes delas; os demais países dependem da liberação do autor (22/12/2026)
+    reg = pd.read_csv(REG / "vp_si.csv", dtype=str, keep_default_na=False)
+    visiveis = set(pd.read_csv(REG / "paridade.csv").concorrente) | set(REFERENCIAS)
+    reg[reg.pais.isin(visiveis)].to_csv(PAGINA / "vp_si.csv", index=False, lineterminator="\n")
     mapa = RAIZ / "landing" / "ainu-systems" / "sitemap.xml"
     x = mapa.read_bytes().decode("utf-8")
     if "ainu.systems/ivat/" not in x:

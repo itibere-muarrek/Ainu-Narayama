@@ -1,0 +1,102 @@
+AGENTE IVAT — LOG DE 2026-12-23 (início 15:04)
+Setor: G2 calçados e vestuário (ISIC 13+14+15)
+
+varredura dos selecionados concluída em 2026-12-23
+(BRA, ITA, JPN, KOR, CRI: VP, SI, importações por origem e juros verificados; os valores nacionais de 2024 de ITA e KOR, item 2, não foram aplicados e aguardam decisão do autor)
+
+1. FONTES VERIFICADAS
+- UNIDO INDSTAT Rev. 4: "INDSTAT 2026, ISIC Revision 4", dat_ins 07 May 2026. Sem mudança. BRA 2023, ITA 2023, KOR 2023, JPN 2014 e CRI 2023 (CRI sem salários) iguais ao arquivo.
+- Coreia, KOSIS (tabelas DT_1FS1101 e DT_1FS1104, estabelecimentos com 10+ pessoas, atualizadas em 10/04/2026): 2023 igual ao valor da UNIDO; 2024 publicado. Ver item 2.
+- Itália, Eurostat (sbs_ovw_act, atualizada em 30/09/2026): 2023 igual ao valor da UNIDO; 2024 publicado. Ver item 2.
+- Brasil, IBGE PIA-Empresa: último ano 2024 (24/06/2026). CEMPRE (tabela 9509): último ano 2024 (25/06/2026), já em uso.
+- Japão, METI: a página do METI recusou o acesso (HTTP 403). Por busca, a pesquisa mais recente localizada é a de 2025 (resultados de 2024), já em uso.
+- Costa Rica, CEPAL COU-MIP: verificado na fonte. CRI_COU_2022.zip e CRI_MIP_2022.zip disponíveis; 2023, 2024 e 2025 não existem (HTTP 404). Site do BCCR reformulado em 08/2026; endereço antigo das contas nacionais fora do ar.
+- OCDE TiVA: publicada a versão 1.3 da edição 2026 (o arquivo usa a 1.2). Ver item 2. Na 1.2, os 425 pares dos cinco selecionados são iguais ao arquivo.
+- OCDE Financing SMEs Scoreboard (1.1): dados até 2025; BRA, ITA, KOR e CRI conferidos de 2019 a 2025, iguais ao arquivo (2018 não conferido). Japão: taxa de juros não consta na base; n/d.
+- Banco Central, SGS 3698: até 11/2026 (5,6645).
+- China, salário (Public Eye): nenhuma pesquisa nova localizada; segue a de 2024. Localizado estudo de 2025 encomendado pela Shein (208 fornecedores, salário por hora); não usado.
+- Vietnã, OCDE TiVA 1.3 (PROD): 2022 = 109.378,503 mi US$, igual ao arquivo.
+- Não reverificados hoje no conteúdo: NBS e MIIT (China), GSO/NSO (Vietnã). Valem os registros de 22/12.
+
+2. MUDANÇAS ENCONTRADAS NOS SELECIONADOS (não aplicadas)
+- Coreia 2024 (KOSIS), milhões de won: produção 17.971.156 + 18.078.397 + 3.587.560 = 39.637.113; salários 2.729.229 + 1.608.490 + 425.246 = 4.762.965; VP/SI 8,322 (2023: 8,503).
+- Itália 2024 (Eurostat), milhões de euros: produção 20.472,74 + 37.768,69 + 30.781,98 = 89.023,41; salários 2.699,64 + 4.600,59 + 3.649,58 = 10.949,81; VP/SI 8,130 (2023: 8,745).
+  Motivo de não aplicar: a fonte do arquivo para os dois países é a UNIDO, que ainda não publicou 2024.
+  Efeito calculado à parte, com os dois valores (arrecadação, mi US$): BRA 1.243,5 -> 1.237,1; ITA 509,4 -> 664,3; JPN 8.357,3 -> 8.274,7; KOR 288,7 -> 268,3; CRI sem mudança.
+- Brasil 2024 (PIA, tabela 10453, unidades locais, 1+ pessoas), mil reais: VBP 231.976.739; salários 36.146.374; razão 6,418. Mesma tabela em 2023 (1851): VBP 222.029.343; salários 34.490.210; razão 6,437.
+  A UNIDO 2023 traz 209.235.964 e 33.320.146 (6,280): a série da PIA não coincide com a da UNIDO.
+- OCDE TiVA 1.3, importações de 2024: 345 dos 425 pares revistos. Brasil–China 4.331,417 -> 4.342,299 mi US$. Na lista do Brasil entra o Paquistão e sai o Peru; nas demais, os mesmos países.
+  Motivo de não aplicar: a versão 1.2 está fixa em coletar_oecd.py e é a base comum dos demais arquivos da OCDE.
+  Efeito calculado à parte (arrecadação, mi US$): BRA 1.231,7; CRI 164,0; ITA 502,8; JPN 8.413,1; KOR 288,8.
+- Eurostat 2024, VP/SI de outros concorrentes (não aplicado): FRA 6,313; DEU 4,914; ESP 5,700; SWE 5,734; PRT 4,595; AUT 4,934; BEL 7,173; CZE 6,051; ROU 3,047.
+
+3. AMPLIAÇÃO (demais países do painel de 30) — ARQUIVOS ATUALIZADOS
+- data/ivat/raw/unido_indstat4_g2.csv: 22 linhas novas, UNIDO INDSTAT 2026.
+  Painel: SAU 2024, EGY 2021, PRY 2010, IRN 2021, MAR 2022 (só produção; salários n/d), AUS 2024, RUS 2023, CHL 2016, SWE 2023, THA 2011.
+  Concorrentes desses países: ARE 2023, KEN 2023, CAN 2024, MUS 2023, UZB 2023, HKG 2010, JOR 2021, DNK 2023, NOR 2019, FIN 2022, EST 2023, MYS 2022.
+- data/ivat/raw/importacoes_origem_g2.csv: 800 linhas.
+  COD, SAU, EGY, MAR, VNM, GBR: OCDE TiVA 1.2, 2024 (têm TiVA, mas não estão em oecd_bilateral.csv).
+  ETH e PRY: OCDE BTIGE, 2024. IRN: OCDE BTIGE, 2022; em 2023 e 2024 a base traz variação praticamente uniforme em todos os parceiros, e esses anos não foram usados.
+- Fora da base da UNIDO: COD, ETH, NGA, ZAF, KHM, TWN. ARG: sem dados do setor. África do Sul (Stats SA, relatório 30-02-03) e Argentina (INDEC): fontes nacionais procuradas, dados não obtidos hoje.
+- data/ivat/registro/vp_si.csv refeito: 40 -> 61 linhas; linhas anteriores iguais, exceto MAR (agora com produção de 2022). O campo "moeda" fica vazio nos países novos (lista fixa no script).
+- paridade.csv, paridade_resumo.csv e saida_territorial_BRA_G2.csv refeitos: conteúdo idêntico.
+
+4. SITUAÇÃO DOS PAÍSES DA AMPLIAÇÃO
+(cobertura = parte das importações da lista de 90% vinda de concorrentes com VP/SI; nos selecionados vai de 84,4% a 90,0%)
+país  VP/SI   ano   importações  concorrentes com dado  cobertura  sem dado
+SAU   6,954   2024  2024          6 de 6                90,7%
+AUS   5,498   2024  2024          9 de 9                90,6%
+MEX   4,683   2024  2024         11 de 12               89,9%      KHM
+RUS   9,801   2023  2024          7 de 7                90,6%
+SWE   5,817   2023  2024         18 de 19               89,5%      MMR
+GBR   4,707   2023  2024         14 de 16               88,0%      KHM, MAR
+DEU   5,051   2023  2024         15 de 19               85,8%      E_O, KHM, MAR, MMR
+FRA   5,980   2022  2024         15 de 17               87,0%      MAR, KHM
+IDN   9,253   2022  2024          6 de 7                86,0%      TWN
+IND   11,151  2022  2024         12 de 13               85,2%      NGA
+CHN   7,896   2024  2024         19 de 22               83,9%      TWN, KHM, MAR
+VNM   7,330   2022  2024          4 de 5                82,6%      TWN
+IRN   11,836  2021  2022          6 de 6                91,8%
+EGY   6,410   2021  2024          6 de 6                90,4%
+USA   5,628   2021  2024         12 de 13               88,1%      KHM
+POL   5,525   2021  2024         14 de 18               84,4%      MAR, MMR, KHM, E_O
+CHL   4,378   2016  2024          8 de 8                90,6%
+THA   6,765   2011  2024          9 de 11               86,4%      TWN, ARG
+PRY   7,593   2010  2024         10 de 10               90,7%
+MAR   n/d     2022  2024         11 de 11               90,2%      (salários n/d)
+ZAF   n/d     -     2024          8 de 8                91,1%
+ETH   n/d     -     2024          3 de 3                91,2%
+NGA   n/d     -     2024          4 de 4                91,0%
+ARG   n/d     -     2024          9 de 9                90,8%
+COD   n/d     -     2024          9 de 11               84,6%      ZAF, ZMB
+
+PARA O AUTOR DECIDIR — já com VP, SI e importações, VP/SI de 2022 a 2024 e cobertura na faixa dos selecionados (camadas 1 e 2):
+SAU, AUS, MEX, RUS, SWE, GBR, DEU, FRA, IDN, IND.
+A camada 3 (saída territorial) só existe para o Brasil. As colunas de referencias.csv não foram alteradas.
+
+Aviso: gerar_pagina_ivat.py mostra todas as linhas de vp_si.csv. Se a página for refeita com o arquivo atual, os países novos aparecem nela. A página não foi refeita hoje.
+
+5. TESTES
+- test_registro_vp_si.py: ok
+- test_paridade_equalizacao.py: ok
+- test_saida_territorial.py: ok
+
+6. CAMADA 2 — TOTAIS POR REFERÊNCIA (sem mudança)
+ref  VP/SI   importações (mi US$)  cobertura  concorrentes com dado  arrecadação (mi US$)
+BRA  6,280    5.816,3               87,6%      9 de 11                1.243,5  (R$ 6.701,6 mi)
+CRI  5,364      627,2               89,3%      8 de 9                   166,3
+ITA  8,745   24.743,4               84,4%      21 de 23                 509,4
+JPN  5,673   31.331,7               85,9%      6 de 8                 8.357,3
+KOR  8,503   18.754,3               90,0%      8 de 8                   288,7
+
+Sem commit e sem push.
+
+7. SEGUNDA RODADA (23/12) — decisão do autor: "Aplicar 2024" (Itália e Coreia)
+Os itens 2 (Coreia e Itália), 3 (arquivos idênticos) e 6 acima descrevem a primeira rodada; valem os valores abaixo.
+- Arquivo atualizado: data/ivat/raw/unido_indstat4_g2.csv, duas linhas:
+  ITA 2023 (UNIDO) -> 2024 (Eurostat): produção 89.023,41, salários 10.949,81, valor adicionado 26.002,06 milhões de euros; VP/SI 8,745 -> 8,130.
+  KOR 2023 (UNIDO) -> 2024 (KOSIS): produção 39.637.113, salários 4.762.965, valor adicionado 17.744.407 milhões de won; VP/SI 8,503 -> 8,322.
+- Camadas 1, 2 e 3 refeitas. Os 7 testes do IVAT passaram.
+- Camada 2, arrecadação (mi US$): BRA 1.243,5 -> 1.237,1 (R$ 6.701,6 -> 6.667,2 mi); CRI 166,3 sem mudança; ITA 509,4 -> 664,3; JPN 8.357,3 -> 8.274,7; KOR 288,7 -> 268,3. Cobertura sem mudança.
+- Não refeitas: planilha v3 e página restrita (ver aviso do item 4).
+- O texto fixo de fonte em saida_territorial.py não cita Eurostat nem KOSIS. Código não alterado.

@@ -1,0 +1,70 @@
+AGENTE TERRITORIAL DAS CADEIAS DE OIKOBIONOMIA — 23/12/2026 (primeira rodada; início 10:05, fim 10:25)
+
+1. POLOS VERIFICADOS (polos_cadeias.csv: 68 linhas; antes, 28)
+  BRA 20 polos (os mesmos de 22/12; vocação e status mantidos; parâmetros acrescentados)
+  JPN 20 polos novos: 10 províncias em nutrientes; 10 municípios em energia (5 em JSIC 28, 5 em JSIC 29)
+  ITA 24 polos novos: 10 províncias em nutrientes; 14 comuni em energia (5 por classe; Avezzano aparece em duas classes)
+  CRI e KOR: 2 linhas cada, em n/d (item 4)
+  Critério igual ao do Brasil: QL > 1 e maior número de ocupados na classe.
+
+2. PARÂMETROS PREENCHIDOS (valores por polo em polos_cadeias.csv)
+2.1 Brasil, nutrientes (10 polos)
+  Quantidade do resíduo: esgoto coletado e tratado em 2025 (9 polos), resíduos sólidos urbanos coletados, rebanho 2025.
+    Esgoto tratado, mil m³/ano: Curitiba 111.336,14; Uberaba 23.639,97; São Luís 11.423,80; Toledo 8.035,69; Paulínia 6.261,43;
+    São Joaquim da Barra 5.096,71; Araxá 4.602,47; Catalão 3.424,60; Candeias 1.480,95; Patos de Minas n/d
+  Tratamento: número de ETE e nível em Curitiba, São Luís, Araxá, Toledo e Candeias (nível n/d); remoção de DBO só em Curitiba (65% a 97%).
+  Controle sanitário: parâmetros verificados no efluente (8 polos; n/d em Araxá e Patos de Minas).
+  Energia: consumo elétrico do sistema de esgoto (9 polos). Demanda: área plantada 2025.
+  Destino: orgânicos domiciliares recuperados e compostagem (Curitiba 84 t; Paulínia 84 t; demais 0 t).
+  Alternativa convencional: importação de adubos (SH 31) por empresas do município em 2025, e massa em aterro ou lixão no município.
+    Maiores: São Luís 3.767.226,2 t; Candeias 1.944.113,0 t; Uberaba 1.317.096,9 t
+  Fontes: SINISA 2026 (ano 2025); IBGE PAM 2025 (5457) e PPM 2025 (3939); Comex Stat 2025 por município.
+2.2 Brasil, energia (10 polos)
+  Rotas de coleta: recebimento municipal de eletroeletrônicos (8 polos) e de pilhas e baterias (6 polos), SINISA 2025.
+  Reparo e recuperação: assalariados 2024 em CNAE 33.13-9, 38.3 e 43.21-5 (CEMPRE 9528).
+  Alternativa convencional: importação 2025 por empresas do município, SH 8541, 8504 e 8507.
+2.3 Japão
+  Nutrientes, QL em JSIC 1611+1612+1619 (METI 2025, pessoal em 1º/6/2025) e área cultivada em 15/7/2025 (MAFF).
+  Energia, QL em JSIC 28 e 29 e potência fotovoltaica FIT/FIP em 31/12/2025 por município.
+2.4 Itália
+  Nutrientes, QL em ATECO 20.15 por província (ISTAT ASIA 2024): Chieti 17,16; Cremona 14,46; Bologna 3,74; Verona 3,58; Ravenna 7,39;
+    Ferrara 9,56; Modena 2,78; Cuneo 3,31; Rovigo 9,78; Ragusa 9,18
+    Fertilizantes distribuídos 2024 (ISTAT); fração úmida e verde 2025 e lodos recebidos nas instalações biológicas 2025 (ISPRA).
+    Lodos recebidos, t: Ravenna 399.716; Verona 194.164; Cuneo 83.789; Rovigo 42.816; Modena 24.786; Bologna 1.128; demais 0
+  Energia, QL em ATECO 26.1, 27.1 e 27.2 por comune (ISTAT ASIA 2024); potência fotovoltaica por província em 31/12/2025 (GSE);
+    RAEE de coleta urbana por comune 2025 (ISPRA).
+
+3. STATUS
+  status_escala: nenhum atualizado; n/d em todos os polos (volume no raio e distância máxima não medidos).
+  status_circularidade: n/d em todos os polos (balanço de massa e energia incompleto).
+
+4. FICOU N/D
+  Todos: volume no raio de coleta, distância máxima, perdas no transporte e no processo, massa e contaminantes do lodo por polo.
+  Energia, todos: massa de módulos, inversores e baterias em fim de vida por polo.
+  JPN: resíduos, tratamento, controle sanitário, energia e água, destino e alternativa. ITA: tratamento, controle sanitário, energia e alternativa.
+  CRI: vocação por cantón não obtida; o site do INEC recusou o acesso automatizado. ARESEP tem tabela aberta de geração distribuída, ainda não lida.
+  KOR: vocação por 시군구 não obtida (KOSIS não consultado por tabela). Os anexos do KNREC (2024) abrem só depois de uma pesquisa de uso em
+    janela própria; não respondida. Em data.go.kr há lodo por estação em Incheon (2009 a 2025), ainda não lido.
+
+5. DEFINIÇÕES DOS DADOS
+  Valores brasileiros de resíduo são do município, não do raio de coleta; por isso volume_disponivel_raio segue n/d.
+  SINISA: declarado pelo prestador; o glossário admite volume tratado medido ou estimado na entrada da ETE.
+  SINISA, energia (GTE1016): o cabeçalho da planilha traz 1.000 m³/ano; o glossário traz 1.000 kWh/ano (usado).
+  Comex Stat por município: município do importador; SH de 4 dígitos (8541, 8504 e 8507 são mais amplos que a cadeia).
+  QL do Japão: base = pessoal da indústria de transformação; Brasil e Itália: base = total do emprego da fonte.
+  JSIC 28 e 29 no município são de 2 dígitos, mais amplos que as classes da cadeia. ISTAT 20.15 só sai por província; por comune, 3 dígitos.
+  Potência fotovoltaica da Itália é da província do comune.
+  Fontes novas não entraram em fontes_cadeias.csv (fora do escopo de edição deste agente); estão na coluna fonte de cada polo.
+
+6. TESTE
+  scripts/ivat/registro_cadeias.py: executado. test_registro_cadeias.py: ok. Nenhum script alterado; sem commit e sem push.
+
+7. VARREDURA E OUTROS PAÍSES
+  Varredura dos selecionados: não concluída (faltam CRI e KOR). Nenhum outro país coletado.
+  Países completos e compatíveis para decisão do autor: nenhum.
+
+8. PRÓXIMO SÁBADO (26/12/2026)
+  a) KOR: vocação por 시군구 (KOSIS 전국사업체조사), lodos (환경부 하수도통계; data.go.kr), geração distribuída.
+  b) CRI: geração distribuída (ARESEP), vocação por cantón (INEC ou CCSS), lodos (AyA, MINSA).
+  c) BRA: massa de lodo por ETE (prestadores dos dez municípios), relatórios de logística reversa 2025 (SINIR), Conab e MAPA.
+  d) JPN: lodo por província (国土交通省) e resíduos municipais (環境省). ITA: potência por comune (GSE Atlaimpianti), lodo produzido (ISPRA).

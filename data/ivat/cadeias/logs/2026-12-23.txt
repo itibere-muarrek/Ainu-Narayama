@@ -1,0 +1,73 @@
+AGENTE DAS CADEIAS DE OIKOBIONOMIA — 23/12/2026 (segunda rodada; início 16:01)
+
+1. COLETADO
+
+1.1 VP/SI das origens (nacionais_cadeias.csv, 7 linhas novas)
+  GBR 2024, milhões de libras (ONS, Annual Business Survey; SI = total employment costs, com contribuições do empregador; VP = turnover)
+      nutrientes (SIC 20.15): VP 1.466; SI 115; VP/SI 12,75
+      energia (SIC 26.1+27.1+27.2): VP 11.613; SI 2.835; VP/SI 4,10
+  MEX 2023, milhões de pesos (INEGI, Censos Económicos 2024; SI = remuneraciones menos contribuciones patronales a la seguridad social)
+      nutrientes (SCIAN 325310): VP 42.062,2; SI 2.284,3; VP/SI 18,41
+      energia (SCIAN 3344+3353+335910): VP 370.455,0; SI 76.172,1; VP/SI 4,86
+  TWN 2021, milhões de dólares de Taiwan (DGBAS, censo da indústria e serviços, tabelas 6 e 12)
+      nutrientes (肥料及氮化合物): VP 26.271,8; SI 2.103,9; VP/SI 12,49
+      energia (電子零組件 + 發電、輸電及配電機械 + 電池): VP 7.205.361,7; SI 820.272,4; VP/SI 8,78
+  BIH nutrientes 2024, milhões de euros (Eurostat SBS): VP 1,88; SI 0,15; VP/SI 12,53
+
+1.2 Polos da Coreia (polos_cadeias.csv: 17 linhas no lugar das 2 linhas KOR em n/d; total 83)
+  Vocação por província (시도), KOSIS 전국사업체조사 2024. Critério igual ao dos demais: QL > 1 e maior número de ocupados.
+  As somas das províncias fecham com o total nacional nas classes usadas (em KSIC 282 falta 1 pessoa: Jeju sob sigilo, X).
+  Nutrientes, 9 polos (só 9 províncias têm QL > 1): Jeolla do Sul 4,75; Chungcheong do Norte 2,96; Jeolla do Norte 2,89;
+    Gyeongsang do Norte 2,78; Chungcheong do Sul 2,74; Sejong 2,02; Ulsan 1,90; Gyeongsang do Sul 1,61; Jeju 1,26
+    Demanda: área cultivada em 2025 (KOSIS 농업면적조사).
+  Energia, 8 polos (até 5 por classe): Gyeonggi, Incheon, Busan, Gyeongsang do Sul, Chungcheong do Norte, Chungcheong do Sul,
+    Gyeongsang do Norte, Ulsan. Maior QL: Chungcheong do Norte em KSIC 282 (baterias), 9,41
+    Demanda: potência fotovoltaica de geração acumulada até 31/12/2024 (한국에너지공단, data.go.kr).
+
+1.3 Fontes (fontes_cadeias.csv, 7 linhas novas): GBR, MEX, TWN, CHN, SGP, CRI, KOR.
+
+2. RESULTADO DO CÁLCULO (paridade_cadeias.csv)
+  Cobertura das importações com VP/SI dos dois lados (antes > agora) | alíquota x importações, US$ milhões
+  BRA energia 94,9% > 96,2% | 1.055,9     BRA nutrientes 39,2% > 39,4% | 18,0
+  JPN energia 91,3% > 94,8% | 2.983,0     JPN nutrientes 81,3% > 83,6% | 239,6
+  KOR energia 81,0% > 82,4% | 1.455,5     KOR nutrientes 74,0% > 75,6% | 167,1
+  ITA energia 74,6% > 75,8% | 774,5       ITA nutrientes 43,0% > 43,3% | 57,3
+  CRI energia 86,0% > 90,5% | 24,5        CRI nutrientes 54,5% > 57,1% | 51,9
+
+3. FICOU N/D
+  CRI, VP/SI por classe: n/d confirmado na fonte. BCCR, Estadísticas empresariales 2005-2024 (Revec), publica massa salarial e ingressos
+    por classe CIIU e cantón só para micro, pequenas e médias; em 2012, 2610, 2710 e 2720 (2024) os valores estão quase todos sob
+    confidencialidade (x). Grandes empresas: só por seção. As duas linhas CRI com "*" (BCCR 2022) seguem em uso.
+  CRI, polos: vocação por cantón n/d (mesmo sigilo no número de trabalhadores). Geração distribuída: o serviço de dados da ARESEP
+    respondeu 404; a página da consulta carrega verificação reCAPTCHA e não foi usada.
+  CHN: o anuário do censo econômico 2023 (NBS, tabela 1-A-6) traz receita e pessoal ocupado por ramo, sem massa salarial. Segue a UNIDO 2015.
+    Receita 2023, 100 milhões de yuans | pessoal, 10 mil: adubos (262) 7.707,64 | 33,06; baterias (384) 21.736,97 | 104,71;
+    motores (381) 10.188,52 | 66,19; distribuição e controle (382) 36.754,84 | 186,42
+  SGP: SingStat só publica por agrupamento industrial; sem 2710 e 2720.
+  NLD, SVN, POL, FIN, ROU (energia): Eurostat mantém 27.2 sob sigilo de 2021 a 2024. CHE: salários de 27.2 sob sigilo.
+  RUS: o site do Rosstat não abriu (certificado não reconhecido). ISR: o site do CBS recusou a conexão.
+  MAR, EGY, SAU, QAT, IDN, VNM, THA: uma busca cada, sem VP e SI do setor. NGA e OMN: não coletados
+    (NGA: só o site foi testado; OMN: o endereço não respondeu).
+  KOR, polos: lodo por província ou município n/d. O arquivo de esgoto em data.go.kr (15169688) traz só amostra de 100 linhas por tabela.
+  Todos os polos: status_escala e status_circularidade seguem n/d.
+
+4. DEFINIÇÕES DOS DADOS
+  GBR: turnover, não produção; SI inclui contribuições do empregador. MEX: SI inclui prestações e participação nos lucros.
+  TWN: a classe 電子零組件 inclui semicondutores, circuitos impressos, optoeletrônicos e outros componentes.
+  KOR: base do QL = total do emprego (como Brasil e Itália). Província, não município.
+  KOR: a potência fotovoltaica é a de geração (발전) da linha total de cada província; não separa geração distribuída de usinas.
+  registro_cadeias.py grava data de acesso fixa (2026-12-22) nas linhas de VP/SI; a data real está na coluna nota de cada linha.
+
+5. TESTE
+  scripts/ivat/registro_cadeias.py: executado. test_registro_cadeias.py: ok. Nenhum script alterado; sem commit e sem push.
+
+6. VARREDURA E OUTROS PAÍSES
+  Varredura dos selecionados: não concluída (falta CRI em polos e geração distribuída; parâmetros de polos em BRA, JPN, KOR e ITA).
+  Nenhum outro país coletado como referência. Completos e compatíveis para decisão do autor: nenhum.
+
+7. PRÓXIMO DIA
+  a) VP/SI de RUS, MAR, EGY, NGA, SAU, ISR, OMN, QAT (nutrientes) e IDN, VNM, THA (energia).
+  b) CHN: massa salarial por ramo posterior a 2015 (anuário do trabalho, 中国劳动统计年鉴).
+  c) CRI: geração distribuída (ICE, MINAE) e lodos (AyA, MINSA).
+  d) KOR: 하수도통계 (lodo) e resíduos por província; potência fotovoltaica fora das usinas.
+  e) BRA: massa de lodo por ETE, Conab (entregas por UF), bioinsumos (MAPA).
