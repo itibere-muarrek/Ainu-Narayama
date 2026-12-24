@@ -94,7 +94,7 @@ def investimento_sobre_consumo(iso: str, ano_pop: int = 2024):
 
 
 def renda_trabalho(iso: str):
-    """(ano, perfil YL de 101 idades) no MESMO ano do IHC: do próprio arquivo (ETH, PRY, VNM, JPN, KOR) ou do perfil já coletado em
+    """(ano, perfil YL de 101 idades) no MESMO ano do IHC: do próprio arquivo (ETH, PRY, VNM, JPN, KOR e, desde 24/12/2026, IDN, RUS e USA) ou do perfil já coletado em
     data/raw/nta_perfis_C_YL_S.csv (src.nta_derivados) quando o ano coincide. None se não houver."""
     ih = serie(iso, "IHC")
     if ih is None:

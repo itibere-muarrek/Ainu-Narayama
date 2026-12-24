@@ -2,7 +2,8 @@
 Derivados da NTA pública (National Transfer Accounts, ntaccounts.org) com o motor do AINU.Systems.
 
 Fonte dos perfis: data/raw/nta_perfis_C_YL_S.csv (perfis por idade "Smooth Mean" de consumo C, renda do trabalho YL e poupança S; ver docs/nta_perfis_fonte.md).
-Exceções: as linhas de consumo e renda do trabalho do Japão (2019, IPSS v3.0) e da Coreia do Sul (2024, KOSIS) vêm de fontes nacionais, sem a suavização do portal; ver docs/nta_perfis_fonte.md.
+Exceções: EUA (2024), Rússia (2019) e a poupança do Japão (2019) vêm do arquivo mestre do NTA Lab; Irã, Reino Unido, Indonésia e Vietnã, do NTA
+Interactive Data Explorer (unidade do Explorer, não moeda local: só proporções e formas); as linhas de consumo e renda do trabalho do Japão (2019, IPSS v3.0) e da Coreia do Sul (2024, KOSIS) vêm de fontes nacionais, sem a suavização do portal; ver docs/nta_perfis_fonte.md.
 Os cortes etários vêm de src/config.py (composição de perfis) e a população por idade, do motor (UN WPP 2024, variante média). Nada daqui depende de arquivos
 fora do repositório.
 
@@ -31,7 +32,11 @@ NOME_NTA = {"ARG": "Argentina", "BRA": "Brazil", "CHN": "China", "FRA": "France"
             "RUS": "Russia", "SWE": "Sweden", "THA": "Thailand", "AUS": "Australia", "POL": "Poland", "ZAF": "South Africa",
             "IDN": "Indonesia", "DEU": "Germany", "CHL": "Chile",
             # incluída em 18/11/2026 (portal NTA, perfil de 2013, Smooth Mean; equipe do CCP-UCR)
-            "CRI": "Costa Rica"}
+            "CRI": "Costa Rica",
+            # incluídos em 24/12/2026 (NTA Interactive Data Explorer: Irã 2011, Reino Unido 2012, Vietnã 2012)
+            "IRN": "Iran", "GBR": "United Kingdom", "VNM": "Vietnam"}
+# países com perfil NTA na base setorial do IVAT (OCDE, bilateral de 21 países); os de 24/12/2026 não entram nela
+NOME_NTA_IVAT = {k: v for k, v in NOME_NTA.items() if k not in ("IRN", "GBR", "VNM")}
 
 
 def _ler() -> dict:
@@ -86,11 +91,11 @@ FAROL_IDADE_JOVEM_ATE = 25
 FAROL_IDADE_IDOSO_DESDE = 65
 
 
-# Etiópia, Paraguai e Vietnã (19/12/2026): têm C "Smooth Mean" no portal NTA, já em data/raw/nta_transferencias_ihc.csv
+# Etiópia e Paraguai (19/12/2026): têm C "Smooth Mean" no portal NTA, já em data/raw/nta_transferencias_ihc.csv
 # (docs/nta_transferencias_fonte.md), mas não em nta_perfis_C_YL_S.csv. Só o Fator_Alocativo os lê dali;
 # perfil(), o CFCc e as páginas de perfis continuam como estavam.
 ARQUIVO_TRANSFERENCIAS = Path(__file__).resolve().parent.parent / "data" / "raw" / "nta_transferencias_ihc.csv"
-FAROL_PAISES_EXTRA = ("ETH", "PRY", "VNM")
+FAROL_PAISES_EXTRA = ("ETH", "PRY")
 
 
 def _perfil_transferencias(iso: str, var: str):

@@ -14,7 +14,7 @@ sys.path.insert(0, str(RAIZ / "scripts" / "diretorio"))
 import coortes_motor
 from src.config import PAISES
 from src.indices import calcular_fator_alocativo, classificar_farol_alocativo
-from src.nta_derivados import CFCC_AGREGADO, FAROL_PAISES_EXTRA, NOME_NTA, cfcc_por_coorte, fluxo_etario_farol, perfil
+from src.nta_derivados import CFCC_AGREGADO, FAROL_PAISES_EXTRA, NOME_NTA, NOME_NTA_IVAT, cfcc_por_coorte, fluxo_etario_farol, perfil
 
 FICHAS = {f["iso"]: f for f in json.loads((RAIZ / "data" / "diretorio" / "publicavel" / "paises.json").read_text(encoding="utf-8"))}
 
@@ -88,8 +88,8 @@ def test_ajuste_das_fichas_e_idempotente():
 
 
 NOVOS_NTA = {  # incluídos em 18/11/2026 (portal NTA); participação (%) de Descendentes/Estruturadores/Ascendentes no consumo, população da ONU de 2025
-    "RUS": (2016, [23.9, 51.2, 24.9]), "SWE": (2006, [23.5, 44.9, 31.6]), "THA": (2017, [18.5, 53.1, 28.4]), "AUS": (2016, [22.3, 49.9, 27.8]),
-    "POL": (2012, [17.9, 51.3, 30.9]), "ZAF": (2005, [23.2, 61.1, 15.7]), "IDN": (2005, [25.0, 57.8, 17.1]), "DEU": (2008, [16.8, 49.4, 33.8]),
+    "RUS": (2019, [24.0, 51.3, 24.8]), "SWE": (2006, [23.5, 44.9, 31.6]), "THA": (2017, [18.5, 53.1, 28.4]), "AUS": (2016, [22.3, 49.9, 27.8]),
+    "POL": (2012, [17.9, 51.3, 30.9]), "ZAF": (2005, [23.2, 61.1, 15.7]), "IDN": (2012, [26.4, 55.7, 17.9]), "DEU": (2008, [16.8, 49.4, 33.8]),
     "CHL": (2018, [20.3, 56.4, 23.3]),
 }
 
@@ -114,9 +114,22 @@ def test_nove_paises_tem_a_poupanca_quando_o_portal_a_traz():
         assert perfil(iso, "S") is None, iso                             # o portal não tem poupança "Smooth Mean" desses países
 
 
+def test_sete_paises_de_24_12_2026():
+    """EUA, Rússia e poupança do Japão (NTA Lab); Irã, Reino Unido, Indonésia e Vietnã (NTA Explorer): ano, participação das coortes e farol."""
+    esperado = {"USA": (2024, [21.8, 47.2, 31.0], 0.943, "n"), "RUS": (2019, [24.0, 51.3, 24.8], 1.442, "+"), "IRN": (2011, [22.1, 59.4, 18.5], 3.077, "+"),
+                "GBR": (2012, [19.5, 48.8, 31.8], 0.978, "n"), "IDN": (2012, [26.4, 55.7, 17.9], 5.253, "+"), "VNM": (2012, [24.0, 56.6, 19.4], 3.809, "+")}
+    for iso, (ano, pct, fator, farol) in esperado.items():
+        assert perfil(iso, "C")[0] == perfil(iso, "YL")[0] == ano, iso
+        assert all(abs(a - b) < 0.1 for a, b in zip(cfcc_por_coorte(iso)["pct"], pct)), iso
+        fa = calcular_fator_alocativo(*fluxo_etario_farol(iso))
+        assert abs(fa - fator) < 0.001 and classificar_farol_alocativo(fa) == farol, (iso, fa)
+    assert perfil("USA", "S")[0] == 2024 and perfil("JPN", "S")[0] == 2019
+    assert set(NOME_NTA) - set(NOME_NTA_IVAT) == {"IRN", "GBR", "VNM"} and len(NOME_NTA_IVAT) == 21   # a base do IVAT não muda
+
+
 def test_fluxo_etario_farol_so_para_paises_com_perfil_nta():
     """Fator_Alocativo (integrado em 09/12/2026): NTA(0-25)/NTA(65+), LCD ponderado pela população, só para os
-    21 países com perfil NTA de consumo mais ETH, PRY e VNM (C do portal, 19/12/2026); os outros 6 ficam None
+    24 países com perfil NTA de consumo mais ETH e PRY (C do portal, 19/12/2026); os outros 4 ficam None
     (ver docs/definitions.md, seção 5)."""
     com_perfil = set(NOME_NTA.keys()) | set(FAROL_PAISES_EXTRA)
     for iso in PAISES:
@@ -143,7 +156,7 @@ def test_farol_reflete_a_estrutura_etaria_do_pais():
     assert calcular_fator_alocativo(nta_jovem, nta_idoso) > 10
 
 
-def test_pipeline_popula_farol_para_os_24_paises_com_perfil_nta():
+def test_pipeline_popula_farol_para_os_26_paises_com_perfil_nta():
     from src.data_pipeline import executar_pipeline_completo
 
     df = executar_pipeline_completo(2024).set_index("codigo")

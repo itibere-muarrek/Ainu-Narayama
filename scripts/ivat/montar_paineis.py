@@ -30,7 +30,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 from src.config import PAISES  # noqa: E402
-from src.nta_derivados import NOME_NTA  # noqa: E402
+from src.nta_derivados import NOME_NTA_IVAT  # noqa: E402
 
 RAW = RAIZ / "data" / "ivat" / "raw"
 OUT = RAIZ / "data" / "ivat" / "processed"
@@ -62,7 +62,7 @@ def painel_pais() -> pd.DataFrame:
     else:
         for c in ("confianca_interpessoal", "confianca_instituicoes", "ncii", "ano_wvs", "fonte_ncii"):
             p[c] = pd.NA
-    p["tem_nta"] = p.index.isin(list(NOME_NTA))
+    p["tem_nta"] = p.index.isin(list(NOME_NTA_IVAT))
     for c in ("ano_wgi", "ano_wvs"):
         p[c] = p[c].astype("Int64")
     return p.reset_index()

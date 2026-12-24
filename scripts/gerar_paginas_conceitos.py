@@ -263,8 +263,8 @@ PILARES = {  # sigla: (nome PT, nome EN, mede PT, mede EN, estado PT, estado EN)
     "NTAI": ("Transferência Intergeracional", "Intergenerational Transfer",
              "A escolha real que a sociedade faz entre futuro e presente: fluxo de transferências à coorte formadora frente à coorte idosa.",
              "The actual choice a society makes between future and present: flow of transfers to the formative cohort relative to the elderly cohort.",
-             "Implementado por proxy: Fator_Alocativo e Farol (+/n/−), 24 países com perfil NTA.",
-             "Implemented by proxy: Allocative Factor and Signal (+/n/−), 24 countries with NTA profiles."),
+             "Implementado por proxy: Fator_Alocativo e Farol (+/n/−), 26 países com perfil NTA.",
+             "Implemented by proxy: Allocative Factor and Signal (+/n/−), 26 countries with NTA profiles."),
     "NSII": ("Sustentabilidade Institucional", "Institutional Sustainability",
              "A qualidade institucional, o ideário cultural e a capacidade de execução do Pacto: a condição de execução para políticas de longo prazo.",
              "Institutional quality, cultural ideals and the capacity to execute the Pact: the condition of execution for long-term policies.",
@@ -289,7 +289,7 @@ TXT_F = {
         "h_inst": "Instrumentos que articulam os pilares", "inst": "Instrumento", "func": "Função",
         "instrumentos": [
             ("N*", "N* = √(NGII_Obs × Fator_Geracional)", "Métrica observável central da renovação geracional.", "Implementado (30 países)."),
-            ("Farol (Fator_Alocativo)", "C(0–25) / C(65+)", "Condicionante direto do N*: indica se a alocação favorece a coorte formadora (+) ou a idosa (−).", "Implementado por proxy (24 países)."),
+            ("Farol (Fator_Alocativo)", "C(0–25) / C(65+)", "Condicionante direto do N*: indica se a alocação favorece a coorte formadora (+) ou a idosa (−).", "Implementado por proxy (26 países)."),
             ("EIS (Equação de Isonomia Sistêmica)", "[I_HC(0–25) / C(65+)] × L × 1/(1 + λ)", "Instrumento diagnóstico operacional: identifica gargalos e orienta o IVAT.", "Calculado para 23 países; limiares ainda não calibrados (teste F8)."),
             ("IES (Índice de Equilíbrio Sistêmico)", "L × (NGII × NCII × NSII)^(1/3)", "Condição estrutural em que o N* opera; base do IVAT.", "Implementado: por país para 26 países e por setor para 24; teste F8 ainda não executado para o IES."),
         ],
@@ -313,7 +313,7 @@ TXT_F = {
         "h_inst": "Instruments that connect the pillars", "inst": "Instrument", "func": "Role",
         "instrumentos": [
             ("N*", "N* = √(NGII_Obs × Generational_Factor)", "Central observable metric of generational renewal.", "Implemented (30 countries)."),
-            ("Signal (Allocative Factor)", "C(0–25) / C(65+)", "Direct conditioner of N*: shows whether allocation favours the formative cohort (+) or the elderly (−).", "Implemented by proxy (24 countries)."),
+            ("Signal (Allocative Factor)", "C(0–25) / C(65+)", "Direct conditioner of N*: shows whether allocation favours the formative cohort (+) or the elderly (−).", "Implemented by proxy (26 countries)."),
             ("EIS (Systemic Isonomy Equation)", "[I_HC(0–25) / C(65+)] × L × 1/(1 + λ)", "Operational diagnostic instrument: identifies bottlenecks and guides the IVAT.", "Computed for 23 countries; thresholds not yet calibrated (test F8)."),
             ("IES (Systemic Equilibrium Index)", "L × (NGII × NCII × NSII)^(1/3)", "Structural condition in which N* operates; basis of the IVAT.", "Implemented: by country for 26 countries and by sector for 24; test F8 not yet run for the IES."),
         ],

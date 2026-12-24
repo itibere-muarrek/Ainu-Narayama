@@ -30,7 +30,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 from src.config import PAISES  # noqa: E402
-from src.nta_derivados import NOME_NTA  # noqa: E402
+from src.nta_derivados import NOME_NTA_IVAT  # noqa: E402
 
 PASTA = RAIZ / "data" / "ivat" / "raw"
 ANO_INICIAL = 2018
@@ -96,7 +96,7 @@ def main() -> None:
     if ultimo is None:
         raise SystemExit("TiVA sem importações: não há como montar o bilateral")
     linhas_bi = []
-    nta = sorted(NOME_NTA)
+    nta = sorted(NOME_NTA_IVAT)
     for i in range(0, len(nta), 7):  # 3 consultas de 7 países
         grupo = nta[i:i + 7]
         dados = consulta("tiva", f"IMGR.{'+'.join(grupo)}.{setores}..USD.A", f"startPeriod={ultimo}&endPeriod={ultimo}")

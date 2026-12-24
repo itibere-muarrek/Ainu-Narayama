@@ -22,7 +22,7 @@ from src.nta_transferencias import (ARQUIVO, capital_humano_por_crianca, fator_a
 
 def test_arquivo_bruto_tem_91_idades_e_24_paises():  # + GBR só com TGI (19/12/2026)
     linhas = ARQUIVO.read_text(encoding="utf-8").splitlines()[1:]
-    assert len(linhas) == 96  # + 3 linhas CTG (consumo no ano das transferências: CHL 1997, CHN 2009, DEU 2003; 19/12/2026)
+    assert len(linhas) == 99  # + YL de IDN 2005, RUS 2016 e USA 2011 (24/12/2026); + 3 linhas CTG (consumo no ano das transferências: CHL 1997, CHN 2009, DEU 2003; 19/12/2026)
     for ln in linhas:
         p = ln.split(";")
         v = [float(x) for x in p[6].split(",")]
@@ -32,10 +32,10 @@ def test_arquivo_bruto_tem_91_idades_e_24_paises():  # + GBR só com TGI (19/12/
 
 
 def test_consumo_coincide_com_o_arquivo_de_perfis_nos_mesmos_anos():
-    # JPN (IPSS 2019) e KOR (KOSIS 2024) usam anos mais novos no arquivo de perfis; os demais coincidem até o arredondamento
+    # JPN (IPSS 2019) e KOR (KOSIS 2024), e desde 24/12/2026 IDN, RUS, USA e VNM, usam anos mais novos no arquivo de perfis; os demais coincidem até o arredondamento
     for iso in paises("C"):
         p = perfil(iso, "C")
-        if p is None or iso in ("JPN", "KOR"):
+        if p is None or iso in ("JPN", "KOR", "IDN", "RUS", "USA", "VNM"):
             continue
         ano, c = serie(iso, "C")
         assert ano == p[0], iso

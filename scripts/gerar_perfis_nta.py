@@ -1,5 +1,5 @@
 """
-Gera a página pública "Perfis NTA por idade de 21 países" (PT/EN) e o JSON com os valores derivados.
+Gera a página pública "Perfis NTA por idade de 24 países" (PT/EN) e o JSON com os valores derivados.
 
 Saídas:
   landing/ainu-systems/perfis-nta/index.html
@@ -29,10 +29,11 @@ from src.config import COMPOSICAO_PERFIL_POR_PAIS, cortes_por_composicao
 from src.i18n import nome_pais
 from src.nta_derivados import cfcc_por_coorte, perfil
 
-HOJE = date(2026, 12, 5)
+HOJE = date(2026, 12, 24)
 PAGINA = RAIZ / "landing" / "ainu-systems" / "perfis-nta"
-PAISES = ["ARG", "AUS", "BRA", "CHL", "CHN", "CRI", "DEU", "FRA", "IDN", "IND", "ITA", "JPN", "KOR", "MEX", "NGA", "POL", "RUS", "SWE", "THA", "USA", "ZAF"]
-FONTE_NACIONAL = {"JPN": "IPSS (2019, v3.0)", "KOR": "KOSIS (2024)"}
+PAISES = ["ARG", "AUS", "BRA", "CHL", "CHN", "CRI", "DEU", "FRA", "GBR", "IDN", "IND", "IRN", "ITA", "JPN", "KOR", "MEX", "NGA", "POL", "RUS", "SWE", "THA", "USA", "VNM", "ZAF"]
+FONTE_NACIONAL = {"JPN": "IPSS (2019, v3.0)", "KOR": "KOSIS (2024)", "USA": "NTA Lab (US update, 04/2026)", "RUS": "NTA Lab (RUS team, 09/2026)",
+                  "GBR": "NTA Explorer", "IDN": "NTA Explorer", "IRN": "NTA Explorer", "VNM": "NTA Explorer"}
 EQUIPE = {"RUS": "M. Denisenko, V. Kozlov", "SWE": "N. Adjei, T. Lindh, G. Öberg", "CRI": "P. Jiménez-Fontana"}
 URL_CSV = "https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/data/raw/nta_perfis_C_YL_S.csv"
 URL_FONTES = "https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/nta_perfis_fonte.md"
@@ -181,13 +182,13 @@ CSS = """
 
 TEXTOS = {
     "pt": {
-        "titulo": "Perfis NTA por idade de 21 países | AINU.Systems",
-        "desc": "Consumo e renda do trabalho por idade de 21 países (National Transfer Accounts), parcela de cada coorte no consumo e janela de superávit do ciclo de vida. Estudo exploratório.",
+        "titulo": "Perfis NTA por idade de 24 países | AINU.Systems",
+        "desc": "Consumo e renda do trabalho por idade de 24 países (National Transfer Accounts), parcela de cada coorte no consumo e janela de superávit do ciclo de vida. Estudo exploratório.",
         "eyebrow": "National Transfer Accounts · Perfis por idade",
-        "h1": "Perfis NTA por idade de 21 países",
-        "lead": "Consumo e renda do trabalho por idade de 21 países, vindos do portal National Transfer Accounts (e, para o Japão e a Coreia do Sul, das fontes nacionais), com a parcela de cada coorte (Descendentes, Estruturadores e Ascendentes) no consumo e a janela do ciclo de vida em que a renda do trabalho supera o consumo.",
-        "aviso": "<strong>Estudo exploratório.</strong> Os perfis são os publicados pelas equipes nacionais, em moeda local nominal, com valores arredondados a 5 algarismos significativos. As parcelas por coorte e as janelas são <strong>estimativas</strong> do AINU.Systems (cortes etários por Perfil estrutural e população da ONU de 2025), sem revisão por pares.",
-        "a_h": "A. Cobertura", "a_p": "Países, anos e fontes. Os 10 países incluídos em 18/11/2026 (Rússia, Suécia, Tailândia, Austrália, Polônia, África do Sul, Indonésia, Alemanha, Chile e Costa Rica) usam o último ano disponível no portal.",
+        "h1": "Perfis NTA por idade de 24 países",
+        "lead": "Consumo e renda do trabalho por idade de 24 países, vindos do portal National Transfer Accounts (e, para o Japão e a Coreia do Sul, das fontes nacionais), com a parcela de cada coorte (Descendentes, Estruturadores e Ascendentes) no consumo e a janela do ciclo de vida em que a renda do trabalho supera o consumo.",
+        "aviso": "<strong>Estudo exploratório.</strong> Os perfis são os publicados pelas equipes nacionais, em moeda local nominal (Irã, Reino Unido, Indonésia e Vietnã: na unidade do NTA Explorer), com valores arredondados a 5 algarismos significativos. As parcelas por coorte e as janelas são <strong>estimativas</strong> do AINU.Systems (cortes etários por Perfil estrutural e população da ONU de 2025), sem revisão por pares.",
+        "a_h": "A. Cobertura", "a_p": "Países, anos e fontes. Os 10 países incluídos em 18/11/2026 (Rússia, Suécia, Tailândia, Austrália, Polônia, África do Sul, Indonésia, Alemanha, Chile e Costa Rica) usam o último ano disponível no portal. Em 24/12/2026 entraram Irã (2011), Reino Unido (2012) e Vietnã (2012) e foram atualizados Estados Unidos (2024), Rússia (2019), Indonésia (2012) e a poupança do Japão (2019).",
         "b_h": "B. Curvas por idade", "b_p": "Consumo C(a) e renda do trabalho YL(a) divididos pela média da renda do trabalho de 30 a 49 anos de cada país (prática usual da NTA), para comparar as formas entre moedas. As linhas tracejadas mostram os cortes etários dos coortes usados pelo AINU.Systems. Eixo horizontal: idade; valores acima de 2 são cortados.",
         "leg": '<span class="legenda"><i class="c"></i>consumo C <i class="y"></i>renda do trabalho YL <i class="k"></i>cortes dos coortes</span>',
         "c_h": "C. Quem consome: parcela de cada coorte", "c_p": "Participação (%) no consumo total (privado e público) de Descendentes, Estruturadores e Ascendentes: perfil NTA × população da ONU de 2025, com os cortes etários de cada país.",
@@ -197,10 +198,11 @@ TEXTOS = {
         "u_p": "As curvas por idade se leem como um fluxo em seis etapas: <strong>formação</strong> (a geração recebe renda e tempo da URSS estruturadora), <strong>vida produtiva</strong> (a formação converte-se em capacidade produtiva e renda), <strong>poupança</strong>, <strong>excedente</strong> (produção acima do consumo imediato e recursos tributáveis), <strong>sustentação</strong> (contribuições, tributos, fundos e instituições que atendem Ascendentes e demais beneficiários) e <strong>renovação</strong> (a geração formada constitui novas URSS e forma descendentes). A faixa de idades em que a renda do trabalho supera o consumo é a janela de excedente; o consumo acima da renda antes dela pertence à formação e, depois dela, à sustentação. A geração formada não sustenta apenas os próprios pais, e sem renovação a janela se estreita nas coortes seguintes. Os perfis desta página medem consumo e renda do trabalho; poupança, tempo de cuidado e constituição de novas URSS não são medidos aqui.",
         "e_h": "E. Fontes, atribuição e limites",
         "e_li": [
-            "<strong>Fonte:</strong> National Transfer Accounts Project, <a href='https://ntaccounts.org/' target='_blank' rel='noopener'>ntaccounts.org</a> (acessado em novembro de 2026), tipo \"Smooth Mean\". Para uso comparativo: Lee, R.; Mason, A. (eds.) (2011), <em>Population Aging and the Generational Economy</em>, Edward Elgar.",
+            "<strong>Fonte:</strong> National Transfer Accounts Project, <a href='https://ntaccounts.org/' target='_blank' rel='noopener'>ntaccounts.org</a> (acessado em novembro e dezembro de 2026), tipo \"Smooth Mean\". Para uso comparativo: Lee, R.; Mason, A. (eds.) (2011), <em>Population Aging and the Generational Economy</em>, Edward Elgar.",
             "<strong>Japão:</strong> consumo e renda do trabalho do IPSS (ano fiscal 2019, versão 3.0): National Institute of Population and Social Security Research (2025). <strong>Coreia do Sul:</strong> KOSIS, tabela DT_1NTA2003 (2024), por orientação da rede NTA.",
+            "<strong>NTA Lab</strong> (arquivo mestre por pessoa, acessado em 24/12/2026): Estados Unidos (2024), Rússia (2019) e poupança do Japão (2019, série JNTA, privada mais pública). <strong>NTA Interactive Data Explorer</strong> (acessado em 24/12/2026): Irã, Reino Unido, Indonésia e Vietnã.",
             "<strong>Equipes nacionais</strong> indicadas pelo portal: Rússia, M. Denisenko e V. Kozlov; Suécia, N. Adjei, T. Lindh e G. Öberg; Costa Rica, P. Jiménez-Fontana. Nos demais países o portal não indica a equipe no arquivo; citar o portal NTA.",
-            "<strong>Limites:</strong> perfil suavizado de um ano que pode diferir do ano da população; a última idade do perfil (80, 85, 90, 95 ou 100 anos) é estendida às idades acima; consumo total, sem separar privado e público; moeda local nominal; estimativas, não observações.",
+            "<strong>Limites:</strong> perfil suavizado de um ano que pode diferir do ano da população; a última idade do perfil (80, 85, 90, 95 ou 100 anos) é estendida às idades acima; consumo total, sem separar privado e público; moeda local nominal, ou a unidade do NTA Explorer em Irã, Reino Unido, Indonésia e Vietnã; estimativas, não observações.",
             "<strong>Costa Rica</strong> (2013): o perfil do portal, com a população da ONU de 2013 e cortes 0–22 / 23–60 / 61+, reproduz as participações do Paper 3 (31,5 / 56,2 / 12,3 %); a tabela acima usa a população de 2025, como nos demais países. Os arquivos originais do CCP-UCR não são redistribuídos.",
             "Correções ou pedidos de retirada de qualquer país: abra uma <em>issue</em> em <a href='https://github.com/itibere-muarrek/Ainu-Narayama/issues' target='_blank' rel='noopener'>github.com/itibere-muarrek/Ainu-Narayama</a>.",
         ],
@@ -210,13 +212,13 @@ TEXTOS = {
         "rodape": f"Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · Atualizado em {HOJE.day:02d}/{HOJE.month:02d}/{HOJE.year}.",
     },
     "en": {
-        "titulo": "NTA age profiles of 21 countries | AINU.Systems",
-        "desc": "Consumption and labor income by age for 21 countries (National Transfer Accounts), each cohort's share of consumption and the life-cycle surplus window. Exploratory study.",
+        "titulo": "NTA age profiles of 24 countries | AINU.Systems",
+        "desc": "Consumption and labor income by age for 24 countries (National Transfer Accounts), each cohort's share of consumption and the life-cycle surplus window. Exploratory study.",
         "eyebrow": "National Transfer Accounts · Age profiles",
-        "h1": "NTA age profiles of 21 countries",
-        "lead": "Consumption and labor income by age for 21 countries, from the National Transfer Accounts portal (and, for Japan and South Korea, from the national sources), with each cohort's share of consumption (Descendants, Structurers and Ascendants) and the life-cycle window in which labor income exceeds consumption.",
-        "aviso": "<strong>Exploratory study.</strong> The profiles are those published by the national teams, in nominal local currency, with values rounded to 5 significant digits. The cohort shares and windows are AINU.Systems <strong>estimates</strong> (age cut-offs by structural Profile and 2025 UN population), not peer reviewed.",
-        "a_h": "A. Coverage", "a_p": "Countries, years and sources. The 10 countries added on 18 Nov 2026 (Russia, Sweden, Thailand, Australia, Poland, South Africa, Indonesia, Germany, Chile and Costa Rica) use the latest year available in the portal.",
+        "h1": "NTA age profiles of 24 countries",
+        "lead": "Consumption and labor income by age for 24 countries, from the National Transfer Accounts portal (and, for Japan and South Korea, from the national sources), with each cohort's share of consumption (Descendants, Structurers and Ascendants) and the life-cycle window in which labor income exceeds consumption.",
+        "aviso": "<strong>Exploratory study.</strong> The profiles are those published by the national teams, in nominal local currency (Iran, United Kingdom, Indonesia and Vietnam: in the NTA Explorer unit), with values rounded to 5 significant digits. The cohort shares and windows are AINU.Systems <strong>estimates</strong> (age cut-offs by structural Profile and 2025 UN population), not peer reviewed.",
+        "a_h": "A. Coverage", "a_p": "Countries, years and sources. The 10 countries added on 18 Nov 2026 (Russia, Sweden, Thailand, Australia, Poland, South Africa, Indonesia, Germany, Chile and Costa Rica) use the latest year available in the portal. On 24 Dec 2026, Iran (2011), United Kingdom (2012) and Vietnam (2012) were added, and United States (2024), Russia (2019), Indonesia (2012) and Japan's saving (2019) were updated.",
         "b_h": "B. Age curves", "b_p": "Consumption C(a) and labor income YL(a) divided by each country's mean labor income at ages 30–49 (the usual NTA practice), so shapes can be compared across currencies. Dashed lines show the cohort age cut-offs used by AINU.Systems. Horizontal axis: age; values above 2 are clipped.",
         "leg": '<span class="legenda"><i class="c"></i>consumption C <i class="y"></i>labor income YL <i class="k"></i>cohort cut-offs</span>',
         "c_h": "C. Who consumes: each cohort's share", "c_p": "Share (%) of total consumption (private and public) of Descendants, Structurers and Ascendants: NTA profile × 2025 UN population, with each country's age cut-offs.",
@@ -226,10 +228,11 @@ TEXTOS = {
         "u_p": "The age curves read as a flow in six steps: <strong>formation</strong> (the generation receives income and time from the structuring URSS), <strong>working life</strong> (formation turns into productive capacity and income), <strong>saving</strong>, <strong>surplus</strong> (output above immediate consumption and taxable resources), <strong>support</strong> (contributions, taxes, funds and institutions that serve Ascendants and other beneficiaries) and <strong>renewal</strong> (the generation formed sets up new URSS and forms descendants). The range of ages in which labor income exceeds consumption is the surplus window; consumption above income before it belongs to formation and, after it, to support. The generation formed does not support only its own parents, and without renewal the window narrows in the following cohorts. The profiles on this page measure consumption and labor income; saving, care time and the setting up of new URSS are not measured here.",
         "e_h": "E. Sources, attribution and limits",
         "e_li": [
-            "<strong>Source:</strong> National Transfer Accounts Project, <a href='https://ntaccounts.org/' target='_blank' rel='noopener'>ntaccounts.org</a> (accessed November 2026), type \"Smooth Mean\". For comparative use: Lee, R.; Mason, A. (eds.) (2011), <em>Population Aging and the Generational Economy</em>, Edward Elgar.",
+            "<strong>Source:</strong> National Transfer Accounts Project, <a href='https://ntaccounts.org/' target='_blank' rel='noopener'>ntaccounts.org</a> (accessed November and December 2026), type \"Smooth Mean\". For comparative use: Lee, R.; Mason, A. (eds.) (2011), <em>Population Aging and the Generational Economy</em>, Edward Elgar.",
             "<strong>Japan:</strong> consumption and labor income from IPSS (fiscal year 2019, version 3.0): National Institute of Population and Social Security Research (2025). <strong>South Korea:</strong> KOSIS, table DT_1NTA2003 (2024), as advised by the NTA network.",
+            "<strong>NTA Lab</strong> (per capita master file, accessed 24 Dec 2026): United States (2024), Russia (2019) and Japan's saving (2019, JNTA series, private plus public). <strong>NTA Interactive Data Explorer</strong> (accessed 24 Dec 2026): Iran, United Kingdom, Indonesia and Vietnam.",
             "<strong>National teams</strong> listed by the portal: Russia, M. Denisenko and V. Kozlov; Sweden, N. Adjei, T. Lindh and G. Öberg; Costa Rica, P. Jiménez-Fontana. For the other countries the portal file does not name the team; cite the NTA portal.",
-            "<strong>Limits:</strong> smoothed profile of one year that may differ from the population year; the last age of the profile (80, 85, 90, 95 or 100) is extended to older ages; total consumption, private and public together; nominal local currency; estimates, not observations.",
+            "<strong>Limits:</strong> smoothed profile of one year that may differ from the population year; the last age of the profile (80, 85, 90, 95 or 100) is extended to older ages; total consumption, private and public together; nominal local currency, or the NTA Explorer unit for Iran, United Kingdom, Indonesia and Vietnam; estimates, not observations.",
             "<strong>Costa Rica</strong> (2013): the portal profile, with the 2013 UN population and cut-offs 0–22 / 23–60 / 61+, reproduces the shares in Paper 3 (31.5 / 56.2 / 12.3%); the table above uses the 2025 population, as for the other countries. The original CCP-UCR files are not redistributed.",
             "Corrections or removal requests for any country: open an issue at <a href='https://github.com/itibere-muarrek/Ainu-Narayama/issues' target='_blank' rel='noopener'>github.com/itibere-muarrek/Ainu-Narayama</a>.",
         ],
@@ -312,8 +315,8 @@ def main() -> None:
     (PAGINA / "index.html").write_text(pagina(linhas), encoding="utf-8")
     derivados = [{k: v for k, v in l.items() if k != "curvas_norm"} for l in linhas]
     (PAGINA / "perfis_nta_derivados.json").write_text(json.dumps(
-        {"gerado_em": HOJE.isoformat(), "fonte": "National Transfer Accounts Project (ntaccounts.org); IPSS (Japão); KOSIS (Coreia do Sul)",
-         "observacao": "Estimativas do AINU.Systems: cortes etários por Perfil e população da ONU de 2025; perfis em moeda local nominal, 5 algarismos significativos.",
+        {"gerado_em": HOJE.isoformat(), "fonte": "National Transfer Accounts Project (ntaccounts.org); IPSS (Japão); KOSIS (Coreia do Sul); NTA Lab (EUA, Rússia e poupança do Japão); NTA Interactive Data Explorer (IRN, GBR, IDN, VNM)",
+         "observacao": "Estimativas do AINU.Systems: cortes etários por Perfil e população da ONU de 2025; perfis em moeda local nominal (IRN, GBR, IDN e VNM na unidade do NTA Explorer), 5 algarismos significativos.",
          "paises": derivados}, ensure_ascii=False, indent=1), encoding="utf-8")
     mapa = RAIZ / "landing" / "ainu-systems" / "sitemap.xml"
     x = mapa.read_bytes().decode("utf-8")

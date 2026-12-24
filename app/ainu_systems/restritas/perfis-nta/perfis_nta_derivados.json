@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-05",
- "fonte": "National Transfer Accounts Project (ntaccounts.org); IPSS (Japão); KOSIS (Coreia do Sul)",
- "observacao": "Estimativas do AINU.Systems: cortes etários por Perfil e população da ONU de 2025; perfis em moeda local nominal, 5 algarismos significativos.",
+ "gerado_em": "2026-12-24",
+ "fonte": "National Transfer Accounts Project (ntaccounts.org); IPSS (Japão); KOSIS (Coreia do Sul); NTA Lab (EUA, Rússia e poupança do Japão); NTA Interactive Data Explorer (IRN, GBR, IDN, VNM)",
+ "observacao": "Estimativas do AINU.Systems: cortes etários por Perfil e população da ONU de 2025; perfis em moeda local nominal (IRN, GBR, IDN e VNM na unidade do NTA Explorer), 5 algarismos significativos.",
  "paises": [
   {
    "iso": "ARG",
@@ -180,26 +180,48 @@
    "fim_menos_corte_asc": -2
   },
   {
-   "iso": "IDN",
-   "ano_c_yl": 2005,
+   "iso": "GBR",
+   "ano_c_yl": 2012,
    "ano_poupanca": null,
-   "fonte": "Portal NTA",
+   "fonte": "NTA Explorer",
+   "equipe": null,
+   "composicao_perfis": "C80/D20",
+   "corte_descendentes_ate": 21,
+   "corte_ascendentes_desde": 60,
+   "cfcc_pct": [
+    19.5,
+    48.8,
+    31.8
+   ],
+   "ano_populacao": 2025,
+   "superavit": [
+    25,
+    57
+   ],
+   "inicio_menos_corte_desc": 4,
+   "fim_menos_corte_asc": -3
+  },
+  {
+   "iso": "IDN",
+   "ano_c_yl": 2012,
+   "ano_poupanca": null,
+   "fonte": "NTA Explorer",
    "equipe": null,
    "composicao_perfis": "B100",
    "corte_descendentes_ate": 18,
    "corte_ascendentes_desde": 55,
    "cfcc_pct": [
-    25.0,
-    57.8,
-    17.1
+    26.4,
+    55.7,
+    17.9
    ],
    "ano_populacao": 2025,
    "superavit": [
-    29,
-    57
+    27,
+    56
    ],
-   "inicio_menos_corte_desc": 11,
-   "fim_menos_corte_asc": 2
+   "inicio_menos_corte_desc": 9,
+   "fim_menos_corte_asc": 1
   },
   {
    "iso": "IND",
@@ -222,6 +244,28 @@
    ],
    "inicio_menos_corte_desc": 8,
    "fim_menos_corte_asc": 4
+  },
+  {
+   "iso": "IRN",
+   "ano_c_yl": 2011,
+   "ano_poupanca": null,
+   "fonte": "NTA Explorer",
+   "equipe": null,
+   "composicao_perfis": "B70/C30",
+   "corte_descendentes_ate": 19,
+   "corte_ascendentes_desde": 57,
+   "cfcc_pct": [
+    22.1,
+    59.4,
+    18.5
+   ],
+   "ano_populacao": 2025,
+   "superavit": [
+    33,
+    52
+   ],
+   "inicio_menos_corte_desc": 14,
+   "fim_menos_corte_asc": -5
   },
   {
    "iso": "ITA",
@@ -248,7 +292,7 @@
   {
    "iso": "JPN",
    "ano_c_yl": 2019,
-   "ano_poupanca": 2004,
+   "ano_poupanca": 2019,
    "fonte": "IPSS (2019, v3.0)",
    "equipe": null,
    "composicao_perfis": "D60/E40",
@@ -357,25 +401,25 @@
   },
   {
    "iso": "RUS",
-   "ano_c_yl": 2016,
+   "ano_c_yl": 2019,
    "ano_poupanca": null,
-   "fonte": "Portal NTA",
+   "fonte": "NTA Lab (RUS team, 09/2026)",
    "equipe": "M. Denisenko, V. Kozlov",
    "composicao_perfis": "C30/D70",
    "corte_descendentes_ate": 22,
    "corte_ascendentes_desde": 61,
    "cfcc_pct": [
-    23.9,
-    51.2,
-    24.9
+    24.0,
+    51.3,
+    24.8
    ],
    "ano_populacao": 2025,
    "superavit": [
     24,
-    55
+    56
    ],
    "inicio_menos_corte_desc": 2,
-   "fim_menos_corte_asc": -6
+   "fim_menos_corte_asc": -5
   },
   {
    "iso": "SWE",
@@ -423,24 +467,46 @@
   },
   {
    "iso": "USA",
-   "ano_c_yl": 2011,
-   "ano_poupanca": null,
-   "fonte": "Portal NTA",
+   "ano_c_yl": 2024,
+   "ano_poupanca": 2024,
+   "fonte": "NTA Lab (US update, 04/2026)",
    "equipe": null,
    "composicao_perfis": "C20/D80",
    "corte_descendentes_ate": 23,
    "corte_ascendentes_desde": 62,
    "cfcc_pct": [
-    22.7,
+    21.8,
     47.2,
-    30.1
+    31.0
    ],
    "ano_populacao": 2025,
    "superavit": [
-    29,
+    27,
     59
    ],
-   "inicio_menos_corte_desc": 6,
+   "inicio_menos_corte_desc": 4,
+   "fim_menos_corte_asc": -3
+  },
+  {
+   "iso": "VNM",
+   "ano_c_yl": 2012,
+   "ano_poupanca": null,
+   "fonte": "NTA Explorer",
+   "equipe": null,
+   "composicao_perfis": "B80/C20",
+   "corte_descendentes_ate": 19,
+   "corte_ascendentes_desde": 56,
+   "cfcc_pct": [
+    24.0,
+    56.6,
+    19.4
+   ],
+   "ano_populacao": 2025,
+   "superavit": [
+    23,
+    53
+   ],
+   "inicio_menos_corte_desc": 4,
    "fim_menos_corte_asc": -3
   },
   {

@@ -58,12 +58,12 @@ tinha a mesma cobertura mas exigia a renda do trabalho e misturava necessidade c
 
 Não faz parte do N_Base: é reportado à parte.
 
-**Cobertura: 24 dos 30 países** — os 21 com perfil NTA por idade simples (`src.nta_derivados.NOME_NTA`) mais ETH, PRY e VNM, cujo C do
-portal está em `data/raw/nta_transferencias_ihc.csv` (`FAROL_PAISES_EXTRA`). Os outros 6 (COD, EGY, GBR, IRN, MAR, SAU) ficam com
-farol `None` ("s/d") — lacuna documentada, não um valor estimado: o portal lista COD, EGY, IRN, MAR e GBR sem perfil de consumo
+**Cobertura: 26 dos 30 países** — os 24 com perfil NTA por idade simples (`src.nta_derivados.NOME_NTA`) mais ETH e PRY, cujo C do
+portal está em `data/raw/nta_transferencias_ihc.csv` (`FAROL_PAISES_EXTRA`). Os outros 4 (COD, EGY, MAR, SAU) ficam com
+farol `None` ("s/d") — lacuna documentada, não um valor estimado: o portal lista COD, EGY e MAR sem perfil de consumo
 total, e a Arábia Saudita não consta no portal. Os anos dos perfis são de 2004 (Índia) a 2024 (Coreia do Sul) e acompanham cada valor.
 
-Resultado de 2024: `+` em 18 países (de 1,10 na Suécia a 17,2 na Etiópia), `n` em EUA (1,02), Polônia (1,01) e França (0,97), `−`
+Resultado de 2024: `+` em 19 países (de 1,10 na Suécia a 17,2 na Etiópia), `n` em Polônia (1,01), Reino Unido (0,98), França (0,97) e EUA (0,94), `−`
 em Itália (0,73), Alemanha (0,68) e Japão (0,50). Valores altos (Etiópia, Nigéria) refletem o grande peso da população jovem.
 
 Implementação: `src.nta_derivados.fluxo_etario_farol` (C(0–25), C(65+)) alimenta `calcular_fator_alocativo` e
@@ -127,7 +127,7 @@ mas a zona de vários países muda com pequenas escolhas metodológicas.
 2. O proxy de migração (estoque de imigrantes, não nascimentos de mães imigrantes) difere da definição do texto.
 3. Testes F6 e F9 não foram executados e o F3 só de forma exploratória (14/11/2026, fora do script); F8 é parcial (só o EIS, sem o IES); F2, F5, F7 e F10 foram executados em 11/12/2026 com
    especificações e limiares definidos no mesmo dia, sem pré-registro externo. Ver [`testes_pqdf_n_estrela.md`](testes_pqdf_n_estrela.md).
-4. O Fator_Alocativo e o farol têm dado para 24 dos 30 países (consumo total C(0–25)/C(65+) do NTA); a versão líquida cobre 20 e o EIS, 23.
+4. O Fator_Alocativo e o farol têm dado para 26 dos 30 países (consumo total C(0–25)/C(65+) do NTA); a versão líquida cobre 20 e o EIS, 23.
    O IES está implementado em `src/ivat.py` (por país e por setor); o F8 do PQDF-N\* testa só o EIS.
 5. A composição de perfis é escolha do autor e fica fixa na simulação, mesmo quando a TFR muda muito.
 

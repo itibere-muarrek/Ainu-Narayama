@@ -93,8 +93,8 @@ def test_razao_de_suporte():
         obtido = (r.sr_2024, r.sr_2050_t, r.sr_2050_m, r.sr_2099_t, r.sr_2099_m)
         assert all(abs(a - b) < 0.0006 for a, b in zip(obtido, v)), (iso, obtido)
     assert contagem_suporte(sr.reset_index()) == {"total": 3, "antes": 3, "depois": 3, "hoje": 3}
-    # contagens citadas no texto da página para os 21 países
-    assert contagem_suporte(razao_suporte()) == {"total": 21, "antes": 20, "depois": 18, "hoje": 20}
+    # contagens citadas no texto da página para os 24 países
+    assert contagem_suporte(razao_suporte()) == {"total": 24, "antes": 23, "depois": 21, "hoje": 23}
 
 
 def test_cuidadores_por_80_mais_nos_30_paises():

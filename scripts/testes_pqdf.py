@@ -142,7 +142,7 @@ def _ic_rho(x, y, rng) -> tuple[float, float]:
 # ---------------------------------------------------------------- F2 validade convergente
 # Especificação (escrita antes de rodar, mas no mesmo dia: não é pré-registro externo). Medidas: TFR, NRR e crescimento populacional
 # 2024–2049 esperados com sinal positivo em relação ao N*; razão de dependência dos idosos (65+ ÷ 20–64) com sinal negativo. Três
-# especificações por medida (30 países; sem os 5 países de maior N*; só os 21 países com perfil NTA), correlação de postos de Spearman,
+# especificações por medida (30 países; sem os 5 países de maior N*; só os países com perfil NTA), correlação de postos de Spearman,
 # IC de 95% por bootstrap (2.000 reamostragens, semente fixa). 'Converge' = sinal esperado e IC sem o zero em pelo menos 2 das 3;
 # 'contrário' = sinal oposto com IC sem o zero em pelo menos 2 das 3; senão, indeterminado. F2 falha se alguma medida for 'contrária'
 # na maioria das especificações; passa só se todas convergirem. Limite estrutural: o N*_Obs usa nascimentos/óbitos e a razão

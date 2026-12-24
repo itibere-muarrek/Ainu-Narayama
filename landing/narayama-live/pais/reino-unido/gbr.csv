@@ -3,7 +3,9 @@ GBR,Reino Unido,n_estrela,observado,2024,0.9667
 GBR,Reino Unido,n_base,observado,2024,0.9345
 GBR,Reino Unido,ngii_obs,observado,2024,1.0134
 GBR,Reino Unido,fator_geracional,observado,2024,0.9222
+GBR,Reino Unido,fator_alocativo,observado,2024,0.9783
 GBR,Reino Unido,populacao_milhoes,observado,2024,69.138
+GBR,Reino Unido,farol,observado,2024,n
 GBR,Reino Unido,n_estrela,observado,1990,1.0434
 GBR,Reino Unido,n_estrela,observado,1995,1.0351
 GBR,Reino Unido,n_estrela,observado,2000,1.1591

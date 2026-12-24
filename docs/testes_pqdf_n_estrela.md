@@ -1,4 +1,4 @@
-# Testes F1–F10 do PQDF-N* — execução de 2026-12-19
+# Testes F1–F10 do PQDF-N* — execução de 2026-12-24
 
 > Sensibilidades, especificações e limiares (aprovados em 11/12/2026) definidos no mesmo dia da execução, não pré-registrados: valem como diagnóstico, não como confirmação nem refutação formal. Os testes não executados constam como tal.
 
@@ -54,12 +54,12 @@ Inércia × log(Pop_Base/Pop_Topo), 28 países com ajustes do autor: Spearman 0,
 
 | Versão do Fator_Alocativo | n | Coeficiente (posto) | IC95% | Sinal + nas exclusões | RMSE base → ampliado | Direção estável | Ganho | Falha |
 |---|---|---|---|---|---|---|---|---|
-| fa_farol | 24 | −0,03 | [−0,36; 0,33] | 17% | 2,86 → 3,02 | não | não | sim |
-| fa_liquido | 20 | 0,17 | [−0,10; 0,41] | 100% | 2,89 → 2,87 | não | sim | não |
-| fa_beneficios | 20 | −0,00 | [−0,56; 0,30] | 40% | 3,18 → 3,40 | não | não | sim |
+| fa_farol | 26 | −0,09 | [−0,40; 0,27] | 0% | 3,35 → 3,48 | não | não | sim |
+| fa_liquido | 20 | 0,17 | [−0,11; 0,41] | 100% | 2,89 → 2,87 | não | sim | não |
+| fa_beneficios | 20 | −0,00 | [−0,56; 0,29] | 40% | 3,18 → 3,40 | não | não | sim |
 
 Farol publicado × Farol líquido (referência): 9 de 20 países com o mesmo sinal; '+' no Farol e '−' no líquido: ARG, BRA, CHL, CRI, SWE.
-O Farol publicado (fa_farol = C(0-25)/C(65+)) falha neste critério: coeficiente −0,03, IC95% (−0,36 a 0,33), RMSE 2,86 → 3,02. O Farol é um indicador interpretativo que não altera o N*; o teste mede se ele acrescenta informação sobre o crescimento populacional, e esse não é o seu papel declarado.
+O Farol publicado (fa_farol = C(0-25)/C(65+)) falha neste critério: coeficiente −0,09, IC95% (−0,40 a 0,27), RMSE 3,35 → 3,48. O Farol é um indicador interpretativo que não altera o N*; o teste mede se ele acrescenta informação sobre o crescimento populacional, e esse não é o seu papel declarado.
 Perfis NTA de anos diferentes (de 1997 a 2017) com a população de 2024; n pequeno; o Fator_Alocativo líquido tem denominador próximo de zero em alguns países (África do Sul, Indonésia): por isso o teste usa postos. O Fator_Alocativo líquido e o de benefícios são versões de referência (transferências públicas), não publicadas como Farol.
 
 ## F8 — EIS (parcial)
