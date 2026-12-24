@@ -1,0 +1,114 @@
+AGENTE IVAT — LOG DE 2026-12-24 (início 15:04)
+Setor: G2 calçados e vestuário (ISIC 13+14+15)
+
+A varredura dos selecionados foi concluída em 2026-12-23. Hoje: conferência de edições novas e ampliação aos demais países.
+
+1. FONTES VERIFICADAS
+- UNIDO INDSTAT Rev. 4: "INDSTAT 2026, ISIC Revision 4", dat_ins 07 May 2026. Sem mudança.
+- Itália, Eurostat (sbs_ovw_act): atualizada em 30/09/2026; último ano 2024; salários iguais ao arquivo. Produção não reconferida hoje.
+- Brasil, IBGE: PIA-Empresa (tabela 10457) último ano 2024 (24/06/2026); CEMPRE (tabela 9509) último ano 2024 (25/06/2026). Sem mudança.
+- Japão, METI: em 23/12/2026 saiu a quarta apuração da pesquisa de 2025. É a pesquisa transversal de empresas (vendas por seção de atividade), não a pesquisa de estabelecimentos industriais usada no arquivo. A desta última continua a de 29/07/2026 (resultados de 2024), já em uso.
+- Costa Rica, CEPAL COU-MIP: último ano 2022 (COU e MIP); 2023, 2024 e 2025 não existem (HTTP 404). Sem mudança.
+- OCDE TiVA 1.2, importações de 2024: os 425 pares dos cinco selecionados iguais ao arquivo. A versão 1.3 segue sendo a mais recente (não aplicada; ver log de 23/12).
+- OCDE Financing SMEs Scoreboard (1.1): dados até 2025. Sem ano novo; valores não comparados hoje.
+- Banco Central, SGS 3698: até 11/2026 (5,6645). Sem mudança.
+- China, salário (Public Eye): só busca na internet; nenhuma pesquisa nova localizada; segue a de 2024.
+- Não reverificados hoje no conteúdo: KOSIS (Coreia), NBS e MIIT (China), GSO/NSO (Vietnã). Valem os registros de 22 e 23/12.
+
+2. MUDANÇAS NOS SELECIONADOS
+- Nenhum valor novo nos cinco países.
+- Dois concorrentes que estavam em n/d passaram a ter dado (item 3): Nigéria (Brasil e Itália) e Taiwan (Costa Rica).
+
+3. ARQUIVO ATUALIZADO: data/ivat/raw/unido_indstat4_g2.csv (1 linha trocada, 4 novas; fonte nacional em todas)
+- Marrocos 2024 (HCP, Comptes nationaux provisoires 2025, quadro de recursos e empregos de 2024, ramo CB0), milhões de dirhams:
+  produção 63.419; salários brutos 7.391; valor adicionado 27.514; VP/SI 8,581.
+  Substitui a linha da UNIDO de 2022, que só tinha produção (63.393,6) e valor adicionado (19.276,7).
+- Taiwan 2024 (MOEA, relatório do censo de operação das fábricas, tabela 6-1), mil dólares de Taiwan:
+  receita operacional 299.002.146 + 46.768.331 + 38.443.135 = 384.213.612; salários 47.196.459 + 11.682.441 + 11.565.820 = 70.444.720; VP/SI 5,454.
+  A tabela publica receita operacional, não valor da produção.
+- Nigéria 2012 (NBS, relatório do setor manufatureiro 2010-2012, tabelas 2.0 e 5.0, setor formal), mil nairas:
+  produção 1.652.840.709; remuneração dos empregados 400.453.696; VP/SI 4,127.
+- Etiópia 2010/11 (CSA, pesquisa de indústrias grandes e médias, tabelas 4.11 e 4.24), mil birr:
+  produção 1.433.521 + 405.358 + 3.410.512 = 5.249.391; salários 193.076 + 55.968 + 187.403 = 436.447; VP/SI 12,028. Gravada como 2011.
+- Argentina 2023 (INDEC, quadro de oferta e utilização 2023), só produção: 3.741.361 milhões de pesos. Salários do setor não constam do quadro: n/d.
+
+4. PROCURADOS E NÃO OBTIDOS (n/d mantido)
+- África do Sul: o relatório da Stats SA (30-02-03, 2021) existe, mas o site bloqueia acesso automatizado. Não obtido.
+- RD Congo, Camboja e Mianmar: busca sem tabela de produção e salários do setor.
+- Argentina, salários do setor: não localizados.
+
+5. SITUAÇÃO DOS PAÍSES DA AMPLIAÇÃO (cobertura = importações vindas de concorrentes com VP/SI)
+país  VP/SI   ano   com dado   cobertura   23/12    sem dado
+SAU   6,954   2024   6 de 6    90,7%       90,7%
+MAR   8,581   2024  11 de 11   90,2%       90,2%    (VP/SI era n/d)
+AUS   5,498   2024   9 de 9    90,6%       90,6%
+MEX   4,683   2024  11 de 12   89,9%       89,9%    KHM
+CHN   7,896   2024  21 de 22   89,1%       83,9%    KHM
+RUS   9,801   2023   7 de 7    90,6%       90,6%
+GBR   4,707   2023  15 de 16   89,1%       88,0%    KHM
+SWE   5,817   2023  18 de 19   89,5%       89,5%    MMR
+DEU   5,051   2023  16 de 19   86,8%       85,8%    E_O, KHM, MMR
+FRA   5,980   2022  16 de 17   89,5%       87,0%    KHM
+IDN   9,253   2022   7 de 7    91,5%       86,0%
+IND  11,151   2022  13 de 13   90,8%       85,2%
+VNM   7,330   2022   5 de 5    91,1%       82,6%
+EGY   6,410   2021   6 de 6    90,4%       90,4%
+IRN  11,836   2021   6 de 6    91,8%       91,8%
+USA   5,628   2021  12 de 13   88,1%       88,1%    KHM
+POL   5,525   2021  15 de 18   86,6%       84,4%    MMR, KHM, E_O
+CHL   4,378   2016   8 de 8    90,6%       90,6%
+NGA   4,127   2012   4 de 4    91,0%       91,0%    (VP/SI era n/d)
+ETH  12,028   2011   3 de 3    91,2%       91,2%    (VP/SI era n/d)
+THA   6,765   2011  10 de 11   89,3%       86,4%    ARG
+PRY   7,593   2010  10 de 10   90,7%       90,7%
+ARG   n/d     2023   9 de 9    90,8%       90,8%    (salários n/d)
+ZAF   n/d     -      8 de 8    91,1%       91,1%
+COD   n/d     -      9 de 11   84,6%       84,6%    ZAF, ZMB
+
+PARA O AUTOR DECIDIR — com VP, SI e importações, VP/SI de 2022 a 2024 e cobertura a partir da faixa dos selecionados (camadas 1 e 2):
+já listados em 23/12: SAU, AUS, MEX, RUS, SWE, GBR, DEU, FRA, IDN, IND.
+novos hoje: MAR, CHN, VNM.
+A camada 3 só existe para o Brasil. As colunas de referencias.csv não foram alteradas.
+
+6. CAMADAS REFEITAS
+- vp_si.csv: 5 linhas mudaram (ARG, ETH, MAR, NGA, TWN), as demais iguais. O campo "data" segue 2026-12-23, fixo no script; a data da consulta está na fonte. Moeda vazia em ETH e MAR (lista fixa no script).
+- paridade.csv e paridade_resumo.csv: mudaram só as linhas de Nigéria, Taiwan e o ano da Argentina.
+- saida_territorial_BRA_G2.csv: idêntico.
+- Planilha v3 e página restrita: não refeitas.
+
+7. TESTES
+- test_registro_vp_si.py: ok
+- test_paridade_equalizacao.py: ok
+- test_saida_territorial.py: ok
+
+8. CAMADA 2 — TOTAIS POR REFERÊNCIA
+ref  VP/SI   importações (mi US$)  cobertura (23/12)   concorrentes com dado  arrecadação (mi US$)
+BRA  6,280    5.816,3               88,9% (87,6%)      10 de 11               1.237,1  (R$ 6.667,2 mi)
+CRI  5,364      627,2               90,5% (89,3%)       9 de 9                  166,4  (era 166,3)
+ITA  8,130   24.743,4               85,9% (84,4%)      22 de 23                 664,3
+JPN  5,673   31.331,7               85,9% (85,9%)       6 de 8                8.274,7
+KOR  8,322   18.754,3               90,0% (90,0%)       8 de 8                  268,3
+Alíquotas novas: Nigéria 0% (Brasil e Itália); Taiwan 1,6% (Costa Rica).
+
+Sem commit e sem push.
+
+9. SEGUNDA RODADA (24/12) — decisão do autor: "Liberar os três" (Marrocos, China e Vietnã)
+O item 5 (colunas de referencias.csv) descreve a primeira rodada; vale o que segue.
+- data/ivat/registro/referencias.csv: MAR, CHN e VNM com ativo, completo_compativel e liberado_pelo_autor = sim. São 8 referências ativas.
+- Camadas 1, 2 e 3 refeitas. Camada 2 das novas referências:
+ref  VP/SI   importações (mi US$)  cobertura  concorrentes com dado  arrecadação (mi US$)
+CHN  7,896   33.328,4               89,1%      21 de 22               1.288,7
+MAR  8,581    3.167,6               90,2%      11 de 11                  18,4
+VNM  7,330   20.525,6               91,1%       5 de 5                1.363,6
+- Os cinco selecionados: sem mudança. Camada 3 (Brasil): idêntica.
+- Os 7 testes do IVAT e o das cadeias passaram.
+- Página restrita do IVAT não refeita: a lista de países e os textos ("Países iniciais") são fixos em scripts/gerar_pagina_ivat.py.
+- Sem commit e sem push.
+
+10. TERCEIRA RODADA (24/12) — decisão do autor: "Sim, incluir" (os três na página restrita do IVAT)
+- scripts/gerar_pagina_ivat.py: Marrocos, China e Vietnã na lista de referências; frase "Países incluídos em 24/12/2026: Marrocos, China e Vietnã."; fontes de Marrocos, Taiwan, Nigéria e Argentina; versões em inglês. "Países iniciais" mantido.
+- scripts/ivat/registro_vp_si.py: data do registro 2026-12-24 (o item 6 descreve a primeira rodada); moedas de MAR, MYS e THA. Fórmulas sem mudança.
+- Página restrita refeita (app/ainu_systems/restritas/ivat/). Testes do IVAT, das cadeias e do site passaram.
+- Sem commit e sem push: a página no ar não mudou.
+
+11. Commit e push do IVAT em 24/12, por ordem do autor ("Commit e push"). As linhas "Sem commit e sem push" acima descrevem as rodadas anteriores.

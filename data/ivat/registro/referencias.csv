@@ -13,8 +13,8 @@ PRY,Paraguai,ampliacao,nao,nao,nao
 MEX,México,ampliacao,nao,nao,nao
 ZAF,África do Sul,ampliacao,nao,nao,nao
 IRN,Irã,ampliacao,nao,nao,nao
-MAR,Marrocos,ampliacao,nao,nao,nao
-VNM,Vietnã,ampliacao,nao,nao,nao
+MAR,Marrocos,ampliacao,sim,sim,sim
+VNM,Vietnã,ampliacao,sim,sim,sim
 IDN,Indonésia,ampliacao,nao,nao,nao
 IND,Índia,ampliacao,nao,nao,nao
 AUS,Austrália,ampliacao,nao,nao,nao
@@ -26,6 +26,6 @@ GBR,Reino Unido,ampliacao,nao,nao,nao
 SWE,Suécia,ampliacao,nao,nao,nao
 FRA,França,ampliacao,nao,nao,nao
 DEU,Alemanha,ampliacao,nao,nao,nao
-CHN,China,ampliacao,nao,nao,nao
+CHN,China,ampliacao,sim,sim,sim
 POL,Polônia,ampliacao,nao,nao,nao
 THA,Tailândia,ampliacao,nao,nao,nao
