@@ -14,6 +14,7 @@ D.update({
 'Framework Narayama: os cinco pilares': 'Narayama Framework: the five pillars', 'URSS: Unidade de Reprodução Social Sustentável': 'URSS: Sustainable Social Reproduction Unit',
 'Circularidade: economia e ecologia são um mesmo ciclo': 'Circularity: economy and ecology are one and the same cycle', '← Voltar à página inicial': '← Back to the home page',
 'Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · 20/12/2026.': 'Itiberê L. G. C. Muarrek · AINU.Systems Research (independent research) · 20 Dec 2026. English text translated from the Portuguese original.',
+'Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · 24/12/2026.': 'Itiberê L. G. C. Muarrek · AINU.Systems Research (independent research) · 24 Dec 2026. English text translated from the Portuguese original.',
 'País': 'Country', 'Retorno:': 'Return:', 'Read in English': 'Ler em português',
 # circularidade
 'RASCUNHO · Circularidade: economia e ecologia são um mesmo ciclo | AINU.Systems': 'DRAFT · Circularity: economy and ecology are one and the same cycle | AINU.Systems',

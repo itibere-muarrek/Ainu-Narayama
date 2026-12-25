@@ -26,7 +26,7 @@ RAIZ = AQUI.parents[1]
 FONTE = RAIZ / "site_ainu"
 SITE = RAIZ / "landing" / "ainu-systems"
 URL = "https://ainu.systems/"
-DATA = date(2026, 12, 20)  # data desta versão das páginas (sitemap); atualizar ao publicar mudança de conteúdo
+DATA = date(2026, 12, 25)  # data desta versão das páginas (sitemap); atualizar ao publicar mudança de conteúdo
 CONCEITOS = ("indice-narayama", "urss", "circularidade", "framework")
 R = runpy.run_path(str(Path(__file__).resolve().parent / "restringir.py"), run_name="restringir")   # páginas restritas (21/12/2026)
 SECOES = ("contribuicao", "pressao", "pesquisa", "simulacoes")

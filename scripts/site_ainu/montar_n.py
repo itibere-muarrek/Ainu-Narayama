@@ -87,7 +87,7 @@ details {{ margin:1rem 0; }} summary {{ cursor:pointer; color:var(--sky); font-w
 <ul><li><a href="https://ainu.systems/papers/indice-narayama/">Paper 2: Por que o Índice Narayama?</a></li>
 <li><a href="../urss/index.html">URSS: Unidade de Reprodução Social Sustentável</a></li><li><a href="../circularidade/index.html">Circularidade: economia e ecologia são um mesmo ciclo</a></li><li><a href="../framework/index.html">Framework Narayama: os cinco pilares</a></li></ul>
 </article></main>
-<footer><p>Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · 20/12/2026. <a href="../index.html">← Voltar à página inicial</a></p></footer>
+<footer><p>Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · 24/12/2026. <a href="../index.html">← Voltar à página inicial</a></p></footer>
 </body></html>'''
 html = html.replace('class="g"', 'style="border-top:3px solid #1B6CA8"')
 gravar(SAIDA / 'indice-narayama' / 'index.html', html, encoding='utf-8'); print(len(html))

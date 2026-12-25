@@ -33,7 +33,7 @@ from src.i18n import nome_pais, nome_zona  # noqa: E402
 
 SITE = RAIZ / "landing" / "ainu-systems"
 BASE = "https://ainu.systems"
-HOJE = date(2026, 12, 20)
+HOJE = date(2026, 12, 24)
 AUTOR = "Itiberê L. G. C. Muarrek"
 GITHUB = "https://github.com/itibere-muarrek/Ainu-Narayama/blob/main"
 from src.registro_n import como_dataframe  # noqa: E402
