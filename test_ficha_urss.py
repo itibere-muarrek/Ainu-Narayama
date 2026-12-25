@@ -1,5 +1,5 @@
 """
-Testes de src/ficha_urss.py contra os valores da ficha aprovada (05/12/2026).
+Testes de src/ficha_urss.py contra os valores da ficha aprovada (05/12/2026); Itália com o perfil de 2023 desde 25/12/2026 (ordem do autor).
 Rodar da raiz do repositório:  python test_ficha_urss.py
 """
 
@@ -7,7 +7,7 @@ from src import ficha_urss as U
 
 # país: (empregos por adulto, empregos por 1, 2 e 3 filhos, anos de trabalho adulto para 1, 2 e 3 filhos)
 APROVADO = {
-    "ITA": ("0.21", ("0.19", "0.37", "0.56"), ("15.1", "30.3", "45.4")),
+    "ITA": ("0.21", ("0.19", "0.37", "0.56"), ("15.7", "31.4", "47.2")),
     "JPN": ("0.28", ("0.26", "0.53", "0.79"), ("12.7", "25.3", "38.0")),
     "KOR": ("0.25", ("0.31", "0.63", "0.94"), ("20.0", "40.0", "60.0")),
     "CRI": ("0.25", ("0.20", "0.40", "0.61"), ("14.6", "29.2", "43.9")),
@@ -31,14 +31,14 @@ def test_lacunas_ficam_vazias():
 # país: (avulso, investido por filho, fica com 3 filhos, parte com 1 filho) na unidade do perfil NTA.
 # Recalculado em 08/12/2026 com a parte da família medida (antes: 48% e a faixa simulada de 48% a 61,4%).
 CONTAS = {
-    "ITA": (23736, (9421, 9421), (19208, 19208), (20, 20)),
+    "ITA": (30444, (11606, 11606), (26070, 26070), (19, 19)),
     "JPN": (4397779, (1057582, 1057582), (5622814, 5622814), (12, 12)),
     "KOR": (39305, (17243, 17243), (26880, 26880), (22, 22)),
     "CRI": (5077, (2175, 2175), (3629, 3629), (21, 21)),
 }
 # país: (renda, consumo, déficit do idoso, % coberta, déficit / renda de um adulto)
 IDOSO = {
-    "ITA": (1551, 20743, 19193, "7.5", "0.81"),
+    "ITA": (3496, 27438, 23943, "12.7", "0.79"),
     "JPN": (498014, 3798703, 3300689, "13.1", "0.75"),
     "KOR": (7487, 26545, 19058, "28.2", "0.48"),
     "CRI": (668, 4429, 3761, "15.1", "0.74"),

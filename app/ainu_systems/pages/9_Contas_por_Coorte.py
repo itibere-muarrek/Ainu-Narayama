@@ -94,7 +94,7 @@ TEXTOS = {
                    "- **Simulado:** parcela dos adultos que teve filho (Itália 77%, Japão 72%, Coreia do Sul 87%, Costa Rica 86%), com a mesma renda, tributos e recebimentos por pessoa. "
                    "A transferência privada aos Descendentes e a transferência pública à família são atribuídas aos adultos com filhos.\n"
                    "- **Horas:** Itália, ISTAT (horas de 2014) a € 7,45 por hora; Coreia do Sul, saldo das contas de tempo de 2024. Japão e Costa Rica: n/d (na comparação a dois preços, simuladas).\n"
-                   "- A renda de ativos não entra. Os anos diferem entre países e da ficha econômica da URSS (Itália 2008). Não comparar níveis entre moedas.\n"
+                   "- A renda de ativos não entra. Os anos diferem entre países. Não comparar níveis entre moedas.\n"
                    "- A taxa de fecundidade da Costa Rica (1,12) vem do INEC via imprensa; a ONU estima 1,31 para 2025."),
         "fontes": "Fontes: ",
     },
@@ -168,7 +168,7 @@ TEXTOS = {
                    "- **Simulated:** share of adults who had a child (Italy 77%, Japan 72%, South Korea 87%, Costa Rica 86%), with the same income, taxes and receipts per person. "
                    "Private transfers to Descendants and the public family transfer are assigned to adults with children.\n"
                    "- **Hours:** Italy, ISTAT (2014 hours) at €7.45 per hour; South Korea, net balance of the 2024 time accounts. Japan and Costa Rica: n/a (simulated in the two-price comparison).\n"
-                   "- Asset income is not included. Years differ across countries and from the URSS economic sheet (Italy 2008). Do not compare levels across currencies.\n"
+                   "- Asset income is not included. Years differ across countries. Do not compare levels across currencies.\n"
                    "- Costa Rica's fertility rate (1.12) comes from INEC via the press; the UN estimates 1.31 for 2025."),
         "fontes": "Sources: ",
     },

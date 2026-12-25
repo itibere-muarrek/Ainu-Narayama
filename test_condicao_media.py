@@ -86,7 +86,7 @@ def test_razao_de_suporte():
     sr = razao_suporte(["ITA", "KOR", "CRI", "PRY"]).set_index("pais")
     assert list(sr.index) == ["ITA", "KOR", "CRI"]  # PRY não tem perfil NTA: fica de fora
     # mesmos valores de scripts/validar_razao_suporte_lee_mason.py (perfil próprio constante)
-    esperado = {"ITA": (0.713, 0.581, 0.559, 0.556, 0.601), "KOR": (0.853, 0.707, 0.652, 0.581, 0.625),
+    esperado = {"ITA": (0.702, 0.574, 0.551, 0.550, 0.582), "KOR": (0.853, 0.707, 0.652, 0.581, 0.625),
                 "CRI": (0.737, 0.682, 0.654, 0.526, 0.578)}
     for iso, v in esperado.items():
         r = sr.loc[iso]

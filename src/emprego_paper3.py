@@ -51,9 +51,11 @@ class CurvaJ:
 def _perfis(iso: str, perfis=None):
     if perfis is not None:
         return perfis
-    from src.nta_derivados import perfil
+    from src.nta_derivados import ARQUIVO_ITA_2008, perfil
 
-    c, y = perfil(iso, "C"), perfil(iso, "YL")
+    # Itália: o Paper 3 publicado usa a NTA de 2008; o perfil do repositório passou a 2023 (ENTA) em 25/12/2026 (decisão do autor)
+    arq = ARQUIVO_ITA_2008 if iso == "ITA" else None
+    c, y = perfil(iso, "C", arq), perfil(iso, "YL", arq)
     return (c[1], y[1]) if c and y else None
 
 

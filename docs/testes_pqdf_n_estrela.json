@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-24",
+  "data": "2026-12-25",
   "ano_referencia": 2024,
   "aviso": "Sensibilidades, especificações e limiares (aprovados em 11/12/2026) definidos no mesmo dia da execução, não pré-registrados: valem como diagnóstico, não como confirmação nem refutação formal. Os testes não executados constam como tal.",
   "F1": {
@@ -266,12 +266,12 @@
     "por_versao_do_fator_alocativo": {
       "fa_farol": {
         "n": 26,
-        "coef_posto": -0.094,
+        "coef_posto": -0.09,
         "ic95": [
-          -0.399,
-          0.27
+          -0.401,
+          0.267
         ],
-        "sinal_positivo_em_loo": 0.0,
+        "sinal_positivo_em_loo": 0.038,
         "rmse_loo_base": 3.353,
         "rmse_loo_ampliado": 3.485,
         "direcao_estavel": false,
@@ -311,7 +311,7 @@
     "leitura_prudente": "O Farol publicado (fa_farol = C(0-25)/C(65+)) falha neste critério: coeficiente -0.09, IC95% (-0.40 a 0.27), RMSE 3.35 → 3.48. O Farol é um indicador interpretativo que não altera o N*; o teste mede se ele acrescenta informação sobre o crescimento populacional, e esse não é o seu papel declarado.",
     "farol_proxy_vs_liquido": {
       "paises_com_ambos": 20,
-      "mesmo_farol": 9,
+      "mesmo_farol": 10,
       "proxy_mais_e_liquido_menos": [
         "ARG",
         "BRA",

@@ -34,7 +34,7 @@ def test_pagina_gerada_esta_em_dia_e_traz_a_atribuicao():
     assert html == R["reescrever"](g.pagina(g.calcular())), "rode scripts/gerar_perfis_nta.py"
     for iso in g.PAISES:
         assert nome_pais(iso, "pt") in html and nome_pais(iso, "en") in html, iso
-    for trecho in ("Denisenko", "Adjei", "Lee, R.; Mason, A.", "ntaccounts.org", "IPSS", "KOSIS", "estimativas", "estimates", "Costa Rica"):
+    for trecho in ("Denisenko", "Hammer", "Correa", "Lee, R.; Mason, A.", "ntaccounts.org", "IPSS", "KOSIS", "estimativas", "estimates", "Costa Rica"):
         assert trecho in html, trecho
     assert 'data-lang="pt"' in html and 'data-lang="en"' in html and html.count("<svg") == 48
 

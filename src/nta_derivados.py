@@ -2,7 +2,8 @@
 Derivados da NTA pública (National Transfer Accounts, ntaccounts.org) com o motor do AINU.Systems.
 
 Fonte dos perfis: data/raw/nta_perfis_C_YL_S.csv (perfis por idade "Smooth Mean" de consumo C, renda do trabalho YL e poupança S; ver docs/nta_perfis_fonte.md).
-Exceções: EUA (2024), Rússia (2019) e a poupança do Japão (2019) vêm do arquivo mestre do NTA Lab; Irã, Reino Unido, Indonésia e Vietnã, do NTA
+Exceções: Brasil (2018, Correa, Gutierrez e Turra, 2025) e Itália, Alemanha, França, Suécia e Polônia (2023, European NTA 2.0.1), desde 25/12/2026;
+EUA (2024), Rússia (2019) e a poupança do Japão (2019) vêm do arquivo mestre do NTA Lab; Irã, Reino Unido, Indonésia e Vietnã, do NTA
 Interactive Data Explorer (unidade do Explorer, não moeda local: só proporções e formas); as linhas de consumo e renda do trabalho do Japão (2019, IPSS v3.0) e da Coreia do Sul (2024, KOSIS) vêm de fontes nacionais, sem a suavização do portal; ver docs/nta_perfis_fonte.md.
 Os cortes etários vêm de src/config.py (composição de perfis) e a população por idade, do motor (UN WPP 2024, variante média). Nada daqui depende de arquivos
 fora do repositório.
@@ -26,6 +27,8 @@ from src.config import COMPOSICAO_PERFIL_POR_PAIS, cortes_por_composicao
 from src.projecao import ANO_BASE, projetar
 
 ARQUIVO = Path(__file__).resolve().parent.parent / "data" / "raw" / "nta_perfis_C_YL_S.csv"
+# Itália 2008 (portal NTA): perfil do Paper 3 publicado. Desde 25/12/2026 o CSV vigente traz a Itália de 2023 (ENTA)
+ARQUIVO_ITA_2008 = ARQUIVO.with_name("nta_perfil_ita_2008_paper3.csv")
 NOME_NTA = {"ARG": "Argentina", "BRA": "Brazil", "CHN": "China", "FRA": "France", "IND": "India", "ITA": "Italy", "JPN": "Japan",
             "MEX": "Mexico", "NGA": "Nigeria", "KOR": "South Korea", "USA": "US",
             # incluídos em 18/11/2026 (portal NTA, último ano de cada país; ver docs/nta_perfis_fonte.md)
@@ -39,9 +42,9 @@ NOME_NTA = {"ARG": "Argentina", "BRA": "Brazil", "CHN": "China", "FRA": "France"
 NOME_NTA_IVAT = {k: v for k, v in NOME_NTA.items() if k not in ("IRN", "GBR", "VNM")}
 
 
-def _ler() -> dict:
+def _ler(arquivo: Path | None = None) -> dict:
     perfis = {}
-    with open(ARQUIVO, encoding="utf-8") as fh:
+    with open(arquivo or ARQUIVO, encoding="utf-8") as fh:
         next(fh)
         for ln in fh:
             p = ln.rstrip("\n").split(",", 6)
@@ -49,10 +52,10 @@ def _ler() -> dict:
     return perfis
 
 
-def perfil(iso: str, var: str = "C"):
-    """(ano do perfil, vetor de 101 idades) ou None."""
+def perfil(iso: str, var: str = "C", arquivo: Path | None = None):
+    """(ano do perfil, vetor de 101 idades) ou None. `arquivo`: outro CSV no mesmo formato (padrão: ARQUIVO)."""
     nome = NOME_NTA.get(iso)
-    dados = _ler().get((nome, var)) if nome else None
+    dados = _ler(arquivo).get((nome, var)) if nome else None
     if dados is None:
         return None
     ano, v = dados

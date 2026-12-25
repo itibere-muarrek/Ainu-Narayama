@@ -14,7 +14,7 @@ sys.path.insert(0, str(RAIZ / "scripts" / "diretorio"))
 import coortes_motor
 from src.config import PAISES
 from src.indices import calcular_fator_alocativo, classificar_farol_alocativo
-from src.nta_derivados import CFCC_AGREGADO, FAROL_PAISES_EXTRA, NOME_NTA, NOME_NTA_IVAT, cfcc_por_coorte, fluxo_etario_farol, perfil
+from src.nta_derivados import ARQUIVO_ITA_2008, CFCC_AGREGADO, FAROL_PAISES_EXTRA, NOME_NTA, NOME_NTA_IVAT, cfcc_por_coorte, fluxo_etario_farol, perfil
 
 FICHAS = {f["iso"]: f for f in json.loads((RAIZ / "data" / "diretorio" / "publicavel" / "paises.json").read_text(encoding="utf-8"))}
 
@@ -23,7 +23,7 @@ def test_perfis_nta_e_cfcc_por_coorte():
     ano, c = perfil("KOR", "C")
     assert ano == 2024 and len(c) == 101 and c[0] > 0   # KOSIS (série oficial 2010–2024), e não o 2019 antigo do portal NTA
     assert perfil("PRY", "C") is None and cfcc_por_coorte("PRY") is None  # sem perfil NTA público no repositório
-    for iso, esperado in (("KOR", [21.0, 54.3, 24.8]), ("ITA", [17.4, 48.2, 34.5])):
+    for iso, esperado in (("KOR", [21.0, 54.3, 24.8]), ("ITA", [16.5, 47.7, 35.7])):
         r = cfcc_por_coorte(iso)
         assert abs(sum(r["pct"]) - 100) < 1e-6 and r["cortes"] == (22, 61)
         assert all(abs(a - b) < 0.2 for a, b in zip(r["pct"], esperado)), (iso, r["pct"])
@@ -58,7 +58,12 @@ def test_perfil_do_japao_2019_do_ipss():
 
 def test_metodo_reproduz_a_ficha_da_italia_em_1_ponto():
     """Validação do método: com a NTA 2008, o resultado fica a 1 ponto percentual da ficha da Itália (cortes inalterados)."""
-    r = cfcc_por_coorte("ITA")["pct"]
+    import src.nta_derivados as N
+    vigente, N.ARQUIVO = N.ARQUIVO, ARQUIVO_ITA_2008
+    try:
+        r = cfcc_por_coorte("ITA")["pct"]
+    finally:
+        N.ARQUIVO = vigente
     ficha = FICHAS["ITA"]["consumo"]["cfcc_total_pct_desc_estr_asc"]["valor"]
     assert all(abs(a - b) <= 1.5 for a, b in zip(r, ficha)), (r, ficha)
 
@@ -88,8 +93,8 @@ def test_ajuste_das_fichas_e_idempotente():
 
 
 NOVOS_NTA = {  # incluídos em 18/11/2026 (portal NTA); participação (%) de Descendentes/Estruturadores/Ascendentes no consumo, população da ONU de 2025
-    "RUS": (2019, [24.0, 51.3, 24.8]), "SWE": (2006, [23.5, 44.9, 31.6]), "THA": (2017, [18.5, 53.1, 28.4]), "AUS": (2016, [22.3, 49.9, 27.8]),
-    "POL": (2012, [17.9, 51.3, 30.9]), "ZAF": (2005, [23.2, 61.1, 15.7]), "IDN": (2012, [26.4, 55.7, 17.9]), "DEU": (2008, [16.8, 49.4, 33.8]),
+    "RUS": (2019, [24.0, 51.3, 24.8]), "SWE": (2023, [23.0, 46.8, 30.2]), "THA": (2017, [18.5, 53.1, 28.4]), "AUS": (2016, [22.3, 49.9, 27.8]),
+    "POL": (2023, [17.3, 52.2, 30.5]), "ZAF": (2005, [23.2, 61.1, 15.7]), "IDN": (2012, [26.4, 55.7, 17.9]), "DEU": (2023, [17.6, 49.1, 33.3]),
     "CHL": (2018, [20.3, 56.4, 23.3]),
 }
 
@@ -109,7 +114,7 @@ def test_nove_paises_do_portal_nta():
 
 
 def test_nove_paises_tem_a_poupanca_quando_o_portal_a_traz():
-    assert perfil("SWE", "S")[0] == 2003 and perfil("POL", "S")[0] == 2012 and perfil("DEU", "S")[0] == 2003 and perfil("CHL", "S")[0] == 1997
+    assert all(perfil(i, "S")[0] == 2023 for i in ("SWE", "POL", "DEU")) and perfil("CHL", "S")[0] == 1997
     for iso in ("RUS", "THA", "AUS", "ZAF", "IDN"):
         assert perfil(iso, "S") is None, iso                             # o portal não tem poupança "Smooth Mean" desses países
 
@@ -125,6 +130,18 @@ def test_sete_paises_de_24_12_2026():
         assert abs(fa - fator) < 0.001 and classificar_farol_alocativo(fa) == farol, (iso, fa)
     assert perfil("USA", "S")[0] == 2024 and perfil("JPN", "S")[0] == 2019
     assert set(NOME_NTA) - set(NOME_NTA_IVAT) == {"IRN", "GBR", "VNM"} and len(NOME_NTA_IVAT) == 21   # a base do IVAT não muda
+
+
+def test_seis_paises_de_25_12_2026():
+    """Brasil 2018 (Correa et al.) e DEU, FRA, ITA, POL, SWE 2023 (European NTA 2.0.1): ano, participação das coortes e farol."""
+    esperado = {"BRA": (2018, [24.5, 53.2, 22.4], 2.145, "+"), "ITA": (2023, [16.5, 47.7, 35.7], 0.683, "-"), "DEU": (2023, [17.6, 49.1, 33.3], 0.713, "-"),
+                "FRA": (2023, [19.3, 46.4, 34.3], 0.8996, "-"), "SWE": (2023, [23.0, 46.8, 30.2], 1.161, "+"), "POL": (2023, [17.3, 52.2, 30.5], 1.002, "n")}
+    for iso, (ano, pct, fator, farol) in esperado.items():
+        assert perfil(iso, "C")[0] == perfil(iso, "YL")[0] == perfil(iso, "S")[0] == ano, iso
+        assert all(abs(a - b) < 0.1 for a, b in zip(cfcc_por_coorte(iso)["pct"], pct)), iso
+        fa = calcular_fator_alocativo(*fluxo_etario_farol(iso))
+        assert abs(fa - fator) < 0.001 and classificar_farol_alocativo(fa) == farol, (iso, fa)
+    assert perfil("ITA", "C", ARQUIVO_ITA_2008)[0] == perfil("ITA", "YL", ARQUIVO_ITA_2008)[0] == 2008   # perfil do Paper 3 publicado
 
 
 def test_fluxo_etario_farol_so_para_paises_com_perfil_nta():
@@ -145,7 +162,7 @@ def test_fluxo_etario_farol_so_para_paises_com_perfil_nta():
 def test_farol_reflete_a_estrutura_etaria_do_pais():
     """Sinal esperado: países envelhecidos (farol institucional voltado ao idoso) saem '-'; países de população
     jovem saem '+'. Definição de 19/12/2026: C(0-25)/C(65+) com faixa 0,90–1,10; valores conferidos em 19/12/2026."""
-    esperado = {"JPN": "-", "DEU": "-", "ITA": "-", "FRA": "n", "POL": "n", "USA": "n", "SWE": "+",
+    esperado = {"JPN": "-", "DEU": "-", "ITA": "-", "FRA": "-", "POL": "n", "USA": "n", "SWE": "+",
                 "NGA": "+", "IDN": "+", "IND": "+", "MEX": "+", "ZAF": "+", "BRA": "+", "ARG": "+", "CRI": "+", "KOR": "+", "CHN": "+"}
     for iso, farol_esperado in esperado.items():
         nta_jovem, nta_idoso = fluxo_etario_farol(iso)

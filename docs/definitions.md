@@ -63,8 +63,8 @@ portal está em `data/raw/nta_transferencias_ihc.csv` (`FAROL_PAISES_EXTRA`). Os
 farol `None` ("s/d") — lacuna documentada, não um valor estimado: o portal lista COD, EGY e MAR sem perfil de consumo
 total, e a Arábia Saudita não consta no portal. Os anos dos perfis são de 2004 (Índia) a 2024 (Coreia do Sul) e acompanham cada valor.
 
-Resultado de 2024: `+` em 19 países (de 1,10 na Suécia a 17,2 na Etiópia), `n` em Polônia (1,01), Reino Unido (0,98), França (0,97) e EUA (0,94), `−`
-em Itália (0,73), Alemanha (0,68) e Japão (0,50). Valores altos (Etiópia, Nigéria) refletem o grande peso da população jovem.
+Resultado de 2024: `+` em 19 países (de 1,16 na Suécia a 17,2 na Etiópia), `n` em Polônia (1,00), Reino Unido (0,98) e EUA (0,94), `−`
+em França (0,8996), Alemanha (0,71), Itália (0,68) e Japão (0,50). Valores altos (Etiópia, Nigéria) refletem o grande peso da população jovem.
 
 Implementação: `src.nta_derivados.fluxo_etario_farol` (C(0–25), C(65+)) alimenta `calcular_fator_alocativo` e
 `classificar_farol_alocativo` (`src/indices.py`), chamados em `src.data_pipeline.executar_pipeline_completo`.

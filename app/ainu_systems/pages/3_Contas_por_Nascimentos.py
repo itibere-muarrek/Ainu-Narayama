@@ -74,7 +74,7 @@ TEXTOS_URSS = {
                   "¹ 2013–2014, casais, ocupados em tempo integral. ² 2021, casais com filho menor de 6 anos. ³ 2024, casais com membro em idade pré-escolar. "
                   "⁴ 2025; sem filhos, pessoa de referência de 35 a 64 anos; com filhos, todas as idades; o terceiro valor é de três filhos ou mais. "
                   "As definições de tempo não são comparáveis entre países."),
-        "fontes": "Fontes: ONU (WPP 2024); NTA (Itália 2008, Japão 2019, Coreia do Sul 2024 pelo KOSIS, Costa Rica 2013); OCDE ICIO 2019 e ILOSTAT. ",
+        "fontes": "Fontes: ONU (WPP 2024); NTA (Itália 2023 pela European NTA, Japão 2019, Coreia do Sul 2024 pelo KOSIS, Costa Rica 2013); OCDE ICIO 2019 e ILOSTAT. ",
     },
     "en": {
         "aba": "URSS economic sheet",
@@ -92,7 +92,7 @@ TEXTOS_URSS = {
                   "¹ 2013–2014, couples, employed full time. ² 2021, couples with a child under 6. ³ 2024, couples with a preschool-age household member. "
                   "⁴ 2025; without children, reference person aged 35 to 64; with children, all ages; the third value is for three or more children. "
                   "Time-use definitions are not comparable across countries."),
-        "fontes": "Sources: UN (WPP 2024); NTA (Italy 2008, Japan 2019, South Korea 2024 via KOSIS, Costa Rica 2013); OECD ICIO 2019 and ILOSTAT. ",
+        "fontes": "Sources: UN (WPP 2024); NTA (Italy 2023 via European NTA, Japan 2019, South Korea 2024 via KOSIS, Costa Rica 2013); OECD ICIO 2019 and ILOSTAT. ",
     },
 }
 NOTA_TEMPO = {"ITA": "¹", "JPN": "²", "KOR": "³"}
@@ -175,7 +175,7 @@ TEXTOS_CONTAS = {
         "conf_obs": {"ITA": "{v} por filho (Banca d'Italia, 2017–2020)", "JPN": "{v}, primeiro filho (NCCHD, 2024)",
                      "KOR": "{v} por domicílio com criança pequena (pesquisa de creches, 2024)"},
         "notas": ("**Vai para os filhos:** consumo médio NTA de 0 a 25 anos vezes a parte do consumo das crianças paga pela família, medida nas contas de transferências: "
-                  "Itália 57,7% (2023, aplicada ao perfil de 2008), Japão 40,8% (2019, medida de 0 a 24 anos), Coreia do Sul 51,1% (2024, saldo das transferências) "
+                  "Itália 57,7% (2023), Japão 40,8% (2019, medida de 0 a 24 anos), Coreia do Sul 51,1% (2024, saldo das transferências) "
                   "e Costa Rica 61,4% (2013). Dois e três filhos são múltiplos. "
                   "**Fica para os adultos:** o que sobra depois dos filhos; inclui o consumo dos próprios adultos, tributos e poupança."),
         "idoso": "Idoso avulso (65 anos ou mais), por ano",
@@ -212,7 +212,7 @@ TEXTOS_CONTAS = {
         "conf_obs": {"ITA": "{v} per child (Banca d'Italia, 2017–2020)", "JPN": "{v}, first child (NCCHD, 2024)",
                      "KOR": "{v} per household with a young child (childcare survey, 2024)"},
         "notas": ("**Goes to the children:** average NTA consumption from age 0 to 25 times the share of children's consumption paid by the family, measured in the transfer accounts: "
-                  "Italy 57.7% (2023, applied to the 2008 profile), Japan 40.8% (2019, measured for ages 0 to 24), South Korea 51.1% (2024, net transfers) "
+                  "Italy 57.7% (2023), Japan 40.8% (2019, measured for ages 0 to 24), South Korea 51.1% (2024, net transfers) "
                   "and Costa Rica 61.4% (2013). Two and three children are multiples. "
                   "**Stays with the adults:** what is left after the children; it includes the adults' own consumption, taxes and saving."),
         "idoso": "Older person living alone (65 and over), per year",
