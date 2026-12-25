@@ -1,0 +1,101 @@
+AGENTE IVAT — LOG DE 2026-12-25 (início 16:39)
+Setor: G2 calçados e vestuário (ISIC 13+14+15)
+
+A varredura dos selecionados foi concluída em 2026-12-23. Hoje: conferência de edições novas e ampliação aos demais países.
+
+1. FONTES VERIFICADAS
+- UNIDO INDSTAT Rev. 4: "INDSTAT 2026, ISIC Revision 4", dat_ins 07 May 2026. Sem mudança. BRA 2023 e JPN 2014 iguais ao arquivo; CRI 2023 segue sem salários. ITA e KOR: a UNIDO segue em 2023; o arquivo usa 2024 (Eurostat e KOSIS).
+- Itália, Eurostat (sbs_ovw_act, atualizada em 30/09/2026): último ano 2024; produção 89.023,41 e salários 10.949,81 milhões de euros, iguais ao arquivo.
+- Coreia, KOSIS (DT_1FS1101): atualização de 10/04/2026, a mesma do arquivo. Valores não comparados hoje.
+- Brasil, IBGE: PIA-Empresa (tabelas 10453 e 10457) último ano 2024 (24/06/2026); CEMPRE (tabela 9509) último ano 2024 (25/06/2026). Sem mudança.
+- Japão, METI: a página do METI recusou o acesso (HTTP 403). Por busca, a pesquisa de estabelecimentos industriais mais recente segue a de 29/07/2026 (resultados de 2024), já em uso.
+- Costa Rica, CEPAL COU-MIP: último ano 2022 (COU e MIP); 2023, 2024 e 2025 não existem (HTTP 404). Sem mudança.
+- OCDE TiVA 1.2, importações de 2024: os 425 pares dos cinco selecionados iguais ao arquivo. A versão 1.3 segue sendo a mais recente (não aplicada; ver log de 23/12).
+- OCDE Financing SMEs Scoreboard (1.1): dados até 2025; os 594 valores do arquivo de 2019 em diante constam da base.
+- Banco Central, SGS 3698: até 11/2026 (5,6645). Sem mudança.
+- China, salário (Public Eye): só busca na internet; nenhuma pesquisa nova localizada; segue a de 2024.
+- Não reverificados hoje no conteúdo: NBS e MIIT (China), OCDE PROD, UNIDO e GSO/NSO (Vietnã). Valem os registros anteriores.
+
+2. MUDANÇAS NOS SELECIONADOS
+- Nenhum valor novo nos cinco países.
+
+3. ARQUIVO ATUALIZADO: data/ivat/raw/unido_indstat4_g2.csv (2 linhas trocadas; fonte nacional)
+- Chile 2016 (UNIDO) -> 2024 (INE, ENIA 2024, quadros 14 e 17), mil pesos:
+  produção 251.685.348 + 92.542.139 + 54.976.518 = 399.204.005; remuneração 40.493.750 + 24.142.525 + 15.039.769 = 79.676.044; valor adicionado 167.341.763; VP/SI 4,378 -> 5,010.
+  O INE reúne em linha própria (C**) os estabelecimentos sob segredo estatístico; essa linha não está na soma.
+- Tailândia 2011 (UNIDO) -> 2021 (NSO, The 2022 Business and Industrial Census, tabelas B e C):
+  produção 261.131,4 + 160.187,0 + 75.692,0 = 497.010,4 milhões de baht; remuneração 26.349.926,9 + 28.510.755,1 + 10.103.275,0 = 64.963.957,0 mil baht; valor adicionado 165.737,4 milhões; VP/SI 6,765 -> 7,651.
+- Coluna "salarios": remuneración pagada (Chile) e remuneration (Tailândia).
+
+4. PROCURADOS E NÃO OBTIDOS (n/d mantido)
+- Camboja: o NIS publica tabela do setor com os dados do Censo Econômico de 2011 (CIES 2014, relatório 3), mas a remuneração é rateada com as proporções de custo da pesquisa de 2014. É estimativa; não usada.
+  No Censo Econômico de 2022 (relatório nacional), vendas e despesas saem por seção; sem abertura do setor.
+- Mianmar: na UNIDO, 2023 só tem a divisão 13 (têxteis). Vestuário e couro: não constam.
+- Zâmbia: na UNIDO, só produção da divisão 13, até 2015.
+- África do Sul: o site da Stats SA bloqueia acesso automatizado. Não obtido.
+- RD Congo: busca sem tabela de produção e remuneração do setor.
+- Argentina, salários do setor: não localizados.
+- Paraguai: a busca indica quadros de oferta e utilização de 2008 a 2014 no BCP; o site recusou o acesso (HTTP 403). Mantido 2010 (UNIDO).
+- Bangladesh (2018) e Paquistão (2016): busca sem pesquisa industrial mais recente com o setor.
+
+5. EUROSTAT 2024 PARA OUTROS PAÍSES (não aplicado; aguarda decisão do autor desde 23/12)
+VP/SI no arquivo -> 2024: FRA 5,980 (2022) -> 6,313; DEU 5,051 -> 4,914; ESP 6,117 -> 5,700; SWE 5,817 -> 5,734; PRT 4,773 -> 4,595; AUT 5,480 -> 4,934; BEL 7,518 -> 7,173; CZE 6,242 -> 6,051; ROU 3,524 -> 3,047; DNK 5,567 -> 5,578; EST 5,040 -> 4,417.
+POL, NLD, BGR, FIN e NOR: 2024 incompleto nas três divisões.
+
+6. SITUAÇÃO DOS PAÍSES DA AMPLIAÇÃO
+- Chile: VP/SI 5,010 (2024); 8 de 8 concorrentes com dado; cobertura 90,6%.
+- Tailândia: VP/SI 7,651 (2021); 10 de 11 com dado; cobertura 89,3%; sem dado: ARG.
+- Demais países: sem mudança em relação à tabela do item 5 do log de 24/12.
+
+PARA O AUTOR DECIDIR — com VP, SI e importações, VP/SI de 2022 a 2024 e cobertura a partir da faixa dos selecionados (camadas 1 e 2):
+novo hoje: CHL.
+já listados: SAU, AUS, MEX, RUS, SWE, GBR, DEU, FRA, IDN, IND.
+A camada 3 só existe para o Brasil. As colunas de referencias.csv não foram alteradas.
+
+7. CAMADAS REFEITAS
+- vp_si.csv: mudaram CHL e THA. O campo "data" segue 2026-12-24, fixo no script; a data da consulta está na fonte. Moeda do Chile vazia (lista fixa no script).
+- paridade.csv: mudou a Tailândia como concorrente da China (alíquota 0%, sem mudança) e do Vietnã (0% -> 4,2%; 24,1 mi US$).
+- paridade_resumo.csv: mudou só o Vietnã.
+- saida_territorial_BRA_G2.csv: idêntico.
+- Planilha v3 e página restrita: não refeitas; a página mostra os valores de 24/12 para Vietnã, Chile e Tailândia.
+
+8. TESTES
+- test_registro_vp_si.py: ok
+- test_paridade_equalizacao.py: ok
+- test_saida_territorial.py: ok
+
+9. CAMADA 2 — TOTAIS POR REFERÊNCIA
+ref  VP/SI   importações (mi US$)  cobertura  concorrentes com dado  arrecadação (mi US$)
+BRA  6,280    5.816,3               88,9%      10 de 11               1.237,1  (R$ 6.667,2 mi)
+CRI  5,364      627,2               90,5%       9 de 9                  166,4
+ITA  8,130   24.743,4               85,9%      22 de 23                 664,3
+JPN  5,673   31.331,7               85,9%       6 de 8                8.274,7
+KOR  8,322   18.754,3               90,0%       8 de 8                  268,3
+Os cinco selecionados: sem mudança.
+Outras referências ativas:
+CHN  7,896   33.328,4               89,1%      21 de 22               1.288,7
+MAR  8,581    3.167,6               90,2%      11 de 11                  18,4
+VNM  7,330   20.525,6               91,1%       5 de 5                1.387,7  (era 1.363,6)
+
+Sem commit e sem push.
+
+10. SEGUNDA RODADA (25/12) — decisão do autor: "Liberar o Chile"
+O item 6 (colunas de referencias.csv) descreve a primeira rodada; vale o que segue.
+- data/ivat/registro/referencias.csv: CHL com ativo, completo_compativel e liberado_pelo_autor = sim. São 9 referências ativas.
+- Camadas 1, 2 e 3 refeitas. Camada 2 da nova referência:
+ref  VP/SI   importações (mi US$)  cobertura  concorrentes com dado  arrecadação (mi US$)
+CHL  5,010    4.423,9               90,6%       8 de 8                1.646,2
+  Alíquotas: China 36,5%; Vietnã 31,6%; Índia 55,1%; Estados Unidos 11,0%; Bangladesh 54,6%; Peru 59,2%; Indonésia 45,9%; Paquistão 49,9%.
+- As outras oito referências: sem mudança. Camada 3 (Brasil): idêntica.
+- Os 7 testes do IVAT e o das cadeias passaram.
+- Página restrita do IVAT não refeita: a lista de países e os textos são fixos em scripts/gerar_pagina_ivat.py.
+- Sem commit e sem push.
+
+11. TERCEIRA RODADA (25/12) — decisão do autor: "Sim, incluir" (o Chile na página restrita do IVAT)
+- scripts/gerar_pagina_ivat.py: Chile na lista de referências; frase "País incluído em 25/12/2026: Chile."; fontes de Chile e Tailândia; versões em inglês.
+- scripts/ivat/registro_vp_si.py: data do registro 2026-12-25 (o item 7 descreve a primeira rodada); moeda do Chile (CLP). Fórmulas sem mudança.
+- Camadas 1, 2 e 3 refeitas: valores sem mudança.
+- Página restrita refeita (app/ainu_systems/restritas/ivat/), com 9 referências e os valores novos de Vietnã e Tailândia. Testes do IVAT, das cadeias e do site passaram.
+- Sem commit e sem push: a página no ar não mudou.
+
+12. Commit e push do IVAT em 25/12, por ordem do autor ("Commit e push"). As linhas "Sem commit e sem push" acima descrevem as rodadas anteriores.

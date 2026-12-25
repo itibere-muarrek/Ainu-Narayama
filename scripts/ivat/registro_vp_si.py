@@ -13,7 +13,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[2]
 RAW = RAIZ / "data/ivat/raw"
 SAIDA = RAIZ / "data/ivat/registro/vp_si.csv"
-DATA = "2026-12-24"
+DATA = "2026-12-25"
 SETOR = "G2 calçados e vestuário (ISIC 13+14+15)"
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -24,7 +24,7 @@ MOEDA = {"BRA": "BRL", "CHN": "CNY", "ITA": "EUR", "USA": "USD", "IND": "INR", "
          "PER": "PEN", "KOR": "KRW", "JPN": "JPY", "CRI": "CRC", "VNM": "VND", "ARG": "ARS", "NGA": "NGN", "FRA": "EUR",
          "ESP": "EUR", "DEU": "EUR", "PAK": "PKR", "CHE": "CHF", "ROU": "RON", "TUN": "TND", "POL": "PLN", "GBR": "GBP",
          "PRT": "EUR", "AUT": "EUR", "NLD": "EUR", "CZE": "CZK", "BEL": "EUR", "BGR": "BGN", "COL": "COP", "MEX": "MXN",
-         "MAR": "MAD", "MYS": "MYR", "THA": "THB", "MMR": "MMK", "KHM": "KHR", "TWN": "TWD", "E_O": ""}
+         "MAR": "MAD", "MYS": "MYR", "THA": "THB", "CHL": "CLP", "MMR": "MMK", "KHM": "KHR", "TWN": "TWD", "E_O": ""}
 NOTA_ND = {"ARG": "sem dados do setor na UNIDO", "NGA": "sem dados do setor na UNIDO",
            "MMR": "sem dados do setor na UNIDO", "KHM": "sem dados do setor na UNIDO", "TWN": "fora da UNIDO",
            "E_O": "agregado da OCDE (demais da Europa), não é um país", "MAR": "não consultado (concorrente só da Alemanha, fora dos 5 países)"}

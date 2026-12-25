@@ -31,7 +31,7 @@ from src.i18n import nome_pais  # noqa: E402
 REG = RAIZ / "data" / "ivat" / "registro"
 PAGINA = RAIZ / "landing" / "ainu-systems" / "ivat"
 ARQS = ["vp_si.csv", "paridade.csv", "paridade_resumo.csv", "saida_territorial_BRA_G2.csv"]
-REFERENCIAS = ["BRA", "ITA", "JPN", "KOR", "CRI", "MAR", "CHN", "VNM"]   # MAR, CHN e VNM liberados pelo autor em 24/12/2026
+REFERENCIAS = ["BRA", "ITA", "JPN", "KOR", "CRI", "MAR", "CHN", "VNM", "CHL"]   # MAR, CHN e VNM liberados pelo autor em 24/12/2026; CHL em 25/12/2026
 N_POLOS = 20
 
 _spec = importlib.util.spec_from_file_location("perfis", RAIZ / "scripts" / "gerar_perfis_nta.py")
@@ -80,11 +80,11 @@ def tabela(cab: list[str], linhas: list[list[str]], num_cols: set[int]) -> str:
 T = {
     "pt": {
         "titulo": "IVAT · Paridade setorial: calçados e vestuário | AINU.Systems",
-        "desc": "IVAT: razão VP/SI, índice de paridade setorial, alíquota de equalização e saída territorial do setor de calçados e vestuário (Brasil, Itália, Japão, Coreia do Sul, Costa Rica, Marrocos, China e Vietnã).",
+        "desc": "IVAT: razão VP/SI, índice de paridade setorial, alíquota de equalização e saída territorial do setor de calçados e vestuário (Brasil, Itália, Japão, Coreia do Sul, Costa Rica, Marrocos, China, Vietnã e Chile).",
         "eyebrow": "IVAT · Calçados e vestuário (ISIC 13–15)",
         "h1": "IVAT: paridade setorial em calçados e vestuário",
         "lead": "O IVAT mede assimetrias setoriais de valorização do trabalho humano para devolver isonomia competitiva às cidades do interior, do campo e às pequenas e médias empresas. É o equilibrador do corpo da sustentabilidade geracional e da glocalização. A automação é imputada apenas indústria por indústria.",
-        "esc": "Escalas. O IVAT opera setor por setor (país × país). A automação é imputada indústria por indústria (CNPJ × CNPJ). Países iniciais: Brasil, Itália, Japão, Coreia do Sul e Costa Rica. Países incluídos em 24/12/2026: Marrocos, China e Vietnã. Setor piloto: calçados e vestuário.",
+        "esc": "Escalas. O IVAT opera setor por setor (país × país). A automação é imputada indústria por indústria (CNPJ × CNPJ). Países iniciais: Brasil, Itália, Japão, Coreia do Sul e Costa Rica. Países incluídos em 24/12/2026: Marrocos, China e Vietnã. País incluído em 25/12/2026: Chile. Setor piloto: calçados e vestuário.",
         "down": "Dados", "d1": "VP/SI por país (CSV)", "d2": "Paridade por concorrente (CSV)", "d3": "Resumo por país (CSV)", "d4": "Polos do Brasil (CSV)",
         "a_h": "A. Fórmulas",
         "a_f": "VP/SI = valor da produção ÷ salários pagos<br>Índice de Paridade = (VP/SI)<sub>referência</sub> ÷ (VP/SI)<sub>concorrente</sub><br>Imputação = Índice de Paridade − 1<br>Alíquota / Redução = max(0, 1 − Índice de Paridade)",
@@ -105,6 +105,7 @@ T = {
             "China 2024: receita e emprego das empresas acima do porte mínimo (NBS); salário efetivamente pago (Public Eye, 2024).",
             "Japão 2024: METI, 経済構造実態調査 2025, 産業別統計表 (e-Stat). Costa Rica 2022: BCCR, matriz insumo-produto (CEPAL, repositório COU-MIP). Vietnã 2022: produção OCDE TiVA/TiM e salários UNIDO.",
             "Marrocos 2024: HCP, contas nacionais base 2014, quadro de recursos e empregos (ramo CB0). Taiwan 2024: MOEA, censo de operação das fábricas, tabela 6-1 (receita operacional e salários). Nigéria 2012: NBS, relatório do setor manufatureiro 2010–2012 (setor formal). Argentina 2023: INDEC, quadro de oferta e utilização (produção; salários n/d).",
+            "Chile 2024: INE, Encuesta Nacional Industrial Anual (ENIA) 2024, quadros 14 e 17. Tailândia 2021: NSO, censo de negócios e indústria de 2022, tabelas B e C.",
             "Importações bilaterais: OCDE TiVA (2024). Emprego por região: IBGE, CEMPRE 2024. Câmbio: Banco Central do Brasil (SGS 3698).",
             "Cada linha dos CSV traz a fonte, a data e a nota de definição. UNIDO: ISIC Rev. 4, divisões 13+14+15, consultas de 21 e 23/12/2026.",
         ],
@@ -113,11 +114,11 @@ T = {
     },
     "en": {
         "titulo": "IVAT · Sector parity: footwear and apparel | AINU.Systems",
-        "desc": "IVAT: VP/SI ratio, sector parity index, equalization rate and territorial output for footwear and apparel (Brazil, Italy, Japan, South Korea, Costa Rica, Morocco, China and Vietnam).",
+        "desc": "IVAT: VP/SI ratio, sector parity index, equalization rate and territorial output for footwear and apparel (Brazil, Italy, Japan, South Korea, Costa Rica, Morocco, China, Vietnam and Chile).",
         "eyebrow": "IVAT · Footwear and apparel (ISIC 13–15)",
         "h1": "IVAT: sector parity in footwear and apparel",
         "lead": "The IVAT measures sector asymmetries in how human labour is valued, to restore competitive isonomy to inland and rural towns and to small and medium-sized firms. It is the balancer of the body of generational sustainability and glocalization. Automation is imputed only firm by firm.",
-        "esc": "Scales. The IVAT works sector by sector (country × country). Automation is imputed firm by firm. Initial countries: Brazil, Italy, Japan, South Korea and Costa Rica. Countries added on 24 Dec 2026: Morocco, China and Vietnam. Pilot sector: footwear and apparel.",
+        "esc": "Scales. The IVAT works sector by sector (country × country). Automation is imputed firm by firm. Initial countries: Brazil, Italy, Japan, South Korea and Costa Rica. Countries added on 24 Dec 2026: Morocco, China and Vietnam. Country added on 25 Dec 2026: Chile. Pilot sector: footwear and apparel.",
         "down": "Data", "d1": "VP/SI by country (CSV)", "d2": "Parity by competitor (CSV)", "d3": "Summary by country (CSV)", "d4": "Brazil's hubs (CSV)",
         "a_h": "A. Formulas",
         "a_f": "VP/SI = value of production ÷ wages paid<br>Parity Index = (VP/SI)<sub>reference</sub> ÷ (VP/SI)<sub>competitor</sub><br>Imputation = Parity Index − 1<br>Rate / Reduction = max(0, 1 − Parity Index)",
@@ -138,6 +139,7 @@ T = {
             "China 2024: revenue and employment of enterprises above designated size (NBS); wage actually paid (Public Eye, 2024).",
             "Japan 2024: METI, Economic Structure Survey 2025, tables by industry (e-Stat). Costa Rica 2022: BCCR input-output table (ECLAC SUT-IOT repository). Viet Nam 2022: OECD TiVA/TiM output and UNIDO wages.",
             "Morocco 2024: HCP, national accounts base 2014, supply and use table (branch CB0). Taiwan 2024: MOEA, factory operation census, table 6-1 (operating revenues and salaries). Nigeria 2012: NBS, manufacturing sector report 2010–2012 (formal sector). Argentina 2023: INDEC, supply and use table (output; wages n/a).",
+            "Chile 2024: INE, annual national industrial survey (ENIA) 2024, tables 14 and 17. Thailand 2021: NSO, 2022 Business and Industrial Census, tables B and C.",
             "Bilateral imports: OECD TiVA (2024). Employment by region: IBGE, CEMPRE 2024. Exchange rate: Central Bank of Brazil (SGS 3698).",
             "Every CSV row carries its source, date and definition note. UNIDO: ISIC Rev. 4, divisions 13+14+15, accessed 21 and 23 Dec 2026.",
         ],
@@ -153,6 +155,8 @@ EN = {
     "MOEA (Taiwan), 113年工廠校正及營運調查報告, 表6-1, 紡織業 + 成衣及服飾品 + 皮革毛皮及其製品; produção = receita operacional das fábricas (全年營業收入), salários = 員工薪資; resultados de 2024; consulta de 24/12/2026": "MOEA (Taiwan), factory operation census report 2024, table 6-1, textiles + wearing apparel + leather; output = factories' operating revenues, wages = annual salary of employees; 2024 results; accessed 24 Dec 2026",
     "NBS (Nigéria), Nigerian Manufacturing Sector, Summary Report 2010-2012 (14/10/2014), tabelas 2.0 e 5.0, Textile, Apparel and Footwear, setor formal; salários = employee compensation (nigerianstat.gov.ng/download/260; consulta de 24/12/2026)": "NBS (Nigeria), Nigerian Manufacturing Sector, Summary Report 2010-2012 (14 Oct 2014), tables 2.0 and 5.0, Textile, Apparel and Footwear, formal sector; wages = employee compensation (nigerianstat.gov.ng/download/260; accessed 24 Dec 2026)",
     "INDEC, Cuadro de oferta y utilización 2023 (sh_cou_2023_06_26.xls), VBP a preços básicos, CIIU Rev. 3 divisões 17+18+19; salários do setor não constam do quadro; consulta de 24/12/2026": "INDEC, supply and use table 2023 (sh_cou_2023_06_26.xls), gross output at basic prices, ISIC Rev. 3 divisions 17+18+19; sector wages are not in the table; accessed 24 Dec 2026",
+    "INE (Chile), Encuesta Nacional Industrial Anual (ENIA) 2024, quadros 14 e 17, CIIU Rev. 4 divisões 13+14+15; salários = remuneración pagada (I098); resultados de 2024 (ine.gob.cl; consulta de 25/12/2026)": "INE (Chile), annual national industrial survey (ENIA) 2024, tables 14 and 17, ISIC Rev. 4 divisions 13+14+15; wages = remuneration paid (I098); 2024 results (ine.gob.cl; accessed 25 Dec 2026)",
+    "NSO (Tailândia), The 2022 Business and Industrial Census, Manufacturing Industry: Whole Kingdom, tabelas B e C, têxteis + vestuário + couro; salários = remuneration; resultados de 2021 (nso.go.th; consulta de 25/12/2026)": "NSO (Thailand), The 2022 Business and Industrial Census, Manufacturing Industry: Whole Kingdom, tables B and C, textiles + wearing apparel + leather; wages = remuneration; 2021 results (nso.go.th; accessed 25 Dec 2026)",
     "UNIDO INDSTAT 2026": "UNIDO INDSTAT 2026",
     "METI, 経済構造実態調査 2025, 産業別統計表 第4表 (divisões JSIC 11 e 20), resultados de 2024": "METI, Economic Structure Survey 2025, tables by industry, table 4 (JSIC divisions 11 and 20), 2024 results",
     "BCCR, matriz insumo-produto 2022 (CEPAL, repositório COU-MIP)": "BCCR, input-output table 2022 (ECLAC SUT-IOT repository)",
