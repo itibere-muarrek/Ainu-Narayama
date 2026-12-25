@@ -1,0 +1,80 @@
+AGENTE DAS CADEIAS DE OIKOBIONOMIA — 24/12/2026 (início 16:00; fim 16:12, antes do limite de 1 hora)
+
+1. COLETADO
+
+1.1 VP/SI das origens (nacionais_cadeias.csv, 9 linhas novas)
+  COL nutrientes 2025, provisório na fonte, milhões de pesos (DANE, EAM 2025, CIIU 2012): VP 3.360.421,9; SI 152.168,9; VP/SI 22,08
+  Eurostat, série 2005-2020 (sbs_na_ind_r2), último ano com todas as classes publicadas, milhões de euros:
+    TUR nutrientes 2014: VP 1.319,2; SI 46,3; VP/SI 28,49      TUR energia 2014: VP 5.025,5; SI 590,2; VP/SI 8,51
+    SVN energia 2011: VP 1.103,7; SI 167,8; VP/SI 6,58         FIN energia 2019: VP 4.175,5; SI 665,4; VP/SI 6,28
+    ROU nutrientes 2010: VP 379,7; SI 38,0; VP/SI 9,99         EST energia 2019: VP 794,9; SI 107,5; VP/SI 7,39
+    IRL energia 2009: VP 3.399,2; SI 397,7; VP/SI 8,55         MKD energia 2020: VP 175,9; SI 17,6; VP/SI 9,99
+
+1.2 Polos de nutrientes (polos_cadeias.csv: 31 linhas atualizadas, nenhuma linha nova; total 83)
+  KOR, 9 províncias: lodo gerado e destino por processo, 2025 (한국환경공단, 4.556 linhas de estações, somadas por província);
+    energia elétrica, vazão, nitrogênio e fósforo na entrada e na saída do esgoto, 2024 (2024 하수도통계).
+    Lodo gerado, t em base desaguada: Gyeongsang do Sul 267.896,5; Gyeongsang do Norte 236.197,4; Chungcheong do Sul 184.217,8;
+    Jeolla do Norte 174.490,7; Jeolla do Sul 143.645,0; Ulsan 142.185,7; Chungcheong do Norte 133.862,7; Jeju 64.856,4; Sejong 23.937,8
+  JPN, 10 províncias, ano fiscal 2024: lodo usado como fertilizante e lodo reciclado, em % da massa seca (国土交通省); estações com
+    compostagem, incineração e secagem; resíduos sólidos urbanos gerados, compostados, metanizados e em disposição final (環境省).
+    Lodo usado como fertilizante, %: Fukushima 45; Kumamoto 44; Hokkaido 34; Niigata 30; Hiroshima 23; Fukuoka 20; Ishikawa 16;
+    Iwate 14; Ibaraki 12; Yamaguchi 5,5. Japão: 15,5
+  ITA, 10 províncias, 2024: lodo de esgoto urbano (EER 190805) produzido, recuperado e eliminado na região da província (ISPRA 434/2026).
+    Produzido, t: Lombardia 467.032; Veneto 395.922; Emilia-Romagna 394.944; Piemonte 298.391; Abruzzo 67.282; Sicilia 56.934
+  BRA, Curitiba e Toledo: 32 mil t de lodo higienizado distribuídas à agricultura no estado do Paraná em 2024 (Sanepar).
+
+1.3 Fontes (fontes_cadeias.csv): 9 linhas novas.
+
+2. RESULTADO DO CÁLCULO (paridade_cadeias.csv)
+  Cobertura das importações com VP/SI dos dois lados (antes > agora) | alíquota x importações, US$ milhões
+  BRA energia 96,2% > 96,6% | 1.055,9     BRA nutrientes 39,4% > 39,4% | 18,0
+  JPN energia 94,8% > 95,0% | 2.983,1     JPN nutrientes 83,6% > 83,6% | 239,6
+  KOR energia 82,4% > 82,9% | 1.455,5     KOR nutrientes 75,6% > 75,7% | 167,7
+  ITA energia 75,8% > 81,7% | 776,0       ITA nutrientes 43,3% > 45,0% | 68,2
+  CRI energia 90,5% > 90,7% | 24,5        CRI nutrientes 57,1% > 58,3% | 53,4
+
+3. FICOU N/D
+  Confirmado na fonte:
+    BRA, massa e destino do lodo por ETE: o glossário do SINISA traz GTE2124 e GTE2125 como "informação futura".
+    JPN, metais e nutrientes no lodo: o ministério publica só totais nacionais.
+    ITA, lodo por província: o relatório da ISPRA só abre por região.
+    COL energia: grupo 261 sob reserva estatística no DANE.
+    NLD e ROU (energia, classe 27.2), SVK (nutrientes, 20.15): sem par publicado de 2008 a 2020 nem de 2021 a 2024. CHE: sem par.
+    ISR: na pesquisa de 2020 do CBS, as tabelas 1 a 3 trazem produção só por divisão; a tabela 4 traz remuneração por classe.
+  Não obtido (acesso):
+    CRI, geração distribuída: o serviço de dados da ARESEP respondeu 404 de novo e a página carrega reCAPTCHA; ICE (apps.grupoice.com) e
+      CNFL não responderam.
+    THA: há censo de 2022 (dados de 2021) no site da NSO, mas o site bloqueou o acesso automatizado; não foi contornado.
+    EGY: o catálogo da CAPMAS não abriu (endereço não encontrado).
+  Só busca, sem VP e SI da classe: RUS, MAR, SAU, VNM, IDN; CHN (massa salarial por ramo posterior a 2015).
+  CRI, lodos: uma busca geral e uma nos sites oficiais, sem massa anual publicada. CRI, polos: seguem em n/d.
+  Imprensa, não gravado: CRI, 1.443 clientes e 34 MW de geração distribuída (pv magazine) e outras cifras divergentes, sem fonte oficial aberta.
+    KOR, módulos fotovoltaicos reciclados: 1.328 t em 2025, total nacional (Segye, com dados da 한국환경공단).
+  Módulos em fim de vida por polo (BRA, KOR, ITA): uma busca cada, sem dado por município, província ou região.
+  Todos os polos: status_escala e status_circularidade seguem n/d.
+  Não gravado: ISL energia 2019, porque a fonte arredonda a 0,1 milhão de euros e duas das três classes têm SI de 0,1.
+
+4. DEFINIÇÕES DOS DADOS
+  Anos antigos nas linhas novas da Eurostat: IRL 2009, ROU 2010, SVN 2011, TUR 2014. O ano está em cada linha.
+    A SVN responde pela maior parte do aumento de cobertura da Itália em energia (US$ 217,7 milhões de importações).
+  COL: SI = sueldos y salarios, sem prestaciones sociales.
+  KOR: lodo em base desaguada, 2025; energia e vazão são de 2024. Lodo gerado = coluna 자체 (sem o recebido de outras estações);
+    o lodo tratado inclui o recebido de outras estações.
+  JPN: a base do lodo é massa seca, em %; não há massa por província nessas fontes. A contagem de estações vem das tabelas
+    internas (ocultas) da planilha pública do ministério.
+  ITA: valor da região inteira, repetido nas províncias da mesma região; não somar entre polos. Massa no estado físico declarado.
+  BRA: valor do estado do Paraná, repetido em Curitiba e Toledo; não somar.
+
+5. TESTE
+  scripts/ivat/registro_cadeias.py: executado. test_registro_cadeias.py: ok. Nenhum script alterado; sem commit e sem push.
+
+6. VARREDURA E OUTROS PAÍSES
+  Varredura dos selecionados: não concluída (falta CRI em polos, geração distribuída e lodos; parâmetros de polos em BRA, JPN, KOR e ITA).
+  Nenhum outro país coletado como referência. Completos e compatíveis para decisão do autor: nenhum.
+
+7. PRÓXIMO DIA
+  a) CRI: geração distribuída (ICE e CNFL, repetir o acesso; MINAE) e lodos (AyA).
+  b) KOR: capacidade fotovoltaica fora das usinas por província (KNREC, tabela 2.6.1 de 2024; o download pede pesquisa de uso).
+  c) BRA: lodo por prestador nos demais municípios (Codau, Copasa, Caema, Embasa, Saneago, Sabesp); Conab (entregas por UF); bioinsumos (MAPA).
+  d) ITA: potência fotovoltaica por comune (GSE); módulos em fim de vida (CdC RAEE). JPN: massa de lodo por província (下水道統計).
+  e) VP/SI de RUS, MAR, EGY, NGA, SAU, ISR, OMN, QAT (nutrientes) e IDN, VNM, SGP (energia).

@@ -1,0 +1,40 @@
+Agente NTA · log de 2026-12-24
+Fontes consultadas: portal NTA (Browse database; NTA Lab, arquivo mestre "NTA master per capita", de 11/11/2026), ENTA (Zenodo, v2.0.1, 11/11/2026), repositório público de C. H. Correa (GitHub), biblioteca de teses da UCB, IPSS, NESDC/UNFPA (Tailândia), SGH (Polônia), buscas em fontes nacionais.
+
+varredura dos selecionados concluída em 2026-12-24
+
+Selecionados (5), ano mais recente por variável:
+BRA: 2018, consumo / renda do trabalho / poupança privada e pública / transferências públicas e privadas, por idade simples de 0 a 90+ (NTA_Brasil.xlsx, Correa, Gutierrez e Turra, 2025; também 2003). Registro: de 2008 para 2018.
+ITA: 2023, consumo / renda do trabalho / poupança privada e pública / transferências públicas e privadas, por idade simples de 0 a 80+ (ENTA, série 2008 a 2023). Registro: de 2008 para 2023.
+JPN: todas as variáveis 2019 (IPSS, versão 3.00). Sem ano novo.
+KOR: consumo e renda do trabalho 2024, transferências 2024 por grupo etário e por idade até 2023; poupança total por idade 2000, poupança privada 2012. Sem ano novo; ano de 2024 conferido em notícias da divulgação de 17/09/2026.
+CRI: todas as variáveis 2013 (portal). Perfis com a ENIGH 2018 não localizados.
+
+Rodízio verificado (10): IDN, AUS, RUS, GBR, SWE, POL, THA, MEX, ARG, CHL.
+Novos dados encontrados:
+IDN: 2024, consumo / renda do trabalho / transferências, BPS, 30/04/2026. Status: parcial (documento não acessado).
+THA: 2021, consumo / renda do trabalho / poupança / transferências, NESDC e UNFPA, 12/03/2025, gráficos por idade. Status: atualizado (antes 2017).
+SWE: 2023, todas as variáveis, ENTA. Status: atualizado (antes 2006).
+POL: 2023, todas as variáveis, ENTA. Status: atualizado (antes 2012).
+AUS: 2016 confirmado no portal, com poupança privada e pública. Status: atualizado.
+RUS: 2016, poupança e transferências públicas e privadas, arquivo mestre do NTA Lab; consumo e renda do trabalho 2019. Status: parcial.
+Sem ano novo no registro:
+GBR: 2015 no portal; sem saídas de transferências públicas e sem poupança. Status: parcial.
+MEX: 2014 no portal (consumo e renda do trabalho); transferências e poupança 2004. Status: parcial.
+ARG: 2016 no portal (consumo, renda do trabalho, transferências públicas). Status: parcial.
+CHL: 2018 no portal (consumo, renda do trabalho, transferências públicas). Status: parcial.
+
+Fora do rodízio, atualizados porque constam da mesma base ENTA (2023, todas as variáveis): DEU (antes 2008), FRA (antes 2019), ESP (antes 2022). Status: atualizado.
+
+Critério usado: a ENTA é da equipe europeia de NTA, fora do portal e das fontes nacionais; o ano e as variáveis de ITA, DEU, FRA, ESP, SWE e POL foram conferidos no arquivo ENTA_nta e registrados como atualizado.
+
+Permanências em n/d (não verificados hoje): COD, SAU, EGY, MAR.
+
+Países do painel com as quatro variáveis e status atualizado no registro, para decisão do autor:
+Com dados por idade em arquivo: USA (2024), DEU (2023), FRA (2023), SWE (2023), POL (2023), AUS (2016), IND (2004).
+Só com gráficos por idade no ano registrado: THA (2021); em arquivo, 2017.
+
+Acessos não concluídos: BPS, Indonésia, e CEPAL, México 2024 (verificação de segurança dos sites); CCP-UCR (documento não encontrado no endereço); Universidade de Melbourne (acesso recusado); demoscope.ru, apresentação de V. Kozlov, 2022 (sem resposta).
+
+Para o próximo dia (data de acesso mais antiga, ordem de referencias.csv): CHN (acesso em 2026-12-22); depois COD, SAU, ETH, NGA, EGY, PRY, ZAF, IRN, MAR (acesso em 2026-12-23).
+Perfis em data/raw/ não alterados.
