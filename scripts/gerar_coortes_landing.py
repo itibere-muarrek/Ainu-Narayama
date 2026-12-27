@@ -96,7 +96,7 @@ TEXTOS = {
  "Faixas de idade: Itália, Coreia do Sul e Costa Rica, 0 a 22, 23 a 60 e 61 ou mais; Japão, 0 a 24, 25 a 62 e 63 ou mais. Contas: Itália 2023, Coreia do Sul 2024, Japão 2019, Costa Rica 2013.",
  "Simulado: a divisão dos Estruturadores em com e sem filhos usa a parcela que teve filho (Itália 77%, Coreia do Sul 87%, Japão 72%, Costa Rica 86%), com a mesma renda, tributos e recebimentos por pessoa; o dinheiro da família para os Descendentes sai da URSS com filhos.",
  "Impostos nas setas: o que Descendentes e Ascendentes recebem do Estado, financiado na proporção dos tributos de cada grupo. Não aparecem o que um grupo financia para si mesmo nem o que os tributos dos Descendentes financiam para os Ascendentes. Na Coreia do Sul as transferências são publicadas em saldo, e “recebem” e “pagam” ficam n/d.",
- "Cuidado sem pagamento: Itália, horas de 2014 (ISTAT) a € 7,45 por hora; a parte dos Ascendentes é o cuidado a adultos e dependentes que moram juntos. Coreia do Sul, contas de transferências de tempo de 2024, com horas derivadas do valor em won; o cuidado dado pelos Estruturadores é atribuído à URSS com filhos. Japão e Costa Rica: n/d.",
+ "Cuidado sem pagamento: Itália, horas de 2014 (ISTAT) a € 7,45 por hora; a parte dos Ascendentes é o cuidado a adultos e dependentes que moram juntos. Coreia do Sul, contas de transferências de tempo de 2024, com horas derivadas do valor em won; o cuidado dado pelos Estruturadores é atribuído à URSS com filhos. Japão (conta oficial de 2021) e Costa Rica (Banco Central e pesquisa de uso do tempo de 2022): só o cuidado dos filhos, levado ao ano das contas pelo número de crianças e pelos preços e atribuído à URSS com filhos; cuidado a idosos: n/d.",
  "* Empregos: estimativa do que o consumo de cada grupo sustenta em um ano (OCDE, ICIO 2019, e ILOSTAT), sem separar diretos e indiretos (NR). Não são vagas novas.",
  "Retorno de simetria: 0,75 (faixa de 0,65 a 0,85) do que o casal põe em dinheiro e em cuidado. “Hoje recebe” é só a transferência em dinheiro para a família registrada nas contas (no Japão, o abono infantil); educação e saúde vão à criança e não entram.",
  "n/d: a fonte não publica o valor. 0: zero em saldo ou por suposição.",
@@ -129,7 +129,7 @@ TEXTOS = {
  "Age groups: Italy, South Korea and Costa Rica, 0–22, 23–60 and 61 and over; Japan, 0–24, 25–62 and 63 and over. Accounts: Italy 2023, South Korea 2024, Japan 2019, Costa Rica 2013.",
  "Simulated: Structurers are split into with and without children using the share that had a child (Italy 77%, South Korea 87%, Japan 72%, Costa Rica 86%), with the same income, taxes and receipts per person; family money for Descendants comes from the URSS with children.",
  "Taxes in the arrows: what Descendants and Ascendants receive from the State, financed in proportion to each group's taxes. Not shown: what a group finances for itself and what the Descendants' taxes finance for the Ascendants. South Korea publishes transfers as balances, so “receive” and “pay” are n/a.",
- "Unpaid care: Italy, 2014 hours (ISTAT) at €7.45 per hour; the Ascendants' part is care for adults and dependants living in the same home. South Korea, 2024 time transfer accounts, with hours derived from the value in won; care given by Structurers is assigned to the URSS with children. Japan and Costa Rica: n/a.",
+ "Unpaid care: Italy, 2014 hours (ISTAT) at €7.45 per hour; the Ascendants' part is care for adults and dependants living in the same home. South Korea, 2024 time transfer accounts, with hours derived from the value in won; care given by Structurers is assigned to the URSS with children. Japan (official account, 2021) and Costa Rica (Central Bank and time-use survey, 2022): childcare only, brought to the account year by the number of children and by prices, and assigned to the URSS with children; care of older people: n/a.",
  "* Jobs: estimate of what each group's consumption sustains in a year (OECD ICIO 2019 and ILOSTAT), direct and indirect not separated (NR). These are not new vacancies.",
  "Symmetry return: 0.75 (range 0.65 to 0.85) of what the couple puts in as money and care. “Receives today” is only the family cash transfer recorded in the accounts (in Japan, the child allowance); education and health go to the child and are not counted.",
  "n/a: the source does not publish the figure. 0: zero as a balance or by assumption.",
@@ -162,7 +162,7 @@ TEXTOS = {
  "Edades: Italia, Corea del Sur y Costa Rica, 0 a 22, 23 a 60 y 61 o más; Japón, 0 a 24, 25 a 62 y 63 o más. Cuentas: Italia 2023, Corea del Sur 2024, Japón 2019, Costa Rica 2013.",
  "Simulado: la división de los Estructuradores entre con y sin hijos usa la parte que tuvo un hijo (Italia 77%, Corea del Sur 87%, Japón 72%, Costa Rica 86%), con los mismos ingresos, impuestos y percepciones por persona; el dinero familiar para los Descendientes sale de la URSS con hijos.",
  "Impuestos en las flechas: lo que Descendientes y Ascendientes reciben del Estado, financiado en proporción a los impuestos de cada grupo. No aparecen lo que un grupo financia para sí mismo ni lo que los impuestos de los Descendientes financian para los Ascendientes. Corea del Sur publica las transferencias en saldo, y “reciben” y “pagan” quedan n/d.",
- "Cuidado no remunerado: Italia, horas de 2014 (ISTAT) a € 7,45 por hora; la parte de los Ascendientes es el cuidado a adultos y dependientes del mismo hogar. Corea del Sur, cuentas de transferencias de tiempo de 2024, con horas derivadas del valor en wones; el cuidado que dan los Estructuradores se atribuye a la URSS con hijos. Japón y Costa Rica: n/d.",
+ "Cuidado no remunerado: Italia, horas de 2014 (ISTAT) a € 7,45 por hora; la parte de los Ascendientes es el cuidado a adultos y dependientes del mismo hogar. Corea del Sur, cuentas de transferencias de tiempo de 2024, con horas derivadas del valor en wones; el cuidado que dan los Estructuradores se atribuye a la URSS con hijos. Japón (cuenta oficial de 2021) y Costa Rica (Banco Central y encuesta de uso del tiempo de 2022): solo el cuidado de los hijos, llevado al año de las cuentas por el número de niños y los precios y atribuido a la URSS con hijos; cuidado a mayores: n/d.",
  "* Empleos: estimación de lo que el consumo de cada grupo sostiene en un año (OCDE, ICIO 2019, e ILOSTAT), sin separar directos e indirectos (NR). No son vacantes nuevas.",
  "Retorno de simetría: 0,75 (rango 0,65 a 0,85) de lo que la pareja pone en dinero y cuidado. “Hoy recibe” es solo la transferencia en dinero a la familia registrada en las cuentas (en Japón, la asignación infantil); educación y salud van al niño y no se cuentan.",
  "n/d: la fuente no publica el valor. 0: cero en saldo o por supuesto.",
@@ -195,7 +195,7 @@ TEXTOS = {
  "Âges : Italie, Corée du Sud et Costa Rica, 0 à 22, 23 à 60 et 61 ans ou plus ; Japon, 0 à 24, 25 à 62 et 63 ans ou plus. Comptes : Italie 2023, Corée du Sud 2024, Japon 2019, Costa Rica 2013.",
  "Simulé : la division des Structurateurs entre avec et sans enfants utilise la part ayant eu un enfant (Italie 77 %, Corée du Sud 87 %, Japon 72 %, Costa Rica 86 %), avec le même revenu, les mêmes impôts et les mêmes prestations par personne ; l’argent familial destiné aux Descendants vient de l’URSS avec enfants.",
  "Impôts dans les flèches : ce que Descendants et Ascendants reçoivent de l’État, financé au prorata des impôts de chaque groupe. N’apparaissent ni ce qu’un groupe finance pour lui-même ni ce que les impôts des Descendants financent pour les Ascendants. La Corée du Sud publie les transferts en solde ; « reçoivent » et « paient » restent n/d.",
- "Soins non rémunérés : Italie, heures de 2014 (ISTAT) à 7,45 € l’heure ; la part des Ascendants correspond aux soins aux adultes et dépendants du même foyer. Corée du Sud, comptes de transferts de temps 2024, heures dérivées de la valeur en wons ; les soins donnés par les Structurateurs sont attribués à l’URSS avec enfants. Japon et Costa Rica : n/d.",
+ "Soins non rémunérés : Italie, heures de 2014 (ISTAT) à 7,45 € l’heure ; la part des Ascendants correspond aux soins aux adultes et dépendants du même foyer. Corée du Sud, comptes de transferts de temps 2024, heures dérivées de la valeur en wons ; les soins donnés par les Structurateurs sont attribués à l’URSS avec enfants. Japon (compte officiel de 2021) et Costa Rica (Banque centrale et enquête emploi du temps de 2022) : seulement les soins aux enfants, ramenés à l’année des comptes par le nombre d’enfants et les prix et attribués à l’URSS avec enfants ; soins aux personnes âgées : n/d.",
  "* Emplois : estimation de ce que la consommation de chaque groupe soutient en un an (OCDE, ICIO 2019, et ILOSTAT), sans séparer directs et indirects (NR). Ce ne sont pas des postes nouveaux.",
  "Retour de symétrie : 0,75 (intervalle 0,65 à 0,85) de ce que le couple apporte en argent et en soins. « Reçoit aujourd’hui » ne couvre que le transfert en argent à la famille inscrit dans les comptes (au Japon, l’allocation pour enfant) ; éducation et santé vont à l’enfant et ne sont pas comptées.",
  "n/d : la source ne publie pas la valeur. 0 : zéro en solde ou par hypothèse.",
@@ -228,7 +228,7 @@ TEXTOS = {
  "연령 구분: 이탈리아·한국·코스타리카는 0~22세, 23~60세, 61세 이상; 일본은 0~24세, 25~62세, 63세 이상. 계정: 이탈리아 2023, 한국 2024, 일본 2019, 코스타리카 2013.",
  "모의 추정: 구조 형성 세대를 자녀 유무로 나눌 때 자녀를 가진 비율(이탈리아 77%, 한국 87%, 일본 72%, 코스타리카 86%)을 쓰며, 1인당 소득·세금·수령액은 같다고 가정합니다. 후속 세대에게 가는 가족의 돈은 자녀 있는 URSS에서 나옵니다.",
  "화살표의 세금: 후속 세대와 선세대가 국가에서 받는 것을 각 집단의 납세 비율대로 부담한 것으로 계산합니다. 한 집단이 자기 자신을 위해 부담하는 몫과 후속 세대의 세금이 선세대를 위해 부담하는 몫은 표시하지 않습니다. 한국은 이전을 순액으로 발표하므로 ‘받음’과 ‘냄’은 자료 없음입니다.",
- "무급 돌봄: 이탈리아는 2014년 시간(ISTAT)을 시간당 €7.45로 평가하며, 선세대 몫은 함께 사는 성인·피부양자 돌봄입니다. 한국은 2024년 시간이전계정이며 시간은 원화 가치에서 도출했으며, 구조 형성 세대가 제공한 돌봄은 자녀 있는 URSS에 귀속합니다. 일본과 코스타리카: 자료 없음.",
+ "무급 돌봄: 이탈리아는 2014년 시간(ISTAT)을 시간당 €7.45로 평가하며, 선세대 몫은 함께 사는 성인·피부양자 돌봄입니다. 한국은 2024년 시간이전계정이며 시간은 원화 가치에서 도출했으며, 구조 형성 세대가 제공한 돌봄은 자녀 있는 URSS에 귀속합니다. 일본(2021년 공식 계정)과 코스타리카(2022년 중앙은행 및 생활시간조사): 자녀 돌봄만 포함하며, 아동 수와 물가로 계정 연도에 맞추고 자녀 있는 URSS에 귀속합니다. 노인 돌봄: 자료 없음.",
  "* 일자리: 각 집단의 소비가 1년 동안 지탱하는 일자리 추정치(OECD ICIO 2019, ILOSTAT). 직접·간접을 구분하지 않습니다(NR). 새 일자리가 아닙니다.",
  "대칭 환원: 부부가 돈과 돌봄으로 투입한 것의 0.75(범위 0.65~0.85). ‘현재 받는 것’은 계정에 기록된 가족 현금 이전(일본은 아동수당)만이며, 아이에게 가는 교육·보건은 제외합니다.",
  "자료 없음: 출처가 값을 발표하지 않음. 0: 순액 또는 가정에 따른 0.",
@@ -261,7 +261,7 @@ TEXTOS = {
  "Età: Italia, Corea del Sud e Costa Rica, 0–22, 23–60 e 61 e più; Giappone, 0–24, 25–62 e 63 e più. Conti: Italia 2023, Corea del Sud 2024, Giappone 2019, Costa Rica 2013.",
  "Simulato: la divisione degli Strutturatori tra con e senza figli usa la quota che ha avuto un figlio (Italia 77%, Corea del Sud 87%, Giappone 72%, Costa Rica 86%), con gli stessi redditi, imposte e prestazioni per persona; il denaro familiare ai Discendenti esce dalla URSS con figli.",
  "Imposte nelle frecce: ciò che Discendenti e Ascendenti ricevono dallo Stato, finanziato in proporzione alle imposte di ogni gruppo. Non compaiono ciò che un gruppo finanzia per sé né ciò che le imposte dei Discendenti finanziano per gli Ascendenti. La Corea del Sud pubblica i trasferimenti in saldo, quindi “ricevono” e “pagano” restano n/d.",
- "Cura non retribuita: Italia, ore del 2014 (ISTAT) a € 7,45 l’ora; la parte degli Ascendenti è la cura di adulti e non autosufficienti conviventi. Corea del Sud, conti dei trasferimenti di tempo 2024, con ore derivate dal valore in won; la cura prestata dagli Strutturatori è attribuita alla URSS con figli. Giappone e Costa Rica: n/d.",
+ "Cura non retribuita: Italia, ore del 2014 (ISTAT) a € 7,45 l’ora; la parte degli Ascendenti è la cura di adulti e non autosufficienti conviventi. Corea del Sud, conti dei trasferimenti di tempo 2024, con ore derivate dal valore in won; la cura prestata dagli Strutturatori è attribuita alla URSS con figli. Giappone (conto ufficiale del 2021) e Costa Rica (Banca centrale e indagine sull’uso del tempo del 2022): solo la cura dei figli, riportata all’anno dei conti con il numero di bambini e i prezzi e attribuita alla URSS con figli; cura degli anziani: n/d.",
  "* Posti di lavoro: stima di quanto i consumi di ogni gruppo sostengono in un anno (OCSE, ICIO 2019, e ILOSTAT), senza separare diretti e indiretti (NR). Non sono posti nuovi.",
  "Ritorno di simmetria: 0,75 (intervallo 0,65–0,85) di ciò che la coppia mette in denaro e cura. “Oggi riceve” è solo il trasferimento in denaro alla famiglia registrato nei conti (in Giappone, l’assegno per i figli); istruzione e sanità vanno al bambino e non sono contate.",
  "n/d: la fonte non pubblica il valore. 0: zero in saldo o per ipotesi.",
@@ -294,7 +294,7 @@ TEXTOS = {
  "年龄分组：意大利、韩国和哥斯达黎加为0–22岁、23–60岁、61岁及以上；日本为0–24岁、25–62岁、63岁及以上。账户年份：意大利2023，韩国2024，日本2019，哥斯达黎加2013。",
  "模拟：结构建设者按生育过子女的比例划分为有子女和无子女（意大利77%、韩国87%、日本72%、哥斯达黎加86%），假设人均收入、税收和所得相同；流向后代的家庭资金来自有子女的URSS。",
  "箭头中的税收：后代和长辈从国家获得的部分，按各群体纳税比例分担。不显示一个群体为自身出资的部分，以及后代纳税为长辈出资的部分。韩国以差额公布转移数据，因此“获得”和“缴纳”为无数据。",
- "无偿照料：意大利采用2014年时间数据（ISTAT），按每小时€7.45估值；长辈部分为对同住成年人和需照护者的照料。韩国采用2024年时间转移账户，小时数由韩元价值推算；结构建设者提供的照料归于有子女的URSS。日本和哥斯达黎加：无数据。",
+ "无偿照料：意大利采用2014年时间数据（ISTAT），按每小时€7.45估值；长辈部分为对同住成年人和需照护者的照料。韩国采用2024年时间转移账户，小时数由韩元价值推算；结构建设者提供的照料归于有子女的URSS。日本（2021年官方账户）和哥斯达黎加（2022年中央银行及时间利用调查）：仅含子女照料，按儿童人数和物价调整至账户年份，并归于有子女的URSS；老年人照料：无数据。",
  "* 就业：各群体消费一年内支撑的就业估计（经合组织ICIO 2019与ILOSTAT），不区分直接与间接（NR）。并非新增岗位。",
  "对称回报：夫妇以资金和照料投入部分的0.75（区间0.65–0.85）。“目前获得”仅指账户中记录的家庭现金转移（日本为儿童津贴）；流向儿童的教育和卫生不计入。",
  "无数据：来源未公布该值。0：差额为零或按假设为零。",
@@ -327,7 +327,7 @@ TEXTOS = {
  "年齢区分：イタリア・韓国・コスタリカは0～22歳、23～60歳、61歳以上、日本は0～24歳、25～62歳、63歳以上。勘定：イタリア2023、韓国2024、日本2019、コスタリカ2013。",
  "シミュレーション：構築世代の子の有無の区分には子をもった割合（イタリア77%、韓国87%、日本72%、コスタリカ86%）を用い、1人当たりの所得・税・受取は同じと仮定します。次世代への家族のお金は子のいるURSSから出ます。",
  "矢印の税：次世代と上の世代が国から受け取る分を、各グループの納税割合で負担したものとして計算します。自グループのために負担する分と、次世代の税が上の世代のために負担する分は表示しません。韓国は移転を差額で公表するため、「受け取る」「支払う」はデータなしです。",
- "無償ケア：イタリアは2014年の時間（ISTAT）を1時間€7.45で評価。上の世代の分は同居する成人・要介護者へのケアです。韓国は2024年の時間移転勘定で、時間はウォン換算額から算出し、構築世代が担うケアは子のいるURSSに帰属させます。日本とコスタリカはデータなし。",
+ "無償ケア：イタリアは2014年の時間（ISTAT）を1時間€7.45で評価。上の世代の分は同居する成人・要介護者へのケアです。韓国は2024年の時間移転勘定で、時間はウォン換算額から算出し、構築世代が担うケアは子のいるURSSに帰属させます。日本（2021年の公式推計）とコスタリカ（2022年の中央銀行推計と生活時間調査）は子のケアのみで、子どもの数と物価で勘定の年に合わせ、子のいるURSSに帰属させます。高齢者へのケアはデータなし。",
  "* 雇用：各グループの消費が1年間に支える雇用の推計（OECD ICIO 2019とILOSTAT）。直接・間接は区分しません（NR）。新規の求人ではありません。",
  "対称の還元：夫婦がお金とケアで投じる分の0.75（幅0.65～0.85）。「現在受け取る額」は勘定に記録された家族向け現金移転（日本は児童手当）のみで、子に向かう教育・保健は含みません。",
  "データなし：出典が値を公表していない。0：差額がゼロ、または仮定上のゼロ。",
@@ -360,7 +360,7 @@ TEXTOS = {
  "Ikäryhmät: Italia, Etelä-Korea ja Costa Rica 0–22, 23–60 ja 61+; Japani 0–24, 25–62 ja 63+. Tilit: Italia 2023, Etelä-Korea 2024, Japani 2019, Costa Rica 2013.",
  "Simuloitu: rakentajat jaetaan lapsellisiin ja lapsettomiin lapsen saaneiden osuudella (Italia 77 %, Etelä-Korea 87 %, Japani 72 %, Costa Rica 86 %), samat tulot, verot ja saannot henkeä kohti; jälkeläisille menevä perheen raha tulee URSS:sta, jossa on lapsia.",
  "Verot nuolissa: se, mitä jälkeläiset ja edeltäjät saavat valtiolta, rahoitettuna kunkin ryhmän verojen suhteessa. Ryhmän itselleen rahoittamaa osaa eikä jälkeläisten veroilla edeltäjille rahoitettua osaa näytetä. Etelä-Korea julkaisee siirrot saldoina, joten ”saavat” ja ”maksavat” ovat ei tietoa.",
- "Palkaton hoiva: Italia, vuoden 2014 tunnit (ISTAT) hintaan 7,45 € tunnilta; edeltäjien osuus on samassa taloudessa asuvien aikuisten ja hoidettavien hoivaa. Etelä-Korea, vuoden 2024 aikasiirtotilit, tunnit johdettu won-arvosta; rakentajien antama hoiva kohdistetaan URSS:ään, jossa on lapsia. Japani ja Costa Rica: ei tietoa.",
+ "Palkaton hoiva: Italia, vuoden 2014 tunnit (ISTAT) hintaan 7,45 € tunnilta; edeltäjien osuus on samassa taloudessa asuvien aikuisten ja hoidettavien hoivaa. Etelä-Korea, vuoden 2024 aikasiirtotilit, tunnit johdettu won-arvosta; rakentajien antama hoiva kohdistetaan URSS:ään, jossa on lapsia. Japani (virallinen tili 2021) ja Costa Rica (keskuspankki ja ajankäyttötutkimus 2022): vain lasten hoiva, muunnettu tilivuoteen lasten määrällä ja hinnoilla ja kohdistettu URSS:ään, jossa on lapsia; ikääntyneiden hoiva: ei tietoa.",
  "* Työpaikat: arvio siitä, mitä kunkin ryhmän kulutus ylläpitää vuodessa (OECD ICIO 2019 ja ILOSTAT), suoria ja välillisiä ei eritellä (NR). Eivät ole uusia avoimia paikkoja.",
  "Symmetriapalautus: 0,75 (vaihteluväli 0,65–0,85) pariskunnan rahana ja hoivana antamasta panoksesta. ”Saa nykyisin” on vain tileihin kirjattu perheelle maksettu rahasiirto (Japanissa lapsilisä); lapselle menevät koulutus ja terveys eivät ole mukana.",
  "ei tietoa: lähde ei julkaise arvoa. 0: saldona tai oletuksena nolla.",
@@ -502,7 +502,7 @@ def chaves(lang: str) -> dict:
 
 
 def fontes_html() -> dict:
-    ordem = ("ITA", "KOR", "JPN", "CRI", "horas_ita")
+    ordem = ("ITA", "KOR", "JPN", "CRI", "horas_ita", "cuidado_jpn", "cuidado_cri")
     return {lang: [[C.FONTES[k][0 if lang == "pt" else 1], C.FONTES[k][2]] for k in ordem] +
                   [["docs/contas_coorte_fonte.md", "https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/docs/contas_coorte_fonte.md"]]
             for lang in ("pt", "en")}

@@ -8,7 +8,9 @@ fontes em docs/contas_coorte_fonte.md). Posições: D = Descendente; U = adulto 
 Suposições (o que não é observado):
 - U e S dividem os Estruturadores pela parcela que teve filho (PARCELA_COM_FILHOS), com a mesma renda, tributos e recebimentos por pessoa.
 - A transferência privada para os Descendentes e a transferência pública à família são atribuídas a U.
-- Itália: horas de cuidado (ISTAT, 2014) valoradas a W_ITA. Coreia: saldo das contas de tempo do KOSIS (2024). Japão e Costa Rica: sem horas.
+- Itália: horas de cuidado (ISTAT, 2014) valoradas a W_ITA. Coreia: saldo das contas de tempo do KOSIS (2024).
+- Japão e Costa Rica: contas oficiais do cuidado dos filhos (CUIDADO), levadas ao ano do perfil pelo número de crianças e pelos preços, com as
+  mesmas horas por criança; todo o cuidado é atribuído a U (a fonte não separa os avós). O cuidado a idosos não é medido (None).
 - A Coreia publica as transferências em saldo; o que a fonte não separa fica como None (não disponível).
 """
 
@@ -31,25 +33,40 @@ RHO, RHO_MIN, RHO_MAX = 0.75, 0.65, 0.85
 ANOS_FORMACAO = 23
 W_ITA = 7.45                                 # EUR por hora (CCNL 2026, trabalho doméstico e de cuidado)
 H_CRIANCA, H_ADULTO = 5.7e9, 0.815e9         # horas por ano de cuidado em famílias conviventes, ISTAT, 2014
-COM_HORAS = ("ITA", "KOR")
+COM_HORAS = ("ITA", "KOR", "JPN", "CRI")
+SEM_IDOSOS = ("JPN", "CRI")                  # só o cuidado dos filhos é medido
+
+# Cuidado dos filhos sem remuneração no Japão e na Costa Rica: valor na moeda local e horas, no ano da fonte.
+# JPN: Cabinet Office, 2021, ¥ 14,418 trilhões, a ¥ 1.502 por hora (educadora infantil); horas = valor / hora.
+# CRI: Banco Central, 2022, ₡ 9,6 billones de trabalho doméstico não remunerado x 13,3% (cuidado de menores), lido na imprensa; horas da
+#      ENUT 2022 (INAMU): mulheres 30,5% x 11 h 56 e homens 20,0% x 7 h 19 por semana, pessoas de 12 anos ou mais (Banco Mundial:
+#      total menos 12/15 da população de 0 a 14 anos).
+# Ajuste ao ano do perfil (Banco Mundial): população de 0 a 14 anos e índice de preços ao consumidor, ano do perfil / ano da fonte.
+_CRI_M = (2_569_726 - 0.8 * 493_319) * 0.305 * (11 + 56 / 60) * 365 / 7
+_CRI_H = (2_512_039 - 0.8 * 514_885) * 0.200 * (7 + 19 / 60) * 365 / 7
+_FONTE_CUIDADO = {                           # (valor, horas, crianças perfil / fonte, preços perfil / fonte)
+    "JPN": (14.418e12, 14.418e12 / 1_502, 15_660_145 / 15_142_451, 105.484267885392 / 105.211812269291),
+    "CRI": (9.6e12 * 0.133, _CRI_M + _CRI_H, 1_104_685 / 1_008_204, 115.325904176069 / 142.944768574546),
+}
+CUIDADO = {iso: {"valor": v * k * p, "horas": h * k} for iso, (v, h, k, p) in _FONTE_CUIDADO.items()}
 
 # Salário-hora na moeda local: custo de contratação do cuidado e salário próprio da mulher e do homem.
 # ITA: mínimo contratual da babá (CCNL, 2026) e salário-hora bruto (ISTAT, 2022, unidades com 10 ou mais empregados).
 # KOR: tarifa do serviço público de cuidado infantil (2025) e salário-hora total (Ministério do Emprego e Trabalho, junho de 2024).
-# JPN: salário-hora de cuidadores infantis e ganho mensal regular de 2025 dividido por HORAS_MES_JPN (suposição).
-# CRI: mínimo mensal do serviço doméstico (1º semestre de 2013) por HORAS_MES_CRI; o próprio é a renda NTA do adulto por HORAS_ANO_CRI,
-#      igual para os dois (a fonte não separa por sexo). As três divisões por horas são suposições.
-HORAS_MES_JPN, HORAS_MES_CRI, HORAS_ANO_CRI = 165, 208, 2000
+# JPN: valor por hora da conta oficial do cuidado (CUIDADO), nos preços de 2019, e ganho mensal regular de 2025 dividido por HORAS_MES_JPN (suposição).
+# CRI: valor por hora da conta oficial do cuidado (CUIDADO), nos preços de 2013; o próprio é a renda NTA do adulto por HORAS_ANO_CRI,
+#      igual para os dois (a fonte não separa por sexo). As duas divisões por horas são suposições.
+HORAS_MES_JPN, HORAS_ANO_CRI = 165, 2000
 SALARIO_HORA = {
     "ITA": {"contratacao": W_ITA, "mulher": 15.9, "homem": 16.8},
     "KOR": {"contratacao": 12_180.0, "mulher": 20_363.0, "homem": 28_734.0},
-    "JPN": {"contratacao": 1_309.0, "mulher": 285_900 / HORAS_MES_JPN, "homem": 373_400 / HORAS_MES_JPN},
-    "CRI": {"contratacao": 148_992.22 / HORAS_MES_CRI, "mulher": None, "homem": None},
+    "JPN": {"contratacao": CUIDADO["JPN"]["valor"] / CUIDADO["JPN"]["horas"], "mulher": 285_900 / HORAS_MES_JPN, "homem": 373_400 / HORAS_MES_JPN},
+    "CRI": {"contratacao": CUIDADO["CRI"]["valor"] / CUIDADO["CRI"]["horas"], "mulher": None, "homem": None},
 }
 # Parte feminina das horas: ITA, ISTAT 2014 (crianças; adultos e dependentes). KOR, KOSTAT 2024, horas a mais com pré-escolar.
-# JPN, cuidado de filhos, 2021. CRI, cuidado de menores de 12, ENUT 2022 (imprensa).
-PARTE_MULHER = {"ITA": (0.708, 0.574), "KOR": (0.72,), "JPN": (0.79,), "CRI": (0.62,)}
-ORIGEM_HORAS = {"ITA": "observadas", "KOR": "derivadas", "JPN": "emprestadas", "CRI": "emprestadas"}
+# JPN, valor do cuidado de filhos, 2021. CRI, horas de cuidado de menores, ENUT 2022.
+PARTE_MULHER = {"ITA": (0.708, 0.574), "KOR": (0.72,), "JPN": (11_196 / 14_418,), "CRI": (_CRI_M / (_CRI_M + _CRI_H),)}
+ORIGEM_HORAS = {"ITA": "observadas", "KOR": "derivadas", "JPN": "derivadas", "CRI": "derivadas"}
 # unidade em que os valores por pessoa e por casal são devolvidos (na moeda local)
 UNIDADE = {"ITA": 1e3, "KOR": 1e6, "JPN": 1e6, "CRI": 1e6}
 _ESCALA = {"bilhoes": 1e9, "trilhoes": 1e12}
@@ -71,8 +88,10 @@ FONTES = {  # (nome em português, nome em inglês, endereço)
                     "https://www.asiae.co.kr/en/article/2025042915200220229"),
     "salario_jpn": ("Basic Survey on Wage Structure 2025 (JIL, 2026)", "Basic Survey on Wage Structure 2025 (JIL, 2026)",
                     "https://www.jil.go.jp/english/estatis/esaikin/2026/documents/e202603.pdf"),
-    "salario_cri": ("Decreto 37397-MTSS, salários mínimos, 1º semestre de 2013", "Decree 37397-MTSS, minimum wages, first half of 2013",
-                    "https://salasegunda.poder-judicial.go.cr/images/documentos/revistas/revista10/15-fijacion_salarios_37397.pdf"),
+    "cuidado_jpn": ("Cabinet Office do Japão, valoração do trabalho doméstico não remunerado, 2021 (cuidado de filhos)",
+                    "Cabinet Office of Japan, valuation of unpaid household work, 2021 (childcare)", "https://www.esri.cao.go.jp/jp/sna/sonota/satellite/roudou/contents/pdf/2021musyou00.pdf"),
+    "cuidado_cri": ("Banco Central da Costa Rica, valor do trabalho doméstico não remunerado, 2022 (Delfino.cr); horas: INAMU, ENUT 2022",
+                    "Central Bank of Costa Rica, value of unpaid household work, 2022 (Delfino.cr); hours: INAMU, ENUT 2022", "https://delfino.cr/2024/05/bccr-estimo-valor-del-trabajo-domestico-no-remunerado-en-96-billones-de-colones-anuales"),
 }
 
 
@@ -144,9 +163,10 @@ def totais(iso: str) -> dict:
         tempo = x["tempo_saldo_dado"]
         rec["D"] = -tempo["D"]
         dado["U"], dado["A"] = tempo["E"], tempo["A"]       # o que os Estruturadores dão vai todo à URSS
-    elif iso not in COM_HORAS:
-        rec = {p: None for p in POSICOES}
-        dado = {p: None for p in POSICOES}
+    else:                                         # só o cuidado dos filhos; o de idosos não é medido
+        v = CUIDADO[iso]["valor"] / _ESCALA[x["escala"]]
+        rec = {"D": v, "U": 0.0, "S": 0.0, "A": None}
+        dado = {"D": 0.0, "U": v, "S": None, "A": None}
     t["sp_rec"], t["sp_da"] = rec, dado
     return t
 
@@ -201,6 +221,9 @@ def casal(iso: str) -> dict:
     elif iso == "KOR":
         horas = _por_cabeca(iso, x["tempo_saldo_dado"]["E"], jovens) * TFT[iso]
         idosos = 0.0                              # os Ascendentes dão mais tempo do que recebem
+    else:
+        h_filhos = CUIDADO[iso]["horas"] / (jovens * 1e3) * TFT[iso]
+        horas = CUIDADO[iso]["valor"] / (jovens * 1e3) * TFT[iso] / UNIDADE[iso]
     hoje = None
     if x.get("familia_publica"):
         hoje = _por_cabeca(iso, x["familia_publica"]["E"], jovens) * TFT[iso]
@@ -209,7 +232,7 @@ def casal(iso: str) -> dict:
     filhos_por_casal = max(1.0, TFT[iso] / PARCELA_COM_FILHOS[iso])
     com_filho = filhos_por_casal / TFT[iso] * (din + (horas or 0.0))
     return dict(renda=renda, din=din, horas=horas, idosos=idosos, h_filhos=h_filhos, h_idosos=h_idosos, base=base_b,
-                so_dinheiro=iso not in COM_HORAS, filhos_por_casal=filhos_por_casal, com_filho=com_filho, hoje=hoje,
+                sem_idosos=iso in SEM_IDOSOS, filhos_por_casal=filhos_por_casal, com_filho=com_filho, hoje=hoje,
                 rho_hoje=None if hoje is None else hoje / base_b,
                 simetria=RHO * base_b, simetria_min=RHO_MIN * base_b, simetria_max=RHO_MAX * base_b,
                 simetria_mes=RHO * base_b / 12, simetria_23_anos=RHO * base_b * ANOS_FORMACAO)
@@ -220,7 +243,7 @@ def casal_salario_proprio(iso: str) -> dict:
     As horas sem remuneração do casal a dois preços: custo de contratação e salário-hora próprio da mulher e do homem
     (nunca abaixo do custo de contratação). Horas por casal e por ano; valores na UNIDADE do país.
     Origem das horas: ITA observadas; KOR derivadas (saldo em won / tarifa de contratação, inclui trabalho doméstico);
-    JPN e CRI emprestadas da Itália (horas por criança x fecundidade do país): simulação.
+    JPN e CRI das contas oficiais do cuidado dos filhos (CUIDADO), só filhos.
     """
     c = casal(iso)
     w = dict(SALARIO_HORA[iso])
@@ -231,7 +254,7 @@ def casal_salario_proprio(iso: str) -> dict:
     elif iso == "KOR":
         horas = (c["horas"] * UNIDADE[iso] / w["contratacao"],)
     else:
-        horas = (casal("ITA")["h_filhos"] / TFT["ITA"] * TFT[iso],)
+        horas = (c["h_filhos"],)
     piso = w["contratacao"]
     v_contratacao = sum(horas) * piso / UNIDADE[iso]
     v_proprio = sum(t * (f * max(piso, w["mulher"]) + (1 - f) * max(piso, w["homem"]))
@@ -270,8 +293,7 @@ def quem_poe(iso: str) -> dict:
         v = {p: recebido * t["imp"][p] / total for p in POSICOES}
         v["U"] += max(0.0, -tf["E"])
         v["A"] += max(0.0, -tf["A"])
-        if iso == "ITA":
-            v["U"] += t["sp_rec"]["D"]
+        v["U"] += t["sp_rec"]["D"]
     soma = sum(v.values())
     return {p: 100 * v[p] / soma for p in POSICOES}
 
@@ -320,6 +342,9 @@ def fluxos(iso: str) -> list:
         elif iso == "KOR":
             cuidado = t["sp_da"][de] if para == "D" else 0.0
             horas = cuidado * esc / SALARIO_HORA["KOR"]["contratacao"]        # derivadas do saldo em won
+        elif para == "D":                         # JPN e CRI: todo o cuidado dos filhos é de U; o dos avós não é separado (None)
+            cuidado = {"U": t["sp_da"]["U"], "S": 0.0, "A": None}[de]
+            horas = {"U": CUIDADO[iso]["horas"], "S": 0.0, "A": None}[de]
         saida.append(dict(de=de, para=para, familia=familia * esc, imposto=imposto * esc,
                           cuidado=None if cuidado is None else cuidado * esc, horas=horas))
     return saida
@@ -357,11 +382,10 @@ def ficha_publica(iso: str) -> dict:
         meus = [f for f in fx if f["de"] == p]
         n = posicoes[p]["pessoas"]
         dinheiro = sum(f["familia"] + f["imposto"] for f in meus)
-        tem_horas = meus[0]["horas"] is not None
         adulto[p] = dict(
             dinheiro=dinheiro / n, de_cada_100=100 * dinheiro / posicoes[p]["renda"],
-            cuidado=sum(f["cuidado"] for f in meus) / n if tem_horas else None,
-            horas=sum(f["horas"] for f in meus) / n if tem_horas else None,
+            cuidado=sum(f["cuidado"] or 0.0 for f in meus) / n,      # a parte não medida (idosos) fica fora
+            horas=sum(f["horas"] or 0.0 for f in meus) / n,
         )
     return dict(ano=x["ano"], moeda=x["moeda"], posicoes=posicoes, fluxos=fx, adulto=adulto, parcela_com_filhos=s)
 

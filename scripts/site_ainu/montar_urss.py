@@ -20,7 +20,7 @@ t1 = t2 = ''
 for p in C['paises']:
     u, c, a = p['posicoes']['U'], p['casal'], p['adulto']
     t1 += f"<tr><td>{NOME[p['iso']]} ({p['ano']})</td><td class='num'>{pc(u['pop_pct'])}</td><td class='num'>{pc(u['renda_pct'])}</td><td class='num'>{pc(u['consumo_pct'])}</td><td class='num'>{a['U']['de_cada_100']:.0f}</td><td class='num'>{a['S']['de_cada_100']:.0f}</td></tr>"
-    ast = '*' if c['cuidado'] is None else ''
+    ast = '*' if p['iso'] in ('JPN', 'CRI') else ''
     t2 += f"<tr><td>{NOME[p['iso']]} ({p['ano']})</td><td class='num'>{din(c['total'], p['moeda'])}{ast}</td><td class='num'>{pc(c['pct'])}</td><td class='num'>{din(c['hoje'], p['moeda'])}</td><td class='num'>{din(c['retorno'], p['moeda'])}{ast}</td></tr>"
 rho = f"{C['rho']:.2f}".replace('.', ',')
 fig = re.sub(r' data-(i18n|max)="[^"]*"', '', fig)
@@ -71,7 +71,7 @@ html = f'''<!DOCTYPE html>
 <h2>O retorno devido a quem forma</h2>
 <p>Sem compensação durante a vida produtiva, a sustentação de quem não formou descendentes recai sobre os descendentes formados por outras URSS: é transferência de encargo, que sobrecarrega e penaliza quem já pagou o custo de formar a geração seguinte.</p>
 <div class="tw"><table><thead><tr><th>País (ano)</th><th>O casal põe nos filhos, por ano</th><th>Parte da renda do casal</th><th>Hoje recebe em dinheiro para a família</th><th>Retorno de simetria</th></tr></thead><tbody>{t2}</tbody></table></div>
-<p class="nota">Casal de Estruturadores com a fecundidade do país, por ano. Retorno de simetria: {rho} do que o casal põe, a devolver pelo Estado. mi = milhões; n/d = não disponível. * Só o dinheiro; o cuidado sem pagamento não está disponível. <a href="../contribuicao/index.html">Ver a conta completa e as fontes</a></p>
+<p class="nota">Casal de Estruturadores com a fecundidade do país, por ano. Retorno de simetria: {rho} do que o casal põe, a devolver pelo Estado. mi = milhões; n/d = não disponível. * Sem o cuidado a idosos, não disponível. <a href="../contribuicao/index.html">Ver a conta completa e as fontes</a></p>
 
 <h2>Pacto Ético-Geracional</h2>
 <p>Cada geração reconhece que recebeu investimento massivo da geração anterior e tem obrigação ética de:</p>
@@ -82,6 +82,6 @@ html = f'''<!DOCTYPE html>
 <ul><li><a href="https://ainu.systems/papers/emprego-nascera/">Paper 3: O emprego que nascerá (URSS e retorno do investimento parental)</a></li>
 <li><a href="../circularidade/index.html">Circularidade: economia e ecologia são um mesmo ciclo</a></li><li><a href="../indice-narayama/index.html">Índice de Narayama (N*)</a></li></ul>
 </article></main>
-<footer><p>Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · 20/12/2026. <a href="../index.html">← Voltar à página inicial</a></p></footer>
+<footer><p>Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · 27/12/2026. <a href="../index.html">← Voltar à página inicial</a></p></footer>
 </body></html>'''
 gravar(SAIDA / 'urss' / 'index.html', html, encoding='utf-8'); print(len(html))

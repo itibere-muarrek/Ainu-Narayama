@@ -9,13 +9,13 @@ from src import contas_coorte as C
 SALDOS = {
     "ITA": (("22.0", "-17.9", "-12.3", "11.9"), ("6.9", "-11.1", "-12.2", "13.4"), 1),
     "KOR": (("45.0", "-20.5", "-9.4", "10.0"), ("13.5", "-8.6", "-8.6", "9.3"), 1),
-    "JPN": (("2.12", "-2.01", "-1.43", "1.31"), ("1.07", "-1.38", "-1.43", "1.38"), 2),
-    "CRI": (("2.96", "-2.68", "-1.08", "1.93"), ("0.89", "-1.08", "-1.08", "2.42"), 2),
+    "JPN": (("2.67", "-2.36", "-1.43", "1.31"), ("1.07", "-1.38", "-1.43", "1.38"), 2),
+    "CRI": (("3.60", "-3.22", "-1.08", "1.93"), ("0.89", "-1.08", "-1.08", "2.42"), 2),
 }
 # país: (base do casal, B em % da renda, entre casais com filhos %, valor de simetria)
-CASAL = {"ITA": (14.7, 23.5, 30.0, 11.0), "KOR": (24.0, 31.2, 39.0, 18.0), "JPN": (1.12, 12.3, 17.1, 0.84), "CRI": (2.13, 20.4, 23.7, 1.60)}
+CASAL = {"ITA": (14.7, 23.5, 30.0, 11.0), "KOR": (24.0, 31.2, 39.0, 18.0), "JPN": (1.74, 19.1, 26.5, 1.31), "CRI": (2.85, 27.3, 31.7, 2.14)}
 # país: parcela (%) no que é posto nos Descendentes: URSS com filhos, adultos sem filhos
-POE = {"ITA": (71, 6), "KOR": (93, 4), "JPN": (68, 10), "CRI": (84, 4)}
+POE = {"ITA": (71, 6), "KOR": (93, 4), "JPN": (74, 8), "CRI": (87, 4)}
 
 
 def _f(v, casas):
@@ -53,8 +53,8 @@ def test_quem_poe_e_restituicao():
         assert (round(q["U"]), round(q["S"])) == (com, sem), (iso, q)
     assert round(C.restituicao_total("ITA") / 1e9) == 115
     assert round(C.restituicao_total("KOR") / 1e12) == 210
-    assert round(C.restituicao_total("JPN") / 1e12) == 20
-    assert _f(C.restituicao_total("CRI") / 1e12, 1) == "2.5"
+    assert round(C.restituicao_total("JPN") / 1e12) == 31
+    assert _f(C.restituicao_total("CRI") / 1e12, 1) == "3.4"
 
 
 def test_narayama_invertido():
@@ -62,15 +62,16 @@ def test_narayama_invertido():
     assert [_f(r[i]["estado_recebido_a_d"], 1) for i in ("ITA", "JPN", "CRI")] == ["2.8", "2.2", "2.8"]
     assert _f(r["KOR"]["estado_saldo_a_d"], 2) == "0.69"
     assert r["KOR"]["estado_recebido_a_d"] is None and r["KOR"]["recebido_total_a_d"] is None
-    assert [_f(r[i]["saldo_negativo_u_s"], 1) for i in C.PAISES] == ["1.5", "2.2", "1.4", "2.5"]
+    assert [_f(r[i]["saldo_negativo_u_s"], 1) for i in C.PAISES] == ["1.5", "2.2", "1.7", "3.0"]
+    assert [_f(r[i]["recebido_total_a_d"], 1) for i in ("ITA", "JPN", "CRI")] == ["1.1", "1.0", "0.9"]
 
 
 # país: (horas por casal, valor das horas, B % renda, simetria por ano, simetria por mês) pela contratação e pelo salário próprio
 PRECOS = {
     "ITA": ("580", ("4.318", "23.5", "11.013", "0.918"), ("9.371", "31.6", "14.803", "1.234")),
     "KOR": ("810", ("9.866", "31.2", "18.036", "1.503"), ("18.393", "42.3", "24.431", "2.036")),
-    "JPN": ("545", ("0.713", "20.1", "1.374", "0.115"), ("1.005", "23.3", "1.593", "0.133")),
-    "CRI": ("535", ("0.383", "24.0", "1.887", "0.157"), ("1.352", "33.3", "2.613", "0.218")),
+    "JPN": ("413", ("0.622", "19.1", "1.305", "0.109"), ("0.764", "20.7", "1.412", "0.118")),
+    "CRI": ("400", ("0.720", "27.3", "2.139", "0.178"), ("1.011", "30.0", "2.358", "0.196")),
 }
 
 
@@ -83,17 +84,22 @@ def test_horas_a_dois_precos():
             obtido = (f"{x['valor']:.3f}", f"{x['pct']:.1f}", f"{x['simetria']:.3f}", f"{x['simetria_mes']:.3f}")
             assert obtido == esperado, (iso, chave, obtido)
         assert g["proprio"]["valor"] >= g["contratacao"]["valor"]
-    # pela contratação, Itália e Coreia repetem o valor de simetria da tabela principal
+    # pela contratação, os quatro países repetem o valor de simetria da tabela principal
     for iso in C.COM_HORAS:
         assert abs(C.casal_salario_proprio(iso)["contratacao"]["simetria"] - C.casal(iso)["simetria"]) < 1e-6
-    assert [C.casal_salario_proprio(i)["origem"] for i in C.PAISES] == ["observadas", "derivadas", "emprestadas", "emprestadas"]
+    assert [C.casal_salario_proprio(i)["origem"] for i in C.PAISES] == ["observadas", "derivadas", "derivadas", "derivadas"]
 
 
 def test_lacunas_ficam_vazias():
     for iso in ("JPN", "CRI"):
         c = C.casal(iso)
-        assert c["horas"] is None and c["idosos"] is None and c["so_dinheiro"]
-        assert all(p["sp_rec"] is None and p["sp_da"] is None for p in C.por_pessoa(iso).values())
+        p = C.por_pessoa(iso)                     # só o cuidado dos filhos; o de idosos fica vazio, não zero
+        assert c["horas"] > 0 and c["idosos"] is None and c["sem_idosos"]
+        assert p["D"]["sp_rec"] > 0 and p["U"]["sp_da"] > 0
+        assert p["A"]["sp_rec"] is None and p["A"]["sp_da"] is None and p["S"]["sp_da"] is None
+        t = C.totais(iso)
+        assert abs(t["sp_rec"]["D"] - t["sp_da"]["U"]) < 1e-9
+    assert 14.9e12 < C.CUIDADO["JPN"]["valor"] < 15.0e12 and 1.12e12 < C.CUIDADO["CRI"]["valor"] < 1.14e12
     k = C.por_pessoa("KOR")
     assert all(k[g]["din"] is None for g in "DUS") and all(k[g]["imp"] is None for g in C.POSICOES)
     assert C.casal("KOR")["hoje"] is None and C.casal("CRI")["hoje"] is None
@@ -121,7 +127,10 @@ def test_ficha_publica():
     ita = C.ficha_publica("ITA")["posicoes"]
     assert [f"{ita[p]['empregos'] / 1e6:.2f}" for p in C.POSICOES] == ["2.12", "4.65", "1.39", "4.28"]
     assert [round(ita[p]["consumo_pct"]) for p in C.POSICOES] == [17, 37, 11, 34]
-    assert all(v["horas"] is None for v in C.ficha_publica("JPN")["fluxos"])
+    for iso in ("JPN", "CRI"):
+        fx = {(v["de"], v["para"]): v["horas"] for v in C.ficha_publica(iso)["fluxos"]}
+        assert fx["U", "D"] > 0 and fx["S", "D"] == 0
+        assert fx["A", "D"] is None and fx["U", "A"] is None and fx["S", "A"] is None
 
 
 def test_quem_paga_o_consumo_dos_descendentes():

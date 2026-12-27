@@ -26,7 +26,7 @@ RAIZ = AQUI.parents[1]
 FONTE = RAIZ / "site_ainu"
 SITE = RAIZ / "landing" / "ainu-systems"
 URL = "https://ainu.systems/"
-DATA = date(2026, 12, 25)  # data desta versão das páginas (sitemap); atualizar ao publicar mudança de conteúdo
+DATA = date(2026, 12, 27)  # data desta versão das páginas (sitemap); atualizar ao publicar mudança de conteúdo
 CONCEITOS = ("indice-narayama", "urss", "circularidade", "framework")
 R = runpy.run_path(str(Path(__file__).resolve().parent / "restringir.py"), run_name="restringir")   # páginas restritas (21/12/2026)
 SECOES = ("contribuicao", "pressao", "pesquisa", "simulacoes")
@@ -89,7 +89,7 @@ def finalizar(rota: str, h: str, contador: str) -> str:
     # links: pasta/index.html -> pasta/ ; https://ainu.systems/x/ -> relativo
     h = re.sub(r'(href=\\?["\'])((?:\./|(?:\.\./)*)(?:[\w-]+/)*)index\.html', lambda m: m.group(1) + (m.group(2) or "./"), h)
     h = h.replace('href="./', 'href="').replace('href=\\"./', 'href=\\"')
-    h = re.sub(r'(href=\\?["\'])https://ainu\.systems/((?:papers|novidades|metodo-paper3|perfis-nta|ivat)/|Ainu\.png)', rf"\g<1>{raiz}\2", h)
+    h = re.sub(r'(href=\\?["\'])https://ainu\.systems/((?:papers|novidades|metodo-paper3|perfis-nta|ivat|contribuicao)/|Ainu\.png)', rf"\g<1>{raiz}\2", h)
     h = h.replace("(en\\/)?index\\.html/, '$1/' + (lang === 'pt' ? '' : 'en/') + 'index.html')", "(en\\/)?/, '$1/' + (lang === 'pt' ? '' : 'en/'))")
     if rota:
         h = h.replace("</title>", "</title>\n" + cabeca(rota, h), 1)
