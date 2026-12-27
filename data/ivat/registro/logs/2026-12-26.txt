@@ -1,0 +1,104 @@
+AGENTE IVAT — LOG DE 2026-12-26 (início 15:04)
+Setor: G2 calçados e vestuário (ISIC 13+14+15)
+
+A varredura dos selecionados foi concluída em 2026-12-23. Hoje: conferência de edições novas e ampliação aos demais países.
+
+1. FONTES VERIFICADAS
+- UNIDO INDSTAT Rev. 4: "INDSTAT 2026, ISIC Revision 4", dat_ins 07 May 2026. Mesma edição. BRA 2023 igual ao arquivo; CRI 2023 igual, sem salários; ITA e KOR seguem em 2023 (o arquivo usa 2024, Eurostat e KOSIS); JPN 2022 e 2023 só com as divisões 13 e 15.
+- Itália, Eurostat (sbs_ovw_act, atualizada em 30/09/2026): último ano 2024; produção 89.023,41 e salários 10.949,81 milhões de euros, iguais ao arquivo.
+- Coreia, KOSIS: a lista de tabelas da pesquisa Mining and Manufacturing Survey (KSIC 11) vai de 2020 a 2024; 2025 não consta. Valores não comparados hoje.
+- Brasil, IBGE: PIA-Empresa (tabelas 10453 e 10457) último ano 2024 (24/06/2026); CEMPRE (tabela 9509) último ano 2024 (25/06/2026). Sem mudança.
+- Japão, METI: a página do METI recusou o acesso (HTTP 403). Por busca, a pesquisa de estabelecimentos industriais mais recente segue a de 29/07/2026 (resultados de 2024), já em uso.
+- Costa Rica, CEPAL COU-MIP: COU e MIP de 2022 disponíveis; 2023, 2024 e 2025 não existem (HTTP 404). Sem mudança.
+- OCDE TiVA 1.2, importações de 2024: os 425 pares dos cinco selecionados iguais ao arquivo. A versão 1.3 segue sendo a mais recente (não aplicada; ver log de 23/12).
+- OCDE Financing SMEs Scoreboard (1.1): dados até 2025; os 594 valores do arquivo de 2019 em diante constam da base.
+- Banco Central, SGS 3698: até 11/2026 (5,6645). Sem mudança.
+- China, salário (Public Eye): só busca na internet; nenhuma pesquisa nova sobre a China localizada; segue a de 2024. Localizado relatório de 05/2026 sobre preços de compra ("Squeezed Dry"); não aberto.
+- Não reverificados hoje no conteúdo: NBS e MIIT (China), GSO/NSO (Vietnã). Valem os registros anteriores.
+
+2. MUDANÇAS NOS SELECIONADOS
+- VP e SI: nenhum valor novo nos cinco países.
+- Arrecadação da camada 2 mudou em BRA, CRI, ITA e KOR, por causa dos concorrentes do item 3.
+
+3. ARQUIVO ATUALIZADO: data/ivat/raw/unido_indstat4_g2.csv (2 linhas trocadas; fonte nacional)
+- Índia 2022 (UNIDO) -> 2024 (MoSPI, Annual Survey of Industries 2024-25, Volume I, tabelas 2b e 4a; ano fiscal 04/2024 a 03/2025):
+  produção 620.654,04 + 257.460,62 + 87.986,66 = 966.101,32 crore; salários 4.659.525 + 3.563.754 + 1.162.590 = 9.385.869 lakh; valor adicionado 196.342,25 crore; VP/SI 11,151 -> 10,293.
+  Conferência do conceito: na ASI 2022-23, produção, salários sem bônus e valor adicionado dão 8.670.564,4; 777.593,1 e 1.617.533,0 milhões de rúpias, iguais aos da UNIDO em 2022. O salário usado é "Wages and Salary", sem bônus.
+- Estados Unidos 2021 (UNIDO) -> 2022 (Census Bureau, 2022 Economic Census, EC2231BASIC, NAICS 313 a 316), mil dólares:
+  produção 27.023.353 + 23.081.651 + 9.938.117 + 4.800.813 = 64.843.934; folha 4.058.185 + 4.377.455 + 2.493.267 + 1.058.022 = 11.986.929; valor adicionado não divulgado; VP/SI 5,628 -> 5,410.
+  Conferência do conceito: os valores do Census para 2021 (ASM) são iguais aos da UNIDO em 2021. A UNIDO traz 2022 a 2024 com outros valores de salários (2022: 20.923 milhões; Census: 11.987 milhões) e não foi usada para esses anos.
+
+4. VIETNÃ 2023 — ENCONTRADO E NÃO APLICADO (aguarda decisão do autor)
+- Salários UNIDO 2023: 1.690,352 + 6.474,993 + 5.755,914 = 13.921,260 mi US$. Produção OCDE TiVA 1.2, 2023: 112.980,203 mi US$. VP/SI 7,330 (2022) -> 8,116 (2023). São as mesmas duas fontes do dado em uso.
+- Motivo de não aplicar: o ano e os nomes dos itens (producao_2022, salarios_2022) estão fixos em scripts/ivat/registro_vp_si.py, e o agente não altera scripts.
+- Efeito calculado à parte (arrecadação, mi US$): VNM 1.387,7 -> 60,5; JPN 8.274,7 -> 8.714,1; CHN 1.198,9 -> 1.416,8; BRA 1.222,5 -> 1.246,5; CHL 1.633,9 -> 1.650,7; CRI 160,9 -> 162,2; ITA, KOR e MAR sem mudança.
+
+5. PROCURADOS E NÃO OBTIDOS (n/d mantido)
+- África do Sul: a edição mais recente localizada do relatório 30-02-03 é a de 2021; não aberta hoje (o site bloqueia acesso automatizado; ver log de 25/12).
+- Camboja e Mianmar: busca sem tabela oficial de produção e remuneração do setor.
+- Argentina, salários do setor: a busca só localizou a conta de geração de renda por ramo de atividade, sem abertura do setor.
+
+6. EUROSTAT 2024 PARA OUTROS PAÍSES (não aplicado; aguarda decisão do autor desde 23/12)
+- Lista no item 5 do log de 25/12. Polônia: 2022 a 2024 seguem sem produção e salários da divisão 15.
+
+7. SITUAÇÃO DOS PAÍSES DA AMPLIAÇÃO
+- Índia: VP/SI 10,293 (2024); 13 de 13 concorrentes com dado; cobertura 90,8%.
+- Estados Unidos: VP/SI 5,410 (2022); 12 de 13 com dado; cobertura 88,1%; sem dado: KHM.
+- Demais países: sem mudança em relação aos logs de 24 e 25/12.
+
+PARA O AUTOR DECIDIR — com VP, SI e importações, VP/SI de 2022 a 2024 e cobertura a partir da faixa dos selecionados (camadas 1 e 2):
+novo hoje: USA.
+já listados: SAU, AUS, MEX, RUS, SWE, GBR, DEU, FRA, IDN, IND.
+A camada 3 só existe para o Brasil. As colunas de referencias.csv não foram alteradas.
+
+8. CAMADAS REFEITAS
+- vp_si.csv: mudaram IND e USA. O campo "data" segue 2026-12-25, fixo no script; a data da consulta está na fonte.
+- paridade.csv: mudaram só as linhas em que Índia ou Estados Unidos são concorrentes.
+  Alíquota da Índia: BRA 43,7% -> 39,0%; ITA 27,1% -> 21,0%; KOR 25,4% -> 19,2%; CRI 51,9% -> 47,9%; CHL 55,1% -> 51,3%; CHN 29,2% -> 23,3%; MAR 23,0% -> 16,6%.
+  Alíquota dos Estados Unidos: CRI 4,7% -> 0,8%; CHL 11,0% -> 7,4%; BRA, ITA e CHN 0%, sem mudança.
+- saida_territorial_BRA_G2.csv: 118 polos; equalização potencial dos polos 4.569,2 -> 4.515,4 milhões de reais.
+- Planilha v3 e página restrita: não refeitas; a página mostra os valores de 25/12.
+
+9. TESTES
+- test_registro_vp_si.py: ok
+- test_paridade_equalizacao.py: ok
+- test_saida_territorial.py: ok
+
+10. CAMADA 2 — TOTAIS POR REFERÊNCIA
+ref  VP/SI   importações (mi US$)  cobertura  concorrentes com dado  arrecadação (mi US$)
+BRA  6,280    5.816,3               88,9%      10 de 11               1.222,5  (era 1.237,1)  (R$ 6.588,7 mi)
+CRI  5,364      627,2               90,5%       9 de 9                  160,9  (era 166,4)
+ITA  8,130   24.743,4               85,9%      22 de 23                 605,0  (era 664,3)
+JPN  5,673   31.331,7               85,9%       6 de 8                8.274,7
+KOR  8,322   18.754,3               90,0%       8 de 8                  244,1  (era 268,3)
+Outras referências ativas:
+CHL  5,010    4.423,9               90,6%       8 de 8                1.633,9  (era 1.646,2)
+CHN  7,896   33.328,4               89,1%      21 de 22               1.198,9  (era 1.288,7)
+MAR  8,581    3.167,6               90,2%      11 de 11                  13,3  (era 18,4)
+VNM  7,330   20.525,6               91,1%       5 de 5                1.387,7
+
+Sem commit e sem push.
+
+11. SEGUNDA RODADA (26/12) — decisão do autor: "Sim, aplicar" (Vietnã 2023)
+Os itens 4, 8, 9 e 10 descrevem a primeira rodada; vale o que segue.
+- data/ivat/raw/vietna_g2_2023.csv (novo): produção OCDE TiVA 1.2 de 2023 = 112.980,203 mi US$; salários UNIDO de 2023 = 13.921,260 mi US$. O arquivo vietna_g2_2022.csv foi mantido, sem uso no registro.
+- scripts/ivat/registro_vp_si.py: linha do Vietnã passa a ler o arquivo de 2023 (ano, itens e texto da fonte). Fórmulas sem mudança.
+- Vietnã: VP/SI 7,330 (2022) -> 8,116 (2023).
+- Camadas 1, 2 e 3 refeitas. Arrecadação (mi US$), primeira rodada -> agora:
+  BRA 1.222,5 -> 1.246,5 (R$ 6.718,1 mi); CRI 160,9 -> 162,2; ITA 605,0 (sem mudança); JPN 8.274,7 -> 8.714,1; KOR 244,1 (sem mudança);
+  CHL 1.633,9 -> 1.650,7; CHN 1.198,9 -> 1.416,8; MAR 13,3 (sem mudança); VNM 1.387,7 -> 60,5.
+  Coberturas: sem mudança.
+- Alíquota sobre o Vietnã como concorrente: BRA 22,6%; CRI 33,9%; JPN 30,1%; CHL 38,3%; CHN 2,7%; ITA, KOR e MAR 0%.
+- Vietnã como referência: Coreia 2,5%; China, Taiwan, Japão e Tailândia 0%.
+- Camada 3 (Brasil): 118 polos; equalização potencial dos polos 4.515,4 -> 4.604,1 milhões de reais.
+- Os 7 testes do IVAT e o das cadeias passaram.
+- Página restrita do IVAT não refeita; mostra os valores de 25/12.
+- Sem commit e sem push.
+
+12. TERCEIRA RODADA (26/12) — decisão do autor: "Sim, refazer" (página restrita do IVAT)
+- scripts/gerar_pagina_ivat.py: fontes de Índia 2024, Estados Unidos 2022 e Vietnã 2023, em português e inglês.
+- scripts/ivat/registro_vp_si.py: data do registro 2026-12-26 (os itens 8 e 11 descrevem as rodadas anteriores). Fórmulas sem mudança.
+- Camadas 1, 2 e 3 refeitas: valores iguais aos do item 11.
+- Página restrita refeita (app/ainu_systems/restritas/ivat/), com 9 referências e os valores novos. Páginas públicas sem mudança.
+- Os 7 testes do IVAT, o das cadeias e o do site passaram.
+- Sem commit e sem push: a página no ar não mudou.

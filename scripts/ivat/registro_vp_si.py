@@ -13,7 +13,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[2]
 RAW = RAIZ / "data/ivat/raw"
 SAIDA = RAIZ / "data/ivat/registro/vp_si.csv"
-DATA = "2026-12-25"
+DATA = "2026-12-26"
 SETOR = "G2 calçados e vestuário (ISIC 13+14+15)"
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -52,9 +52,9 @@ def linhas() -> list[dict]:
     out.append({"pais": "CRI", "ano": 2022, "VP": cr.producao_precos_basicos * 1e6, "SI": cr.remuneracao_assalariados * 1e6, "principal": True,
                 "fonte": "BCCR, matriz insumo-produto 2022 (CEPAL, repositório COU-MIP)",
                 "nota": "SI = remuneração dos assalariados (inclui contribuições patronais); renda dos trabalhadores por conta própria fora do SI"})
-    vn = pd.read_csv(RAW / "vietna_g2_2022.csv").set_index("item").valor
-    out.append({"pais": "VNM", "ano": 2022, "VP": vn.producao_2022 * 1e6, "SI": vn.salarios_2022 * 1e6, "principal": True, "moeda": "USD",
-                "fonte": "VP: OCDE TiVA/TiM 2022; SI: UNIDO INDSTAT 2026 (2022), ambos em US$",
+    vn = pd.read_csv(RAW / "vietna_g2_2023.csv").set_index("item").valor
+    out.append({"pais": "VNM", "ano": 2023, "VP": vn.producao_2023 * 1e6, "SI": vn.salarios_2023 * 1e6, "principal": True, "moeda": "USD",
+                "fonte": "VP: OCDE TiVA 2026 (2023); SI: UNIDO INDSTAT 2026 (2023), ambos em US$",
                 "nota": "fontes diferentes para VP e SI; no Brasil e na Itália a mesma combinação dá VP/SI até 10% acima da medida só da UNIDO. Renda média (GSO 2023): têxteis 10,83 e confecção 9,14 milhões de dong/mês"})
     l = _R.lista()
     tem = {o["pais"] for o in out}
