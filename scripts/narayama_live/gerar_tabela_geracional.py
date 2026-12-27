@@ -18,7 +18,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ)); sys.path.insert(0, str(Path(__file__).parent))
 from gerar_paises import BASE_URL, COR, IDIOMAS, T, dicionario_home, moldura, slug  # noqa: E402
-from src.config import (CODIGO_DDI_POR_PAIS, LIMIARES_5_ZONAS_NORMALIZADOS as LIM, PAISES_ADICIONAIS_NARAYAMA_LIVE,  # noqa: E402
+from src.config import (LIMIARES_5_ZONAS_NORMALIZADOS as LIM, PAISES_ADICIONAIS_NARAYAMA_LIVE,  # noqa: E402
                         PAISES_DESTAQUE_NARAYAMA_LIVE, PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE)
 from src.i18n import glossario_markdown, nome_pais, nome_zona, sem_dado, sufixo_milhoes, t  # noqa: E402
 from src.registro_n import carregar  # noqa: E402
@@ -31,7 +31,43 @@ MD_KEYS = {"narayama_intro", "n_star_explicacao_curta", "narayama_info", "ler_re
 PAGINA = RAIZ / "landing" / "narayama-live" / "tabela-geracional" / "index.html"
 CODIGOS = PAISES_DESTAQUE_NARAYAMA_LIVE + PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE + PAISES_ADICIONAIS_NARAYAMA_LIVE
 VIRGULA = {"pt", "es", "fr", "it", "fi"}
-ORDEM = ["PEEC", "TP", "PEA", "TA", "PEC"]
+
+# Mapa-múndi (layout de 27/12/2026, a partir do protótipo do autor): posição aproximada (linha, coluna) de cada país/território
+# no globo; os 12 países do narayama.live aparecem coloridos pela zona, com N*, farol e população; os demais, só a sigla,
+# sem dado. Substitui a grade() em 5 colunas por zona (até 27/12/2026, ver histórico do git).
+WORLD_TILES = [
+    ("GRL", 1, 5), ("CAN", 2, 2), ("USA", 3, 2), ("MEX", 4, 2),
+    ("GTM", 5, 2), ("BLZ", 5, 3), ("HND", 6, 3), ("SLV", 6, 2), ("NIC", 7, 3), ("CRI", 8, 3), ("PAN", 8, 4),
+    ("CUB", 5, 4), ("JAM", 6, 4), ("HTI", 5, 5), ("DOM", 5, 6), ("PRI", 5, 7),
+    ("COL", 9, 4), ("VEN", 8, 5), ("GUY", 8, 6), ("SUR", 8, 7), ("GUF", 8, 8), ("ECU", 9, 3), ("PER", 10, 4), ("BOL", 10, 5),
+    ("BRA", 9, 6), ("PRY", 10, 6), ("URY", 11, 6), ("CHL", 11, 4), ("ARG", 11, 5),
+    ("ISL", 1, 9), ("IRL", 3, 9), ("GBR", 3, 10), ("PRT", 5, 9), ("ESP", 5, 10), ("FRA", 4, 10), ("BEL", 3, 11), ("NLD", 2, 11),
+    ("DEU", 3, 12), ("DNK", 2, 12), ("NOR", 1, 11), ("SWE", 1, 12), ("FIN", 1, 13), ("CHE", 4, 11), ("ITA", 5, 11), ("AUT", 4, 12),
+    ("CZE", 3, 13), ("POL", 2, 13), ("SVK", 3, 14), ("HUN", 4, 13), ("SVN", 4, 14), ("HRV", 5, 12), ("BIH", 5, 13), ("SRB", 5, 14),
+    ("MNE", 6, 11), ("XKX", 6, 12), ("ALB", 6, 13), ("MKD", 6, 14), ("GRC", 6, 15), ("ROU", 4, 15), ("BGR", 5, 15), ("MDA", 4, 16),
+    ("UKR", 3, 15), ("BLR", 2, 15), ("EST", 1, 14), ("LVA", 2, 14), ("LTU", 3, 16), ("CYP", 6, 19),
+    ("MAR", 7, 10), ("DZA", 7, 11), ("TUN", 7, 12), ("LBY", 7, 13), ("EGY", 7, 14),
+    ("ESH", 7, 9), ("SEN", 8, 9), ("MRT", 8, 10), ("MLI", 8, 11), ("NER", 8, 12), ("TCD", 8, 13), ("SDN", 8, 14), ("ERI", 8, 15), ("DJI", 8, 16),
+    ("GMB", 9, 8), ("GNB", 10, 8), ("GIN", 9, 9), ("SLE", 10, 9), ("LBR", 10, 10), ("CIV", 9, 10), ("BFA", 9, 11), ("GHA", 9, 12),
+    ("TGO", 11, 10), ("BEN", 11, 11), ("NGA", 9, 13), ("CAF", 9, 14), ("SSD", 9, 15), ("ETH", 9, 16), ("SOM", 9, 17),
+    ("GNQ", 10, 17), ("GAB", 10, 11), ("CMR", 10, 12), ("COG", 10, 13), ("COD", 10, 14), ("UGA", 10, 15), ("KEN", 10, 16),
+    ("RWA", 11, 18), ("BDI", 12, 18),
+    ("AGO", 11, 12), ("ZMB", 11, 13), ("MWI", 11, 14), ("TZA", 11, 15), ("MOZ", 11, 16), ("MDG", 11, 17),
+    ("NAM", 12, 12), ("BWA", 12, 13), ("ZWE", 12, 14), ("ZAF", 12, 15), ("LSO", 12, 16), ("SWZ", 12, 17),
+    ("RUS", 1, 17), ("GEO", 3, 17), ("ARM", 4, 17), ("AZE", 5, 17),
+    ("KAZ", 2, 17), ("KGZ", 2, 18), ("TJK", 3, 19), ("UZB", 3, 18), ("TKM", 4, 18), ("MNG", 2, 20),
+    ("TUR", 6, 16), ("SYR", 6, 17), ("LBN", 7, 15), ("IRQ", 6, 18), ("IRN", 5, 18), ("ISR", 7, 16), ("PSE", 8, 17), ("JOR", 7, 17),
+    ("SAU", 7, 18), ("KWT", 7, 19), ("ARE", 8, 20), ("YEM", 8, 18), ("OMN", 8, 19),
+    ("AFG", 5, 19), ("PAK", 6, 20), ("IND", 7, 20), ("NPL", 6, 21), ("BTN", 5, 21), ("BGD", 7, 21), ("LKA", 8, 21),
+    ("CHN", 4, 21), ("PRK", 3, 22), ("KOR", 4, 22), ("JPN", 3, 24), ("TWN", 5, 22),
+    ("MMR", 6, 22), ("THA", 7, 22), ("LAO", 6, 23), ("VNM", 7, 23), ("KHM", 8, 22), ("MYS", 8, 23), ("PHL", 6, 24), ("IDN", 9, 23), ("TLS", 9, 24),
+    ("PNG", 9, 25), ("AUS", 11, 24), ("NZL", 12, 26),
+]
+SERIES_1 = ["VAT", "MCO", "SMR", "LIE", "AND", "LUX", "MLT", "GIB", "SGP", "BHR", "QAT", "HKG", "MAC", "BRN"]
+SERIES_2 = ["ATG", "BRB", "BHS", "DMA", "GRD", "KNA", "LCA", "VCT", "TTO", "CPV", "STP", "COM", "SYC", "MUS", "MDV", "FJI",
+            "WSM", "TON", "TUV", "PLW", "MHL", "FSM", "KIR", "NRU", "VUT", "SLB"]
+SEM_DADO_TILE = {"pt": "sem dado ainda", "en": "no data yet", "es": "sin dato todavía", "fr": "pas encore de données",
+                  "it": "nessun dato ancora", "zh": "暂无数据", "ja": "データなし", "ko": "데이터 없음", "fi": "ei vielä tietoa"}
 
 
 def n(v: float, casas: int, lang: str) -> str:
@@ -67,25 +103,30 @@ def regua(lang: str) -> str:
     return '<div class="regua">' + "".join(seg) + "</div>"
 
 
-def grade(df: pd.DataFrame, lang: str) -> str:
-    sd, mi = sem_dado(lang), sufixo_milhoes(lang); blocos = []
-    for z in ORDEM:
-        d = df[df.zona_sigla == z].sort_values("populacao_milhoes", ascending=False)
-        if d.empty: continue
-        cards = []
-        for r in d.itertuples():
-            ex = f'<div class="ex">({html.escape(t("exemplo_pedagogico_tag", lang))})</div>' if r.iso in PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE else ""
-            pt_ = f"{n(r.p_tendencia, 0, lang)}{mi}" if pd.notna(r.p_tendencia) else sd
-            pe = f"{n(r.p_eq, 0, lang)}{mi}" if pd.notna(r.p_eq) else sd
-            ano = f"{r.ano_eq:.0f}" if pd.notna(r.ano_eq) else "2074"
-            cards.append(f'<a class="gc{" gx" if ex else ""}" href="/pais/{slug(r.nome)}/" style="background:{COR[z]}">'
-                         f'<div class="gn">{html.escape(nome_pais(r.iso, lang))} ({CODIGO_DDI_POR_PAIS.get(r.iso, "?")})</div>{ex}'
-                         f'<div class="gv">{n(r.n_estrela, 2, lang)}<small> ({r.farol or sd})</small></div>'
-                         f'<div class="gl">{html.escape(t("atual_label", lang))}: {n(r.populacao_milhoes, 0, lang)}{mi}</div>'
-                         f'<div class="gl">{ano}: {pt_} → {pe}</div>'
-                         f'<div class="gf"><span>{html.escape(t("tendencia_label_curto", lang))}</span><span>{html.escape(t("cenario_label_curto", lang))}</span></div></a>')
-        blocos.append(f'<div class="gcol"><div class="gh">{html.escape(nome_zona(d.zona.iloc[0], lang))} ({len(d)})</div>{"".join(cards)}</div>')
-    return f'<div class="grade">{"".join(blocos)}</div><div class="seta">{md(t("indice_narayama_seta", lang))}</div>'
+def mapa_mundo(df: pd.DataFrame, lang: str) -> str:
+    sd, mi = sem_dado(lang), sufixo_milhoes(lang)
+    ativos = {r.iso: r for r in df.itertuples()}
+    tag_sd = SEM_DADO_TILE.get(lang, SEM_DADO_TILE["en"])
+    tem_exemplo = any(iso in PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE for iso in ativos)
+    celulas = []
+    for iso, row, col in WORLD_TILES:
+        if iso in ativos:
+            r = ativos[iso]; ex = r.iso in PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE
+            celulas.append(f'<a class="wgc{" wx" if ex else ""}" style="grid-row:{row};grid-column:{col};background:{COR[r.zona_sigla]}" '
+                           f'href="/pais/{slug(r.nome)}/">'
+                           f'<span class="wn">{html.escape(nome_pais(r.iso, lang))}</span>'
+                           f'<span class="wv">{n(r.n_estrela, 2, lang)}{"*" if ex else ""}<small> ({r.farol or sd})</small></span>'
+                           f'<span class="wp">{n(r.populacao_milhoes, 0, lang)}{mi}</span></a>')
+        else:
+            celulas.append(f'<div class="wgt" style="grid-row:{row};grid-column:{col}" title="{iso} — {html.escape(tag_sd)}">{iso}</div>')
+    serie = lambda isos: "".join(f'<div class="wgt" title="{i} — {html.escape(tag_sd)}">{i}</div>' for i in isos)
+    nomes_zona = ["Colapso de Narayama (PEC)", "Tensão Acelerada", "Ponto de Equilíbrio Autossustentável (PEA)", "Tensão Populacional", "Saturação por Excesso de Contingente (PEEC)"]
+    legenda = "".join(f'<span class="wleg" style="background:{COR[s]}">{html.escape(nome_zona(z, lang))}</span>' for z, s in zip(nomes_zona, ["PEC", "TA", "PEA", "TP", "PEEC"]))
+    nota_ex = f'<p class="small">* {html.escape(t("exemplo_pedagogico_tag", lang))}</p>' if tem_exemplo else ""
+    return (f'<div class="wleg-row">{legenda}<span class="wleg wleg-nd">{html.escape(tag_sd)}</span></div>'
+            f'<div class="worldwrap"><div class="worldgrid">{"".join(celulas)}</div>'
+            f'<div class="seriesgrid">{serie(SERIES_1)}</div><div class="seriesgrid">{serie(SERIES_2)}</div></div>'
+            f'{nota_ex}')
 
 
 def tabela(df: pd.DataFrame, lang: str) -> str:
@@ -122,6 +163,18 @@ CSS_EXTRA = """
 .seta{text-align:right;font-size:.8rem;font-weight:600;margin-top:4px}.seta p{margin:0}details{margin:.6rem 0}summary{cursor:pointer;color:var(--sky);font-weight:600}
 .txt p,.txt li{font-size:.92rem}.cap p{font-size:.82rem;color:var(--ink-soft);margin:.35rem 0}
 @media(max-width:700px){.grade{flex-direction:column}.gcol{width:100%}.regua{flex-wrap:wrap}.rg{flex:1 1 33%}}
+.wleg-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .5rem;font-size:.72rem}
+.wleg{padding:.2rem .55rem;border-radius:999px;border:1px solid rgba(13,27,42,.25);font-weight:600}
+.wleg-nd{background:#F1F5F9;border:1px dashed #94A3B8;color:#64748B;font-weight:500}
+.worldwrap{overflow-x:auto;border-bottom:2px solid #1a1a1a;padding-bottom:10px}
+.worldgrid{display:grid;grid-template-columns:repeat(26,minmax(36px,1fr));grid-auto-rows:minmax(52px,auto);gap:3px;min-width:1150px}
+.seriesgrid{display:grid;grid-template-columns:repeat(26,minmax(36px,1fr));gap:3px;min-width:1150px;margin-top:4px}
+.wgt{border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.6rem;font-weight:700;color:#94A3B8;background:#F1F5F9;border:1px dashed #CBD5E1}
+.wgc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px solid #1a1a1a;border-radius:5px;padding:2px;text-align:center;font-family:var(--f-mono);color:#1a1a1a;text-decoration:none;font-size:.56rem;line-height:1.1}
+.wgc:hover{box-shadow:0 6px 16px rgba(13,27,42,.35);position:relative;z-index:3}
+.wgc .wn{font-weight:700;font-size:.62rem}.wgc .wv{font-weight:700;font-size:.78rem}.wgc .wv small{font-weight:400;font-size:.55rem}
+.wgc .wp{font-size:.52rem;opacity:.85}.wx{outline:2px dotted #1a1a1a;outline-offset:1px}
+@media(max-width:700px){.worldgrid,.seriesgrid{grid-template-columns:repeat(26,minmax(30px,1fr))}}
 """
 
 
@@ -137,7 +190,7 @@ def main() -> None:
                   "tg_h": t("tabela_geracional_header", l),
                   "tg_cap": "".join(md(t(k, l)) for k in ("n_obs_nota_publica", "narayama_caption_grade", "farol_provisorio_caption", "projecoes_resumo_curto", "estoque_nao_e_fluxo")),
                   "calc_lbl": t("como_calculamos_expander_label", l), "calc": md(t("caption_arrow_narayama", l)),
-                  "grade": grade(df, l), "tab_h": t("n_star_header_destaque", l).replace("\\*", "*"), "tabela": tabela(df, l), "tab_cap": md(t("n_obs_nota_publica", l)),
+                  "grade": mapa_mundo(df, l), "tab_h": t("n_star_header_destaque", l).replace("\\*", "*"), "tabela": tabela(df, l), "tab_cap": md(t("n_obs_nota_publica", l)),
                   "barras": barras(df, l), "glo_h": t("glossario_header", l), "glo_cap": md(t("glossario_intro", l)), "glo": md(glossario_markdown(l, apenas_resumido=True))}
     p = txt["pt"]
     corpo = f"""<p class="eyebrow" data-i18n="hero_eyebrow">{html.escape(p["hero_eyebrow"])}</p>
@@ -154,7 +207,7 @@ def main() -> None:
 <div class="card" data-i18n="barras">{p["barras"]}</div>
 <h2 data-i18n="glo_h">{html.escape(p["glo_h"])}</h2><div class="cap" data-i18n="glo_cap">{p["glo_cap"]}</div><div class="txt" data-i18n="glo">{p["glo"]}</div>"""
     pagina = moldura("Tabela Geracional de Narayama | Narayama.live",
-                     "Tabela Geracional de Narayama: os 12 países do narayama.live por zona do Índice de Narayama Sistêmico (N*), com população atual e em 2074.",
+                     "Tabela Geracional de Narayama: mapa-múndi com os 12 países do narayama.live, seu Índice de Narayama Sistêmico (N*), farol institucional e população; os demais países e territórios aguardam dado.",
                      f"{BASE_URL}/tabela-geracional/", corpo, txt).replace("</style>", CSS_EXTRA + "</style>", 1)
     PAGINA.parent.mkdir(parents=True, exist_ok=True); PAGINA.write_bytes(pagina.encode("utf-8"))
     mapa = RAIZ / "landing" / "narayama-live" / "sitemap.xml"; s = mapa.read_text(encoding="utf-8")
