@@ -33,8 +33,8 @@ CODIGOS = PAISES_DESTAQUE_NARAYAMA_LIVE + PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE + P
 VIRGULA = {"pt", "es", "fr", "it", "fi"}
 
 # Mapa-múndi (layout de 27/12/2026, a partir do protótipo do autor): posição aproximada (linha, coluna) de cada país/território
-# no globo; os 12 países do narayama.live aparecem coloridos pela zona, com N*, farol e população; os demais, só a sigla,
-# sem dado. Substitui a grade() em 5 colunas por zona (até 27/12/2026, ver histórico do git).
+# no globo; os 30 países do AINU (registro único do N*) aparecem coloridos pela zona, com N*, farol e população; os demais
+# países/territórios do mundo, só a sigla, sem dado. Substitui a grade() em 5 colunas por zona (até 27/12/2026, ver git).
 WORLD_TILES = [
     ("GRL", 1, 5), ("CAN", 2, 2), ("USA", 3, 2), ("MEX", 4, 2),
     ("GTM", 5, 2), ("BLZ", 5, 3), ("HND", 6, 3), ("SLV", 6, 2), ("NIC", 7, 3), ("CRI", 8, 3), ("PAN", 8, 4),
@@ -103,37 +103,40 @@ def regua(lang: str) -> str:
     return '<div class="regua">' + "".join(seg) + "</div>"
 
 
-def mapa_mundo(df: pd.DataFrame, lang: str) -> str:
+def _farol(r) -> str | None:
+    """r.farol vem do DataFrame; quando ausente, o pandas devolve NaN (float), não None."""
+    return r.farol if isinstance(r.farol, str) else None
+
+
+def mapa_mundo(todos: pd.DataFrame, lang: str) -> str:
+    """todos: os 30 países do AINU (registro único), não só os 12 do destaque do narayama.live."""
     sd, mi = sem_dado(lang), sufixo_milhoes(lang)
-    ativos = {r.iso: r for r in df.itertuples()}
+    ativos = {r.iso: r for r in todos.itertuples()}
     tag_sd = SEM_DADO_TILE.get(lang, SEM_DADO_TILE["en"])
-    tem_exemplo = any(iso in PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE for iso in ativos)
     celulas = []
     for iso, row, col in WORLD_TILES:
         if iso in ativos:
-            r = ativos[iso]; ex = r.iso in PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE
-            celulas.append(f'<a class="wgc{" wx" if ex else ""}" style="grid-row:{row};grid-column:{col};background:{COR[r.zona_sigla]}" '
-                           f'href="/pais/{slug(r.nome)}/">'
-                           f'<span class="wn">{html.escape(nome_pais(r.iso, lang))}</span>'
-                           f'<span class="wv">{n(r.n_estrela, 2, lang)}{"*" if ex else ""}<small> ({r.farol or sd})</small></span>'
+            r = ativos[iso]
+            celulas.append(f'<a class="wgc" style="grid-row:{row};grid-column:{col};background:{COR[r.zona_sigla]}" '
+                           f'href="/pais/{slug(r.nome)}/" title="{html.escape(nome_pais(r.iso, lang))}">'
+                           f'<span class="wn">{iso}</span>'
+                           f'<span class="wv">{n(r.n_estrela, 2, lang)}<small> ({_farol(r) or sd})</small></span>'
                            f'<span class="wp">{n(r.populacao_milhoes, 0, lang)}{mi}</span></a>')
         else:
             celulas.append(f'<div class="wgt" style="grid-row:{row};grid-column:{col}" title="{iso} — {html.escape(tag_sd)}">{iso}</div>')
     serie = lambda isos: "".join(f'<div class="wgt" title="{i} — {html.escape(tag_sd)}">{i}</div>' for i in isos)
     nomes_zona = ["Colapso de Narayama (PEC)", "Tensão Acelerada", "Ponto de Equilíbrio Autossustentável (PEA)", "Tensão Populacional", "Saturação por Excesso de Contingente (PEEC)"]
     legenda = "".join(f'<span class="wleg" style="background:{COR[s]}">{html.escape(nome_zona(z, lang))}</span>' for z, s in zip(nomes_zona, ["PEC", "TA", "PEA", "TP", "PEEC"]))
-    nota_ex = f'<p class="small">* {html.escape(t("exemplo_pedagogico_tag", lang))}</p>' if tem_exemplo else ""
     return (f'<div class="wleg-row">{legenda}<span class="wleg wleg-nd">{html.escape(tag_sd)}</span></div>'
             f'<div class="worldwrap"><div class="worldgrid">{"".join(celulas)}</div>'
-            f'<div class="seriesgrid">{serie(SERIES_1)}</div><div class="seriesgrid">{serie(SERIES_2)}</div></div>'
-            f'{nota_ex}')
+            f'<div class="seriesgrid">{serie(SERIES_1)}</div><div class="seriesgrid">{serie(SERIES_2)}</div></div>')
 
 
 def tabela(df: pd.DataFrame, lang: str) -> str:
     tag = t("exemplo_pedagogico_tag", lang); lin = []
     for r in df.sort_values("n_estrela").itertuples():
         nome = nome_pais(r.iso, lang) + (f" ({tag})" if r.iso in PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE else "")
-        lin.append(f'<tr><td><a href="/pais/{slug(r.nome)}/">{html.escape(nome)}</a></td><td class="r">{n(r.n_estrela, 2, lang)}{f"({r.farol})" if r.farol else ""}</td>'
+        lin.append(f'<tr><td><a href="/pais/{slug(r.nome)}/">{html.escape(nome)}</a></td><td class="r">{n(r.n_estrela, 2, lang)}{f"({_farol(r)})" if _farol(r) else ""}</td>'
                    f'<td>{html.escape(nome_zona(r.zona, lang))}</td></tr>')
     return (f'<table><thead><tr><th>{html.escape(t("col_pais", lang))}</th><th class="r">N*</th><th>{html.escape(t("col_status", lang))}</th></tr></thead>'
             f'<tbody>{"".join(lin)}</tbody></table>')
@@ -145,10 +148,10 @@ def barras(df: pd.DataFrame, lang: str) -> str:
     for z, (a, b) in {"PEC": (0, .7071), "TA": (.7071, .9), "PEA": (.9, 1.4), "TP": (1.4, 2.0), "PEEC": (2.0, mx)}.items():
         g.append(f'<rect x="{x(a):.1f}" y="0" width="{x(min(b, mx)) - x(a):.1f}" height="{H}" fill="{COR[z]}" opacity=".35"/>')
     for i, r in enumerate(d.itertuples()):
-        y = 5 + i * h
+        y = 5 + i * h; fr = _farol(r)
         g.append(f'<text x="{L - 8}" y="{y + 15}" class="ax" text-anchor="end">{html.escape(nome_pais(r.iso, lang))}</text>'
-                 f'<rect x="{L}" y="{y + 4}" width="{x(r.n_estrela) - L:.1f}" height="{h - 9}" rx="3" fill="{"#1B6CA8" if r.farol == "+" else "#5d7a94" if r.farol else "#9aa9b6"}"/>'
-                 f'<text x="{x(r.n_estrela) + 5:.1f}" y="{y + 15}" class="lb">{n(r.n_estrela, 2, lang)}{f" ({r.farol})" if r.farol else ""}</text>')
+                 f'<rect x="{L}" y="{y + 4}" width="{x(r.n_estrela) - L:.1f}" height="{h - 9}" rx="3" fill="{"#1B6CA8" if fr == "+" else "#5d7a94" if fr else "#9aa9b6"}"/>'
+                 f'<text x="{x(r.n_estrela) + 5:.1f}" y="{y + 15}" class="lb">{n(r.n_estrela, 2, lang)}{f" ({fr})" if fr else ""}</text>')
     tit = t("bar_chart_title", lang).replace("\\*", "*")
     return f'<p class="small"><b>{html.escape(tit)}</b></p><svg viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(tit)}">{"".join(g)}</svg>'
 
@@ -173,13 +176,14 @@ CSS_EXTRA = """
 .wgc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px solid #1a1a1a;border-radius:5px;padding:2px;text-align:center;font-family:var(--f-mono);color:#1a1a1a;text-decoration:none;font-size:.56rem;line-height:1.1}
 .wgc:hover{box-shadow:0 6px 16px rgba(13,27,42,.35);position:relative;z-index:3}
 .wgc .wn{font-weight:700;font-size:.62rem}.wgc .wv{font-weight:700;font-size:.78rem}.wgc .wv small{font-weight:400;font-size:.55rem}
-.wgc .wp{font-size:.52rem;opacity:.85}.wx{outline:2px dotted #1a1a1a;outline-offset:1px}
+.wgc .wp{font-size:.52rem;opacity:.85}
 @media(max-width:700px){.worldgrid,.seriesgrid{grid-template-columns:repeat(26,minmax(30px,1fr))}}
 """
 
 
 def main() -> None:
-    reg = carregar(); df = pd.DataFrame(reg["paises"]); df = df[df.iso.isin(CODIGOS)].copy(); assert len(df) == len(CODIGOS)
+    reg = carregar(); todos = pd.DataFrame(reg["paises"]); assert len(todos) == 30
+    df = todos[todos.iso.isin(CODIGOS)].copy(); assert len(df) == len(CODIGOS)
     conv = pd.read_csv(RAIZ / "data" / "raw" / "convergencia_un.csv").rename(columns={"pais_codigo": "iso"})[["iso", "p_eq", "ano_eq", "p_tendencia"]]
     df = df.merge(conv, on="iso", how="left")
     home = dicionario_home(); txt = {}
@@ -190,7 +194,7 @@ def main() -> None:
                   "tg_h": t("tabela_geracional_header", l),
                   "tg_cap": "".join(md(t(k, l)) for k in ("n_obs_nota_publica", "narayama_caption_grade", "farol_provisorio_caption", "projecoes_resumo_curto", "estoque_nao_e_fluxo")),
                   "calc_lbl": t("como_calculamos_expander_label", l), "calc": md(t("caption_arrow_narayama", l)),
-                  "grade": mapa_mundo(df, l), "tab_h": t("n_star_header_destaque", l).replace("\\*", "*"), "tabela": tabela(df, l), "tab_cap": md(t("n_obs_nota_publica", l)),
+                  "grade": mapa_mundo(todos, l), "tab_h": t("n_star_header_destaque", l).replace("\\*", "*"), "tabela": tabela(df, l), "tab_cap": md(t("n_obs_nota_publica", l)),
                   "barras": barras(df, l), "glo_h": t("glossario_header", l), "glo_cap": md(t("glossario_intro", l)), "glo": md(glossario_markdown(l, apenas_resumido=True))}
     p = txt["pt"]
     corpo = f"""<p class="eyebrow" data-i18n="hero_eyebrow">{html.escape(p["hero_eyebrow"])}</p>
@@ -207,7 +211,7 @@ def main() -> None:
 <div class="card" data-i18n="barras">{p["barras"]}</div>
 <h2 data-i18n="glo_h">{html.escape(p["glo_h"])}</h2><div class="cap" data-i18n="glo_cap">{p["glo_cap"]}</div><div class="txt" data-i18n="glo">{p["glo"]}</div>"""
     pagina = moldura("Tabela Geracional de Narayama | Narayama.live",
-                     "Tabela Geracional de Narayama: mapa-múndi com os 12 países do narayama.live, seu Índice de Narayama Sistêmico (N*), farol institucional e população; os demais países e territórios aguardam dado.",
+                     "Tabela Geracional de Narayama: mapa-múndi com os 30 países do AINU, seu Índice de Narayama Sistêmico (N*), farol institucional e população; os demais países e territórios do mundo aguardam dado.",
                      f"{BASE_URL}/tabela-geracional/", corpo, txt).replace("</style>", CSS_EXTRA + "</style>", 1)
     PAGINA.parent.mkdir(parents=True, exist_ok=True); PAGINA.write_bytes(pagina.encode("utf-8"))
     mapa = RAIZ / "landing" / "narayama-live" / "sitemap.xml"; s = mapa.read_text(encoding="utf-8")

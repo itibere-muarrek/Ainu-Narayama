@@ -12,16 +12,19 @@ RAIZ = Path(__file__).resolve().parent
 sys.path.insert(0, str(RAIZ / "scripts" / "narayama_live"))
 
 import gerar_tabela_geracional as g  # noqa: E402
+from src.config import PAISES  # noqa: E402
 from src.registro_n import carregar  # noqa: E402
+
+TODOS_30 = set(PAISES.keys())
 
 
 def _html() -> str:
     return g.PAGINA.read_text(encoding="utf-8")
 
 
-def test_todos_os_12_ativos_aparecem_uma_vez_no_mapa():
+def test_todos_os_30_do_ainu_aparecem_uma_vez_no_mapa():
     isos_mapa = {iso for iso, _, _ in g.WORLD_TILES}
-    assert set(g.CODIGOS) <= isos_mapa, "algum dos 12 países do narayama.live não está no mapa-múndi"
+    assert TODOS_30 <= isos_mapa, "algum dos 30 países do AINU não está no mapa-múndi"
 
 
 def test_sem_posicao_duplicada_no_mapa():
@@ -38,13 +41,14 @@ def test_series_sem_sobreposicao_com_o_mapa_principal():
     assert len(g.SERIES_1) == len(set(g.SERIES_1)) and len(g.SERIES_2) == len(set(g.SERIES_2))
 
 
-def test_mapa_na_pagina_traz_os_12_paises_com_n_e_farol_do_registro():
+def test_mapa_na_pagina_traz_os_30_paises_com_n_e_farol_do_registro():
     html = _html()
     reg = {p["iso"]: p for p in carregar()["paises"]}
+    assert set(reg) == TODOS_30
     bloco = re.search(r'<nav>.*?(<div class="wleg-row">.*?)<p><a href="/paises/"', html, flags=re.S)
     assert bloco, "bloco do mapa-múndi não encontrado na página em português"
     trecho = bloco.group(1)
-    for iso in g.CODIGOS:
+    for iso in TODOS_30:
         r = reg[iso]
         n_fmt = g.n(r["n_estrela"], 2, "pt")
         assert f">{n_fmt}" in trecho, f"{iso}: N* ({n_fmt}) não aparece no mapa"
@@ -54,9 +58,9 @@ def test_mapa_na_pagina_traz_os_12_paises_com_n_e_farol_do_registro():
 
 def test_tiles_inativos_tem_sigla_e_aviso_sem_dado():
     html = _html()
-    inativos_amostra = ["DEU", "GBR", "EGY", "IDN", "ZAF"]  # fora dos 12 ativos
+    inativos_amostra = ["BEL", "GRC", "PAK", "KEN", "CUB"]  # fora dos 30 países do AINU
     for iso in inativos_amostra:
-        assert iso not in g.CODIGOS
+        assert iso not in TODOS_30
         assert re.search(rf'title="{iso} — [^"]*">{iso}</div>', html), f"{iso}: tile inativo não encontrado como esperado"
 
 
