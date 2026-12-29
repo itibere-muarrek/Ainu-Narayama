@@ -321,6 +321,18 @@ T: dict[str, dict[str, str]] = {
         "fr": "Grille des 12 pays par zone de l'indice de Narayama (Excès démographique/PEEC → Effondrement/PEC), classés par population actuelle au sein de chaque zone ; trois d'entre eux (marqués « exemple ») figurent pour couvrir les 5 zones. Le repère institutionnel apparaît comme une lacune (`n/d`) — même explication que l'encadré ci-dessus.",
         "zh": "按楢山指数区域（人口过剩/PEEC → 崩溃/PEC）排列的12个国家网格，各区域内按当前人口排序；其中三个国家（标注“示例”）用于覆盖全部5个区域。制度信号灯显示为空缺（N/A）——说明同上方信息框。",
     },
+    # legenda do mapa de narayama.live/tabela-geracional/ (30 países); narayama_caption_grade é a da grade do aplicativo
+    "tabela_geracional_caption_mapa": {
+        "pt": "Mapa dos 30 países do AINU, coloridos pela zona do Índice de Narayama; os demais países aparecem só com a sigla. Farol institucional aparece como lacuna (`s/d`) — mesma explicação do quadro acima.",
+        "en": "Map of the 30 AINU countries, colored by Narayama Index zone; the other countries show only their code. The institutional beacon shows as a gap (`n/a`) — same explanation as the box above.",
+        "es": "Mapa de los 30 países de AINU, coloreados según la zona del Índice Narayama; los demás países aparecen solo con la sigla. El farol institucional aparece como laguna (`s/d`) — misma explicación del cuadro anterior.",
+        "ja": "AINUの30か国を、ナラヤマ指数のゾーン別に色分けした地図です。その他の国は国コードのみを表示しています。制度的ビーコンは欠落（N/A）として表示されます — 上記ボックスと同じ説明です。",
+        "ko": "나라야마 지수 구역별로 색을 입힌 AINU 30개국 지도입니다. 그 밖의 국가는 국가 코드만 표시됩니다. 제도적 신호등은 공백(N/A)으로 표시됩니다 — 위 상자와 동일한 설명입니다.",
+        "it": "Mappa dei 30 paesi di AINU, colorati in base alla zona dell'Indice Narayama; gli altri paesi compaiono solo con la sigla. Il faro istituzionale appare come lacuna (`n/d`) — stessa spiegazione del riquadro sopra.",
+        "fi": "AINUn 30 maan kartta, väritetty Narayama-indeksin vyöhykkeen mukaan; muista maista näytetään vain maakoodi. Institutionaalinen valo näkyy aukkona (N/A) — sama selitys kuin yllä olevassa ruudussa.",
+        "fr": "Carte des 30 pays d'AINU, colorés selon la zone de l'indice de Narayama ; les autres pays n'apparaissent qu'avec leur sigle. Le repère institutionnel apparaît comme une lacune (`n/d`) — même explication que l'encadré ci-dessus.",
+        "zh": "AINU 30个国家的地图，按楢山指数区域着色；其他国家仅显示代码。制度信号灯显示为空缺（N/A）——说明同上方信息框。",
+    },
     "farol_provisorio_caption": {
         "pt": "O farol institucional (+/n/−) usa o Fator_Alocativo = C(0-25)/C(65+): consumo total (público e privado) por idade do NTA, ponderado pela população, nas faixas de 0 a 25 anos e de 65 anos ou mais; + acima de 1,10 e − abaixo de 0,90. Calculado para os 26 países com perfil de consumo NTA; os outros 4 ficam como `s/d` — lacuna documentada, não um valor estimado.",
         "en": "The institutional beacon (+/n/−) uses Fator_Alocativo = C(0-25)/C(65+): total consumption (public and private) by age from the NTA, weighted by population, for ages 0 to 25 and 65 and over; + above 1.10 and − below 0.90. Computed for the 26 countries with an NTA consumption profile; the other 4 remain `n/a` — a documented gap, not an estimated value.",

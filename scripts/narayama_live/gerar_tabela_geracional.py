@@ -26,7 +26,7 @@ import tendencia_mantida as tm  # noqa: E402
 
 _t = t
 t = lambda chave, lang: _t(chave, lang).replace("\\*", "*") if "\\*" in _t(chave, lang) and chave not in MD_KEYS else _t(chave, lang)
-MD_KEYS = {"narayama_intro", "tabela_geracional_intro", "n_star_explicacao_curta", "narayama_info", "ler_renovacao_insuficiente", "n_obs_nota_publica", "narayama_caption_grade",
+MD_KEYS = {"narayama_intro", "tabela_geracional_caption_mapa", "tabela_geracional_intro", "n_star_explicacao_curta", "narayama_info", "ler_renovacao_insuficiente", "n_obs_nota_publica", "narayama_caption_grade",
            "farol_provisorio_caption", "projecoes_resumo_curto", "estoque_nao_e_fluxo", "caption_arrow_narayama", "glossario_intro", "indice_narayama_seta"}
 
 PAGINA = RAIZ / "landing" / "narayama-live" / "tabela-geracional" / "index.html"
@@ -212,7 +212,7 @@ def main() -> None:
                   "titulo": t("narayama_subtitulo", l), "intro": md(t("tabela_geracional_intro", l)), "expl": md(t("n_star_explicacao_curta", l)),
                   "regua": regua(l), "ler_lbl": t("como_ler_nstar_expander_label", l), "ler": md(t("narayama_info", l)) + md(t("ler_renovacao_insuficiente", l)),
                   "tg_h": t("tabela_geracional_header", l),
-                  "tg_cap": "".join(md(tm.RESUMO[i] if k == "projecoes_resumo_curto" else t(k, l)) for k in ("n_obs_nota_publica", "narayama_caption_grade", "farol_provisorio_caption", "projecoes_resumo_curto", "estoque_nao_e_fluxo")),
+                  "tg_cap": "".join(md(tm.RESUMO[i] if k == "projecoes_resumo_curto" else t(k, l)) for k in ("n_obs_nota_publica", "tabela_geracional_caption_mapa", "farol_provisorio_caption", "projecoes_resumo_curto", "estoque_nao_e_fluxo")),
                   "calc_lbl": t("como_calculamos_expander_label", l), "calc": md(tm.caption(l)),
                   "grade": mapa_mundo(todos, l), "tab_h": t("n_star_header_destaque", l).replace("\\*", "*"), "tabela": tabela(df, l), "tab_cap": md(t("n_obs_nota_publica", l)),
                   "barras": barras(df, l), "glo_h": t("glossario_header", l), "glo_cap": md(t("glossario_intro", l)), "glo": md(tm.glossario(l))}
