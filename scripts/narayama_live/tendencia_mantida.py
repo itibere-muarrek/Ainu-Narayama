@@ -93,11 +93,15 @@ AMBOS = [
 ]
 _COMPARA = ["Comparar as duas", "Comparing both", "Comparar ambas", "Comparer les deux", "Confrontare i due", "在同一年比较", "同じ年で両者", "같은 해에 두 값", "Kummankin vertaaminen"]
 
+# exemplo de um só país, fora (autor, 29/12/2026: "uma lógica única e funcional a todos os países")
+_EXEMPLO = [" — caso do Brasil", " — Brazil's case", " — caso de Brasil", " — cas du Brésil", " — caso del Brasile", "——巴西即是如此", " — ブラジルの例", " — 브라질 사례", " — Brasilian tapaus"]
+
 
 def caption(l: str) -> str:
     """'Como calculamos': a abertura e a frase sobre comparar no mesmo ano são as já publicadas; mudam as definições e o cálculo."""
     k = IDIOMAS.index(l); o = t("caption_arrow_narayama", l); a = o.index(_COMPARA[k]); d = "：" if l in ("zh", "ja") else ": "
-    return o[: o.index("**P_tend")] + f"\n\n**P_tendência**{d}{P_TEND[k]}\n\n**P_eq**{d}{P_EQ[k]}\n\n{AMBOS[k]} {o[a:o.index('**', a)].strip()}"
+    c = o[a:o.index("**", a)].strip(); assert c.count(_EXEMPLO[k]) == 1, l; c = c.replace(_EXEMPLO[k], "")
+    return o[: o.index("**P_tend")] + f"\n\n**P_tendência**{d}{P_TEND[k]}\n\n**P_eq**{d}{P_EQ[k]}\n\n{AMBOS[k]} {c}"
 
 
 def glossario(l: str) -> str:
