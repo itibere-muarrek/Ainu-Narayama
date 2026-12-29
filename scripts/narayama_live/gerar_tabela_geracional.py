@@ -26,7 +26,7 @@ import tendencia_mantida as tm  # noqa: E402
 
 _t = t
 t = lambda chave, lang: _t(chave, lang).replace("\\*", "*") if "\\*" in _t(chave, lang) and chave not in MD_KEYS else _t(chave, lang)
-MD_KEYS = {"narayama_intro", "n_star_explicacao_curta", "narayama_info", "ler_renovacao_insuficiente", "n_obs_nota_publica", "narayama_caption_grade",
+MD_KEYS = {"narayama_intro", "tabela_geracional_intro", "n_star_explicacao_curta", "narayama_info", "ler_renovacao_insuficiente", "n_obs_nota_publica", "narayama_caption_grade",
            "farol_provisorio_caption", "projecoes_resumo_curto", "estoque_nao_e_fluxo", "caption_arrow_narayama", "glossario_intro", "indice_narayama_seta"}
 
 PAGINA = RAIZ / "landing" / "narayama-live" / "tabela-geracional" / "index.html"
@@ -209,7 +209,7 @@ def main() -> None:
     for i, l in enumerate(IDIOMAS):
         tab30, cel = tabela30(reg, pos, l)
         txt[l] = {**home[l], "tab30": f'<div class="card">{tab30}</div>', "cel": cel, "tend": t("tendencia_label_curto", l), "cen": t("cenario_label_curto", l), "todos": T["todos"][i],
-                  "titulo": t("narayama_subtitulo", l), "intro": md(t("narayama_intro", l)), "expl": md(t("n_star_explicacao_curta", l)),
+                  "titulo": t("narayama_subtitulo", l), "intro": md(t("tabela_geracional_intro", l)), "expl": md(t("n_star_explicacao_curta", l)),
                   "regua": regua(l), "ler_lbl": t("como_ler_nstar_expander_label", l), "ler": md(t("narayama_info", l)) + md(t("ler_renovacao_insuficiente", l)),
                   "tg_h": t("tabela_geracional_header", l),
                   "tg_cap": "".join(md(tm.RESUMO[i] if k == "projecoes_resumo_curto" else t(k, l)) for k in ("n_obs_nota_publica", "narayama_caption_grade", "farol_provisorio_caption", "projecoes_resumo_curto", "estoque_nao_e_fluxo")),
