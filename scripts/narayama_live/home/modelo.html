@@ -48,8 +48,12 @@ td{overflow-wrap:anywhere}.lang{font:600 .9rem Inter,sans-serif;padding:6px 8px;
 .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.ctl button,.volta{font:600 .9rem Inter,'Segoe UI',sans-serif;padding:7px 14px;border-radius:99px;border:1.5px solid var(--sky);background:#fff;color:var(--sky);cursor:pointer}.ctl button[aria-pressed=true]{background:var(--sky);color:#fff}.volta{margin-bottom:10px}[hidden]{display:none!important}#tempo{margin:36px 0 40px;scroll-margin-top:12px}.dica{min-height:3.2em}#g1{cursor:pointer}
 @media(max-width:760px){section{margin:44px 0}#pais{margin-bottom:44px}nav div div a:not(:last-child){display:none}.card{padding:16px}.res{grid-template-columns:1fr;padding:0}.res .cor{padding:18px}.res .tx{padding:18px}.duo{grid-template-columns:1fr}.mar{grid-template-columns:1fr;gap:8px}.mar div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mar b{order:2;font-size:1.05rem;text-align:right}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.zl{font-size:11px!important}
+.abre{max-width:1180px;margin:0 auto;padding:24px 20px 0;text-align:center}.abre img{width:min(640px,88vw);height:auto;aspect-ratio:1638/600;object-fit:cover;margin:0 auto 20px;display:block}.abre h1{max-width:760px;margin:.3em auto 0;font-size:clamp(2rem,5vw,3.4rem)}
 </style></head><body>
-<nav><div class="in"><img src="/live-transparent.png" alt="Narayama Live" width="66" height="44" style="height:44px;width:auto"><div><b>NARAYAMA.LIVE</b><select class="lang" id="langSelect" aria-label="Language">[[IDIOMAS]]</select></div></div></nav>
+<nav><div class="in"><div><b>NARAYAMA.LIVE</b></div><div><select class="lang" id="langSelect" aria-label="Language">[[IDIOMAS]]</select></div></div></nav>
+<header class="abre"><img src="/live-transparent.png" alt="Narayama.live" width="1638" height="960">
+<p class="eye">[[EYE]]</p><h1>[[TITULO]]</h1></header>
 <main>
 <section id="tempo"><h2 id="t1">[[t_all]]</h2><p class="sub" id="t1s">[[s_all]]</p>
 <div class="card"><div class="esc"><label for="sel">[[sel]]</label><select id="sel"><option value="">[[todos]]</option>[[OPCOES]]</select></div>
@@ -64,8 +68,7 @@ td{overflow-wrap:anywhere}.lang{font:600 .9rem Inter,sans-serif;padding:6px 8px;
 <div class="card"><p class="dica" id="d3"></p><svg class="g" id="g3" role="img" aria-label="[[ese_h]]"></svg><div class="leg"><span><i class="l" style="color:#1B6CA8"></i>[[l_pm]]</span><span><i class="l" style="color:#1B6CA8;border-top-style:dotted"></i>[[l_nm]]</span><span><i class="l" style="color:#B4412F"></i>[[l_pt]]</span><span><i class="l" style="color:#B4412F;border-top-style:dotted"></i>[[l_nt]]</span></div>
 <table><thead><tr><th>[[th_ano]]</th><th>[[th_21]]</th><th>[[th_t]]</th></tr></thead><tbody id="tb"></tbody></table></div></section>
 
-<section id="mapa"><h1>[[TITULO]]</h1>
-<p class="eye">[[EYE]]</p><h2>[[TG]]</h2><div class="card mapw">[[TABELA]]</div></section>
+<section id="mapa"><h2>[[TG]]</h2><div class="card mapw">[[TABELA]]</div></section>
 
 <section id="antes"><h2>[[ant_h]]</h2><div class="duo"><div class="card"><h3>[[ant1_h]]</h3><p>[[ant1_p]]</p></div>
 <div class="card"><h3>[[ant2_h]]</h3><p>[[ant2_p]]</p></div></div>

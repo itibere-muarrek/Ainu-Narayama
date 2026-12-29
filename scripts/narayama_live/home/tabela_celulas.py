@@ -46,7 +46,7 @@ def montar(paises, COR, pos, L):
     g = f'<rect width="{W}" height="{H}" rx="10" fill="#E3E7EC"/>'
     g += f'<rect x="{leg[0]}" y="{leg[1]}" width="{leg[2]-leg[0]}" height="{leg[3]-leg[1]}" rx="9" fill="#fff" stroke="#B8C4D0"/><text class="fo" x="{leg[0]+12}" y="{leg[1]+24}" style="font-size:15px">{T["zonas"]}</text>'
     for j, (s, nome, f) in enumerate(ZONAS):
-        q = leg[1] + 48 + 23 * j; g += f'<rect x="{leg[0]+12}" y="{q-12}" width="24" height="16" rx="3" fill="{COR[s]}"/><text class="fo" x="{leg[0]+46}" y="{q}">{s}</text><text x="{leg[0]+86}" y="{q}">{nome}</text><text x="{leg[2]-10}" y="{q}" text-anchor="end">{f}</text>'
+        q = leg[1] + 48 + 23 * j; g += f'<rect x="{leg[0]+12}" y="{q-12}" width="24" height="16" rx="3" fill="{COR[s]}"/><text class="fo" x="{leg[0]+46}" y="{q}">{s}</text><text class="zl" x="{leg[0]+86}" y="{q}">{nome}</text><text x="{leg[2]-10}" y="{q}" text-anchor="end">{f}</text>'
     b = P["BRA"]; q = ler[0] + 12; g += f'<rect x="{ler[0]}" y="{ler[1]}" width="{ler[2]-ler[0]}" height="{ler[3]-ler[1]}" rx="9" fill="#fff" stroke="#B8C4D0"/><text class="fo" x="{q}" y="{ler[1]+22}" style="font-size:15px">{T["ler"]}</text><rect x="{q}" y="{ler[1]+32}" width="66" height="66" rx="7" fill="{COR[b["zona_sigla"]]}"/>{cel("BRA", v(b["n_estrela"]), f"{b["populacao_milhoes"]:.0f} {mi}", q+33, ler[1]+65, 66)}'
     for j, t in enumerate(T["ler5"]): g += f'<text x="{q+78}" y="{ler[1]+42+14*j}">{t}</text>'
     D = {}
