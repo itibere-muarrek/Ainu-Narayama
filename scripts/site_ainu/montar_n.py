@@ -60,9 +60,9 @@ details {{ margin:1rem 0; }} summary {{ cursor:pointer; color:var(--sky); font-w
 <p>O nome vem do Dilema de Narayama: processo civilizacional pelo qual uma sociedade passa a consumir recursos, atenção política e capacidade produtiva em ritmo superior à sua capacidade de formar as gerações responsáveis por sustentar seu futuro.</p>
 
 <h2>Por quanto tempo?</h2>
-<p>Com a fecundidade de hoje, quantas pessoas em idade de contribuir restam em cada ciclo de 25 anos, em milhões:</p>
-<div class="tw"><table><thead><tr><th>País</th><th>Filhos por mulher</th><th>2024</th><th>2049</th><th>2074</th><th>2099</th><th>Contribuintes por aposentado, 2024 → 2099</th></tr></thead><tbody>{tempo}</tbody></table></div>
-<p class="nota">Reposição: 2,1 filhos por mulher. Cenário simulado com a fecundidade de hoje, a partir da ONU (World Population Prospects 2024); não é previsão. <a href="../pressao/index.html">Ver a conta completa: pressão entre gerações</a></p>
+<p>Com a tendência mantida, quantas pessoas em idade de contribuir restam em cada ciclo de 25 anos, em milhões:</p>
+<div class="tw"><table><thead><tr><th>País</th><th>Filhos por mulher, 2024</th><th>2024</th><th>2049</th><th>2074</th><th>2099</th><th>Contribuintes por aposentado, 2024 → 2099</th></tr></thead><tbody>{tempo}</tbody></table></div>
+<p class="nota">Reposição: 2,1 filhos por mulher. Tendência mantida: os filhos por mulher seguem a queda medida desde o ponto mais alto entre 1999 e 2024, no mesmo ritmo; idades e mortalidade de 2024, sem migração. Cenário simulado, não é previsão. <a href="../pressao/index.html">Ver a conta completa: pressão entre gerações</a></p>
 
 <h2>As três perguntas do N*</h2>
 <div class="trio"><div class="g"><h3>Quem forma o futuro?</h3><p>Quantos jovens (coorte formadora) existem para cada idoso (coorte do topo).</p></div>

@@ -1,15 +1,17 @@
 # Simulação geracional (ainu.systems — beta)
 
 Página separada (`app/ainu_systems/pages/1_Simulacao.py`), só para usuários
-logados. Decisões do autor (2026-10-09): a simulação altera **apenas a TFR**;
-mortalidade e migração seguem a tendência verificada (projeção média da UN WPP
-2024); horizonte de **dois ciclos geracionais** (2024 → 2049 → 2074).
+logados. Decisões do autor: a simulação altera **apenas a TFR**; idades e
+mortalidade de 2024, sem migração (regra de 2026-12-29, a mesma da home do
+narayama.live); horizonte de **dois ciclos geracionais** (2024 → 2049 → 2074).
 
 ## O que ela faz
 
 1. O usuário escolhe um país (os 11 do panorama) e uma TFR-alvo.
-2. A TFR converge **linearmente** ao alvo em 25 anos e se mantém nos 25
-   seguintes (mesma convenção do P_eq da tese — `definitions.md`, seção 8).
+2. Na tendência mantida, a TFR segue a queda medida desde o seu ponto mais
+   alto entre 1999 e 2024, no mesmo ritmo. No cenário, converge **linearmente**
+   ao alvo em 25 anos, a partir do ano em que o N* do país cai abaixo de 0,71,
+   e permanece (mesma convenção do P_eq — `definitions.md`, seção 8).
 3. O motor projeta a população por idade simples e sexo e calcula, ano a ano,
    o N* pela mesma cadeia do projeto (NGII_Obs → N_Base →
    N*_Obs = √N_Base).
@@ -18,7 +20,7 @@ mortalidade e migração seguem a tendência verificada (projeção média da UN
    estrutura etária com as faixas Pop_Base/Pop_Topo).
 
 **Cenário, não previsão.** Responde "o que aconteceria *se* a TFR fizesse esta
-trajetória, mantido todo o resto na tendência da ONU".
+trajetória, com idades e mortalidade de 2024 e sem migração".
 
 ### Pontos de virada (os três são calculados)
 - nascimentos passam a superar óbitos (saldo natural de negativo a positivo);
@@ -28,7 +30,16 @@ trajetória, mantido todo o resto na tendência da ONU".
 Quando o evento não ocorre, a página diz o que acontece em vez de "não ocorre"
 (ex.: "já ≥ 0,90 em 2024; abaixo a partir de 2063").
 
-## Método (`src/projecao.py`)
+## Método (`src/tendencia.py`)
+
+Componentes de coorte, passo anual, a partir da população de 2024 por idade e
+sexo. Sobrevivência: mortalidade de 2024. Nascimentos: fecundidade por idade de
+2024, escalada pela TFR do ano. Sem migração. A população para no limite de
+36,2 pessoas por hectare arável (Egito, 2023). RD Congo segue a queda medida no
+Egito. `python test_tendencia.py` confere os 30 países com os números da home
+do narayama.live (`scripts/narayama_live/home/dados.json`).
+
+## Motor com a projeção da ONU (`src/projecao.py`: Paper 3 e validação)
 
 Componentes de coorte, passo anual de 1º de julho a 1º de julho:
 
@@ -75,12 +86,11 @@ simulação a composição fica **fixa** mesmo quando a TFR muda muito.
   vs produção ≤ 0,03%; cenário sem migração vs variante "Zero migration" da
   ONU (teste independente): 0,36% (mediana), 1,12% (máximo); migração residual
   vs `NetMigrations`: mediana 3 mil/ano, máximo 30 mil/ano.
-- **Diferença vs P_eq do narayama.live (2,6% mediana, 4,5% máx.):** explicada
+- **Diferença vs o P_eq anterior a 29/12/2026 (2,6% mediana, 4,5% máx.):** explicada
   pelo *efeito de eco* — o método antigo escala os nascimentos pela razão de
   TFRs e não deixa os nascimentos de hoje mudarem o número de mulheres férteis
   25 anos depois. Teste (V6): com o eco desligado o motor reproduz o P_eq antigo
-  em 0,54% (mediana). O P_eq público **não foi alterado**: trocar de método muda
-  números publicados e é decisão do autor.
+  em 0,54% (mediana).
 - `python test_projecao.py` — testes que rodam só com o repositório.
 
 A página já mostra os 11 países do panorama mais Costa Rica e Paraguai. Ampliar para os 30: editar
@@ -110,7 +120,7 @@ marcadores de formato são idênticos.
 
 Só a TFR varia; ajustes de falseabilidade constantes; composição de perfis
 fixa; cenário condicional; TFR é medida de período (sem efeito de calendário);
-P_eq público do narayama.live usa método mais simples (sem eco); controle de
+controle de
 acesso simples (sem recuperação de senha nem 2FA).
 
 ## Emprego por criança e curva em J (Paper 3, página 8)

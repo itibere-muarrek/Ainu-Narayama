@@ -2,8 +2,8 @@
 ainu.systems — Simulação geracional (beta).
 
 Página separada, só para usuários logados. A única alavanca é a TFR; todo o
-resto segue a tendência da projeção média da UN WPP 2024. Motor e validação:
-src/projecao.py e docs/validacao_projecao.md.
+resto fica em 2024 (idades e mortalidade), sem migração. Regra: src/tendencia.py;
+validação do motor: docs/validacao_projecao.md.
 """
 
 import sys
@@ -28,7 +28,8 @@ from src.i18n import nome_pais, nome_zona, seletor_idioma
 from src.i18n_condicao import tcm
 from src.i18n_simulacao import numeros_validacao, ts
 from src.i18n_urss import PREMISSAS
-from src.projecao import ANO_BASE, n_estrela_serie, projetar, simular, tfr_onu, trajetoria_tfr
+from src.projecao import ANO_BASE, tfr_onu
+from src.tendencia import simular
 
 st.set_page_config(page_title="ainu.systems — Simulação", layout="wide")
 lang = seletor_idioma()
@@ -251,21 +252,10 @@ with g4:
     st.plotly_chart(fig, use_container_width=True)
 
 # ---------------------------------------------------------------------------
-# Com e sem migração (mesma TFR; migração líquida da ONU x zerada)
+# Migração: estoque não é fluxo (as duas trajetórias são sem migração)
 # ---------------------------------------------------------------------------
-
-
-@st.cache_data(show_spinner=False)
-def _rodar_sem_migracao(pais: str, alvo: float, comp_itens: tuple):
-    comp = dict(comp_itens)
-    cen = projetar(pais, trajetoria_tfr(pais, alvo), migracao="zero")
-    bas = projetar(pais, migracao="zero")
-    return {"cenario": cen, "base": bas, "n_cenario": n_estrela_serie(cen, comp), "n_base": n_estrela_serie(bas, comp)}
-
-
-z = _rodar_sem_migracao(pais, round(tfr_alvo, 4), tuple(sorted(composicao.items())))
 st.subheader(tcm("cm_mig_titulo", lang))
-st.caption(tcm("cm_mig_nota", lang, **numeros_validacao(lang)))
+st.caption(tcm("cm_mig_nota", lang))
 
 
 def _col_migracao(res, serie_n):
@@ -279,14 +269,11 @@ def _col_migracao(res, serie_n):
     return valores
 
 
-com, sem = tcm("cm_mig_com", lang), tcm("cm_mig_sem", lang)
 st.table({
     ts("sim_col_item", lang): [f"N* {ANO_BASE}", f"N* {ANO_BASE + 25}", f"N* {HORIZONTE}",
                               ts("sim_pop_ano", lang, ano=HORIZONTE), f"Estruturadores {HORIZONTE}/{ANO_BASE}"],
-    f"{rotulo_c} · {com}": _col_migracao(r["cenario"], r["n_cenario"]),
-    f"{rotulo_c} · {sem}": _col_migracao(z["cenario"], z["n_cenario"]),
-    f"{rotulo_b} · {com}": _col_migracao(r["base"], r["n_base"]),
-    f"{rotulo_b} · {sem}": _col_migracao(z["base"], z["n_base"]),
+    rotulo_c: _col_migracao(r["cenario"], r["n_cenario"]),
+    rotulo_b: _col_migracao(r["base"], r["n_base"]),
 })
 st.markdown(tcm("cm_mig_texto", lang))
 

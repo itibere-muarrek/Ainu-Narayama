@@ -45,6 +45,9 @@ from src.i18n import (
     sufixo_milhoes,
     t,
 )
+from src.i18n_tendencia import caption as legenda_seta
+from src.i18n_tendencia import IDIOMAS as IDIOMAS_TEND, RESUMO
+from src.tendencia import populacao_2074
 
 # -----------------------------------------------------------------------
 # Configuração da página
@@ -138,16 +141,9 @@ def carregar_destaques() -> pd.DataFrame:
 
         df["N*"] = df.apply(_formatar_n_estrela, axis=1)
 
-    try:
-        conv_df = pd.read_csv(DATA_RAW_DIR / "convergencia_un.csv")
-        conv_df = conv_df.rename(columns={"pais_codigo": "codigo"})[
-            ["codigo", "p_eq", "ano_eq", "p_tendencia"]
-        ]
-        df = df.merge(conv_df, on="codigo", how="left")
-    except FileNotFoundError:
-        df["p_eq"] = None
-        df["ano_eq"] = None
-        df["p_tendencia"] = None
+    # P_tendência e P_eq (2074): tendência mantida e volta a 2,1, src/tendencia.py
+    conv_df = pd.DataFrame([{"codigo": c, **populacao_2074(c)} for c in df["codigo"]])
+    df = df.merge(conv_df, on="codigo", how="left")
 
     return df
 
@@ -171,10 +167,10 @@ st.header(t("tabela_geracional_header", lang))
 st.caption(t("n_obs_nota_publica", lang))
 st.caption(t("narayama_caption_grade", lang))
 st.caption(t("farol_provisorio_caption", lang))
-st.caption(t("projecoes_resumo_curto", lang))
+st.caption(RESUMO[IDIOMAS_TEND.index(lang)])
 st.caption(t("estoque_nao_e_fluxo", lang))
 with st.expander(t("como_calculamos_expander_label", lang)):
-    st.markdown(t("caption_arrow_narayama", lang))
+    st.markdown(legenda_seta(lang))
 
 _ORDEM_ZONAS = [
     "Saturação por Excesso de Contingente (PEEC)",

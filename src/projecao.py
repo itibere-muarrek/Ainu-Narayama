@@ -297,23 +297,6 @@ def pontos_de_virada(res: Resultado, serie_n: dict, limiar_n: float = 0.90) -> d
     return {"saldo_natural_positivo": v1, "pico_populacao": pico, "fim_da_queda": fim_queda, "n_estrela_cruza_pea": v3}
 
 
-def simular(pais: str, tfr_alvo: float, anos_rampa: int = CICLO, composicao: Optional[dict] = None, horizonte: int = 2074) -> dict:
-    """Atalho para a página: cenário (TFR -> alvo) e base (tendência ONU)."""
-    cen = projetar(pais, trajetoria_tfr(pais, tfr_alvo, anos_rampa))
-    bas = projetar(pais)
-    n_cen, n_bas = n_estrela_serie(cen, composicao), n_estrela_serie(bas, composicao)
-    corte = int(horizonte - ANO_BASE) + 1
-    return {
-        "cenario": cen,
-        "base": bas,
-        "n_cenario": n_cen,
-        "n_base": n_bas,
-        "horizonte_idx": corte,
-        "virada_cenario": pontos_de_virada(_cortar(cen, corte), _cortar_n(n_cen, corte)),
-        "virada_base": pontos_de_virada(_cortar(bas, corte), _cortar_n(n_bas, corte)),
-    }
-
-
 def _cortar(res: Resultado, n: int) -> Resultado:
     return Resultado(res.pais, res.anos[:n], res.pop[:, :, :n], res.nascimentos[:n], res.obitos[:n], res.tfr[:n], res.tfr_onu[:n], res.migracao)
 

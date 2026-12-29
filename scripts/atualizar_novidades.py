@@ -21,7 +21,7 @@ PAGINAS = {
 }
 
 # data por site: cada um só muda de data quando muda de fato
-DATA_SITE = {"ainu-systems": date(2026, 12, 27), "narayama-live": date(2026, 12, 3)}
+DATA_SITE = {"ainu-systems": date(2026, 12, 29), "narayama-live": date(2026, 12, 3)}
 IDIOMAS = ["pt", "en", "es", "fr", "ko", "it", "zh", "ja", "fi"]
 
 # --------------------------------------------------------------------------- textos fixos
@@ -57,6 +57,7 @@ def data_fmt(lang: str, site: str) -> str:
 ITENS = {
     "ainu-systems": {
         "pt": [
+            "Tendência mantida e volta a 2,1, a mesma regra do narayama.live, na página Pressão entre gerações, no quadro de pessoas ocupadas em 2099 e, no app, na Tabela Geracional, na Simulação geracional e na Condição média: a TFR segue a queda medida desde o seu ponto mais alto entre 1999 e 2024, no mesmo ritmo; a volta começa no ano em que o N* do país cai abaixo de 0,71 e chega a 2,1 em 25 anos; idades e mortalidade de 2024, sem migração. O Paper 3 e a página Emprego por criança seguem com a Tendência da ONU.",
             "Contribuição entre gerações e Contas por Coorte: o cuidado dos filhos sem pagamento passa a entrar no Japão (conta oficial de 2021) e na Costa Rica (Banco Central e pesquisa de uso do tempo de 2022). O que o casal põe nos filhos passa de 12,3% para 19,1% da renda no Japão e de 20,4% para 27,3% na Costa Rica. O cuidado a idosos continua n/d nos dois países.",
             "Página nova: <a href=\"ivat/?lang=pt\">IVAT, paridade setorial em calçados e vestuário</a> (Brasil, Itália, Japão, Coreia do Sul e Costa Rica): razão VP/SI, índice de paridade, alíquota de equalização e polos do Brasil, com os dados em CSV.",
             "Nova página inicial: N*, URSS e circularidade.",
@@ -92,6 +93,7 @@ ITENS = {
             "A simulação por coorte inclui Costa Rica e Paraguai.",
         ],
         "en": [
+            "Sustained trend and return to 2.1, the same rule as narayama.live, on the Pressure between generations page, in the chart of people employed in 2099 and, in the app, in the Generational Table, the Generational simulation and the Average condition: the TFR follows the decline measured since its highest point between 1999 and 2024, at the same pace; the return starts in the year the country's N* falls below 0.71 and reaches 2.1 in 25 years; 2024 ages and mortality, no migration. Paper 3 and the Employment per child page still use the UN trend.",
             "Contribution between generations and Accounts by cohort: unpaid childcare now enters for Japan (official account, 2021) and Costa Rica (Central Bank and time-use survey, 2022). What the couple puts into the children goes from 12.3% to 19.1% of income in Japan and from 20.4% to 27.3% in Costa Rica. Care of older people remains n/a in both countries.",
             "New page: <a href=\"ivat/?lang=en\">IVAT, sector parity in footwear and apparel</a> (Brazil, Italy, Japan, South Korea and Costa Rica): VP/SI ratio, parity index, equalization rate and Brazil's hubs, with the data as CSV.",
             "New home page: N*, URSS and circularity.",
@@ -171,6 +173,7 @@ ITENS = {
 # datas dos commits que publicaram cada item). A lista completa vai para ainu.systems/novidades/ (só PT e EN, como as
 # demais subpáginas); a landing mostra apenas o RESUMO abaixo (2 linhas) e o link para essa página.
 DATAS_AINU = [
+    date(2026, 12, 29),
     date(2026, 12, 27),
     date(2026, 12, 21),
     date(2026, 12, 20), date(2026, 12, 20),
@@ -186,24 +189,24 @@ assert len(DATAS_AINU) == len(ITENS["ainu-systems"]["pt"]) == len(ITENS["ainu-sy
 # RESUMO: o que aparece sob o logo da landing (2 itens curtos); links relativos à landing
 RESUMO = {
     "ainu-systems": {
-        "pt": ["<a href=\"contribuicao/\">Contribuição entre gerações</a>: cuidado dos filhos incluído no Japão e na Costa Rica.",
-               "Página nova: <a href=\"ivat/?lang=pt\">IVAT, paridade setorial em calçados e vestuário</a>."],
-        "en": ["<a href=\"contribuicao/?lang=en\">Contribution between generations</a>: childcare included for Japan and Costa Rica.",
-               "New page: <a href=\"ivat/?lang=en\">IVAT, sector parity in footwear and apparel</a>."],
-        "es": ["<a href=\"contribuicao/?lang=es\">Contribución entre generaciones</a>: cuidado de los hijos incluido en Japón y Costa Rica.",
-               "Página nueva: <a href=\"ivat/?lang=en\">IVAT, paridad sectorial en calzado y vestuario</a>."],
-        "fr": ["<a href=\"contribuicao/?lang=fr\">Contribution entre générations</a> : soins aux enfants inclus pour le Japon et le Costa Rica.",
-               "Nouvelle page : <a href=\"ivat/?lang=en\">IVAT, parité sectorielle chaussures et habillement</a>."],
-        "ko": ["<a href=\"contribuicao/?lang=ko\">세대 간 기여</a>: 일본과 코스타리카에 자녀 돌봄 포함.",
-               "새 페이지: <a href=\"ivat/?lang=en\">IVAT, 신발·의류 부문 패리티</a>."],
-        "it": ["<a href=\"contribuicao/?lang=it\">Contributo tra generazioni</a>: cura dei figli inclusa per Giappone e Costa Rica.",
-               "Nuova pagina: <a href=\"ivat/?lang=en\">IVAT, parità settoriale in calzature e abbigliamento</a>."],
-        "zh": ["<a href=\"contribuicao/?lang=zh\">代际贡献</a>：日本和哥斯达黎加已计入子女照料。",
-               "新页面：<a href=\"ivat/?lang=en\">IVAT：鞋类与服装行业平价</a>。"],
-        "ja": ["<a href=\"contribuicao/?lang=ja\">世代間の貢献</a>：日本とコスタリカに子のケアを追加。",
-               "新しいページ：<a href=\"ivat/?lang=en\">IVAT：履物・衣料部門のパリティ</a>。"],
-        "fi": ["<a href=\"contribuicao/?lang=fi\">Sukupolvien välinen panos</a>: lasten hoiva mukana Japanissa ja Costa Ricassa.",
-               "Uusi sivu: <a href=\"ivat/?lang=en\">IVAT, jalkineiden ja vaatetuksen toimialapariteetti</a>."],
+        "pt": ["<a href=\"pressao/\">Pressão entre gerações</a>: tendência mantida, a mesma regra do narayama.live.",
+               "<a href=\"contribuicao/\">Contribuição entre gerações</a>: cuidado dos filhos incluído no Japão e na Costa Rica."],
+        "en": ["<a href=\"pressao/?lang=en\">Pressure between generations</a>: sustained trend, the same rule as narayama.live.",
+               "<a href=\"contribuicao/?lang=en\">Contribution between generations</a>: childcare included for Japan and Costa Rica."],
+        "es": ["<a href=\"pressao/?lang=es\">Presión entre generaciones</a>: tendencia mantenida, la misma regla de narayama.live.",
+               "<a href=\"contribuicao/?lang=es\">Contribución entre generaciones</a>: cuidado de los hijos incluido en Japón y Costa Rica."],
+        "fr": ["<a href=\"pressao/?lang=fr\">Pression entre générations</a> : tendance maintenue, la même règle que narayama.live.",
+               "<a href=\"contribuicao/?lang=fr\">Contribution entre générations</a> : soins aux enfants inclus pour le Japon et le Costa Rica."],
+        "ko": ["<a href=\"pressao/?lang=ko\">세대 간 압력</a>: 추세 지속, narayama.live와 같은 규칙.",
+               "<a href=\"contribuicao/?lang=ko\">세대 간 기여</a>: 일본과 코스타리카에 자녀 돌봄 포함."],
+        "it": ["<a href=\"pressao/?lang=it\">Pressione tra generazioni</a>: tendenza mantenuta, la stessa regola di narayama.live.",
+               "<a href=\"contribuicao/?lang=it\">Contributo tra generazioni</a>: cura dei figli inclusa per Giappone e Costa Rica."],
+        "zh": ["<a href=\"pressao/?lang=zh\">代际压力</a>：趋势延续，与narayama.live采用同一规则。",
+               "<a href=\"contribuicao/?lang=zh\">代际贡献</a>：日本和哥斯达黎加已计入子女照料。"],
+        "ja": ["<a href=\"pressao/?lang=ja\">世代間の圧力</a>：趨勢が続いた場合、narayama.liveと同じ規則。",
+               "<a href=\"contribuicao/?lang=ja\">世代間の貢献</a>：日本とコスタリカに子のケアを追加。"],
+        "fi": ["<a href=\"pressao/?lang=fi\">Sukupolvien välinen paine</a>: jatkuva trendi, sama sääntö kuin narayama.livessä.",
+               "<a href=\"contribuicao/?lang=fi\">Sukupolvien välinen panos</a>: lasten hoiva mukana Japanissa ja Costa Ricassa."],
     },
 }
 VER_TODAS = {  # link para a lista completa, só no ainu.systems

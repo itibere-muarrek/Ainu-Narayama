@@ -15,13 +15,11 @@ TX: dict[str, dict[str, str]] = {
     "cm_intro": {
         "pt": (
             "Pergunta: quando a TFT converge para a reposição (2,1) e é mantida, a estrutura etária se estabiliza em vez de "
-            "continuar se deteriorando? A única alavanca é a TFT; mortalidade e migração seguem a projeção média da ONU (WPP 2024). "
-            "A página compara a Tendência da ONU com uma Meta nos ciclos de 25 anos (2024, 2049, 2074, 2099)."
+            "continuar se deteriorando?"
         ),
         "en": (
             "Question: when fertility converges to replacement (2.1) and is held there, does the age structure stabilise instead of "
-            "continuing to deteriorate? The only lever is fertility; mortality and migration follow the UN medium projection (WPP 2024). "
-            "The page compares the UN Trend with a Target at 25-year cycles (2024, 2049, 2074, 2099)."
+            "continuing to deteriorate?"
         ),
     },
     "cm_aviso": {
@@ -73,18 +71,16 @@ TX: dict[str, dict[str, str]] = {
         "pt": (
             "- **Estabilizar não é restaurar.** Se A/E para de subir depois de dois ciclos mas fica acima do valor de 2024, a "
             "reposição estabiliza a estrutura em um nível mais envelhecido, não volta ao passado.\n"
-            "- **2,1 é referência de reposição.** Para países com TFT acima dela (por exemplo Nigéria, Paraguai) a Meta é uma "
-            "redução; a leitura é de convergência ao equilíbrio dos dois lados.\n"
+            "- **2,1 é referência de reposição.** Enquanto o N\\* do país não cai abaixo de 0,71, vale a tendência mantida; a Meta começa nesse ano.\n"
             "- **E/80+ cai nos dois cenários**, porque os idosos de 2099 já nasceram; a Meta apenas evita a queda mais funda.\n"
-            "- Limitações: um único conjunto de hipóteses (rampa e horizonte), migração e mortalidade da ONU, as seções 1 a 4 não usam NTA nem economia."
+            "- Limitações: um único conjunto de hipóteses (rampa e horizonte), mortalidade de 2024, sem migração, as seções 1 a 4 não usam NTA nem economia."
         ),
         "en": (
             "- **Stabilising is not restoring.** If A/E stops rising after two cycles but stays above its 2024 value, replacement "
             "stabilises the structure at an older level; it does not return to the past.\n"
-            "- **2.1 is a replacement reference.** For countries above it (e.g. Nigeria, Paraguay) the Target is a decrease; the "
-            "reading is convergence to equilibrium from both sides.\n"
+            "- **2.1 is a replacement reference.** Until the country's N\\* falls below 0.71, the sustained trend applies; the Target starts in that year.\n"
             "- **E/80+ falls in both scenarios**, because the 2099 elderly are already born; the Target only avoids the deeper fall.\n"
-            "- Limitations: one set of assumptions (ramp and horizon), UN migration and mortality, sections 1 to 4 use no NTA and no economics."
+            "- Limitations: one set of assumptions (ramp and horizon), 2024 mortality, no migration, sections 1 to 4 use no NTA and no economics."
         ),
     },
     "cm_fonte": {
@@ -110,6 +106,13 @@ TX.update(CONDICAO)
 from src.i18n_suporte import SUPORTE  # noqa: E402
 
 TX.update(SUPORTE)
+
+# tendência mantida e volta a 2,1 (regra do autor, 29/12/2026), nos 9 idiomas
+from src.i18n_tendencia import CONDICAO as _TEND  # noqa: E402
+
+TX.update({k: v for k, v in _TEND.items() if k != "intro_fim"})
+for _l, _fim in _TEND["intro_fim"].items():
+    TX["cm_intro"][_l] += ("" if _l in ("zh", "ja") else " ") + _fim
 
 
 def tcm(chave: str, lang: str, **fmt) -> str:

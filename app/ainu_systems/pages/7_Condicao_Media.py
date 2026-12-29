@@ -1,9 +1,9 @@
 """
 ainu.systems — Condição média em TFT de reposição (exploratório).
 
-Página só para usuários logados. Compara a Tendência da ONU com uma Meta (TFT -> alvo, padrão 2,1) nos ciclos de 25 anos,
+Página só para usuários logados. Compara a Tendência mantida com a Meta (volta da TFT ao alvo, padrão 2,1) nos ciclos de 25 anos,
 com N*, razão Ascendentes/Estruturador e Estruturadores por pessoa de 80+. Cálculo em src/condicao_media.py (motor
-src/projecao.py). Hipótese H8 do plano do Paper 3. Cenário condicional, não previsão.
+src/tendencia.py). Hipótese H8 do plano do Paper 3. Cenário condicional, não previsão.
 """
 
 import sys
@@ -17,12 +17,12 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent.parent))
 
 from src.auth import exigir_login
-from src.condicao_media import (contagem_migracao, contagem_suporte, razao_suporte, resumo_2099, resumo_migracao,
+from src.condicao_media import (contagem_estruturadores, contagem_suporte, razao_suporte, resumo_2099, resumo_estruturadores,
                                 tabela_condicao)
 from src.config import CORES_5_ZONAS, LIMIARES_5_ZONAS_NORMALIZADOS, PAISES
 from src.i18n import nome_pais, nome_zona, seletor_idioma
 from src.i18n_condicao import tcm
-from src.i18n_simulacao import numeros_validacao, ts
+from src.i18n_simulacao import ts
 
 st.set_page_config(page_title="ainu.systems — Condição média", layout="wide")
 lang = seletor_idioma()
@@ -46,13 +46,12 @@ with c2:
 
 
 @st.cache_data(show_spinner=False)
-def _calcular(alvo_: float, rampa_: int, migracao_: str = "un") -> pd.DataFrame:
-    return tabela_condicao(alvo=alvo_, anos_rampa=rampa_, migracao=migracao_)
+def _calcular(alvo_: float, rampa_: int) -> pd.DataFrame:
+    return tabela_condicao(alvo=alvo_, anos_rampa=rampa_)
 
 
 with st.spinner(tcm("cm_calculando", lang)):
     df = _calcular(round(alvo, 4), int(rampa))
-    df_zero = _calcular(round(alvo, 4), int(rampa), "zero")
 res = resumo_2099(df)
 
 
@@ -177,23 +176,21 @@ for p in res.sort_values("n_2024", ascending=False).pais:
 st.dataframe(pd.DataFrame(tab_ad), use_container_width=True, hide_index=True)
 
 # ---------------------------------------------------------------------------
-# 4. Com e sem migração
+# 4. Migração: estoque não é fluxo; N* e Estruturadores nas duas trajetórias, sem migração
 # ---------------------------------------------------------------------------
 st.subheader("4. " + tcm("cm_mig_titulo", lang))
 st.markdown(tcm("cm_mig_texto", lang))
-st.caption(tcm("cm_mig_nota", lang, **numeros_validacao(lang)))
-rm = resumo_migracao(df, df_zero)
-st.markdown(tcm("cm_mig_contagem", lang, **contagem_migracao(rm)))
-com, sem = tcm("cm_mig_com", lang), tcm("cm_mig_sem", lang)
+st.caption(tcm("cm_mig_nota", lang))
+rm = resumo_estruturadores(df)
+st.markdown(tcm("cm_mig_contagem", lang, **contagem_estruturadores(rm)))
 tend, meta_ = tcm("cm_tendencia", lang), tcm("cm_meta", lang)
 tab_mig = []
 for _, r in rm.sort_values("n_2024", ascending=False).iterrows():
     linha = {tcm("cm_col_pais", lang): nome_pais(r["pais"], lang), "N* 2024": num(r["n_2024"])}
     for ano, cen, rot in ((2074, "t", tend), (2099, "t", tend), (2099, "m", meta_)):
-        linha[f"N* {ano} · {rot} · {com}"] = num(r[f"n_{ano}_{cen}_com"])
-        linha[f"N* {ano} · {rot} · {sem}"] = num(r[f"n_{ano}_{cen}_sem"])
-    linha[f"Estruturadores 2099/2024 · {tend} · {com}"] = num(r["e_var_com"], 0) + "%"
-    linha[f"Estruturadores 2099/2024 · {tend} · {sem}"] = num(r["e_var_sem"], 0) + "%"
+        linha[f"N* {ano} · {rot}"] = num(r[f"n_{ano}_{cen}"])
+    for cen, rot in (("t", tend), ("m", meta_)):
+        linha[f"Estruturadores 2099/2024 · {rot}"] = num(r[f"e_var_{cen}"], 0) + "%"
     tab_mig.append(linha)
 st.dataframe(pd.DataFrame(tab_mig), use_container_width=True, hide_index=True)
 

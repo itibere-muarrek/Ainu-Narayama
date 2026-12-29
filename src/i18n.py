@@ -1292,3 +1292,12 @@ def glossario_markdown(lang: str, apenas_resumido: bool = False) -> str:
         descricao = glossario_descricao(entrada, lang)
         linhas.append(f"**{termo}** — {descricao}")
     return "\n\n".join(linhas)
+
+# P_tendência, P_eq e P_2.1: a tendência mantida e a volta a 2,1 (regra do autor, 29/12/2026), nos 9 idiomas
+from src.i18n_tendencia import IDIOMAS as _IDT, P_21, P_EQ, P_TEND, RESUMO as _RESUMO  # noqa: E402
+
+for _e in GLOSSARIO:
+    _novo = {"P_tendência": P_TEND, "P_eq": P_EQ, "P_2.1 / P_conv": P_21}.get(_e["termo"])
+    if _novo:
+        _e.update(zip(_IDT, _novo))
+T["projecoes_resumo_curto"] = dict(zip(_IDT, _RESUMO))

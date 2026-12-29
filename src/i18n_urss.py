@@ -234,50 +234,6 @@ CONDICAO = {
         "zh": "迁移:存量不是流量",
         "fi": "Muuttoliike: kanta ei ole virta"
     },
-    "cm_mig_com": {
-        "pt": "com migração ONU",
-        "en": "with UN migration",
-        "es": "con migración ONU",
-        "fr": "avec migration ONU",
-        "it": "con migrazione ONU",
-        "ko": "유엔 이주 포함",
-        "ja": "国連の移民あり",
-        "zh": "含联合国迁移假设",
-        "fi": "YK:n muuttoliikkeellä"
-    },
-    "cm_mig_sem": {
-        "pt": "sem migração",
-        "en": "no migration",
-        "es": "sin migración",
-        "fr": "sans migration",
-        "it": "senza migrazione",
-        "ko": "이주 없음",
-        "ja": "移民なし",
-        "zh": "无迁移",
-        "fi": "ilman muuttoliikettä"
-    },
-    "cm_mig_nota": {
-        "pt": "Mesmo cálculo com a migração líquida zerada, opção do motor validada contra a variante \"Zero migration\" da ONU (população em 2074: desvio mediano de {v4med}, máximo de {v4max}). Cenário condicional, não previsão.",
-        "en": "Same calculation with net migration set to zero, an engine option validated against the UN \"Zero migration\" variant (population in 2074: median deviation {v4med}, maximum {v4max}). A conditional scenario, not a forecast.",
-        "es": "El mismo cálculo con la migración neta igual a cero, opción del motor validada contra la variante \"Zero migration\" de la ONU (población en 2074: desviación mediana de {v4med}, máxima de {v4max}). Escenario condicional, no previsión.",
-        "fr": "Même calcul avec une migration nette nulle, option du moteur validée par rapport à la variante « Zero migration » de l'ONU (population en 2074 : écart médian de {v4med}, maximal de {v4max}). Scénario conditionnel, non une prévision.",
-        "it": "Stesso calcolo con migrazione netta pari a zero, opzione del motore validata rispetto alla variante \"Zero migration\" dell'ONU (popolazione nel 2074: scarto mediano di {v4med}, massimo di {v4max}). Scenario condizionale, non una previsione.",
-        "ko": "순이주를 0으로 둔 동일한 계산입니다. 유엔의 \"Zero migration\" 변형과 비교해 검증한 모형 옵션입니다(2074년 인구: 편차 중앙값 {v4med}, 최대 {v4max}). 조건부 시나리오이며 예측이 아닙니다.",
-        "ja": "純移動をゼロにした同じ計算です。国連の \"Zero migration\" 推計と照合して検証したモデルの選択肢です(2074年の人口:偏差の中央値 {v4med}、最大 {v4max})。条件付きのシナリオであり、予測ではありません。",
-        "zh": "将净迁移设为零的同一计算,该模型选项已对照联合国 \"Zero migration\" 变体进行验证(2074 年人口:偏差中位数 {v4med},最大 {v4max})。属条件情景,并非预测。",
-        "fi": "Sama laskelma nettomuutto nollattuna; mallin asetus on validoitu YK:n \"Zero migration\" -muunnelmaa vasten (väestö 2074: poikkeaman mediaani {v4med}, suurin {v4max}). Ehdollinen skenaario, ei ennuste."
-    },
-    "cm_mig_contagem": {
-        "pt": "Com a Tendência de fecundidade e a migração projetada pela ONU, o N\\* cai entre 2024 e 2074 em {cai} de {total} países. Abaixo de 0,90: {a24} países em 2024, {a74c} em 2074 com migração e {a74s} sem migração.",
-        "en": "With the fertility Trend and the migration projected by the UN, N\\* falls between 2024 and 2074 in {cai} of {total} countries. Below 0.90: {a24} countries in 2024, {a74c} in 2074 with migration and {a74s} without migration.",
-        "es": "Con la Tendencia de fecundidad y la migración proyectada por la ONU, el N\\* cae entre 2024 y 2074 en {cai} de {total} países. Por debajo de 0,90: {a24} países en 2024, {a74c} en 2074 con migración y {a74s} sin migración.",
-        "fr": "Avec la Tendance de fécondité et la migration projetée par l'ONU, le N\\* baisse entre 2024 et 2074 dans {cai} pays sur {total}. Sous 0,90 : {a24} pays en 2024, {a74c} en 2074 avec migration et {a74s} sans migration.",
-        "it": "Con la Tendenza di fecondità e la migrazione proiettata dall'ONU, l'N\\* cala tra il 2024 e il 2074 in {cai} paesi su {total}. Sotto 0,90: {a24} paesi nel 2024, {a74c} nel 2074 con migrazione e {a74s} senza migrazione.",
-        "ko": "유엔의 출산력 추세와 이주 전망에서도 2024~2074년 사이에 N\\*는 {total}개국 중 {cai}개국에서 하락합니다. 0.90 미만: 2024년 {a24}개국, 2074년 이주 포함 {a74c}개국, 이주 없음 {a74s}개국.",
-        "ja": "出生力の趨勢と国連が推計する移民を前提にしても、2024年から2074年にかけて N\\* は {total} か国中 {cai} か国で低下します。0.90 未満:2024年は {a24} か国、2074年は移民ありで {a74c} か国、移民なしで {a74s} か国。",
-        "zh": "即使按照生育趋势和联合国预测的迁移,2024 至 2074 年间 N\\* 在 {total} 个国家中的 {cai} 个下降。低于 0.90:2024 年 {a24} 个国家,2074 年含迁移 {a74c} 个,无迁移 {a74s} 个。",
-        "fi": "Hedelmällisyyden trendillä ja YK:n ennustamalla muuttoliikkeellä N\\* laskee vuosina 2024–2074 {cai} maassa {total} maasta. Alle 0,90: {a24} maata vuonna 2024, {a74c} vuonna 2074 muuttoliikkeellä ja {a74s} ilman sitä."
-    }
 }
 CONDICAO["cm_mig_texto"] = MIGRACAO
 

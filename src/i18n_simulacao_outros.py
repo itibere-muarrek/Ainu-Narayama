@@ -32,54 +32,14 @@ TRAD: dict[str, dict[str, str]] = {
         "it": "Simulazione generazionale (beta)", "ko": "세대 시뮬레이션 (베타)",
         "ja": "世代シミュレーション（ベータ）", "zh": "代际模拟（测试版）", "fi": "Sukupolvisimulaatio (beta)",
     },
-    "sim_intro": {
-        "es": (
-            "Elija un país y una meta de fecundidad (TFR). El modelo proyecta la población por edad y sexo en "
-            "**dos ciclos generacionales** (2024 → 2049 → 2074): la TFR converge linealmente a la meta en 25 años "
-            "y se mantiene los 25 siguientes. **Solo cambia la TFR.** La mortalidad y la migración siguen la "
-            "proyección media de la ONU (UN WPP 2024)."
-        ),
-        "fr": (
-            "Choisissez un pays et un objectif de fécondité (TFR). Le modèle projette la population par âge et "
-            "par sexe sur **deux cycles générationnels** (2024 → 2049 → 2074) : la TFR converge linéairement "
-            "vers l'objectif en 25 ans puis se maintient pendant 25 ans. **Seule la TFR change.** La mortalité "
-            "et la migration suivent la projection moyenne de l'ONU (UN WPP 2024)."
-        ),
-        "it": (
-            "Scegli un paese e un obiettivo di fecondità (TFR). Il modello proietta la popolazione per età e "
-            "sesso su **due cicli generazionali** (2024 → 2049 → 2074): la TFR converge linearmente verso "
-            "l'obiettivo in 25 anni e si mantiene per i 25 successivi. **Cambia solo la TFR.** Mortalità e "
-            "migrazione seguono la proiezione media dell'ONU (UN WPP 2024)."
-        ),
-        "ko": (
-            "국가와 출산율(TFR) 목표를 선택하세요. 모델은 연령·성별 인구를 **두 세대 주기**(2024 → 2049 → 2074)에 "
-            "걸쳐 추정합니다. TFR은 25년 동안 목표치로 선형 수렴한 뒤 이후 25년간 유지됩니다. **바뀌는 것은 TFR뿐입니다.** "
-            "사망률과 이주는 UN WPP 2024 중위 추계를 따릅니다."
-        ),
-        "ja": (
-            "国と出生率（TFR）の目標を選んでください。モデルは年齢・性別の人口を**2つの世代サイクル**（2024 → 2049 → 2074）"
-            "にわたって推計します。TFRは25年かけて目標値へ直線的に収束し、その後の25年は維持されます。**変わるのはTFRだけです。**"
-            "死亡率と移民は国連WPP 2024の中位推計に従います。"
-        ),
-        "zh": (
-            "选择国家和生育率（TFR）目标。模型按年龄和性别推算**两个世代周期**（2024 → 2049 → 2074）的人口："
-            "TFR在25年内线性收敛到目标，并在随后的25年保持不变。**只有TFR发生变化。**死亡率和迁移遵循联合国WPP 2024中方案。"
-        ),
-        "fi": (
-            "Valitse maa ja hedelmällisyyden (TFR) tavoite. Malli ennustaa väestön iän ja sukupuolen mukaan "
-            "**kahden sukupolvisyklin** ajan (2024 → 2049 → 2074): TFR lähestyy tavoitetta lineaarisesti 25 "
-            "vuodessa ja pysyy siinä seuraavat 25 vuotta. **Vain TFR muuttuu.** Kuolleisuus ja muutto seuraavat "
-            "YK:n WPP 2024 -keskiennustetta."
-        ),
-    },
     "sim_aviso": {
-        "es": "**Escenario, no pronóstico.** El resultado muestra lo que ocurriría *si* la TFR siguiera la trayectoria elegida, con todo lo demás en la tendencia de la ONU. Versión beta: sujeta a cambios.",
-        "fr": "**Scénario, pas prévision.** Le résultat montre ce qui se passerait *si* la TFR suivait la trajectoire choisie, tout le reste suivant la tendance de l'ONU. Version bêta : susceptible d'évoluer.",
-        "it": "**Scenario, non previsione.** Il risultato mostra cosa accadrebbe *se* la TFR seguisse la traiettoria scelta, con tutto il resto sulla tendenza ONU. Versione beta: soggetta a modifiche.",
-        "ko": "**시나리오이며 예측이 아닙니다.** 선택한 경로로 TFR이 움직이고 나머지는 UN 추세를 따른다면 *어떻게 되는지*를 보여 줍니다. 베타 버전으로 변경될 수 있습니다.",
-        "ja": "**予測ではなくシナリオです。** 選んだ経路でTFRが推移し、他はすべて国連のトレンドに従う場合に*何が起こるか*を示します。ベータ版のため変更されることがあります。",
-        "zh": "**这是情景，不是预测。**结果显示：*如果*TFR沿所选路径变化，其余一切保持联合国趋势，会发生什么。测试版，可能调整。",
-        "fi": "**Skenaario, ei ennuste.** Tulos näyttää, mitä tapahtuisi, *jos* TFR kulkisi valittua polkua ja kaikki muu seuraisi YK:n trendiä. Beta-versio: voi muuttua.",
+        "es": "**Escenario, no pronóstico.** El resultado muestra lo que ocurriría *si* la TFR siguiera la trayectoria elegida, con edades y mortalidad de 2024 y sin migración. Versión beta: sujeta a cambios.",
+        "fr": "**Scénario, pas prévision.** Le résultat montre ce qui se passerait *si* la TFR suivait la trajectoire choisie, avec les âges et la mortalité de 2024 et sans migration. Version bêta : susceptible d'évoluer.",
+        "it": "**Scenario, non previsione.** Il risultato mostra cosa accadrebbe *se* la TFR seguisse la traiettoria scelta, con età e mortalità del 2024 e senza migrazione. Versione beta: soggetta a modifiche.",
+        "ko": "**시나리오이며 예측이 아닙니다.** 2024년의 연령 구조와 사망률, 이주 제외를 전제로 TFR이 선택한 경로로 움직인다면 *어떻게 되는지*를 보여 줍니다. 베타 버전으로 변경될 수 있습니다.",
+        "ja": "**予測ではなくシナリオです。** 2024年の年齢構成と死亡率を用い、移動を含めず、選んだ経路でTFRが推移した場合に*何が起こるか*を示します。ベータ版のため変更されることがあります。",
+        "zh": "**这是情景，不是预测。**结果显示：*如果*TFR沿所选路径变化，采用2024年的年龄结构和死亡率且不计迁移，会发生什么。测试版，可能调整。",
+        "fi": "**Skenaario, ei ennuste.** Tulos näyttää, mitä tapahtuisi, *jos* TFR kulkisi valittua polkua vuoden 2024 ikärakenteella ja kuolleisuudella, ilman muuttoliikettä. Beta-versio: voi muuttua.",
     },
     # --- controles ------------------------------------------------------------
     "sim_pais": {"es": "País", "fr": "Pays", "it": "Paese", "ko": "국가", "ja": "国", "zh": "国家", "fi": "Maa"},
@@ -152,10 +112,6 @@ TRAD: dict[str, dict[str, str]] = {
         "es": "Escenario (TFR → {alvo:.2f})", "fr": "Scénario (TFR → {alvo:.2f})", "it": "Scenario (TFR → {alvo:.2f})",
         "ko": "시나리오 (TFR → {alvo:.2f})", "ja": "シナリオ（TFR → {alvo:.2f}）", "zh": "情景（TFR → {alvo:.2f}）",
         "fi": "Skenaario (TFR → {alvo:.2f})",
-    },
-    "sim_base": {
-        "es": "Tendencia de la ONU", "fr": "Tendance de l'ONU", "it": "Tendenza ONU",
-        "ko": "UN 추세", "ja": "国連トレンド", "zh": "联合国趋势", "fi": "YK:n trendi",
     },
     "sim_ano": {"es": "Año", "fr": "Année", "it": "Anno", "ko": "연도", "ja": "年", "zh": "年份", "fi": "Vuosi"},
     "sim_pop": {"es": "Población", "fr": "Population", "it": "Popolazione", "ko": "인구", "ja": "人口", "zh": "人口", "fi": "Väestö"},
@@ -274,110 +230,5 @@ TRAD: dict[str, dict[str, str]] = {
         "es": "Cómo funciona el modelo y qué NO hace", "fr": "Comment fonctionne le modèle et ce qu'il ne fait PAS",
         "it": "Come funziona il modello e cosa NON fa", "ko": "모델의 작동 방식과 하지 않는 것",
         "ja": "モデルの仕組みと、しないこと", "zh": "模型如何运作及其不做什么", "fi": "Miten malli toimii ja mitä se EI tee",
-    },
-    "sim_metodo": {
-        "es": (
-            "**Método.** Proyección por componentes de cohorte (edad simple × sexo), paso anual. La supervivencia y "
-            "la migración neta siguen la proyección media de la ONU (la migración es el residuo que reproduce la "
-            "proyección de la ONU, en números absolutos por edad). Los nacimientos usan la fecundidad por edad de "
-            "la ONU, escalada a la TFR del escenario y calibrada al total oficial. N\\* usa la misma cadena del "
-            "proyecto (NGII_Obs → N_Base → N\\* = √N_Base), con los cortes de edad de la mezcla de perfiles.\n\n"
-            "**Validación** (`docs/validacao_projecao.md`): el N\\* de 2024 recalculado por el motor difiere del "
-            "índice de producción en como máximo {v3}; la calibración de nacimientos queda dentro de {v1} del total "
-            "oficial en 30 países; el escenario sin migración se desvía de la variante \"Zero migration\" de la ONU "
-            "en {v4med} (mediana) y {v4max} (máximo).\n\n"
-            "**Límites.** (1) Solo varía la TFR: sin choque de mortalidad ni cambio de migración. (2) El N\\* es el valor observado (N\\*_Obs), sin ajustes de falsabilidad. (3) Los perfiles (A–E) se definen por rangos de TFR; aquí la mezcla queda fija aunque la "
-            "TFR cambie mucho. (4) Es un escenario condicional, no un pronóstico. (5) La TFR es una medida de "
-            "período; no se modelan efectos de calendario. (6) El P_eq público de narayama.live usa un método más "
-            "simple (sin el efecto eco de los nacimientos sobre el número de mujeres fértiles 25 años después); "
-            "los valores pueden diferir en torno a {v5med} (mediana) y {v5max} (máximo) para el mismo escenario."
-        ),
-        "fr": (
-            "**Méthode.** Projection par composantes de cohorte (âge simple × sexe), pas annuel. La survie et la "
-            "migration nette suivent la projection moyenne de l'ONU (la migration est le résidu qui reproduit la "
-            "projection de l'ONU, en nombres absolus par âge). Les naissances utilisent la fécondité par âge de "
-            "l'ONU, mise à l'échelle de la TFR du scénario et calibrée sur le total officiel. N\\* suit la chaîne "
-            "du projet (NGII_Obs → N_Base → N\\* = √N_Base), avec les seuils d'âge du mélange de profils.\n\n"
-            "**Validation** (`docs/validacao_projecao.md`) : le N\\* de 2024 recalculé par le moteur diffère de "
-            "l'indice de production de {v3} au plus ; la calibration des naissances reste à moins de {v1} du total "
-            "officiel dans 30 pays ; le scénario sans migration s'écarte de la variante « Zero migration » de l'ONU "
-            "de {v4med} (médiane) et {v4max} (maximum).\n\n"
-            "**Limites.** (1) Seule la TFR varie : pas de choc de mortalité ni de changement de migration. (2) Le N\\* est la valeur observée (N\\*_Obs), sans ajustements de falsifiabilité. (3) Les profils (A–E) sont définis par des plages de TFR ; "
-            "ici le mélange reste fixe même quand la TFR change beaucoup. (4) Scénario conditionnel, pas une "
-            "prévision. (5) La TFR est une mesure de période ; les effets de calendrier ne sont pas modélisés. "
-            "(6) Le P_eq public de narayama.live utilise une méthode plus simple (sans l'effet d'écho des naissances "
-            "sur le nombre de femmes fécondes 25 ans plus tard) ; les valeurs peuvent différer d'environ {v5med} "
-            "(médiane) à {v5max} (maximum) pour le même scénario."
-        ),
-        "it": (
-            "**Metodo.** Proiezione per componenti di coorte (età singola × sesso), passo annuale. Sopravvivenza e "
-            "migrazione netta seguono la proiezione media dell'ONU (la migrazione è il residuo che riproduce la "
-            "proiezione ONU, in numeri assoluti per età). Le nascite usano la fecondità per età dell'ONU, scalata "
-            "alla TFR dello scenario e calibrata sul totale ufficiale. N\\* usa la catena del progetto (NGII → "
-            "NGII_Obs → N_Base → N\\* = √N_Base), con i limiti d'età del mix di profili.\n\n"
-            "**Validazione** (`docs/validacao_projecao.md`): l'N\\* del 2024 ricalcolato dal motore differisce "
-            "dall'indice di produzione al massimo di {v3}; la calibrazione delle nascite resta entro {v1} del "
-            "totale ufficiale in 30 paesi; lo scenario senza migrazione si discosta dalla variante \"Zero "
-            "migration\" dell'ONU di {v4med} (mediana) e {v4max} (massimo).\n\n"
-            "**Limiti.** (1) Varia solo la TFR: nessuno shock di mortalità né cambio di migrazione. (2) L'N\\* è il valore osservato (N\\*_Obs), senza aggiustamenti di falsificabilità. (3) I profili (A–E) sono definiti da fasce di TFR; qui il mix "
-            "resta fisso anche quando la TFR cambia molto. (4) Scenario condizionale, non una previsione. (5) La "
-            "TFR è una misura di periodo; gli effetti di calendario non sono modellati. (6) Il P_eq pubblico di "
-            "narayama.live usa un metodo più semplice (senza l'effetto eco delle nascite sul numero di donne "
-            "fertili 25 anni dopo); i valori possono differire di circa {v5med} (mediana) fino a {v5max} (massimo) "
-            "per lo stesso scenario."
-        ),
-        "ko": (
-            "**방법.** 연령(단일 연령) × 성별 코호트 요인법, 연 단위 추계입니다. 생존과 순이동은 UN 중위 추계를 따릅니다"
-            "(이동은 UN 추계를 재현하는 잔차로, 연령별 절대 수입니다). 출생은 UN의 연령별 출산율을 시나리오 TFR에 맞게 "
-            "조정하고 공식 총계에 보정해 계산합니다. N\\*는 프로젝트의 동일한 계산 사슬(NGII_Obs → N_Base → "
-            "N\\* = √N_Base)을 사용하며, 연령 구분은 프로필 구성에서 나옵니다.\n\n"
-            "**검증**(`docs/validacao_projecao.md`): 모델로 다시 계산한 2024년 N\\*는 운영 지수와 최대 {v3} 차이이고, "
-            "출생 보정은 30개국에서 공식 총계의 {v1} 이내이며, 이동 없는 시나리오는 UN \"Zero migration\" 변형과 "
-            "{v4med}(중앙값), {v4max}(최대) 차이입니다.\n\n"
-            "**한계.** (1) TFR만 변합니다: 사망률 충격이나 이동 변화는 없습니다. (2) N\\*은 관측값(N\\*_Obs)이며 반증가능성 조정을 적용하지 않습니다. (3) 프로필(A–E)은 TFR 구간으로 정의되지만 여기서는 "
-            "TFR이 크게 변해도 구성이 고정됩니다. (4) 조건부 시나리오이며 예측이 아닙니다. (5) TFR은 기간 지표이며 "
-            "시기(타이밍) 효과는 모델링하지 않습니다. (6) narayama.live의 공개 P_eq는 더 단순한 방법을 사용하며"
-            "(출생이 25년 뒤 가임 여성 수에 미치는 반향 효과 없음), 같은 시나리오에서 값이 대략 {v5med}(중앙값)에서 "
-            "{v5max}(최대)까지 다를 수 있습니다."
-        ),
-        "ja": (
-            "**方法。** 年齢（1歳階級）×性別のコーホート要因法による年次推計です。生存と純移動は国連の中位推計に従います"
-            "（移動は国連推計を再現する残差で、年齢別の絶対数）。出生は国連の年齢別出生率をシナリオのTFRに合わせて拡縮し、"
-            "公式総数に較正します。N\\*はプロジェクトと同じ計算連鎖（NGII_Obs → N_Base → N\\* = √N_Base）を使い、"
-            "年齢区分はプロファイル構成から決まります。\n\n"
-            "**検証**（`docs/validacao_projecao.md`）：モデルで再計算した2024年のN\\*は本番指数と最大でも{v3}の差、"
-            "出生の較正は30か国で公式総数の{v1}以内、移動なしシナリオは国連の「Zero migration」変種と{v4med}（中央値）、"
-            "{v4max}（最大）の乖離です。\n\n"
-            "**限界。** (1) 変わるのはTFRだけで、死亡率ショックや移動の変化はありません。(2) N\\*は観測値（N\\*_Obs）で、反証可能性の調整は適用していません。(3) プロファイル（A–E）はTFRの範囲で定義されますが、"
-            "ここではTFRが大きく変わっても構成は固定です。(4) 条件付きシナリオであり、予測ではありません。(5) TFRは期間指標で、"
-            "タイミング効果はモデル化していません。(6) narayama.liveの公開P_eqはより単純な方法（出生が25年後の出産可能な女性数に"
-            "及ぼす反響効果なし）を使っており、同じシナリオでも値が{v5med}（中央値）から{v5max}（最大）ほど異なることがあります。"
-        ),
-        "zh": (
-            "**方法。**按年龄（单岁）×性别的队列要素法逐年推算。生存和净迁移遵循联合国中方案（迁移是复现联合国推算的残差，"
-            "为各年龄的绝对数）。出生数采用联合国的分年龄生育率，按情景TFR缩放并校准到官方总数。N\\*沿用项目的同一计算链"
-            "（NGII_Obs → N_Base → N\\* = √N_Base），年龄分界来自类型构成。\n\n"
-            "**验证**（`docs/validacao_projecao.md`）：模型重算的2024年N\\*与生产指数最多相差{v3}；出生数校准在30个国家中"
-            "不超过官方总数的{v1}；无迁移情景与联合国“Zero migration”变体相差{v4med}（中位数）、{v4max}（最大）。\n\n"
-            "**局限。**(1)只有TFR变化：没有死亡率冲击，也没有迁移变化。(2)N\\*为观测值（N\\*_Obs），未应用可证伪性调整。(3)类型（A–E）由TFR区间定义；此处即使TFR大幅变化，构成也保持固定。(4)这是条件情景，"
-            "不是预测。(5)TFR是时期指标，未模拟时序效应。(6)narayama.live公开的P_eq使用更简单的方法（没有出生数对25年后"
-            "育龄女性人数的回声效应），同一情景下数值可能相差约{v5med}（中位数）至{v5max}（最大）。"
-        ),
-        "fi": (
-            "**Menetelmä.** Kohortti-komponenttiennuste (yksittäinen ikä × sukupuoli), vuosittainen askel. "
-            "Eloonjääminen ja nettomuutto seuraavat YK:n keskiennustetta (muutto on jäännös, joka toistaa YK:n "
-            "ennusteen absoluuttisina lukuina iän mukaan). Syntyneet lasketaan YK:n ikäkohtaisesta hedelmällisyydestä, "
-            "skaalattuna skenaarion TFR:ään ja kalibroituna virallisiin kokonaislukuihin. N\\* käyttää projektin "
-            "omaa laskentaketjua (NGII_Obs → N_Base → N\\* = √N_Base), ikärajat tulevat profiiliyhdistelmästä.\n\n"
-            "**Validointi** (`docs/validacao_projecao.md`): mallilla uudelleenlaskettu vuoden 2024 N\\* eroaa "
-            "tuotantoindeksistä enintään {v3}; syntyneiden kalibrointi pysyy {v1} sisällä viralliseen kokonaislukuun "
-            "nähden 30 maassa; ilman muuttoa -skenaario poikkeaa YK:n \"Zero migration\" -variantista {v4med} "
-            "(mediaani) ja {v4max} (maksimi).\n\n"
-            "**Rajoitukset.** (1) Vain TFR vaihtelee: ei kuolleisuusshokkia eikä muuton muutosta. (2) N\\* on havaittu arvo (N\\*_Obs), ilman falsifioitavuusoikaisuja. (3) Profiilit (A–E) määritellään TFR-rajoilla; tässä yhdistelmä pysyy kiinteänä, "
-            "vaikka TFR muuttuisi paljon. (4) Ehdollinen skenaario, ei ennuste. (5) TFR on jaksomitta; "
-            "ajoitusvaikutuksia ei mallinneta. (6) narayama.liven julkinen P_eq käyttää yksinkertaisempaa "
-            "menetelmää (ilman syntyneiden kaikuvaikutusta hedelmällisten naisten määrään 25 vuotta myöhemmin); "
-            "arvot voivat erota saman skenaarion osalta noin {v5med} (mediaani) – {v5max} (maksimi)."
-        ),
     },
 }

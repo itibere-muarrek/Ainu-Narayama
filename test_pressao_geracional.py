@@ -1,19 +1,18 @@
 """
-Testes de src/pressao_geracional.py contra as contas conferidas em 05/12/2026.
+Testes de src/pressao_geracional.py na tendência mantida (regra do autor, 29/12/2026): população conferida com a home do narayama.live em test_tendencia.py.
 Rodar da raiz do repositório:  python test_pressao_geracional.py
 """
 
 from src import pressao_geracional as P
 
-# país: Estruturadores por Ascendente em 2024, 2049, 2074 e 2099, com a TFR de hoje
-RAZAO = {"ITA": ("1.63", "0.99", "0.93", "0.84"), "KOR": ("2.17", "0.95", "0.59", "0.51"),
-         "JPN": ("1.46", "1.03", "0.99", "0.91"), "CRI": ("3.26", "1.62", "0.93", "0.79")}
+# país: Estruturadores por Ascendente em 2024, 2049, 2074 e 2099, na tendência mantida
+RAZAO = {'ITA': ('1.63', '1.02', '0.84', '0.63'), 'KOR': ('2.17', '0.97', '0.51', '0.27'), 'JPN': ('1.46', '1.06', '0.89', '0.60'), 'CRI': ('3.26', '1.72', '0.89', '0.46')}
 # país: parte (%) da renda do trabalho do Estruturador que vai aos Ascendentes se o idoso continua a receber o mesmo
-CARGA = {"ITA": (29, 47, 50, 55), "KOR": (11, 25, 41, 47), "JPN": (22, 31, 33, 36), "CRI": (15, 29, 52, 61)}
+CARGA = {'ITA': (29, 46, 55, 74), 'KOR': (11, 25, 48, 88), 'JPN': (22, 30, 36, 54), 'CRI': (15, 28, 54, 104)}
 # país: perda (%) do idoso em 2049 e 2074 se os Estruturadores entregam a mesma parte de 2024; perda no consumo
-PERDA = {"ITA": ((39, 43), (19, 21)), "KOR": ((56, 73), (19, 25)), "JPN": ((29, 32), (11, 12)), "CRI": ((50, 72), (27, 39))}
+PERDA = {'ITA': ((38, 48), (18, 24)), 'KOR': ((55, 77), (19, 26)), 'JPN': ((27, 39), (10, 14)), 'CRI': ((47, 73), (26, 40))}
 # país: aposentado em 2074 (descendente de hoje): mesma parte que ele entregou; só a parte de hoje
-DESCENDENTE = {"ITA": (-7, -43), "KOR": (-38, -73), "JPN": (-4, -32), "CRI": (-43, -72)}
+DESCENDENTE = {'ITA': (-17, -48), 'KOR': (-48, -77), 'JPN': (-16, -39), 'CRI': (-48, -73)}
 
 
 def test_razao_e_carga():
@@ -56,7 +55,7 @@ def test_publica():
     d = P.publica()
     assert [p["iso"] for p in d["paises"]] == ["ITA", "KOR", "JPN", "CRI"]
     for p in d["paises"]:
-        assert len(p["hoje"]) == len(p["reposicao"]) == len(p["sem_migracao"]) == 4
+        assert len(p["hoje"]) == len(p["reposicao"]) == 4 and p["inicio"] >= 2024
         assert p["tfr"] < P.REPOSICAO
 
 

@@ -2,8 +2,8 @@
 Pressão entre gerações: Estruturadores (contribuintes) por Ascendente (aposentado) em ciclos de 25 anos, para Itália, Coreia do
 Sul, Japão e Costa Rica, e o esquema de gerações com fecundidade 1,0.
 
-Leitura complementar (não integra o working paper). Base: motor de coorte do AINU (src/projecao.py, ONU WPP 2024; mortalidade e
-migração da ONU) e os totais por faixa de idade de data/contas_coorte/base.json.
+Leitura complementar (não integra o working paper). Base: a regra do autor de src/tendencia.py (a tendência mantida e a volta a 2,1;
+idades e mortalidade de 2024, sem migração) e os totais por faixa de idade de data/contas_coorte/base.json.
 
 O que a conta supõe:
 - Os valores por pessoa são os do ano das contas de cada país e ficam constantes (sem ganho de produtividade).
@@ -18,10 +18,9 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-import numpy as np
-
 from src import contas_coorte as C
-from src.projecao import projetar, tfr_onu, trajetoria_tfr
+from src.projecao import tfr_onu
+from src.tendencia import ano_inicio, projetar_tendencia, projetar_volta
 
 PAISES = C.PAISES
 CICLOS = (2024, 2049, 2074, 2099)
@@ -71,20 +70,16 @@ def _coortes(res, iso: str) -> dict:
     return saida
 
 
-def serie(iso: str, cenario: str = "hoje", migracao: str = "un") -> list:
-    """Uma linha por ano de CICLOS. cenario: "hoje" (TFR de 2024 mantida) ou "reposicao" (chega a 2,1 em 25 anos).
+def serie(iso: str, cenario: str = "hoje") -> list:
+    """Uma linha por ano de CICLOS. cenario: "hoje" (tendência mantida) ou "reposicao" (volta a 2,1 em 25 anos, a partir do ano em
+    que o N* cai abaixo de 0,71).
 
     carga_pct: parte da renda do trabalho dos Estruturadores equivalente ao saldo dos Ascendentes, se o idoso continua a receber o mesmo.
     perda_saldo_pct e perda_consumo_pct: o que o idoso perde se os Estruturadores continuam a entregar a mesma parte da renda de 2024.
     """
-    onu = tfr_onu(iso)
-    if cenario == "hoje":
-        tfr = np.full_like(onu, float(onu[0]))
-    elif cenario == "reposicao":
-        tfr = trajetoria_tfr(iso, REPOSICAO)
-    else:
+    if cenario not in ("hoje", "reposicao"):
         raise ValueError(cenario)
-    pop = _coortes(projetar(iso, tfr, migracao=migracao), iso)
+    pop = _coortes(projetar_tendencia(iso) if cenario == "hoje" else projetar_volta(iso, REPOSICAO), iso)
     c = contas(iso)
     razao0 = pop[CICLOS[0]]["E"] / pop[CICLOS[0]]["A"]
     linhas = []
@@ -122,7 +117,7 @@ def publica() -> dict:
     for iso in PAISES:
         paises.append(dict(
             iso=iso, ano_contas=contas(iso)["ano"], tfr=float(tfr_onu(iso)[0]), corte_d=C.cortes(iso)[0], corte_a=C.cortes(iso)[1],
-            hoje=serie(iso, "hoje"), reposicao=serie(iso, "reposicao"), sem_migracao=serie(iso, "hoje", "zero"),
+            hoje=serie(iso, "hoje"), reposicao=serie(iso, "reposicao"), inicio=ano_inicio(iso),
             descendente=descendente(iso),
         ))
     return dict(anos=list(CICLOS), esquema=dict(tfr=TFR_ESQUEMA, momentos=esquema()), paises=paises)

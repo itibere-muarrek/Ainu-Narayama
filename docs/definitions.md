@@ -116,10 +116,11 @@ mas a zona de vários países muda com pequenas escolhas metodológicas.
 
 - **Raiz quadrada** (decisão de 2026-07-09): preserva a ordenação, não usa constante arbitrária e mantém N_Base = 1 como ponto fixo.
 - **Série histórica** (`n_index_historico.csv`): quinquenal, 1990–2024; para anual, trocar `ANOS_ALVO_HISTORICO` em `src/config.py`.
-- **P_tendência e P_eq:** P_tendência é a população de 2074 seguindo a trajetória real da ONU; P_eq é um cenário **proposto** em que a TFR
-  converge a 2,1 em rampa linear de 25 anos (2024–2049) e se mantém por mais 25 (2049–2074), variante "Zero migration". Os dois
-  são comparados no mesmo ano. É cenário, não previsão.
-- **Simulação por coorte:** `src/projecao.py`; método em [`simulacao.md`](simulacao.md), validação em [`validacao_projecao.md`](validacao_projecao.md).
+- **P_tendência e P_eq** (regra do autor, 29/12/2026): P_tendência é a população de 2074 com a tendência mantida: a TFR segue a queda medida
+  desde o seu ponto mais alto entre 1999 e 2024, no mesmo ritmo. P_eq é a população de 2074 com a volta a 2,1: a volta começa no ano em que o
+  N\* do país cai abaixo de 0,71, chega a 2,1 em 25 anos e permanece; até lá, vale a tendência mantida. Nos dois casos: idades e mortalidade
+  de 2024, sem migração, e teto de 36,2 pessoas por hectare arável (Egito, 2023). RD Congo segue a queda medida no Egito. Cenário, não previsão.
+- **Simulação por coorte:** `src/tendencia.py`; método em [`simulacao.md`](simulacao.md), validação em [`validacao_projecao.md`](validacao_projecao.md).
 
 ## 9. Diferenças conhecidas entre código e texto
 

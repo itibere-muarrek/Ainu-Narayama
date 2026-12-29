@@ -1,8 +1,8 @@
 """
-Pessoas ocupadas em 2099 nos dois cenários do quadro "Circularidade" da home (Tendência e 2,1 filhos em 25 anos).
+Pessoas ocupadas em 2099 nos dois cenários do quadro "Circularidade" da home: tendência mantida e volta a 2,1 filhos (src/tendencia.py).
 
-Mesma conta da linha B2.1 da tabela Tendência × Meta (Paper 3, ciclos_empregos.py): população por idade de src/projecao.py
-(ONU WPP 2024) × taxa de emprego por idade da OIT (ILOSTAT, EMP_DWAP_SEX_AGE_RT_A, ambos os sexos, último ano com todas as
+População por idade de src/tendencia.py
+(idades e mortalidade de 2024, sem migração) × taxa de emprego por idade da OIT (ILOSTAT, EMP_DWAP_SEX_AGE_RT_A, ambos os sexos, último ano com todas as
 faixas de 5 anos), constante no tempo. Os arquivos da OIT ficam fora do repositório, na pasta Dados_brutos/OIT_ILOSTAT do Paper 3.
 
 Rodar da raiz do repositório:  python scripts/site_ainu/calcular_empregos_2099.py   (os valores vão à mão para N3 em montar_home.py)
@@ -15,7 +15,7 @@ import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
-from src import projecao as P  # noqa: E402
+from src.tendencia import projetar_tendencia, projetar_volta  # noqa: E402
 
 ILO = Path.home() / "Documents" / "i'M thinker" / "Papers" / "Paper 3 NTA" / "Dados_brutos" / "OIT_ILOSTAT"
 BANDAS = [(a, a + 4) for a in range(15, 65, 5)]
@@ -39,7 +39,7 @@ def taxas(iso: str):
 def ocupados(iso: str):
     v, fonte = taxas(iso)
     tot = lambda r, ano: float((r.pop.sum(axis=0)[:, ano - 2024] * v).sum()) / 1000  # milhões
-    base, meta = P.projetar(iso), P.projetar(iso, P.trajetoria_tfr(iso, 2.1, 25))
+    base, meta = projetar_tendencia(iso), projetar_volta(iso)
     return {"2024": tot(base, 2024), "2099 tendência": tot(base, 2099), "2099 com 2,1": tot(meta, 2099), "fonte": fonte}
 
 

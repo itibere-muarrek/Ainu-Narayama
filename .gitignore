@@ -32,6 +32,7 @@ data/processed/*
 !data/raw/migracao_un.csv
 !data/raw/un_wpp_historico.csv
 !data/raw/convergencia_un.csv
+!data/raw/terra_aravel_2023.csv
 !data/raw/nta_perfis_C_YL_S.csv
 !data/raw/nta_perfil_ita_2008_paper3.csv
 !data/raw/nta_transferencias_ihc.csv

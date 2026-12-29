@@ -27,9 +27,9 @@ def test_tabela_condicao_formato_e_valores_conhecidos():
     assert set(df.ano) == set(ANOS_CICLO) and set(df.cenario) == {"tendencia", "meta"}
     assert len(df) == 2 * 2 * len(ANOS_CICLO)
     r = resumo_2099(df).set_index("pais")
-    # valores da exploração de 2026-11-10 (TFT -> 2,1 em 25 anos, mantida)
-    assert abs(r.loc["ITA", "n_2099_meta"] - 1.01) < 0.01 and abs(r.loc["ITA", "a_e_2099_meta"] - 0.72) < 0.01
-    assert abs(r.loc["KOR", "a_e_2099_tendencia"] - 1.40) < 0.01
+    # valores de 29/12/2026: tendência mantida e volta a 2,1 (src/tendencia.py)
+    assert abs(r.loc["ITA", "n_2099_meta"] - 0.95) < 0.01 and abs(r.loc["ITA", "a_e_2099_meta"] - 0.61) < 0.01
+    assert abs(r.loc["KOR", "a_e_2099_tendencia"] - 3.64) < 0.01
     # a Meta não piora a razão Ascendentes/Estruturador em 2099 nesses países de TFT baixa
     assert (r["a_e_2099_meta"] < r["a_e_2099_tendencia"]).all()
     # 2024 é igual nos dois cenários (a rampa começa depois)
@@ -54,21 +54,15 @@ def test_traducoes_da_pagina_completas():
         assert "CRI = C30/D70" in tcm("cm_aviso", lg) and "2026-11-10" in tcm("cm_aviso", lg)
 
 
-def test_sem_migracao_e_razao_de_sucessao():
-    from src.condicao_media import contagem_migracao, resumo_migracao
+def test_estruturadores_e_razao_de_sucessao():
+    from src.condicao_media import contagem_estruturadores, resumo_estruturadores
 
-    un = tabela_condicao(["ITA", "KOR", "DEU"])
-    zero = tabela_condicao(["ITA", "KOR", "DEU"], migracao="zero")
-    rm = resumo_migracao(un, zero).set_index("pais")
-    # 2024 é o mesmo ponto de partida nos dois
-    z24 = zero[(zero.ano == 2024) & (zero.cenario == "tendencia")].set_index("pais").n_estrela
-    assert (rm.n_2024 - z24).abs().max() < 1e-9
-    assert abs(rm.loc["ITA", "n_2074_t_com"] - 0.45) < 0.01 and abs(rm.loc["ITA", "n_2074_t_sem"] - 0.36) < 0.01
-    assert abs(rm.loc["DEU", "n_2074_t_sem"] - 0.51) < 0.01
-    assert (rm.e_var_sem < rm.e_var_com).all()
-    c = contagem_migracao(rm.reset_index())
-    assert c["cai"] == 3 and c["total"] == 3 and c["a74s"] == 3
-    r = un[(un.pais == "ITA") & (un.ano == 2024) & (un.cenario == "tendencia")].iloc[0]
+    df = tabela_condicao(["ITA", "KOR", "DEU"])
+    rm = resumo_estruturadores(df).set_index("pais")
+    assert abs(rm.loc["ITA", "n_2074_t"] - 0.13) < 0.01 and abs(rm.loc["DEU", "n_2074_t"] - 0.21) < 0.01
+    assert (rm.e_var_t < rm.e_var_m).all()
+    assert contagem_estruturadores(rm.reset_index()) == {'cai': 3, 'total': 3, 'a24': 3, 'a74': 3}
+    r = df[(df.pais == "ITA") & (df.ano == 2024) & (df.cenario == "tendencia")].iloc[0]
     assert abs(r.A_D - r.A / r.D) < 1e-12
 
 
@@ -85,16 +79,14 @@ def test_razao_de_suporte():
 
     sr = razao_suporte(["ITA", "KOR", "CRI", "PRY"]).set_index("pais")
     assert list(sr.index) == ["ITA", "KOR", "CRI"]  # PRY não tem perfil NTA: fica de fora
-    # mesmos valores de scripts/validar_razao_suporte_lee_mason.py (perfil próprio constante)
-    esperado = {"ITA": (0.702, 0.574, 0.551, 0.550, 0.582), "KOR": (0.853, 0.707, 0.652, 0.581, 0.625),
-                "CRI": (0.737, 0.682, 0.654, 0.526, 0.578)}
+    esperado = {'ITA': (0.702, 0.612, 0.572, 0.541, 0.622), 'KOR': (0.853, 0.775, 0.673, 0.471, 0.67), 'CRI': (0.737, 0.727, 0.706, 0.448, 0.592)}
     for iso, v in esperado.items():
         r = sr.loc[iso]
         obtido = (r.sr_2024, r.sr_2050_t, r.sr_2050_m, r.sr_2099_t, r.sr_2099_m)
         assert all(abs(a - b) < 0.0006 for a, b in zip(obtido, v)), (iso, obtido)
-    assert contagem_suporte(sr.reset_index()) == {"total": 3, "antes": 3, "depois": 3, "hoje": 3}
+    assert contagem_suporte(sr.reset_index()) == {'total': 3, 'antes': 3, 'depois': 3, 'hoje': 3}
     # contagens citadas no texto da página para os 24 países
-    assert contagem_suporte(razao_suporte()) == {"total": 24, "antes": 23, "depois": 21, "hoje": 23}
+    assert contagem_suporte(razao_suporte()) == {'total': 24, 'antes': 20, 'depois': 18, 'hoje': 23}
 
 
 def test_cuidadores_por_80_mais_nos_30_paises():

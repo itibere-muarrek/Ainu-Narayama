@@ -50,6 +50,8 @@ from src.i18n import (
     sufixo_milhoes,
     t,
 )
+from src.i18n_tendencia import caption as legenda_seta
+from src.tendencia import populacao_2074
 
 # -----------------------------------------------------------------------
 # Configuração da página
@@ -103,16 +105,9 @@ def carregar_n_index_2024() -> pd.DataFrame:
     except FileNotFoundError:
         df["tfr_2024"] = None
 
-    try:
-        conv_df = pd.read_csv(DATA_RAW_DIR / "convergencia_un.csv")
-        conv_df = conv_df.rename(columns={"pais_codigo": "codigo"})[
-            ["codigo", "p_eq", "ano_eq", "p_tendencia"]
-        ]
-        df = df.merge(conv_df, on="codigo", how="left")
-    except FileNotFoundError:
-        df["p_eq"] = None
-        df["ano_eq"] = None
-        df["p_tendencia"] = None
+    # P_tendência e P_eq (2074): tendência mantida e volta a 2,1, src/tendencia.py
+    conv_df = pd.DataFrame([{"codigo": c, **populacao_2074(c)} for c in df["codigo"]])
+    df = df.merge(conv_df, on="codigo", how="left")
 
     return df
 
@@ -343,7 +338,7 @@ st.header(t("tabela_geracional_header", lang))
 st.caption(t("tabela_geracional_caption_ainu", lang))
 st.caption(t("farol_gap_caption", lang))
 st.caption(t("farol_provisorio_caption", lang))
-st.caption(t("caption_arrow_ainu", lang))
+st.caption(legenda_seta(lang))
 st.caption(t("estoque_nao_e_fluxo", lang))
 
 _ORDEM_ZONAS = [

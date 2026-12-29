@@ -1,9 +1,9 @@
 """
 Condição média em TFT de reposição (exploratório) — cálculo por país.
 
-Usa o motor de projeção (src/projecao.py): a única alavanca é a TFT; mortalidade e migração seguem a projeção média da UN
-WPP 2024 (com `migracao="zero"`, a mesma conta é refeita sem migração líquida). Para cada país compara a Tendência (TFT da ONU) com uma Meta (TFT -> alvo em `anos_rampa` anos e mantida), nos
-ciclos de 25 anos (2024, 2049, 2074, 2099), e devolve, por país/cenário/ano:
+Usa a regra do autor de src/tendencia.py: a única alavanca é a TFT; idades e mortalidade de 2024, sem migração. Para cada país
+compara a Tendência mantida (a queda medida, no mesmo ritmo) com a Meta (volta ao alvo em `anos_rampa` anos, a partir do ano em que
+o N* cai abaixo de 0,71, e mantida), nos ciclos de 25 anos (2024, 2049, 2074, 2099), e devolve, por país/cenário/ano:
 
   N*                 N*_Obs da trajetória (função da TFT e da estrutura etária: serve como checagem de coerência do
                      índice, não como evidência de sustentabilidade);
@@ -22,7 +22,8 @@ import pandas as pd
 
 from src.config import COMPOSICAO_PERFIL_POR_PAIS, PAISES, cortes_por_composicao
 from src.nta_derivados import NOME_NTA, perfil
-from src.projecao import ANO_BASE, n_estrela_serie, projetar, trajetoria_tfr
+from src.projecao import ANO_BASE, n_estrela_serie
+from src.tendencia import projetar_tendencia, projetar_volta
 
 ANOS_CICLO = (2024, 2049, 2074, 2099)
 ANOS_SUPORTE = (2024, 2050, 2099)
@@ -58,13 +59,13 @@ def _linhas(pais: str, cenario: str, res, serie_n: dict) -> list[dict]:
     return out
 
 
-def tabela_condicao(paises: list[str] | None = None, alvo: float = 2.1, anos_rampa: int = 25, migracao: str = "un") -> pd.DataFrame:
-    """Uma linha por país × cenário ("tendencia" | "meta") × ano de ciclo. `migracao`: "un" (ONU) ou "zero"."""
+def tabela_condicao(paises: list[str] | None = None, alvo: float = 2.1, anos_rampa: int = 25) -> pd.DataFrame:
+    """Uma linha por país × cenário ("tendencia" | "meta") × ano de ciclo."""
     paises = paises or list(PAISES.keys())
     linhas: list[dict] = []
     for p in paises:
-        base = projetar(p, migracao=migracao)
-        meta = projetar(p, trajetoria_tfr(p, alvo, anos_rampa), migracao=migracao)
+        base = projetar_tendencia(p)
+        meta = projetar_volta(p, alvo, anos_rampa)
         linhas += _linhas(p, "tendencia", base, n_estrela_serie(base))
         linhas += _linhas(p, "meta", meta, n_estrela_serie(meta))
     return pd.DataFrame(linhas)
@@ -93,37 +94,30 @@ def resumo_2099(df: pd.DataFrame) -> pd.DataFrame:
     ).reset_index(names="pais")
 
 
-def resumo_migracao(df_un: pd.DataFrame, df_zero: pd.DataFrame) -> pd.DataFrame:
-    """Uma linha por país, com e sem migração: N* (2024, 2074 e 2099 na Tendência; 2099 na Meta) e a variação dos
-    Estruturadores entre 2024 e 2099 na Tendência (%)."""
-    def col(df, cen, ano, campo):
+def resumo_estruturadores(df: pd.DataFrame) -> pd.DataFrame:
+    """Uma linha por país: N* (2024, 2074 e 2099 na Tendência; 2099 na Meta) e a variação dos Estruturadores entre 2024 e 2099 (%)."""
+    def col(cen, ano, campo):
         return df[(df.cenario == cen) & (df.ano == ano)].set_index("pais")[campo]
 
-    out = {"n_2024": col(df_un, "tendencia", 2024, "n_estrela")}
-    for sufixo, df in (("com", df_un), ("sem", df_zero)):
-        out[f"n_2074_t_{sufixo}"] = col(df, "tendencia", 2074, "n_estrela")
-        out[f"n_2099_t_{sufixo}"] = col(df, "tendencia", 2099, "n_estrela")
-        out[f"n_2099_m_{sufixo}"] = col(df, "meta", 2099, "n_estrela")
-        out[f"e_var_{sufixo}"] = (col(df, "tendencia", 2099, "E") / col(df, "tendencia", 2024, "E") - 1) * 100
-    return pd.DataFrame(out).reset_index(names="pais")
+    e24 = col("tendencia", 2024, "E")
+    return pd.DataFrame({
+        "n_2024": col("tendencia", 2024, "n_estrela"), "n_2074_t": col("tendencia", 2074, "n_estrela"),
+        "n_2099_t": col("tendencia", 2099, "n_estrela"), "n_2099_m": col("meta", 2099, "n_estrela"),
+        "e_var_t": (col("tendencia", 2099, "E") / e24 - 1) * 100, "e_var_m": (col("meta", 2099, "E") / e24 - 1) * 100,
+    }).reset_index(names="pais")
 
 
-def contagem_migracao(rm: pd.DataFrame, piso: float = 0.90) -> dict:
-    """Contagens exibidas na página: países em que o N* cai até 2074 mesmo com migração e países abaixo do piso."""
-    return {
-        "cai": int((rm.n_2074_t_com < rm.n_2024).sum()),
-        "total": int(len(rm)),
-        "a24": int((rm.n_2024 < piso).sum()),
-        "a74c": int((rm.n_2074_t_com < piso).sum()),
-        "a74s": int((rm.n_2074_t_sem < piso).sum()),
-    }
+def contagem_estruturadores(rm: pd.DataFrame, piso: float = 0.90) -> dict:
+    """Contagens exibidas na página: países em que o N* cai até 2074 na Tendência e países abaixo do piso."""
+    return {"cai": int((rm.n_2074_t < rm.n_2024).sum()), "total": int(len(rm)),
+            "a24": int((rm.n_2024 < piso).sum()), "a74": int((rm.n_2074_t < piso).sum())}
 
 
-def razao_suporte(paises: list[str] | None = None, alvo: float = 2.1, anos_rampa: int = 25, migracao: str = "un") -> pd.DataFrame:
+def razao_suporte(paises: list[str] | None = None, alvo: float = 2.1, anos_rampa: int = 25) -> pd.DataFrame:
     """
     Razão de suporte econômica: renda do trabalho agregada / consumo agregado = soma YL(a)·P(a) / soma C(a)·P(a), com o perfil
     NTA do próprio país mantido constante (definição de Lee e Mason, 2010). Uma linha por país com perfil NTA no repositório:
-    valor em 2024 e, na Tendência e na Meta, em 2050 e 2099. Validação: scripts/validar_razao_suporte_lee_mason.py.
+    valor em 2024 e, na Tendência e na Meta, em 2050 e 2099.
     """
     linhas = []
     for p in paises or list(PAISES.keys()):
@@ -131,8 +125,8 @@ def razao_suporte(paises: list[str] | None = None, alvo: float = 2.1, anos_rampa
             continue
         ano_perfil, c = perfil(p, "C")
         _, y = perfil(p, "YL")
-        tend = projetar(p, migracao=migracao)
-        meta = projetar(p, trajetoria_tfr(p, alvo, anos_rampa), migracao=migracao)
+        tend = projetar_tendencia(p)
+        meta = projetar_volta(p, alvo, anos_rampa)
 
         def sr(res, ano):
             pop = res.pop.sum(axis=0)[:, ano - ANO_BASE]

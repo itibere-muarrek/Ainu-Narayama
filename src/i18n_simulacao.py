@@ -25,28 +25,14 @@ TX_SIM: dict[str, dict[str, str]] = {
     "login_sair": {"pt": "Sair", "en": "Sign out"},
     # --- cabeçalho ---------------------------------------------------------
     "sim_titulo": {"pt": "Simulação geracional (beta)", "en": "Generational simulation (beta)"},
-    "sim_intro": {
-        "pt": (
-            "Escolha um país e uma meta de fecundidade (TFR). O modelo projeta a população por idade e sexo em "
-            "**dois ciclos geracionais** (2024 → 2049 → 2074): a TFR converge linearmente à meta em 25 anos e "
-            "se mantém nos 25 seguintes. **Só a TFR muda.** Mortalidade e migração seguem a tendência da "
-            "projeção média da ONU (UN WPP 2024)."
-        ),
-        "en": (
-            "Pick a country and a fertility (TFR) target. The model projects population by age and sex over "
-            "**two generational cycles** (2024 → 2049 → 2074): TFR converges linearly to the target in 25 years "
-            "and holds for the next 25. **Only TFR changes.** Mortality and migration follow the UN WPP 2024 "
-            "medium projection."
-        ),
-    },
     "sim_aviso": {
         "pt": (
             "**Cenário, não previsão.** O resultado diz o que aconteceria *se* a TFR seguisse a trajetória "
-            "escolhida, mantido todo o resto na tendência da ONU. Versão beta: sujeita a ajustes."
+            "escolhida, com idades e mortalidade de 2024 e sem migração. Versão beta: sujeita a ajustes."
         ),
         "en": (
             "**Scenario, not forecast.** The result shows what would happen *if* TFR followed the chosen path "
-            "with everything else on the UN trend. Beta version: subject to change."
+            "with 2024 ages and mortality and no migration. Beta version: subject to change."
         ),
     },
     # --- controles -----------------------------------------------------------
@@ -82,7 +68,6 @@ TX_SIM: dict[str, dict[str, str]] = {
     "sim_pop_titulo": {"pt": "População total (milhões)", "en": "Total population (millions)"},
     "sim_n_titulo": {"pt": "N\\* ao longo do tempo", "en": "N\\* over time"},
     "sim_cenario": {"pt": "Cenário (TFR → {alvo:.2f})", "en": "Scenario (TFR → {alvo:.2f})"},
-    "sim_base": {"pt": "Tendência da ONU", "en": "UN trend"},
     "sim_ano": {"pt": "Ano", "en": "Year"},
     "sim_pop": {"pt": "População", "en": "Population"},
     "sim_pop_ano": {"pt": "População em {ano} (milhões)", "en": "Population in {ano} (millions)"},
@@ -117,42 +102,6 @@ TX_SIM: dict[str, dict[str, str]] = {
     "sim_base_topo": {"pt": "Faixas Pop_Base e Pop_Topo", "en": "Pop_Base and Pop_Topo ranges"},
     # --- método ----------------------------------------------------------------
     "sim_metodo_titulo": {"pt": "Como o modelo funciona e o que ele NÃO faz", "en": "How the model works and what it does NOT do"},
-    "sim_metodo": {
-        "pt": (
-            "**Método.** Projeção por componentes de coorte (idade simples × sexo), passo anual. Sobrevivência e "
-            "migração líquida seguem a projeção média da ONU (a migração é o resíduo que reproduz a projeção da "
-            "ONU, em número absoluto por idade). Os nascimentos vêm da fecundidade por idade da ONU, escalada "
-            "para a TFR do cenário, e calibrados ao total oficial. O N\\* usa a mesma cadeia do projeto "
-            "(NGII_Obs → N_Base → N\\* = √N_Base), com os cortes etários da composição de perfis.\n\n"
-            "**Validação** (`docs/validacao_projecao.md`): o N\\* de 2024 recalculado pelo motor difere do índice "
-            "de produção em no máximo {v3}; a calibração dos nascimentos fica em até {v1} do total oficial nos 30 "
-            "países; o cenário sem migração desvia da variante \"Zero migration\" da ONU em {v4med} (mediana) e "
-            "{v4max} (máximo).\n\n"
-            "**Limites.** (1) Só a TFR varia: sem choque de mortalidade, sem mudança de migração. (2) O N\\* é o valor observado (N\\*_Obs), sem ajustes de falseabilidade. (3) Os perfis (A–E) são definidos por faixas de TFR; aqui a composição fica "
-            "fixa mesmo quando a TFR muda muito. (4) É um cenário condicional, não uma previsão. (5) A TFR é "
-            "medida de período; não modelamos efeito de calendário (adiamento/recuperação de nascimentos). "
-            "(6) O P_eq público do narayama.live usa um método mais simples (sem o efeito de eco dos nascimentos "
-            "sobre o número de mulheres férteis 25 anos depois); os valores podem diferir em cerca de {v5med} "
-            "(mediana) a {v5max} (máximo) para o mesmo cenário."
-        ),
-        "en": (
-            "**Method.** Cohort-component projection (single age × sex), annual step. Survival and net migration "
-            "follow the UN medium projection (migration is the residual that reproduces the UN projection, in "
-            "absolute numbers by age). Births use UN age-specific fertility, scaled to the scenario TFR and "
-            "calibrated to the official total. N\\* uses the project's own chain (NGII_Obs → N_Base → "
-            "N\\* = √N_Base), with age cuts from the profile mix.\n\n"
-            "**Validation** (`docs/validacao_projecao.md`): the model's 2024 N\\* differs from the production index "
-            "by at most {v3}; birth calibration stays within {v1} of the official total across 30 countries; "
-            "the no-migration run deviates from the UN \"Zero migration\" variant by {v4med} (median) and "
-            "{v4max} (max).\n\n"
-            "**Limits.** (1) Only TFR varies: no mortality shock, no migration change. (2) N\\* is the observed value (N\\*_Obs), with no falsifiability adjustments. (3) Profiles (A–E) are defined by TFR ranges; here the mix stays fixed even "
-            "when TFR changes a lot. (4) A conditional scenario, not a forecast. (5) TFR is a period measure; "
-            "tempo effects (birth postponement/recuperation) are not modeled. (6) The public P_eq on "
-            "narayama.live uses a simpler method (without the echo effect of births on the number of fertile "
-            "women 25 years later); values may differ by about {v5med} (median) to {v5max} (max) for the same "
-            "scenario."
-        ),
-    },
 }
 
 
@@ -199,3 +148,8 @@ def numeros_validacao(lang: str) -> dict:
         "v5med": pct(v["v5_mediana"]),
         "v5max": pct(v["v5_max"]),
     }
+
+# tendência mantida e volta à meta (regra do autor, 29/12/2026), nos 9 idiomas
+from src.i18n_tendencia import SIMULACAO  # noqa: E402
+
+TX_SIM.update(SIMULACAO)

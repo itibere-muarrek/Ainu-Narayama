@@ -149,8 +149,8 @@ i = s.index('</style>'); s = s[:i] + css + s[i:]
 
 js = '''
 // Coluna da circularidade. n = esterco devolvido / N removido pela colheita, % (FAOSTAT 2024); tft = ONU 2024 (pg-data);
-// emp = pessoas ocupadas em 2099, milhões [Tendência, 2,1 em 25 anos]: scripts/site_ainu/calcular_empregos_2099.py (ONU WPP 2024 x taxa de emprego por idade da OIT, 2025).
-const N3 = { ITA: {n: 91.9, emp: [12.102, 18.171]}, KOR: {n: 109.8, emp: [11.028, 18.425]}, JPN: {n: 57.0, emp: [38.822, 55.642]}, CRI: {n: 96.3, emp: [1.378, 2.117]} };
+// emp = pessoas ocupadas em 2099, milhões [tendência mantida, volta a 2,1]: scripts/site_ainu/calcular_empregos_2099.py (src/tendencia.py x taxa de emprego por idade da OIT, 2025).
+const N3 = { ITA: {n: 91.9, emp: [5.401, 14.266]}, KOR: {n: 109.8, emp: [4.17, 14.493]}, JPN: {n: 57.0, emp: [15.394, 40.475]}, CRI: {n: 96.3, emp: [0.552, 1.402]} };
 function renderCirc(lang) {
   const t = i18n[lang];
   const D = JSON.parse(document.getElementById('pg-data').textContent), C = JSON.parse(document.getElementById('cg-data').textContent);

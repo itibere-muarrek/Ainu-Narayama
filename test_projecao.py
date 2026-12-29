@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import DATA_PROCESSED_DIR, PAISES_DESTAQUE_NARAYAMA_LIVE, PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE
-from src.projecao import n_estrela_serie, projetar, simular, tfr_onu, trajetoria_tfr
+from src.projecao import n_estrela_serie, projetar, tfr_onu, trajetoria_tfr
 from src.senha import gerar_hash, verificar_hash
 
 ONZE = PAISES_DESTAQUE_NARAYAMA_LIVE + PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE
@@ -64,6 +64,8 @@ def test_composicao_de_perfis_ajustavel_a_mao():
 
 
 def test_simular_devolve_pontos_de_virada():
+    from src.tendencia import simular
+
     s = simular("JPN", 2.1)
     assert set(s["virada_cenario"]) == {"saldo_natural_positivo", "pico_populacao", "fim_da_queda", "n_estrela_cruza_pea"}
     assert s["horizonte_idx"] == 51  # 2024..2074
