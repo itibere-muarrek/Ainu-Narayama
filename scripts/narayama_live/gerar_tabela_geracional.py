@@ -2,8 +2,8 @@
 narayama.live/tabela-geracional/: a página do aplicativo público (app/narayama_live/app.py) como página estática, sem servidor.
 
 Mesmo conteúdo do aplicativo, nos 9 idiomas, com os textos de src/i18n.py: régua das 5 zonas, "Como ler o N*", Tabela Geracional
-dos 12 países (N* e farol, população atual e em 2074 pela tendência → cenário), tabela e gráfico do N*, glossário resumido.
-N*, zona, farol e população vêm do registro único; P_tendência e P_eq, de data/raw/convergencia_un.csv (como no aplicativo).
+dos 12 países (N* e farol, população atual e, ao passar o mouse, em 2074: tendência mantida → volta a 2,1), tabela e gráfico do N*, glossário resumido.
+N*, zona, farol e população vêm do registro único; 2074, de home/dados.json (regra do autor, 29/12/2026).
 Cada cartão leva à página do país. Idempotente.
 Uso: python scripts/narayama_live/gerar_tabela_geracional.py
 """
@@ -20,8 +20,9 @@ sys.path.insert(0, str(RAIZ)); sys.path.insert(0, str(Path(__file__).parent))
 from gerar_paises import BASE_URL, COR, IDIOMAS, T, dicionario_home, moldura, slug  # noqa: E402
 from src.config import (LIMIARES_5_ZONAS_NORMALIZADOS as LIM, PAISES_ADICIONAIS_NARAYAMA_LIVE,  # noqa: E402
                         PAISES_DESTAQUE_NARAYAMA_LIVE, PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE)
-from src.i18n import glossario_markdown, nome_pais, nome_zona, sem_dado, sufixo_milhoes, t  # noqa: E402
+from src.i18n import nome_pais, nome_zona, sem_dado, sufixo_milhoes, t  # noqa: E402
 from src.registro_n import carregar  # noqa: E402
+import tendencia_mantida as tm  # noqa: E402
 
 _t = t
 t = lambda chave, lang: _t(chave, lang).replace("\\*", "*") if "\\*" in _t(chave, lang) and chave not in MD_KEYS else _t(chave, lang)
@@ -111,14 +112,15 @@ def _farol(r) -> str | None:
 def mapa_mundo(todos: pd.DataFrame, lang: str) -> str:
     """todos: os 30 países do AINU (registro único), não só os 12 do destaque do narayama.live."""
     sd, mi = sem_dado(lang), sufixo_milhoes(lang)
-    ativos = {r.iso: r for r in todos.itertuples()}
+    ativos = {r.iso: r for r in todos.itertuples()}; casa = tm.dados()
+    p74 = lambda i: (f'2074: {t("tendencia_label_curto", lang)} {n(casa[i]["pop"][2074 - 1950], 0, lang)}{mi} → {t("cenario_label_curto", lang)} {n(casa[i]["popmeta"][2074 - 2024], 0, lang)}{mi}')
     tag_sd = SEM_DADO_TILE.get(lang, SEM_DADO_TILE["en"])
     celulas = []
     for iso, row, col in WORLD_TILES:
         if iso in ativos:
             r = ativos[iso]
             celulas.append(f'<a class="wgc" style="grid-row:{row};grid-column:{col};background:{COR[r.zona_sigla]}" '
-                           f'href="/pais/{slug(r.nome)}/" title="{html.escape(nome_pais(r.iso, lang))}">'
+                           f'href="/pais/{slug(r.nome)}/" title="{html.escape(nome_pais(r.iso, lang))} · {html.escape(p74(iso))}">'
                            f'<span class="wn">{iso}</span>'
                            f'<span class="wv">{n(r.n_estrela, 2, lang)}<small> ({_farol(r) or sd})</small></span>'
                            f'<span class="wp">{n(r.populacao_milhoes, 0, lang)}{mi}</span></a>')
@@ -184,18 +186,16 @@ CSS_EXTRA = """
 def main() -> None:
     reg = carregar(); todos = pd.DataFrame(reg["paises"]); assert len(todos) == 30
     df = todos[todos.iso.isin(CODIGOS)].copy(); assert len(df) == len(CODIGOS)
-    conv = pd.read_csv(RAIZ / "data" / "raw" / "convergencia_un.csv").rename(columns={"pais_codigo": "iso"})[["iso", "p_eq", "ano_eq", "p_tendencia"]]
-    df = df.merge(conv, on="iso", how="left")
     home = dicionario_home(); txt = {}
     for i, l in enumerate(IDIOMAS):
         txt[l] = {**home[l], "todos": T["todos"][i],
                   "titulo": t("narayama_subtitulo", l), "intro": md(t("narayama_intro", l)), "expl": md(t("n_star_explicacao_curta", l)),
                   "regua": regua(l), "ler_lbl": t("como_ler_nstar_expander_label", l), "ler": md(t("narayama_info", l)) + md(t("ler_renovacao_insuficiente", l)),
                   "tg_h": t("tabela_geracional_header", l),
-                  "tg_cap": "".join(md(t(k, l)) for k in ("n_obs_nota_publica", "narayama_caption_grade", "farol_provisorio_caption", "projecoes_resumo_curto", "estoque_nao_e_fluxo")),
-                  "calc_lbl": t("como_calculamos_expander_label", l), "calc": md(t("caption_arrow_narayama", l)),
+                  "tg_cap": "".join(md(tm.RESUMO[i] if k == "projecoes_resumo_curto" else t(k, l)) for k in ("n_obs_nota_publica", "narayama_caption_grade", "farol_provisorio_caption", "projecoes_resumo_curto", "estoque_nao_e_fluxo")),
+                  "calc_lbl": t("como_calculamos_expander_label", l), "calc": md(tm.caption(l)),
                   "grade": mapa_mundo(todos, l), "tab_h": t("n_star_header_destaque", l).replace("\\*", "*"), "tabela": tabela(df, l), "tab_cap": md(t("n_obs_nota_publica", l)),
-                  "barras": barras(df, l), "glo_h": t("glossario_header", l), "glo_cap": md(t("glossario_intro", l)), "glo": md(glossario_markdown(l, apenas_resumido=True))}
+                  "barras": barras(df, l), "glo_h": t("glossario_header", l), "glo_cap": md(t("glossario_intro", l)), "glo": md(tm.glossario(l))}
     p = txt["pt"]
     corpo = f"""<p class="eyebrow" data-i18n="hero_eyebrow">{html.escape(p["hero_eyebrow"])}</p>
 <h1 data-i18n="tg_h">{html.escape(p["tg_h"])}</h1>

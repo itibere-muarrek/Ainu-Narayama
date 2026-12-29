@@ -60,9 +60,11 @@ def main():
         cai = lambda L: next((2024 + j for j, v in enumerate(nt) if v < L), None)
         pop = med[i] + [round(float(v), 4) for v in st[1:FIM - 2023]]; tudo = np.concatenate([med[i], st[1:]])
         h = hist[hist.codigo == i].sort_values("ano")
+        AE = lambda pp, j: round(float(pp[j, ca:].sum() / pp[j, cd + 1:ca].sum()), 4)  # Ascendentes por Estruturador
+        ciclo = [[2024 + j, *(x for tf, nn, pp in ((tt, nt, pt), (tm, nm, pm)) for x in (round(float(tf[j]), 4), round(float(nn[j]), 4), AE(pp, j)))] for j in (0, 25, 50, 75)]  # páginas de país: ano, (TRF, N*, A/E) na tendência e na volta a 2,1
         P[i] = {"nome": p["nome"], "slug": slug(p["nome"]), "n": p["n_estrela"], "z": p["zona_sigla"], "tfr": [round(tfr_historico(i, 1999), 2), round(t0, 2), round(float(tt[76]), 2)],
                 "alto": [ap, round(vp, 2)], "ritmo": round(100 * (rt - 1), 2), "teto": round(float(teto), 3), "bate": bate, "inicio": None if c is None else 2024 + c, "tfrini": None if c is None else round(float(tt[c]), 2), "hist": [[int(a), float(v)] for a, v in zip(h.ano, h.n_estrela)], "tend": [round(float(v), 4) for v in nt], "meta": [round(float(v), 4) for v in nm],
-                "popb": [round(float(v), 4) for v in sb], "ext": ext, "ida": [int(cd), int(ca)], "razao": round(float(rz[0]), 3), "popmeta": [round(float(v), 4) for v in sm], "pop": pop, "a140": cai(lim["pea"]), "a090": cai(lim["tensao_acelerada"]), "a071": cai(lim["pec"]),
+                "popb": [round(float(v), 4) for v in sb], "ext": ext, "ciclo": ciclo, "ida": [int(cd), int(ca)], "razao": round(float(rz[0]), 3), "popmeta": [round(float(v), 4) for v in sm], "pop": pop, "a140": cai(lim["pea"]), "a090": cai(lim["tensao_acelerada"]), "a071": cai(lim["pec"]),
                 "volta": bool(cai(lim["pec"]) and max(nt[cai(lim["pec"]) - 2024:]) >= lim["pec"]), "pico": 1950 + int(tudo.argmax()),
                 "fim": next((2024 + j for j, v in enumerate(st) if v < .01 * st[0]), None)}
     s30 = [round(sum(P[i]["pop"][j] for i in isos), 2) for j in range(151)]

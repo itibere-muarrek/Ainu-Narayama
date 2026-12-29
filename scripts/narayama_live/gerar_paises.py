@@ -2,7 +2,7 @@
 narayama.live: uma página por país (30) e a página com todos, geradas do registro único do N* (data/publicado/n_estrela.json).
 
 Cada página: N* de 2024 e zona; série observada de 1990 a 2024 (data/processed/n_index_historico.csv); cenários a cada 25 anos
-(Tendência da ONU × fecundidade a 2,1 em 25 anos, motor src/condicao_media.py); como o N* se forma; farol institucional;
+(tendência mantida × volta a 2,1 em 25 anos, regra do autor de 29/12/2026, os números da home: home/dados.json); como o N* se forma; farol institucional;
 dados do país em CSV. Textos em 9 idiomas (troca no navegador, como na home); números no formato de cada idioma.
 
 Grava também data/publicado/n_estrela_cenarios.csv (os cenários publicados). Idempotente.
@@ -22,9 +22,10 @@ import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
-from src.condicao_media import tabela_condicao  # noqa: E402
 from src.i18n import NOMES_PAISES, ZONAS  # noqa: E402
 from src.registro_n import carregar  # noqa: E402
+sys.path.insert(0, str(Path(__file__).parent))
+import tendencia_mantida as tm  # noqa: E402
 
 SITE = RAIZ / "landing" / "narayama-live"
 BASE_URL = "https://narayama.live"
@@ -49,18 +50,10 @@ T = {
                 "관측값이며, 배경은 다섯 구간의 범위입니다.", "Havaitut arvot; taustalla viiden vyöhykkeen rajat."],
     "cen_t": ["E se a fecundidade chegar a 2,1?", "What if fertility reaches 2.1?", "¿Y si la fecundidad llega a 2,1?", "Et si la fécondité atteint 2,1 ?",
               "E se la fecondità arriva a 2,1?", "如果生育率达到2.1？", "出生率が2.1に達したら？", "출산율이 2.1에 도달하면?", "Entä jos hedelmällisyys nousee 2,1:een?"],
-    "cen_sub": ["O N* a cada 25 anos em dois cenários: a tendência da ONU e a fecundidade chegando a 2,1 filhos por mulher em 25 anos. Mortalidade e migração seguem a ONU.",
-                "N* every 25 years in two scenarios: the UN trend and fertility reaching 2.1 children per woman within 25 years. Mortality and migration follow the UN.",
-                "El N* cada 25 años en dos escenarios: la tendencia de la ONU y la fecundidad llegando a 2,1 hijos por mujer en 25 años. Mortalidad y migración siguen a la ONU.",
-                "Le N* tous les 25 ans dans deux scénarios : la tendance de l'ONU et une fécondité atteignant 2,1 enfants par femme en 25 ans. Mortalité et migration suivent l'ONU.",
-                "Il N* ogni 25 anni in due scenari: la tendenza ONU e la fecondità che arriva a 2,1 figli per donna in 25 anni. Mortalità e migrazione seguono l'ONU.",
-                "每25年的N*，两种情景：联合国趋势，以及生育率在25年内升至每名妇女2.1个孩子。死亡率与迁移沿用联合国数据。",
-                "25年ごとのN*を2つのシナリオで示します。国連の趨勢と、出生率が25年で女性1人あたり2.1人に達する場合。死亡と移動は国連に従います。",
-                "25년마다의 N*를 두 시나리오로 보여 줍니다. 유엔 추세, 그리고 출산율이 25년 안에 여성 1인당 2.1명에 이르는 경우. 사망과 이동은 유엔을 따릅니다.",
-                "N* 25 vuoden välein kahdessa skenaariossa: YK:n trendi ja hedelmällisyys, joka nousee 2,1 lapseen naista kohden 25 vuodessa. Kuolleisuus ja muutto YK:n mukaan."],
-    "par": ["ONU · 2,1", "UN · 2.1", "ONU · 2,1", "ONU · 2,1", "ONU · 2,1", "联合国 · 2.1", "国連 · 2.1", "유엔 · 2.1", "YK · 2,1"],
+    "cen_sub": tm.CEN_SUB,
+    "par": tm.PAR,
     "col_ano": ["Ano", "Year", "Año", "Année", "Anno", "年份", "年", "연도", "Vuosi"],
-    "col_tend": ["Tendência da ONU", "UN trend", "Tendencia de la ONU", "Tendance de l'ONU", "Tendenza ONU", "联合国趋势", "国連の趨勢", "유엔 추세", "YK:n trendi"],
+    "col_tend": tm.COL_TEND,
     "col_meta": ["Fecundidade a 2,1", "Fertility at 2.1", "Fecundidad a 2,1", "Fécondité à 2,1", "Fecondità a 2,1", "生育率2.1", "出生率2.1", "출산율 2.1", "Hedelmällisyys 2,1"],
     "lbl_tfr": ["Filhos por mulher", "Children per woman", "Hijos por mujer", "Enfants par femme", "Figli per donna", "每名妇女子女数", "女性1人あたりの子ども数", "여성 1인당 자녀 수", "Lapsia naista kohden"],
     "lbl_ae": ["Ascendentes por Estruturador", "Ascendants per Structurer", "Ascendentes por Estructurador", "Ascendants par Structurateur",
@@ -254,8 +247,9 @@ def moldura(titulo, desc, canon, corpo, txt, ld=None):
 def main() -> None:
     reg = carregar(); P = reg["paises"]; home = dicionario_home(); atual = reg["atualizado_em"]
     hist = pd.read_csv(RAIZ / "data" / "processed" / "n_index_historico.csv")
-    cen = tabela_condicao(alvo=2.1, anos_rampa=25)
-    cen = cen[cen.ano.isin([2024, 2049, 2074, 2099])][["pais", "cenario", "ano", "tfr", "n_estrela", "A_E"]].sort_values(["pais", "cenario", "ano"])
+    casa = tm.dados()
+    cen = pd.DataFrame([(i, c, l[0], *l[k:k + 3]) for i, q in casa.items() for c, k in (("tendencia", 1), ("meta", 4)) for l in q["ciclo"]], columns=["pais", "cenario", "ano", "tfr", "n_estrela", "A_E"])
+    cen = cen.sort_values(["pais", "cenario", "ano"])
     CENARIOS.parent.mkdir(parents=True, exist_ok=True)
     cen.rename(columns={"pais": "iso"}).round(4).to_csv(CENARIOS, index=False)
     slugs = {p["iso"]: slug(p["nome"]) for p in P}
@@ -267,6 +261,7 @@ def main() -> None:
         h = hist[hist.codigo == iso].sort_values("ano"); assert abs(float(h.n_estrela.iloc[-1]) - p["n_estrela"]) < 1e-4, iso
         c = cen[cen.pais == iso]; ct, cm = c[c.cenario == "tendencia"].set_index("ano"), c[c.cenario == "meta"].set_index("ano")
         txt = {l: {**base_txt[l], "nome": nomes[l], "zona": zona_nome[l][z],
+                   "cen_sub": tm.CEN_SUB[k].format(r=(tm.EGITO if iso == "COD" else tm.RITMO)[k], a=casa[iso]["inicio"]),
                    "cortes": T["c_cortes"][k].format(a=p["cortes"]["descendentes_ate"], b=p["cortes"]["ascendentes_desde"]),
                    "fonte": T["fonte"][k].format(d=data_fmt(atual, l))} for k, l in enumerate(IDIOMAS)}
         farol = (f'<p><span class="big" style="font-size:2rem">{p["farol"]}</span> &nbsp; Fator Alocativo {num(p["fator_alocativo"])}</p>'
@@ -288,7 +283,7 @@ def main() -> None:
 <div class="card"><p class="small"><strong data-i18n="n_read">{html.escape(home["pt"]["n_read"])}</strong></p><p class="small" data-i18n="n_l1">{html.escape(home["pt"]["n_l1"])}</p><p class="small" data-i18n="n_l2">{html.escape(home["pt"]["n_l2"])}</p></div>
 <h2 data-i18n="serie_t">{T["serie_t"][0]}</h2><p class="small" data-i18n="serie_n">{T["serie_n"][0]}</p>
 <div class="card">{svg_serie(h, T["serie_t"][0])}<div class="leg" style="flex-wrap:wrap">{legenda}</div></div>
-<h2 data-i18n="cen_t">{T["cen_t"][0]}</h2><p class="small" data-i18n="cen_sub">{T["cen_sub"][0]}</p>
+<h2 data-i18n="cen_t">{T["cen_t"][0]}</h2><p class="small" data-i18n="cen_sub">{html.escape(txt["pt"]["cen_sub"])}</p>
 <div class="card"><div class="leg"><span><i style="border-color:#8a96a3;border-top-style:dashed"></i><span data-i18n="col_tend">{T["col_tend"][0]}</span></span><span><i style="border-color:#1B6CA8"></i><span data-i18n="col_meta">{T["col_meta"][0]}</span></span></div>
 {svg_cenarios(c, T["cen_t"][0])}
 <table><thead><tr><th data-i18n="col_ano">Ano</th><th class="r">N* · <span data-i18n="col_tend">{T["col_tend"][0]}</span></th><th class="r">N* · <span data-i18n="col_meta">{T["col_meta"][0]}</span></th>
@@ -324,7 +319,7 @@ def main() -> None:
         if p["farol"]: w.writerow([iso, p["nome"], "farol", "observado", 2024, p["farol"]])
         for a, v in zip(h.ano, h.n_estrela): w.writerow([iso, p["nome"], "n_estrela", "observado", a, v])
         for r in c.itertuples():
-            for k in ("n_estrela", "tfr", "A_E"): w.writerow([iso, p["nome"], k, {"tendencia": "tendencia_onu", "meta": "fecundidade_2_1"}[r.cenario], r.ano, round(getattr(r, k), 4)])
+            for k in ("n_estrela", "tfr", "A_E"): w.writerow([iso, p["nome"], k, {"tendencia": "tendencia_mantida", "meta": "volta_a_2_1_em_25_anos"}[r.cenario], r.ano, round(getattr(r, k), 4)])
         (pasta / f"{iso.lower()}.csv").write_bytes(buf.getvalue().encode("utf-8"))
         paginas.append(canon)
     # página com todos
