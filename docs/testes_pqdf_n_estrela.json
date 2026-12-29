@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-25",
+  "data": "2026-12-29",
   "ano_referencia": 2024,
   "aviso": "Sensibilidades, especificações e limiares (aprovados em 11/12/2026) definidos no mesmo dia da execução, não pré-registrados: valem como diagnóstico, não como confirmação nem refutação formal. Os testes não executados constam como tal.",
   "F1": {
@@ -263,7 +263,52 @@
   "F7": {
     "teste": "NTAI/Farol",
     "criterio": "coeficiente sem direção estável e sem ganho preditivo em validação",
+    "alvo": "variação da população 2024→2049 na tendência mantida do AINU (src/tendencia.py); referência: UN WPP 2024, variante média",
     "por_versao_do_fator_alocativo": {
+      "fa_farol": {
+        "n": 26,
+        "coef_posto": 0.076,
+        "ic95": [
+          -0.162,
+          0.387
+        ],
+        "sinal_positivo_em_loo": 1.0,
+        "rmse_loo_base": 2.822,
+        "rmse_loo_ampliado": 2.963,
+        "direcao_estavel": false,
+        "ganho_preditivo": false,
+        "falha": true
+      },
+      "fa_liquido": {
+        "n": 20,
+        "coef_posto": 0.061,
+        "ic95": [
+          -0.247,
+          0.188
+        ],
+        "sinal_positivo_em_loo": 0.95,
+        "rmse_loo_base": 2.784,
+        "rmse_loo_ampliado": 2.869,
+        "direcao_estavel": false,
+        "ganho_preditivo": false,
+        "falha": true
+      },
+      "fa_beneficios": {
+        "n": 20,
+        "coef_posto": -0.027,
+        "ic95": [
+          -0.576,
+          0.214
+        ],
+        "sinal_positivo_em_loo": 0.1,
+        "rmse_loo_base": 2.698,
+        "rmse_loo_ampliado": 3.034,
+        "direcao_estavel": false,
+        "ganho_preditivo": false,
+        "falha": true
+      }
+    },
+    "referencia_onu_por_versao_do_fator_alocativo": {
       "fa_farol": {
         "n": 26,
         "coef_posto": -0.09,
@@ -307,8 +352,8 @@
         "falha": true
       }
     },
-    "resultado": "falha em: fa_farol, fa_beneficios; não falha em: fa_liquido",
-    "leitura_prudente": "O Farol publicado (fa_farol = C(0-25)/C(65+)) falha neste critério: coeficiente -0.09, IC95% (-0.40 a 0.27), RMSE 3.35 → 3.48. O Farol é um indicador interpretativo que não altera o N*; o teste mede se ele acrescenta informação sobre o crescimento populacional, e esse não é o seu papel declarado.",
+    "resultado": "falha em todas as versões",
+    "leitura_prudente": "O Farol publicado (fa_farol = C(0-25)/C(65+)) falha neste critério: coeficiente 0.08, IC95% (-0.16 a 0.39), RMSE 2.82 → 2.96. O Farol é um indicador interpretativo que não altera o N*; o teste mede se ele acrescenta informação sobre o crescimento populacional, e esse não é o seu papel declarado.",
     "farol_proxy_vs_liquido": {
       "paises_com_ambos": 20,
       "mesmo_farol": 10,

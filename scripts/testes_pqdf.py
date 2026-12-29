@@ -28,6 +28,7 @@ from src.config import (  # noqa: E402
     cortes_por_composicao,
 )
 from src.data_pipeline import executar_pipeline_completo  # noqa: E402
+from src.tendencia import projetar_tendencia  # noqa: E402
 from src.indices import classificar_zona_5  # noqa: E402
 from src.nta_transferencias import capital_humano_por_crianca, paises as paises_nta  # noqa: E402
 import scripts.gerar_indices_sistemicos as _gis  # noqa: E402
@@ -208,7 +209,8 @@ res["F5"] = {
 }
 
 # ---------------------------------------------------------------- F7 Farol / Fator_Alocativo
-# Especificação (mesmo dia): alvo = variação da população 2024→2049 (UN). Modelo base: posto(alvo) ~ posto(N*). Modelo ampliado: + posto(FA).
+# Autor, 29/12/2026: o resultado é o do alvo do AINU (tendência mantida, src/tendencia.py); o alvo da ONU fica ao lado, como referência ao modelo.
+# Especificação (mesmo dia): alvo = variação da população 2024→2049. Modelo base: posto(alvo) ~ posto(N*). Modelo ampliado: + posto(FA).
 # Direção esperada do coeficiente de FA: positiva (Farol '+' reforça o destino para cima). Estável = IC bootstrap sem o zero e sinal
 # positivo em ≥ 95% das exclusões de um país. Ganho preditivo = RMSE de validação cruzada leave-one-out menor que o do modelo base,
 # nos mesmos países. F7 falha só se não houver direção estável E nenhum ganho preditivo (critério do protocolo), para cada versão de FA.
@@ -220,7 +222,7 @@ def _ols_posto(X: np.ndarray, y: np.ndarray) -> np.ndarray:
     return np.linalg.lstsq(A, y, rcond=None)[0]
 
 
-def _f7(coluna: str) -> dict:
+def _f7(coluna: str, alvo: pd.Series) -> dict:
     d = ind[["n_estrela", coluna]].join(alvo.rename("alvo")).dropna()
     d = d[np.isfinite(d[coluna])]
     if coluna == "fa_liquido":
@@ -250,13 +252,26 @@ def _f7(coluna: str) -> dict:
             "falha": bool((not estavel) and (not ganho))}
 
 
-f7 = {c: _f7(c) for c in ("fa_farol", "fa_liquido", "fa_beneficios")}  # fa_farol = Farol publicado C(0-25)/C(65+) (19/12/2026); líquido e benefícios = versões de referência
+_VERSOES = ("fa_farol", "fa_liquido", "fa_beneficios")  # fa_farol = Farol publicado C(0-25)/C(65+) (19/12/2026); líquido e benefícios = versões de referência
+
+
+def _alvo_ainu(c: str) -> float:
+    pop = projetar_tendencia(c, 2049).pop_total
+    return float(np.log(pop[-1] / pop[0]))
+
+
+_sorteio = rng.bit_generator.state  # os dois alvos usam os mesmos sorteios
+f7_onu = {c: _f7(c, alvo) for c in _VERSOES}
+rng.bit_generator.state = _sorteio
+f7 = {c: _f7(c, pd.Series({p: _alvo_ainu(p) for p in paises})) for c in _VERSOES}
 _f_pro, _f_liq = ind["farol"], ind["farol_liquido"]
 _ambos = ind[_f_pro.notna() & _f_liq.notna()]
 res["F7"] = {
     "teste": "NTAI/Farol",
     "criterio": "coeficiente sem direção estável e sem ganho preditivo em validação",
+    "alvo": "variação da população 2024→2049 na tendência mantida do AINU (src/tendencia.py); referência: UN WPP 2024, variante média",
     "por_versao_do_fator_alocativo": f7,
+    "referencia_onu_por_versao_do_fator_alocativo": f7_onu,
     "resultado": "falha em todas as versões" if all(v["falha"] for v in f7.values()) else
                  "falha em: " + ", ".join(k for k, v in f7.items() if v["falha"]) + "; não falha em: " + ", ".join(k for k, v in f7.items() if not v["falha"]),
     "leitura_prudente": ("O Farol publicado (fa_farol = C(0-25)/C(65+)) " + ("falha" if f7["fa_farol"]["falha"] else "não falha") +
@@ -381,9 +396,10 @@ iv = res["F5"]["inercia_vs_estrutura_etaria"]
 md += ["", f"Decisão prevista: {res['F5']['decisao_prevista_pelo_protocolo']}", "",
        f"Inércia × log(Pop_Base/Pop_Topo), {iv['n']} países com ajustes do autor: Spearman {iv['spearman']:.2f}; R² {iv['r2_linear']:.2f}. {iv['leitura']}", "",
        "## F7 — Farol / Fator_Alocativo (alvo: variação da população 2024–2049, postos)", "",
-       "| Versão do Fator_Alocativo | n | Coeficiente (posto) | IC95% | Sinal + nas exclusões | RMSE base → ampliado | Direção estável | Ganho | Falha |", "|---|---|---|---|---|---|---|---|---|"]
-for k, v in f7.items():
-    md.append(f"| {k} | {v['n']} | {v['coef_posto']:.2f} | {_ic(v['ic95'])} | {v['sinal_positivo_em_loo']*100:.0f}% | {v['rmse_loo_base']:.2f} → {v['rmse_loo_ampliado']:.2f} | "
+       "Resultado: AINU, tendência mantida. A projeção da ONU (WPP 2024, variante média) aparece como referência.", "",
+       "| Versão do Fator_Alocativo | Alvo | n | Coeficiente (posto) | IC95% | Sinal + nas exclusões | RMSE base → ampliado | Direção estável | Ganho | Falha |", "|---|---|---|---|---|---|---|---|---|---|"]
+for k, rot, v in [(k, rot, f[k]) for k in _VERSOES for rot, f in (("AINU", f7), ("ONU (referência)", f7_onu))]:
+    md.append(f"| {k} | {rot} | {v['n']} | {v['coef_posto']:.2f} | {_ic(v['ic95'])} | {v['sinal_positivo_em_loo']*100:.0f}% | {v['rmse_loo_base']:.2f} → {v['rmse_loo_ampliado']:.2f} | "
               f"{'sim' if v['direcao_estavel'] else 'não'} | {'sim' if v['ganho_preditivo'] else 'não'} | {'sim' if v['falha'] else 'não'} |")
 fp = res["F7"]["farol_proxy_vs_liquido"]
 md += ["", f"Farol publicado × Farol líquido (referência): {fp['mesmo_farol']} de {fp['paises_com_ambos']} países com o mesmo sinal; '+' no Farol e '−' no líquido: {', '.join(fp['proxy_mais_e_liquido_menos'])}.",
