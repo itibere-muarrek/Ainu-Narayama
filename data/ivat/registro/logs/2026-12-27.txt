@@ -1,0 +1,77 @@
+AGENTE IVAT — LOG DE 2026-12-27 (início 15:04)
+Setor: G2 calçados e vestuário (ISIC 13+14+15)
+
+A varredura dos selecionados foi concluída em 2026-12-23. Hoje: conferência de edições novas e ampliação aos demais países.
+
+1. FONTES VERIFICADAS
+- UNIDO INDSTAT Rev. 4: "INDSTAT 2026, ISIC Revision 4", dat_ins 07 May 2026. Mesma edição. BRA 2023 igual ao arquivo; CRI 2023 segue sem salários; ITA e KOR seguem em 2023 (o arquivo usa 2024, Eurostat e KOSIS); JPN: último ano com as três divisões 2014. Outros 28 países que usam a UNIDO no arquivo: mesmo ano e mesmos valores.
+- Itália, Eurostat (sbs_ovw_act, atualizada em 30/09/2026): último ano 2024; produção 89.023,41 e salários 10.949,81 milhões de euros, iguais ao arquivo.
+- Coreia: KOSIS não mostrou o ano das tabelas na consulta automática. Por busca, nenhum resultado de 2025 da Mining and Manufacturing Survey localizado; o anúncio de 17/12/2026 é de outra pesquisa (atividade empresarial). A imprensa previa para 12/2026 o resultado preliminar do Censo Econômico de 2025; não localizado.
+- Brasil, IBGE: PIA-Empresa (tabelas 10453 e 10457) último ano 2024 (24/06/2026); CEMPRE (tabela 9509) último ano 2024 (25/06/2026). Sem mudança.
+- Japão, METI: a página do METI recusou o acesso (HTTP 403). Por busca, a pesquisa de estabelecimentos industriais mais recente segue a de 29/07/2026 (resultados de 2024), já em uso.
+- Costa Rica, CEPAL COU-MIP: COU e MIP de 2022 disponíveis; 2023, 2024 e 2025 não existem (HTTP 404). Sem mudança.
+- OCDE TiVA 1.2, importações de 2024: os 425 pares dos cinco selecionados iguais ao arquivo. A versão 1.3 segue sendo a mais recente (não aplicada; ver log de 23/12).
+- Vietnã, OCDE TiVA 1.2: produção de 2023 = 112.980,203 mi US$, igual ao arquivo. A base traz também 2024 (125.307,919); não conferi salários de 2024.
+- OCDE Financing SMEs Scoreboard (1.1): dados até 2025; os 594 valores do arquivo de 2019 em diante constam da base.
+- Banco Central, SGS 3698: até 11/2026 (5,6645). Sem mudança.
+- China, salário (Public Eye): só busca na internet; nenhuma pesquisa nova localizada; segue a de 2024.
+- Não reverificados hoje no conteúdo: NBS e MIIT (China), GSO/NSO (Vietnã). Valem os registros anteriores.
+
+2. MUDANÇAS NOS SELECIONADOS
+- Nenhum valor novo nos cinco países.
+
+3. ARQUIVOS DE DADOS ATUALIZADOS
+- Nenhum.
+
+4. COLÔMBIA 2025 — ENCONTRADO E NÃO APLICADO (aguarda decisão do autor)
+- DANE, Encuesta Anual Manufacturera 2025 (dados provisórios, "2025p", atualizada em 21/12/2026), tabela 2.1, grupos 131+139+141+143+151+152, mil pesos:
+  produção bruta 22.215.848.067; sueldos y salarios 2.544.937.525; valor agregado 10.566.359.044; VP/SI 8,729.
+- Mesma tabela em 2024: produção 20.499.888.214; salários 2.379.405.089; VP/SI 8,616. Em 2023: produção 19.993.957.907; salários 2.156.575.630; VP/SI 9,271.
+- Arquivo atual (UNIDO, 2023): produção 19.993.957.907; salários 2.124.744.143; VP/SI 9,410.
+- Motivo de não aplicar: em 2023 a produção é igual à da UNIDO, mas os salários do DANE são 1,5% maiores; a origem da diferença não foi identificada.
+- Efeito calculado à parte: a Colômbia só é concorrente da Costa Rica. Com 2025: alíquota 43,0% -> 38,5%; arrecadação da Costa Rica 162,2 -> 160,2 mi US$.
+
+5. PROCURADOS E NÃO OBTIDOS (n/d ou ano anterior mantido)
+- Indonésia: o BPS publicou em 30/09/2026 a Statistics of Indonesia Manufacturing Industry 2024 e em 31/07/2025 a de 2023 (o arquivo usa 2022, UNIDO). O site exige verificação contra acesso automatizado; não obtido.
+- Irã: o Centro de Estatística publicou a pesquisa industrial de 1401 (2022/23), e a busca indica também a de 1402 (o arquivo usa 2021, UNIDO). Os sites amar.org.ir e data.gov.ir não responderam; não obtido.
+- Reino Unido: o ONS publicou a Annual Business Survey de 2024 (26/05/2026), com faturamento (6.222 + 2.557 + 1.668 milhões de libras) e custo total do emprego (1.486 + 636 + 250). Não traz produção nem salários, os conceitos do arquivo; mantido 2023 (UNIDO).
+- África do Sul: a busca só trouxe os índices mensais; sem produção e salários do setor.
+- Bangladesh (2018), Paquistão (2016), Egito (2021), Malásia (2022): busca sem pesquisa mais recente com o setor.
+- Paraguai: a busca só indica quadros de 2008 a 2014 no BCP; o repositório da CEPAL não respondeu com arquivo do Paraguai nos endereços testados. Mantido 2010.
+- Argentina, salários do setor; RD Congo; Camboja; Mianmar: busca sem tabela oficial de produção e salários do setor.
+
+6. EUROSTAT 2024 PARA OUTROS PAÍSES (não aplicado; aguarda decisão do autor desde 23/12)
+- Lista no item 5 do log de 25/12. Polônia, Países Baixos, Bulgária, Finlândia, Noruega e Suíça: 2024 segue incompleto nas três divisões.
+
+7. SITUAÇÃO DOS PAÍSES DA AMPLIAÇÃO
+- Sem mudança em relação aos logs de 24, 25 e 26/12.
+PARA O AUTOR DECIDIR — com VP, SI e importações, VP/SI de 2022 a 2024 e cobertura a partir da faixa dos selecionados (camadas 1 e 2):
+SAU, AUS, MEX, RUS, SWE, GBR, DEU, FRA, IDN, IND, USA.
+A camada 3 só existe para o Brasil. As colunas de referencias.csv não foram alteradas.
+
+8. CAMADAS REFEITAS
+- vp_si.csv, paridade.csv, paridade_resumo.csv e saida_territorial_BRA_G2.csv: idênticos aos de 26/12. O campo "data" segue 2026-12-26, fixo no script.
+- Planilha v3 e página restrita: não refeitas.
+
+9. TESTES
+- test_registro_vp_si.py: ok
+- test_paridade_equalizacao.py: ok
+- test_saida_territorial.py: ok
+
+10. CAMADA 2 — TOTAIS POR REFERÊNCIA (sem mudança)
+ref  VP/SI   importações (mi US$)  cobertura  concorrentes com dado  arrecadação (mi US$)
+BRA  6,280    5.816,3               88,9%      10 de 11               1.246,5  (R$ 6.718,1 mi)
+CRI  5,364      627,2               90,5%       9 de 9                  162,2
+ITA  8,130   24.743,4               85,9%      22 de 23                 605,0
+JPN  5,673   31.331,7               85,9%       6 de 8                8.714,1
+KOR  8,322   18.754,3               90,0%       8 de 8                  244,1
+Outras referências ativas:
+CHL  5,010    4.423,9               90,6%       8 de 8                1.650,7
+CHN  7,896   33.328,4               89,1%      21 de 22               1.416,8
+MAR  8,581    3.167,6               90,2%      11 de 11                  13,3
+VNM  8,116   20.525,6               91,1%       5 de 5                   60,5
+
+Sem commit e sem push.
+
+11. DECISÃO DO AUTOR (27/12): "Manter 2023" (Colômbia)
+- A Colômbia segue com a UNIDO de 2023 (VP/SI 9,410). O item 4 deixa de aguardar decisão. Nenhum dado alterado.

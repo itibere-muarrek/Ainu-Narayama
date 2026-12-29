@@ -1,0 +1,66 @@
+AGENTE IVAT — LOG DE 2026-12-28 (início 15:04)
+Setor: G2 calçados e vestuário (ISIC 13+14+15)
+
+A varredura dos selecionados foi concluída em 2026-12-23. Hoje: conferência de edições novas e ampliação aos demais países.
+
+1. FONTES VERIFICADAS
+- UNIDO INDSTAT Rev. 4: "INDSTAT 2026, ISIC Revision 4", dat_ins 07 May 2026. Mesma edição. BRA 2023 igual ao arquivo; CRI 2023 igual, sem salários; ITA e KOR seguem em 2023 (o arquivo usa 2024, Eurostat e KOSIS); JPN: último ano com as três divisões 2014. Os 42 países do arquivo comparados (BRA e JPN incluídos): mesmo ano e mesmos valores. A linha da China (2016) não foi comparada.
+- Itália, Eurostat (sbs_ovw_act, atualizada em 30/09/2026): último ano 2024; produção 89.023,41 e salários 10.949,81 milhões de euros, iguais ao arquivo.
+- Coreia, KOSIS (DT_1FS1101): anos 2020 a 2024, atualização de 10/04/2026, a mesma do arquivo. Valores do setor não comparados hoje.
+- Coreia, publicação nova de hoje (28/12/2026): resultado preliminar do Censo Econômico de 2025. Pela imprensa (Ajunews e outros), traz número de estabelecimentos e de pessoas ocupadas; faturamento e demais dados econômicos saem no resultado definitivo, a partir do fim de junho de 2027. Sem produção e salários do setor em 2025. O comunicado oficial não foi aberto.
+- Japão: em 23/12/2026 saiu a quarta apuração da pesquisa de 2025 (総務省 e 経済産業省, stat.go.jp), com faturamento por grande ramo de atividade e por província, incluídas as empresas individuais. É a parte intersetorial da pesquisa; não é a tabela por indústria usada no arquivo. O arquivo segue com a publicação de 29/07/2026 (resultados de 2024). A página do METI recusou o acesso (HTTP 403).
+- Brasil, IBGE: PIA-Empresa (tabelas 10453 e 10457) último ano 2024 (24/06/2026); CEMPRE (tabela 9509) último ano 2024 (25/06/2026). Sem mudança.
+- Costa Rica, CEPAL COU-MIP: COU e MIP de 2022 disponíveis; 2023, 2024 e 2025 não existem (HTTP 404). Sem mudança.
+- OCDE TiVA 1.2, importações de 2024: os 425 pares dos cinco selecionados iguais ao arquivo. A versão 1.3 segue sendo a mais recente (não aplicada; ver log de 23/12).
+- Vietnã: produção OCDE TiVA 1.2 de 2023 = 112.980,203 mi US$, igual ao arquivo; a base traz também 2024 (125.307,919). Salários UNIDO: último ano 2023; 2024 não consta.
+- OCDE Financing SMEs Scoreboard (1.1): dados até 2025; os 594 valores do arquivo de 2019 em diante constam da base.
+- Banco Central, SGS 3698: até 11/2026 (5,6645). Sem mudança.
+- China, NBS (27/01/2026): receita de 2025, bilhões de yuan: têxtil 2.232,26; vestuário 1.111,99; couro e calçados 731,08. Iguais aos anotados em 22/12; não aplicados (o arquivo e o script têm o ano 2024 fixo).
+- China, salário (Public Eye): só busca na internet; nenhuma pesquisa nova localizada; segue a de 2024.
+- Não reverificados hoje no conteúdo: MIIT (China), GSO/NSO (Vietnã). Valem os registros anteriores.
+
+2. MUDANÇAS NOS SELECIONADOS
+- Nenhum valor novo de VP, SI ou importações nos cinco países.
+
+3. ARQUIVOS DE DADOS ATUALIZADOS
+- Nenhum.
+
+4. PROCURADOS E NÃO OBTIDOS (n/d ou ano anterior mantido)
+- África do Sul: os endereços do relatório 30-02-03 (2021 a 2024) devolvem uma página de 212 bytes no lugar do PDF. Não obtido.
+- Argentina, salários do setor: o documento do INDEC de 23/06/2026 sobre a revisão 2023-2025 e o COU 2023 não traz remuneração por ramo do setor.
+- Indonésia (BPS) e Paraguai (BCP): os sites recusaram o acesso (HTTP 403). Irã (amar.org.ir e data.gov.ir) e Camboja (NIS): os sites não responderam.
+- Bangladesh (2018), Paquistão (2016), Egito (2021), Etiópia (2011), Nigéria (2012), Malásia (2022): busca sem pesquisa mais recente com produção e salários do setor.
+- RD Congo e Mianmar: não buscados hoje em fonte nacional; na UNIDO, RD Congo fora da base e Mianmar sem as três divisões.
+
+5. EUROSTAT 2024 PARA OUTROS PAÍSES (não aplicado; aguarda decisão do autor desde 23/12)
+- Lista no item 5 do log de 25/12. Polônia, Países Baixos, Bulgária, Finlândia, Noruega e Suíça: 2024 segue incompleto nas três divisões.
+
+6. SITUAÇÃO DOS PAÍSES DA AMPLIAÇÃO
+- Sem mudança em relação aos logs de 24 a 27/12.
+PARA O AUTOR DECIDIR — com VP, SI e importações, VP/SI de 2022 a 2024 e cobertura a partir da faixa dos selecionados (camadas 1 e 2):
+SAU, AUS, MEX, RUS, SWE, GBR, DEU, FRA, IDN, IND, USA.
+A camada 3 só existe para o Brasil. As colunas de referencias.csv não foram alteradas.
+
+7. CAMADAS REFEITAS
+- vp_si.csv, paridade.csv, paridade_resumo.csv e saida_territorial_BRA_G2.csv: idênticos aos de 27/12. O campo "data" segue 2026-12-26, fixo no script.
+- Planilha v3 e página restrita: não refeitas.
+
+8. TESTES
+- test_registro_vp_si.py: ok
+- test_paridade_equalizacao.py: ok
+- test_saida_territorial.py: ok
+
+9. CAMADA 2 — TOTAIS POR REFERÊNCIA (sem mudança)
+ref  VP/SI   importações (mi US$)  cobertura  concorrentes com dado  arrecadação (mi US$)
+BRA  6,280    5.816,3               88,9%      10 de 11               1.246,5  (R$ 6.718,1 mi)
+CRI  5,364      627,2               90,5%       9 de 9                  162,2
+ITA  8,130   24.743,4               85,9%      22 de 23                 605,0
+JPN  5,673   31.331,7               85,9%       6 de 8                8.714,1
+KOR  8,322   18.754,3               90,0%       8 de 8                  244,1
+Outras referências ativas:
+CHL  5,010    4.423,9               90,6%       8 de 8                1.650,7
+CHN  7,896   33.328,4               89,1%      21 de 22               1.416,8
+MAR  8,581    3.167,6               90,2%      11 de 11                  13,3
+VNM  8,116   20.525,6               91,1%       5 de 5                   60,5
+
+Sem commit e sem push.

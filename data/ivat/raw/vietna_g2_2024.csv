@@ -1,0 +1,6 @@
+item,valor,unidade,fonte
+producao_2024,125307.919,milhoes de US$,"OCDE TiVA 2026 (DSD_TIVA_MAINLV@DF_MAINLV 1.2), PROD, setor C13T15, 2024; consulta de 29/12/2026"
+salarios_2024,15362.663104,milhoes de US$,"NSO (Vietnã), Anuário Estatístico 2025, p. 470, Total compensation of employees in active enterprises, têxteis 45.551 + vestuário 171.836 + couro e calçados 153.850 = 371.237 bilhões de dong, 2024; câmbio do Banco Mundial (PA.NUS.FCRF) de 2024, 24.164,886 dong por US$ (nso.gov.vn/wp-content/uploads/2026/07/NG-TOAN-QUOC-2025-1.pdf; consulta de 29/12/2026)"
+renda_media_textil,11631000,dong por mes,"NSO, Anuário Estatístico 2025, p. 479, Average compensation per month of employees in active enterprises, 2024: têxteis"
+renda_media_confeccao,9975000,dong por mes,"NSO, idem: vestuário"
+renda_media_couro_calcados,9550000,dong por mes,"NSO, idem: couro e produtos relacionados"
