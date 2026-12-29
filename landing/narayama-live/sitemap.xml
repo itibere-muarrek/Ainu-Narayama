@@ -145,6 +145,150 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/"/>
   </url>
   <url>
+    <loc>https://narayama.live/grafico-geracional/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/grafico-geracional/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/en/grafico-geracional/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/grafico-geracional/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/es/grafico-geracional/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/grafico-geracional/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/fr/grafico-geracional/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/grafico-geracional/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/it/grafico-geracional/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/grafico-geracional/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/zh/grafico-geracional/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/grafico-geracional/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/ja/grafico-geracional/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/grafico-geracional/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/ko/grafico-geracional/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/grafico-geracional/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/fi/grafico-geracional/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/grafico-geracional/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/grafico-geracional/"/>
+  </url>
+  <url>
     <loc>https://narayama.live/tabela-geracional/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>

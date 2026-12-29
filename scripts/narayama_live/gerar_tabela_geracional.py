@@ -180,15 +180,35 @@ CSS_EXTRA = """
 .wgc .wn{font-weight:700;font-size:.62rem}.wgc .wv{font-weight:700;font-size:.78rem}.wgc .wv small{font-weight:400;font-size:.55rem}
 .wgc .wp{font-size:.52rem;opacity:.85}
 @media(max-width:700px){.worldgrid,.seriesgrid{grid-template-columns:repeat(26,minmax(30px,1fr))}}
+.celw{overflow-x:auto}.cels{position:relative;width:1106px;margin:0 auto}.ce{cursor:pointer;outline:none}.ce rect{stroke:#fff;stroke-width:2.5}.ce:hover rect,.ce:focus-visible rect{stroke:#0D1B2A}.g .cc{fill:#0D1B2A}.cz{fill:#CBD2DA;stroke:#AEB8C3}.g .czt{fill:#4B5563;font-size:10.5px;font-weight:700}
+#aberto{position:absolute;z-index:5;width:250px;border:2px solid #1a1a1a;border-radius:8px;padding:14px 12px;text-align:center;font-family:var(--f-mono);color:#1a1a1a;box-shadow:0 10px 28px rgba(13,27,42,.35);pointer-events:none}#aberto .gn{font-weight:700;font-size:.98rem}#aberto .gz{font-size:.74rem;margin-top:2px}#aberto .gv{font-weight:700;font-size:1.6rem}#aberto .gv small{font-size:.8rem;font-weight:400}#aberto .gl{font-size:.92rem}#aberto .gf{display:flex;justify-content:space-between;font-size:.74rem;margin-top:3px}
+.fil{display:flex;gap:10px;align-items:stretch;border:1px solid #B8C4D0;border-radius:9px;margin-top:8px;overflow:hidden}.fil b{color:#fff;padding:10px 14px;display:flex;align-items:center;width:150px;flex:none}.fil div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px}.fil span{width:54px;height:46px;display:grid;place-items:center;border-radius:6px;background:#CBD2DA;border:1px solid #AEB8C3;color:#4B5563;font:700 .8rem var(--f-mono)}
+@media(max-width:760px){.fil{flex-direction:column;gap:0}.fil b{width:auto}}
+.g text{font:12px Inter,sans-serif;fill:#3D5166}.g .fo{font-weight:600;fill:#0D1B2A}.zl{font-size:11px!important}.g .cc{fill:#0D1B2A}.g .czt{fill:#4B5563;font-size:10.5px;font-weight:700}.nota{color:#3D5166;font-size:.84rem;margin:10px 0 0}
+#tab30{width:min(1156px,96vw);margin:1.2rem 0 1.6rem 50%;transform:translateX(-50%)}
+"""
+
+# o quadrado abre com os dados completos (ao passar o mouse, clicar ou pelo teclado), no idioma escolhido
+JS_TAB30 = """<script>(()=>{let fixa=null;const el=i=>document.getElementById(i),fecha=()=>{fixa=null;const c=el('aberto');if(c)c.hidden=true};
+const abre=e=>{const cx=el('aberto'),w=el('celw'),T=TXT[document.documentElement.lang]||TXT.en,d=T.cel[e.dataset.cel];cx.style.background=d[5];cx.innerHTML=`<div class="gn">${d[0]}</div><div class="gz">${d[6]}</div><div class="gv">${d[1]} <small>(${d[2]})</small></div><div class="gl">${d[3]}</div><div class="gl">${d[4]}</div><div class="gf"><span>${T.tend}</span><span>${T.cen}</span></div>`;cx.hidden=false;
+ const lo=w.scrollLeft+4,hi=w.scrollLeft+w.clientWidth-cx.offsetWidth-4;cx.style.left=Math.max(lo,Math.min(hi,e.dataset.x-cx.offsetWidth/2))+'px';cx.style.top=Math.max(4,Math.min(1006-cx.offsetHeight,e.dataset.y-cx.offsetHeight/2))+'px'};
+const ce=q=>q.target.closest&&q.target.closest('.ce'),alterna=e=>{if(fixa==e)fecha();else{fixa=e;abre(e)}};
+document.addEventListener('pointerover',q=>{if(q.pointerType=='mouse'&&!fixa){const e=ce(q);if(e)abre(e);else if(el('aberto'))el('aberto').hidden=true}});
+document.addEventListener('click',q=>{const e=ce(q);if(e)alterna(e);else if(fixa)fecha()});
+document.addEventListener('keydown',q=>{if(q.key=='Escape')fecha();const e=ce(q);if(e&&(q.key=='Enter'||q.key==' ')){q.preventDefault();alterna(e)}});
+el('langSelect').addEventListener('change',fecha)})();</script>
 """
 
 
 def main() -> None:
-    reg = carregar(); todos = pd.DataFrame(reg["paises"]); assert len(todos) == 30
+    sys.path.insert(0, str(Path(__file__).parent / "home"))
+    from montar_home import posicoes, tabela30  # a tabela dos 30 países, a mesma do quadro da home
+    reg = carregar(); pos = posicoes({p["iso"]: p for p in reg["paises"]}); todos = pd.DataFrame(reg["paises"]); assert len(todos) == 30
     df = todos[todos.iso.isin(CODIGOS)].copy(); assert len(df) == len(CODIGOS)
     home = dicionario_home(); txt = {}
     for i, l in enumerate(IDIOMAS):
-        txt[l] = {**home[l], "todos": T["todos"][i],
+        tab30, cel = tabela30(reg, pos, l)
+        txt[l] = {**home[l], "tab30": f'<div class="card">{tab30}</div>', "cel": cel, "tend": t("tendencia_label_curto", l), "cen": t("cenario_label_curto", l), "todos": T["todos"][i],
                   "titulo": t("narayama_subtitulo", l), "intro": md(t("narayama_intro", l)), "expl": md(t("n_star_explicacao_curta", l)),
                   "regua": regua(l), "ler_lbl": t("como_ler_nstar_expander_label", l), "ler": md(t("narayama_info", l)) + md(t("ler_renovacao_insuficiente", l)),
                   "tg_h": t("tabela_geracional_header", l),
@@ -199,9 +219,10 @@ def main() -> None:
     p = txt["pt"]
     corpo = f"""<p class="eyebrow" data-i18n="hero_eyebrow">{html.escape(p["hero_eyebrow"])}</p>
 <h1 data-i18n="tg_h">{html.escape(p["tg_h"])}</h1>
+<div id="tab30" data-i18n="tab30">{p["tab30"]}</div>
 <div class="txt" data-i18n="intro">{p["intro"]}</div><div class="txt" data-i18n="expl">{p["expl"]}</div>
 <div data-i18n="regua">{p["regua"]}</div>
-<details><summary data-i18n="ler_lbl">{html.escape(p["ler_lbl"])}</summary><div class="txt" data-i18n="ler">{p["ler"]}</div></details>
+<details open><summary data-i18n="ler_lbl">{html.escape(p["ler_lbl"])}</summary><div class="txt" data-i18n="ler">{p["ler"]}</div></details>
 <div class="cap" data-i18n="tg_cap">{p["tg_cap"]}</div>
 <details><summary data-i18n="calc_lbl">{html.escape(p["calc_lbl"])}</summary><div class="cap" data-i18n="calc">{p["calc"]}</div></details>
 <div class="card" data-i18n="grade">{p["grade"]}</div>
@@ -212,7 +233,8 @@ def main() -> None:
 <h2 data-i18n="glo_h">{html.escape(p["glo_h"])}</h2><div class="cap" data-i18n="glo_cap">{p["glo_cap"]}</div><div class="txt" data-i18n="glo">{p["glo"]}</div>"""
     pagina = moldura("Tabela Geracional de Narayama | Narayama.live",
                      "Tabela Geracional de Narayama: mapa-múndi com os 30 países do AINU, seu Índice de Narayama Sistêmico (N*), farol institucional e população; os demais países e territórios do mundo aguardam dado.",
-                     f"{BASE_URL}/tabela-geracional/", corpo, txt).replace("</style>", CSS_EXTRA + "</style>", 1)
+                     f"{BASE_URL}/tabela-geracional/", corpo, txt).replace("</style>", CSS_EXTRA + "</style>", 1).replace("<script data-goatcounter", JS_TAB30 + "<script data-goatcounter", 1)
+    assert JS_TAB30 in pagina
     PAGINA.parent.mkdir(parents=True, exist_ok=True); PAGINA.write_bytes(pagina.encode("utf-8"))
     mapa = RAIZ / "landing" / "narayama-live" / "sitemap.xml"; s = mapa.read_text(encoding="utf-8")
     if "/tabela-geracional/" not in s:

@@ -130,3 +130,12 @@ SEO = {
 for _d in (HTML, TAB, JS, SEO):
     for _k, _v in _d.items(): assert _v is None or len(_v) == 9, _k
 for _l, _g in GENT.items(): assert len(_g) == 30, _l
+
+# home com dois quadros (desenho do autor, 29/12/2026)
+QUADROS = {
+    "q_tab": ["O Índice Narayama e a Tabela geracional", "The Narayama Index and the Generational Table", "El Índice Narayama y la Tabla generacional", "L'indice Narayama et le Tableau générationnel", "L'Indice Narayama e la Tabella generazionale",
+              "楢山指数与世代表", "ナラヤマ指数と世代表", "나라야마 지수와 세대표", "Narayama-indeksi ja sukupolvitaulukko"],
+    "q_graf": ["Como ler o gráfico geracional", "How to read the generational chart", "Cómo leer el gráfico generacional", "Comment lire le graphique générationnel", "Come leggere il grafico generazionale",
+               "如何解读世代图表", "世代グラフの読み方", "세대 그래프 읽는 법", "Näin luet sukupolvikaaviota"],
+    "q_cta": ["Ver o gráfico completo", "See the full chart", "Ver el gráfico completo", "Voir le graphique complet", "Vedi il grafico completo", "查看完整图表", "グラフの全体を見る", "그래프 전체 보기", "Katso koko kaavio"],
+}
