@@ -1,1502 +1,174 @@
 <!DOCTYPE html>
-<html lang="pt">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- SEO -->
-  <title>Narayama.live — Observatório Público do Índice de Narayama Sistêmico</title>
-  <meta name="description" content="Narayama.live é o observatório público do Índice de Narayama Sistêmico (N*): acompanhe, em linguagem simples, a capacidade de 12 países se renovarem geracionalmente. Dados abertos, atualização trimestral, metodologia rastreável.">
-  <meta name="keywords" content="Narayama, Narayama.live, índice demográfico, observatório público, sustentabilidade intergeracional, declínio populacional, N* index, open data, demographic index, public observatory">
-  <meta name="author" content="Itiberê Muarrek">
-  <meta name="robots" content="index, follow">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="Narayama_icon.png">
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://narayama.live">
-  <meta property="og:title" content="Narayama.live — Observatório Público do Índice de Narayama Sistêmico">
-  <meta property="og:description" content="Public observatory for the Systemic Narayama Index. Track 12 countries' generational renewal capacity in plain language. Quarterly updates, open data.">
-  <meta property="og:image" content="https://narayama.live/og-image.jpg">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Narayama.live — Public Observatory of the Systemic Narayama Index">
-  <meta name="twitter:description" content="Public observatory for the Systemic Narayama Index. Track 12 countries' generational renewal capacity in plain language. Quarterly updates, open data.">
-  <meta name="twitter:image" content="https://narayama.live/og-image.jpg">
-
-  <!-- Canonical -->
-  <link rel="canonical" href="https://narayama.live">
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ResearchProject",
-    "name": "Narayama.live",
-    "description": "Public observatory for the Systemic Narayama Index (N*), the demographic thermometer computed by AINU. Narayama Framework.",
-    "url": "https://narayama.live",
-    "author": {
-      "@type": "Person",
-      "name": "Itiberê Muarrek"
-    },
-    "keywords": "demographic index, N* index, intergenerational sustainability, public observatory, open data"
-  }
-  </script>
-
-  <style>
-    /* ─── TOKENS ──────────────────────────────────────────────── */
-    :root {
-      --ink:       #0D1B2A;
-      --ink-soft:  #3D5166;
-      --sky:       #1B6CA8;
-      --glow:      #18C2ED;  /* mais vívido que o ainu.systems, mesma família azul */
-      --paper:     #F7F9FB;
-      --divider:   #D8E4EE;
-      --white:     #FFFFFF;
-
-      --f-display: 'Cormorant Garamond', Georgia, serif;
-      --f-body:    'Inter', system-ui, sans-serif;
-      --f-mono:    'JetBrains Mono', 'Courier New', monospace;
-
-      --radius: 6px;
-      --shadow: 0 2px 24px rgba(13,27,42,0.10);
-    }
-
-    /* ─── RESET ───────────────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--f-body);
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ─── FONTS ───────────────────────────────────────────────── */
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
-    /* ─── NAV ─────────────────────────────────────────────────── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2.5rem;
-      height: 60px;
-      background: rgba(247,249,251,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--divider);
-    }
-
-    .nav-logo {
-      font-family: var(--f-mono);
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      color: var(--sky);
-      text-decoration: none;
-    }
-
-    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
-
-    .lang-select {
-      font-family: var(--f-body);
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--ink-soft);
-      background: transparent;
-      border: 1px solid var(--divider);
-      border-radius: var(--radius);
-      padding: 0.3rem 0.7rem;
-      cursor: pointer;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .lang-select:hover { border-color: var(--sky); }
-
-    .nav-link {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--ink-soft);
-      text-decoration: none;
-      letter-spacing: 0.02em;
-      transition: color 0.2s;
-    }
-    .nav-link:hover { color: var(--sky); }
-
-    /* ─── HERO ────────────────────────────────────────────────── */
-    .hero {
-      display: flex;
-      flex-direction: column;
-      padding: 60px 0 0;
-    }
-
-    .hero-body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 3.5rem 2rem 2.5rem;
-      gap: 0;
-    }
-
-    .hero-logo {
-      width: min(640px, 88vw);
-      height: auto;
-      margin-bottom: 2.8rem;
-      filter: drop-shadow(0 4px 32px rgba(74,189,232,0.18));
-    }
-
-    .hero-eyebrow {
-      font-family: var(--f-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
-      color: var(--glow);
-      text-transform: uppercase;
-      margin-bottom: 1.1rem;
-    }
-
-    .hero-title {
-      font-family: var(--f-display);
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      font-weight: 600;
-      line-height: 1.15;
-      color: var(--ink);
-      max-width: 720px;
-      margin-bottom: 1.4rem;
-    }
-
-    .hero-title em {
-      font-style: italic;
-      color: var(--sky);
-    }
-
-    .hero-sub {
-      font-size: 1.05rem;
-      color: var(--ink-soft);
-      max-width: 580px;
-      margin-bottom: 2.6rem;
-      line-height: 1.75;
-    }
-
-    /* ─── BUTTONS ─────────────────────────────────────────────── */
-    .btn-row {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: flex-start;
-    }
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    .btn-caption {
-      font-size: 0.72rem;
-      color: var(--ink-soft);
-      opacity: 0.7;
-      letter-spacing: 0.01em;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.8rem;
-      background: var(--sky);
-      color: var(--white);
-      font-family: var(--f-body);
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: none;
-      border-radius: var(--radius);
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-      letter-spacing: 0.01em;
-    }
-    .btn-primary:hover {
-      background: #155d92;
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.8rem;
-      background: transparent;
-      color: var(--sky);
-      font-family: var(--f-body);
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1.5px solid var(--sky);
-      border-radius: var(--radius);
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.2s;
-      letter-spacing: 0.01em;
-    }
-    .btn-ghost:hover {
-      background: var(--sky);
-      color: var(--white);
-      transform: translateY(-1px);
-    }
-
-    /* ─── STATS STRIP ─────────────────────────────────────────── */
-    .stats-strip {
-      display: flex;
-      justify-content: center;
-      gap: 0;
-      flex-wrap: wrap;
-      border-top: 1px solid var(--divider);
-      background: var(--white);
-    }
-
-    .stat-item {
-      flex: 1;
-      min-width: 160px;
-      padding: 1.6rem 2rem;
-      text-align: center;
-      border-right: 1px solid var(--divider);
-    }
-    .stat-item:last-child { border-right: none; }
-
-    .stat-social-link {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      transition: opacity 0.2s;
-    }
-    .stat-social-link:hover { opacity: 0.75; }
-    .stat-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 2.2rem;
-    }
-
-    .stat-num {
-      font-family: var(--f-display);
-      font-size: 2.2rem;
-      font-weight: 600;
-      color: var(--sky);
-      line-height: 1;
-      display: block;
-    }
-    .stat-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-top: 0.3rem;
-      display: block;
-      font-weight: 500;
-    }
-
-    /* ─── ABOUT SECTION ───────────────────────────────────────── */
-    .section {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 5rem 2rem;
-    }
-
-    .section-eyebrow {
-      font-family: var(--f-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--glow);
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-family: var(--f-display);
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 1.5rem;
-      line-height: 1.25;
-    }
-
-    .section-body {
-      color: var(--ink-soft);
-      font-size: 1rem;
-      line-height: 1.8;
-      max-width: 680px;
-    }
-
-    .section-body p + p { margin-top: 1rem; }
-
-    /* ─── ZONES ───────────────────────────────────────────────── */
-    .zones-ruler {
-      display: flex;
-      flex-wrap: wrap;
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-top: 2rem;
-      border: 1px solid var(--divider);
-    }
-    .zone-seg {
-      flex: 1;
-      min-width: 140px;
-      padding: 1.1rem 0.9rem;
-      text-align: center;
-      color: var(--ink);
-      border-right: 1px solid rgba(13,27,42,0.08);
-    }
-    .zone-seg:last-child { border-right: none; }
-    .zone-seg-name {
-      font-size: 0.8rem;
-      font-weight: 600;
-      line-height: 1.3;
-      margin-bottom: 0.3rem;
-    }
-    .zone-seg-range {
-      font-family: var(--f-mono);
-      font-size: 0.72rem;
-      opacity: 0.75;
-    }
-    .formula-note {
-      font-family: var(--f-mono);
-      font-size: 0.78rem;
-      color: var(--ink-soft);
-      text-align: center;
-      margin-top: 1rem;
-    }
-
-    /* ─── COUNTRY SNAPSHOT ────────────────────────────────────── */
-    .snapshot-eyebrow {
-      margin-top: 2.5rem;
-    }
-    .country-snapshot {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 0.75rem;
-      margin-top: 1.2rem;
-    }
-    .country-card {
-      background: var(--white);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius);
-      padding: 0.9rem 0.6rem;
-      text-align: center;
-    }
-    .country-flag { font-size: 1.5rem; display: block; margin-bottom: 0.25rem; }
-    .country-name {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--ink);
-      display: block;
-      margin-bottom: 0.3rem;
-    }
-    .country-nstar {
-      font-family: var(--f-mono);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--sky);
-      display: block;
-    }
-    .country-zone-badge {
-      display: inline-block;
-      margin-top: 0.4rem;
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: #3a2a10;
-    }
-    .country-example-tag {
-      display: block;
-      font-size: 0.62rem;
-      font-style: italic;
-      color: var(--ink-soft);
-      opacity: 0.75;
-      margin-top: -0.15rem;
-      margin-bottom: 0.3rem;
-    }
-    .snapshot-note {
-      font-size: 0.8rem;
-      color: var(--ink-soft);
-      text-align: center;
-      margin-top: 1.2rem;
-      max-width: 46rem;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    /* ─── OPEN RESEARCH ───────────────────────────────────────── */
-    .pillars {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    @media (max-width: 600px) { .pillars { grid-template-columns: 1fr; } }
-
-    .pillar-card {
-      background: var(--white);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-    }
-    .pillar-card-primary {
-      border-color: var(--sky);
-      border-width: 1.5px;
-      box-shadow: var(--shadow);
-    }
-    .pillar-card-secondary {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .pillar-card-secondary .pillar-text {
-      margin-bottom: 0.8rem;
-    }
-    .pillar-link {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--sky);
-      text-decoration: none;
-    }
-    .pillar-link:hover { text-decoration: underline; }
-
-    .pillar-icon {
-      font-size: 1.4rem;
-      margin-bottom: 0.6rem;
-      display: block;
-    }
-
-    .pillar-title {
-      font-family: var(--f-mono);
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      color: var(--sky);
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-    }
-
-    .pillar-text {
-      font-size: 0.88rem;
-      color: var(--ink-soft);
-      line-height: 1.65;
-    }
-
-    /* ─── PAPERS ──────────────────────────────────────────────── */
-    .paper-card {
-      background: var(--white);
-      border: 1px solid var(--divider);
-      border-radius: var(--radius);
-      padding: 1.8rem 2rem;
-      margin-top: 2rem;
-    }
-    .paper-card-title {
-      font-family: var(--f-display);
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.35;
-      margin-bottom: 0.4rem;
-    }
-    .paper-card-subtitle {
-      font-size: 0.85rem;
-      font-style: italic;
-      color: var(--ink-soft);
-      line-height: 1.5;
-      margin-bottom: 0.9rem;
-    }
-    .paper-card-summary {
-      font-size: 0.92rem;
-      color: var(--ink-soft);
-      line-height: 1.7;
-      margin-bottom: 0.9rem;
-    }
-    .paper-card-meta {
-      font-family: var(--f-mono);
-      font-size: 0.72rem;
-      color: var(--ink-soft);
-      opacity: 0.75;
-      letter-spacing: 0.04em;
-      margin-bottom: 1.2rem;
-    }
-    .paper-card-mirror {
-      font-size: 0.82rem;
-      color: var(--ink-soft);
-      margin-top: 0.9rem;
-    }
-    .paper-card-mirror a {
-      color: var(--glow);
-      font-weight: 600;
-      text-decoration: none;
-      border-bottom: 1px solid currentColor;
-    }
-    .paper-card-mirror a:hover { opacity: 0.75; }
-
-    /* ─── CONTACT BOX ─────────────────────────────────────────── */
-    .contact-box {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      margin: 2.5rem 0;
-      background: var(--white);
-      border: 1.5px solid var(--divider);
-      border-left: 4px solid var(--glow);
-      border-radius: var(--radius);
-      padding: 1.5rem 2rem;
-      box-shadow: var(--shadow);
-    }
-    .contact-icon { font-size: 2rem; color: var(--glow); line-height: 1; flex-shrink: 0; }
-    .contact-text { flex: 1; min-width: 180px; }
-    .contact-title {
-      font-family: var(--f-display);
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-    .contact-sub { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.2rem; }
-    .contact-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.65rem 1.2rem;
-      background: var(--paper);
-      border: 1.5px solid var(--divider);
-      border-radius: var(--radius);
-      text-decoration: none;
-      color: var(--sky);
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-    .contact-btn:hover { background: var(--sky); color: var(--white); border-color: var(--sky); }
-    .contact-email-icon { font-family: var(--f-mono); font-size: 1rem; font-weight: 600; }
-    @media (max-width: 600px) {
-      .contact-box { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    }
-
-    /* ─── COLLABORATE ─────────────────────────────────────────── */
-    .collab-block {
-      background: var(--ink);
-      color: var(--white);
-      border-radius: var(--radius);
-      padding: 3rem 2.5rem;
-      text-align: center;
-      margin: 4rem 0 0;
-    }
-
-    .collab-block .section-eyebrow { color: var(--glow); }
-
-    .collab-title {
-      font-family: var(--f-display);
-      font-size: clamp(1.4rem, 3vw, 2rem);
-      font-weight: 600;
-      margin-bottom: 1rem;
-      line-height: 1.2;
-    }
-
-    .collab-sub {
-      font-size: 0.95rem;
-      color: rgba(255,255,255,0.65);
-      max-width: 520px;
-      margin: 0 auto 2rem;
-      line-height: 1.75;
-    }
-
-    .collab-block .btn-primary {
-      background: var(--glow);
-      color: var(--ink);
-    }
-    .collab-block .btn-primary:hover { background: #38a8d0; }
-
-    /* ─── FOOTER ──────────────────────────────────────────────── */
-    footer {
-      border-top: 1px solid var(--divider);
-      padding: 2rem 2.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .footer-left {
-      font-family: var(--f-mono);
-      font-size: 0.72rem;
-      color: var(--ink-soft);
-      letter-spacing: 0.08em;
-    }
-
-    .footer-framework {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.66rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      opacity: 0.6;
-      margin-bottom: 0.3rem;
-    }
-    .footer-framework img {
-      width: 14px;
-      height: 14px;
-      display: block;
-    }
-
-    .footer-right {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .footer-link {
-      font-size: 0.78rem;
-      color: var(--ink-soft);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-link:hover { color: var(--sky); }
-    .footer-social { display: inline-flex; align-items: center; }
-
-    .footer-note {
-      margin-top: 0.45rem;
-      max-width: 64ch;
-      font-size: 0.68rem;
-      letter-spacing: 0.02em;
-      line-height: 1.5;
-      opacity: 0.85;
-    }
-    .footer-note a { color: var(--sky); text-decoration: none; border-bottom: 1px solid currentColor; }
-    .wake-note {
-      margin-top: 0.9rem;
-      font-size: 0.72rem;
-      color: var(--ink-soft);
-      opacity: 0.7;
-    }
-
-
-    /* ─── LANDING v2 (narayama.live): só o índice ─────────────── */
-    html { scroll-padding-top: 76px; }
-    .hero-body { padding: 3rem 2rem 1.5rem; }
-    .hero-logo { width: min(520px, 80vw); margin-bottom: 2rem; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 0; }
-    .sec-head { margin-bottom: 1.6rem; }
-    .sec-head .section-title { margin-bottom: 0.5rem; }
-    a.country-name { color: inherit; text-decoration: underline; text-decoration-color: rgba(13,27,42,.35); text-underline-offset: 2px; }
-    .reg-n { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--muted, #667); text-align: center; } /* REGN */
-    .zgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; align-items: start; }
-    .zhead { font-size: 0.78rem; font-weight: 600; line-height: 1.3; color: var(--ink); text-align: center; min-height: 3.1rem; display: flex; align-items: flex-end; justify-content: center; }
-    .zrange { font-family: var(--f-mono); font-size: 0.68rem; opacity: 0.7; text-align: center; margin: 0.25rem 0 0.7rem; }
-    .zcard { border: 1px solid rgba(13,27,42,0.16); border-radius: var(--radius); padding: 0.8rem 0.5rem; text-align: center; margin-bottom: 0.7rem; }
-    .zcard .country-flag { font-size: 1.3rem; }
-    .zcard .country-nstar { font-size: 1.25rem; }
-    .cta-row { margin-top: 1.8rem; }
-    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; align-items: stretch; }
-    .box { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--divider); border-top: 3px solid var(--glow); border-radius: var(--radius); padding: 1.5rem 1.6rem; min-width: 0; }
-    .box-tag { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sky); margin-bottom: 0.5rem; }
-    .box-lines p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.55; padding: 0.45rem 0 0.45rem 0.9rem; border-left: 2px solid var(--divider); }
-    .box-lines p + p { margin-top: 0.25rem; }
-    .box-foot { margin-top: auto; padding-top: 1.3rem; min-height: 9.5rem; }
-    .box-foot .btn-ghost { padding: 0.6rem 1.2rem; font-size: 0.82rem; }
-    .box .btn-row { justify-content: flex-start; gap: 0.6rem; }
-    .box .paper-card-mirror { font-size: 0.76rem; margin-top: 0.7rem; }
-    .read-lines { max-width: 760px; }
-    .read-lines p { background: var(--white); border: 1px solid var(--divider); border-left: 3px solid var(--glow); border-radius: var(--radius); padding: 0.8rem 1.1rem; font-size: 0.95rem; color: var(--ink-soft); line-height: 1.6; }
-    .read-lines p + p { margin-top: 0.6rem; }
-    .paper-t { font-family: var(--f-display); font-size: 1.15rem; font-weight: 600; line-height: 1.3; color: var(--ink); margin-bottom: 0.4rem; }
-    .paper-st { font-size: 0.8rem; font-style: italic; color: var(--ink-soft); line-height: 1.45; margin-bottom: 0.9rem; }
-    .paper-m { font-family: var(--f-mono); font-size: 0.68rem; color: var(--ink-soft); opacity: 0.8; margin-top: 0.9rem; }
-    .paper-note { font-size: 0.76rem; font-style: italic; color: var(--ink-soft); margin-top: 0.6rem; }
-    footer.foot { display: block; text-align: left; padding: 2.4rem 2.5rem 1.6rem; margin-top: 4rem; }
-    .foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; flex-wrap: wrap; }
-    .foot-name { font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.12em; color: var(--ink); margin: 0.2rem 0 0.3rem; }
-    .foot-desc { font-size: 0.82rem; color: var(--ink-soft); }
-    .foot-ainu { color: var(--sky); font-weight: 600; font-size: 0.85rem; text-decoration: none; }
-    .foot-ainu:hover { text-decoration: underline; }
-    .foot-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-top: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--divider); }
-    .foot-bottom .footer-left { font-size: 0.7rem; }
-    @media (max-width: 1000px) { .trio { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 800px) { .trio { grid-template-columns: 1fr; } .box-foot { min-height: 0; } }
-    @media (max-width: 640px) {
-      .wrap { padding: 2.4rem 1.2rem 0; }
-      .zgrid { grid-template-columns: 1fr; gap: 1.2rem; }
-      .zcol { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-      .zcol .zhead, .zcol .zrange { grid-column: 1 / -1; min-height: 0; margin-bottom: 0; }
-      .zcard { margin-bottom: 0; }
-      .box-foot .btn-ghost, .cta-row .btn-primary { width: 100%; justify-content: center; }
-      footer.foot { padding: 2rem 1.2rem 1.4rem; }
-    }
-
-    /* ─── RESPONSIVE ──────────────────────────────────────────── */
-    @media (max-width: 768px) {
-      nav { padding: 0 1.2rem; }
-      .stat-item { min-width: 120px; padding: 1.2rem; }
-      .stat-num { font-size: 1.6rem; }
-      footer { flex-direction: column; text-align: center; }
-      .footer-right { justify-content: center; }
-      .collab-block { padding: 2rem 1.5rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; animation: none !important; }
-    }
-  /* NOV-CSS-BEGIN */
-    .novidades {
-      margin: -1.2rem 0 1.9rem;
-      max-width: 36rem;
-      width: 100%;
-      font-size: 0.82rem;
-      line-height: 1.5;
-      color: var(--ink-soft);
-      text-align: left;
-    }
-    .novidades .nov-data {
-      font-family: var(--f-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-align: center;
-      margin-bottom: 0.7rem;
-    }
-    .novidades .nov-rotulo { font-weight: 700; color: var(--sky); margin-bottom: 0.2rem; }
-    .novidades .nov-lista { margin: 0; padding: 0 0 0 1.1rem; border-left: 2px solid var(--divider); list-style: none; }
-    .novidades .nov-lista li { margin: 0.15rem 0 0.15rem 0.2rem; }
-    .novidades .nov-lista li::before { content: "·"; color: var(--sky); font-weight: 700; margin-right: 0.45rem; margin-left: -0.9rem; }
-    .novidades .nov-lista li.nov-todas { margin-top: 0.35rem; }
-    .novidades .nov-lista li.nov-todas::before { content: ""; margin: 0; }
-    .novidades .nov-lista li.nov-todas a { font-weight: 600; }
-    /* NOV-CSS-END */
-  </style>
-</head>
-
-<body>
-
-<!-- ─── NAV ──────────────────────────────────────────────────── -->
-<nav>
-  <a class="nav-logo" href="/">NARAYAMA.LIVE</a>
-  <div class="nav-right">
-    <select class="lang-select" id="langSelect" onchange="setLang(this.value)" aria-label="Select language">
-      <option value="pt">🇧🇷 PT</option>
-      <option value="en">🇬🇧 EN</option>
-      <option value="es">🇪🇸 ES</option>
-      <option value="fr">🇫🇷 FR</option>
-      <option value="it">🇮🇹 IT</option>
-      <option value="zh">🇨🇳 ZH</option>
-      <option value="ja">🇯🇵 JA</option>
-      <option value="ko">🇰🇷 KO</option>
-      <option value="fi">🇫🇮 FI</option>
-    </select>
-  </div>
-</nav>
-
-<!-- ─── HERO ──────────────────────────────────────────────────── -->
-<section class="hero">
-  <div class="hero-body">
-    <img src="live-transparent.png" alt="Narayama.live — Generational Sustainability Index" class="hero-logo">
-    <!-- NOV-BEGIN -->
-    <div class="novidades">
-      <p class="nov-data" data-i18n="nov_ultima">Última atualização: 03/12/2026</p>
-      <p class="nov-rotulo" data-i18n="nov_novo">Novo:</p>
-      <ul class="nov-lista" data-i18n="nov_lista"><li>Publicações: Paper 3, “O emprego que nascerá”.</li><li>Renovação insuficiente (“Como ler o N*”) e, no app, “estoque não é fluxo”.</li></ul>
-    </div>
-    <!-- NOV-END -->
-    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Termômetro do Índice de Narayama Sistêmico</p>
-    <h1 class="hero-title" data-i18n="n_hero_title">Onde cada sociedade está na escala da renovação geracional?</h1>
-    <p class="hero-sub" data-i18n="n_hero_sub" style="margin-bottom:0">O Índice N* mostra, de forma simples, a capacidade de 12 países de renovar suas gerações. Valores observados de fontes oficiais, com atualização trimestral.</p>
-    <div class="btn-row cta-row">
-      <div class="btn-group">
-        <a class="btn-primary" href="/tabela-geracional/" data-i18n="n_cta">Ver a Tabela Geracional completa</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ─── O ÍNDICE ──────────────────────────────────────────────── -->
-<section class="wrap" id="indice">
-  <div class="sec-head">
-    <h2 class="section-title" data-i18n="snapshot_title">Onde os 12 países estão agora</h2>
-    <p class="section-sub" data-i18n="snapshot_obs">Valores observados (N*_Obs), calculados das fontes oficiais sem ajustes. Zonas provisórias (teste F4).</p>
-  </div>
-  <div class="zgrid"><div class="zcol"><div class="zhead" data-i18n="zone_peec">Saturação</div><div class="zrange">≥ 2.00</div><div class="zcard" style="background:#ffd60a"><span class="country-flag">🇳🇬</span><a class="country-name" href="/pais/nigeria/" data-i18n="country_nga">Nigéria</a><span class="country-example-tag" data-i18n="example_tag">(exemplo)</span><span class="country-nstar">3.36</span></div><div class="zcard" style="background:#ffd60a"><span class="country-flag">🇲🇽</span><a class="country-name" href="/pais/mexico/" data-i18n="country_mex">México</a><span class="country-example-tag" data-i18n="example_tag">(exemplo)</span><span class="country-nstar">2.26</span></div></div><div class="zcol"><div class="zhead" data-i18n="zone_tp">Tensão Populacional</div><div class="zrange">1.40 – 2.00</div><div class="zcard" style="background:#fff3cd"><span class="country-flag">🇮🇳</span><a class="country-name" href="/pais/india/" data-i18n="country_ind">Índia</a><span class="country-nstar">1.71</span></div><div class="zcard" style="background:#fff3cd"><span class="country-flag">🇧🇷</span><a class="country-name" href="/pais/brasil/" data-i18n="country_bra">Brasil</a><span class="country-nstar">1.43</span></div></div><div class="zcol"><div class="zhead" data-i18n="zone_pea">Equilíbrio</div><div class="zrange">0.90 – 1.40</div><div class="zcard" style="background:#cfe2ff"><span class="country-flag">🇨🇷</span><a class="country-name" href="/pais/costa-rica/" data-i18n="country_cri">Costa Rica</a><span class="country-nstar">1.32</span></div><div class="zcard" style="background:#cfe2ff"><span class="country-flag">🇺🇸</span><a class="country-name" href="/pais/estados-unidos/" data-i18n="country_usa">Estados Unidos</a><span class="country-nstar">1.15</span></div><div class="zcard" style="background:#cfe2ff"><span class="country-flag">🇫🇷</span><a class="country-name" href="/pais/franca/" data-i18n="country_fra">França</a><span class="country-example-tag" data-i18n="example_tag">(exemplo)</span><span class="country-nstar">0.91</span></div><div class="zcard" style="background:#cfe2ff"><span class="country-flag">🇦🇷</span><a class="country-name" href="/pais/argentina/" data-i18n="country_arg">Argentina</a><span class="country-nstar">1.25</span></div></div><div class="zcol"><div class="zhead" data-i18n="zone_ta">Tensão Acelerada</div><div class="zrange">0.71 – 0.90</div><div class="zcard" style="background:#ffdba8"><span class="country-flag">🇨🇳</span><a class="country-name" href="/pais/china/" data-i18n="country_chn">China</a><span class="country-nstar">0.74</span></div></div><div class="zcol"><div class="zhead" data-i18n="zone_pec">Colapso de Narayama (PEC)</div><div class="zrange">&lt; 0.71</div><div class="zcard" style="background:#f5c2c7"><span class="country-flag">🇯🇵</span><a class="country-name" href="/pais/japao/" data-i18n="country_jpn">Japão</a><span class="country-nstar">0.54</span></div><div class="zcard" style="background:#f5c2c7"><span class="country-flag">🇮🇹</span><a class="country-name" href="/pais/italia/" data-i18n="country_ita">Itália</a><span class="country-nstar">0.61</span></div><div class="zcard" style="background:#f5c2c7"><span class="country-flag">🇰🇷</span><a class="country-name" href="/pais/coreia-do-sul/" data-i18n="country_kor">Coreia do Sul</a><span class="country-nstar">0.48</span></div></div></div>
-<!-- REGN-BEGIN --><p class="reg-n"><span data-i18n="reg_n">N*: dados de 2024 (ONU, WPP 2024) · atualizado em 25/12/2026 ·</span> <a href="https://github.com/itibere-muarrek/Ainu-Narayama/blob/main/data/publicado/n_estrela.csv" target="_blank" rel="noopener" data-i18n="reg_n_csv">baixar os dados (CSV)</a> · <a href="/paises/" data-i18n="reg_n_todos">Todos os 30 países</a></p><!-- REGN-END -->
-</section>
-
-<!-- ─── COMO LER ──────────────────────────────────────────────── -->
-<section class="wrap" id="como-ler">
-  <div class="sec-head"><h2 class="section-title" data-i18n="n_read">Como ler o N*</h2></div>
-  <div class="read-lines">
-    <p data-i18n="n_l1">O N* compara a base e o topo da pirâmide etária, os nascimentos e as mortes, e a fecundidade de hoje com a da geração anterior.</p>
-    <p data-i18n="n_l2">Abaixo de 0,90 a renovação é insuficiente; de 0,90 a 1,40 há equilíbrio; acima de 1,40 há excesso.</p>
-    <p data-i18n="n_l4"><strong>Quando a renovação é insuficiente</strong>, as gerações sucessivas são menores: cresce a sobrecarga de quem sustenta e a pressão sobre a previdência; a economia reflui, com estruturas feitas para mais gente servindo menos; o processo se retroalimenta, porque a sobrecarga reduz a formação das gerações seguintes; e enfraquece a transmissão de conhecimento, cultura e memória.</p>
-    <p data-i18n="n_l3">Valores observados (UN WPP 2024), sem ajustes; as zonas ainda são provisórias.</p>
-  </div>
-</section>
-
-<!-- ─── PUBLICAÇÕES ───────────────────────────────────────────── -->
-<section class="wrap" id="publicacoes">
-  <div class="sec-head"><h2 class="section-title" data-i18n="papers_title">Publicações</h2></div>
-  <div class="trio">
-    <div class="box"><p class="box-tag">PAPER 3</p><h3 class="paper-t">O emprego que nascerá: ciclo geracional, URSS e retorno do investimento parental em Costa Rica, Coreia do Sul e Itália</h3><p class="paper-st">The job that will be born: generational cycle, URSS, and return on parental investment in Costa Rica, South Korea, and Italy</p><div class="box-lines"><p data-i18n="p3_l1">Cada criança adicional sustenta de 0,19 a 0,31 empregos brutos por ano (teto de demanda) em Costa Rica, Coreia do Sul e Itália.</p><p data-i18n="p3_l2">O custo recai sobretudo sobre os pais: na Costa Rica, as transferências privadas financiam 61% do consumo de quem tem de 0 a 22 anos.</p><p data-i18n="p3_l3">Estudo exploratório e condicional; o N* é o ponto de partida, não a evidência.</p></div><p class="paper-m">Itiberê L. G. C. Muarrek · Working Paper · 11/2026</p><div class="box-foot"><p class="paper-card-mirror" data-i18n="p3_metodo">Método (base lógica e matemática): <a href="https://ainu.systems/metodo-paper3/?lang=pt" target="_blank" rel="noopener">ler a página</a></p><p class="paper-card-mirror" data-i18n="p3_row_full">Texto integral (PDF):</p><div class="btn-row"><a class="btn-ghost" href="https://ainu.systems/papers/paper-emprego-nascera-integral-pt.pdf" target="_blank" rel="noopener">Português</a><a class="btn-ghost" href="https://ainu.systems/papers/paper-emprego-nascera-integral-en.pdf" target="_blank" rel="noopener">English</a></div><p class="paper-card-mirror" data-i18n="p3_row_abr">Versão resumida (PDF):</p><div class="btn-row"><a class="btn-ghost" href="https://ainu.systems/papers/paper-emprego-nascera-resumido-pt.pdf" target="_blank" rel="noopener">Português</a><a class="btn-ghost" href="https://ainu.systems/papers/paper-emprego-nascera-resumido-en.pdf" target="_blank" rel="noopener">English</a></div><p class="paper-card-mirror" data-i18n="p3_row_art">Artigo de divulgação (PDF):</p><div class="btn-row"><a class="btn-ghost" href="https://ainu.systems/papers/paper-emprego-nascera-artigo-pt.pdf" target="_blank" rel="noopener">Português</a><a class="btn-ghost" href="https://ainu.systems/papers/paper-emprego-nascera-artigo-en.pdf" target="_blank" rel="noopener">English</a></div><p class="paper-card-mirror" data-i18n="p3_academia_note">Também disponível no Academia.edu: <a href="https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia" target="_blank" rel="noopener">PT</a> · <a href="https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy" target="_blank" rel="noopener">EN</a></p><p class="paper-card-mirror" data-i18n="p3_doi_note">DOI do texto integral (versão em inglês, Zenodo): <a href="https://doi.org/10.5281/zenodo.24326808" target="_blank" rel="noopener">10.5281/zenodo.24326808</a></p></div></div>
-    <div class="box"><p class="box-tag">PAPER 2</p><h3 class="paper-t">Por que o Índice Narayama? Extensão da vida e redução do potencial geracional: custos da reprodução social e a necessidade de uma nova métrica demográfica</h3><p class="paper-st">Why the Narayama Index? Life Extension and the Reduction of Generational Potential: Costs of Social Reproduction and the Need for a New Demographic Metric</p><div class="box-lines"><p data-i18n="p2_l1">As sociedades prolongam a vida das gerações existentes enquanto perdem capacidade de produzir a seguinte.</p><p data-i18n="p2_l2">Introduz a Unidade de Reprodução Social Sustentável (URSS).</p><p data-i18n="p2_l3">Propõe o N* como hipótese testável de mensuração, não como medida definitiva.</p></div><p class="paper-m">Itiberê L. G. C. Muarrek · Working Paper · 10/2026</p><div class="box-foot"><div class="btn-row"><a class="btn-ghost" href="papers/paper-indice-narayama-pt.pdf" target="_blank" rel="noopener" data-i18n="paper_read_pt">Ler em Português (PDF)</a><a class="btn-ghost" href="papers/paper-indice-narayama-en.pdf" target="_blank" rel="noopener" data-i18n="paper_read_en">Read in English (PDF)</a></div><p class="paper-card-mirror" data-i18n="paper2_academia_note">Também disponível no Academia.edu: <a href="https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica" target="_blank" rel="noopener">PT</a> · <a href="https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric" target="_blank" rel="noopener">EN</a></p><p class="paper-card-mirror" data-i18n="paper_doi_note">ResearchGate: <a href="https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA" target="_blank" rel="noopener">PT</a> · <a href="https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX" target="_blank" rel="noopener">EN</a> · DOI da versão original em português: <a href="https://doi.org/10.13140/RG.2.2.16911.55206" target="_blank" rel="noopener">10.13140/RG.2.2.16911.55206</a></p></div></div>
-    <div class="box"><p class="box-tag">PAPER 1</p><h3 class="paper-t">Glocalização Destruída, Reprodução Geracional Colapsada: A Floresta como Lápide Demográfica nas Cidades Pequenas e Médias da Itália</h3><p class="paper-st">Glocalization Collapse and Generational Reproduction Failure in Small and Medium Italian Cities: The Narayama Systemic and the Forest as Demographic Tombstone</p><div class="box-lines"><p data-i18n="p1_l1">Aplica o Índice de Narayama Sistêmico ao caso italiano: TFR 1,21, N* 0,61, zona PEC.</p><p data-i18n="p1_l2">Propõe a expansão da floresta como marca territorial da perda de reprodução geracional.</p><p data-i18n="p1_l3">Propõe IVAT e glocalização ativa como reversão.</p></div><p class="paper-note" data-i18n="p1_note">O PDF está em revisão: a versão 2 trará os valores atuais do AINU.</p><p class="paper-m">Itiberê L. G. C. Muarrek · Working Paper · 09/2026</p><div class="box-foot"><div class="btn-row"><a class="btn-ghost" href="papers/paper-floresta-italia-pt.pdf" target="_blank" rel="noopener" data-i18n="paper_read_pt">Ler em Português (PDF)</a><a class="btn-ghost" href="papers/paper-floresta-italia-en.pdf" target="_blank" rel="noopener" data-i18n="paper_read_en">Read in English (PDF)</a></div><p class="paper-card-mirror" data-i18n="paper_academia_note">Também disponível no Academia.edu: <a href="https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia" target="_blank" rel="noopener">PT</a> · <a href="https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone" target="_blank" rel="noopener">EN</a></p><p class="paper-card-mirror" data-i18n="paper_floresta_doi_note">DOI da versão original em português: <a href="https://doi.org/10.13140/RG.2.2.29067.25122" target="_blank" rel="noopener">10.13140/RG.2.2.29067.25122</a></p></div></div>
-  </div>
-</section>
-
-<!-- ─── FOOTER ─────────────────────────────────────────────────── -->
-<footer class="foot">
-  <div class="foot-top">
-    <div>
-      <div class="footer-framework"><img src="framework-icon.png" alt="">AINU–Narayama Intergenerational Sustainability Framework</div>
-      <p class="foot-name">NARAYAMA.LIVE</p>
-      <p class="foot-desc" data-i18n="n_foot_desc">Observatório público do Índice de Narayama Sistêmico.</p>
-    </div>
-    <a class="foot-ainu lang-link" data-base="https://ainu.systems" href="https://ainu.systems" target="_blank" rel="noopener" data-i18n="n_foot_ainu">Pesquisa e metodologia: AINU.Systems →</a>
-  </div>
-  <div class="foot-bottom">
-    <div class="footer-left">
-      <div>© 2026 Narayama.live · Itiberê Muarrek</div>
-      <div class="footer-note" data-i18n="ai_translation_note">Traduções feitas por IA, ainda sem revisão nativa; em caso de dúvida, vale o texto em português.</div>
-      <div class="footer-note" data-i18n="review_invite">Quer revisar a tradução do seu idioma ou criticar o método? Escreva para <a href="mailto:narayama.live@gmail.com">narayama.live@gmail.com</a>.</div>
-    </div>
-    <a class="footer-link footer-social" href="https://www.linkedin.com/company/ainu-systems" target="_blank" rel="noopener" aria-label="AINU no LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zM7.114 20.452H3.558V9h3.556v11.452z"/></svg></a>
-  </div>
-</footer>
-
-<!-- ─── I18N ───────────────────────────────────────────────────── -->
+<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>(function(){var S=["pt", "en", "es", "fr", "it", "zh", "ja", "ko", "fi"],P='pt',q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('narayama_lang')}catch(e){}var b=(navigator.language||'').slice(0,2),l=S.indexOf(q)>=0?q:P!='pt'?P:/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)?P:S.indexOf(s)>=0?s:S.indexOf(b)>=0?b:'pt';try{if(q==l||P!='pt')localStorage.setItem('narayama_lang',l)}catch(e){}if(l!=P)location.replace((l=='pt'?'/':'/'+l+'/')+location.hash)})();</script>
+<title>População mundial até 2250: taxa de fertilidade de 30 países | Narayama.live</title>
+<meta name="description" content="Veja a população do mundo e de 30 países, de 1800 a 2250: queda da taxa de fertilidade, envelhecimento e o que muda se cada país voltar a 2,1 filhos por mulher. Escolha o seu país.">
+<meta name="keywords" content="população mundial, população do Brasil, taxa de fertilidade, taxa de natalidade, queda da natalidade, filhos por mulher, envelhecimento da população, declínio populacional, crise demográfica, inverno demográfico, aposentadoria, previdência, futuro da humanidade, extinção humana, mapa da população, países mais populosos, Coreia do Sul natalidade, Japão população, China população, Índice de Narayama">
+<meta name="author" content="Itiberê Muarrek"><meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://narayama.live/">
+<link rel="alternate" hreflang="pt" href="https://narayama.live/"><link rel="alternate" hreflang="en" href="https://narayama.live/en/"><link rel="alternate" hreflang="es" href="https://narayama.live/es/"><link rel="alternate" hreflang="fr" href="https://narayama.live/fr/"><link rel="alternate" hreflang="it" href="https://narayama.live/it/"><link rel="alternate" hreflang="zh" href="https://narayama.live/zh/"><link rel="alternate" hreflang="ja" href="https://narayama.live/ja/"><link rel="alternate" hreflang="ko" href="https://narayama.live/ko/"><link rel="alternate" hreflang="fi" href="https://narayama.live/fi/"><link rel="alternate" hreflang="x-default" href="https://narayama.live/">
+<link rel="icon" type="image/png" href="/Narayama_icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Narayama.live"><meta property="og:url" content="https://narayama.live/"><meta property="og:locale" content="pt_BR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="ko_KR"><meta property="og:locale:alternate" content="fi_FI">
+<meta property="og:title" content="População mundial até 2250: taxa de fertilidade de 30 países | Narayama.live"><meta property="og:description" content="Veja a população do mundo e de 30 países, de 1800 a 2250: queda da taxa de fertilidade, envelhecimento e o que muda se cada país voltar a 2,1 filhos por mulher. Escolha o seu país."><meta property="og:image" content="https://narayama.live/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="População mundial até 2250: taxa de fertilidade de 30 países | Narayama.live"><meta name="twitter:description" content="Veja a população do mundo e de 30 países, de 1800 a 2250: queda da taxa de fertilidade, envelhecimento e o que muda se cada país voltar a 2,1 filhos por mulher. Escolha o seu país."><meta name="twitter:image" content="https://narayama.live/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://narayama.live/#site", "name": "Narayama.live", "url": "https://narayama.live/", "inLanguage": ["pt", "en", "es", "fr", "it", "zh", "ja", "ko", "fi"], "publisher": {"@type": "Person", "name": "Itiberê L. G. C. Muarrek"}}, {"@type": "WebPage", "@id": "https://narayama.live/", "url": "https://narayama.live/", "name": "População mundial até 2250: taxa de fertilidade de 30 países | Narayama.live", "description": "Veja a população do mundo e de 30 países, de 1800 a 2250: queda da taxa de fertilidade, envelhecimento e o que muda se cada país voltar a 2,1 filhos por mulher. Escolha o seu país.", "inLanguage": "pt", "isPartOf": {"@id": "https://narayama.live/#site"}, "keywords": ["população mundial", "população do Brasil", "taxa de fertilidade", "taxa de natalidade", "queda da natalidade", "filhos por mulher", "envelhecimento da população", "declínio populacional", "crise demográfica", "inverno demográfico", "aposentadoria", "previdência", "futuro da humanidade", "extinção humana", "mapa da população", "países mais populosos", "Coreia do Sul natalidade", "Japão população", "China população", "Índice de Narayama"], "dateModified": "2026-12-29", "primaryImageOfPage": "https://narayama.live/og-image.jpg"}, {"@type": "Dataset", "name": "População mundial até 2250: taxa de fertilidade de 30 países", "description": "Veja a população do mundo e de 30 países, de 1800 a 2250: queda da taxa de fertilidade, envelhecimento e o que muda se cada país voltar a 2,1 filhos por mulher. Escolha o seu país.", "url": "https://narayama.live/", "creator": {"@type": "Person", "name": "Itiberê L. G. C. Muarrek"}, "keywords": ["população mundial", "população do Brasil", "taxa de fertilidade", "taxa de natalidade", "queda da natalidade", "filhos por mulher", "envelhecimento da população", "declínio populacional", "crise demográfica", "inverno demográfico", "aposentadoria", "previdência", "futuro da humanidade", "extinção humana", "mapa da população", "países mais populosos", "Coreia do Sul natalidade", "Japão população", "China população", "Índice de Narayama"], "inLanguage": "pt", "isAccessibleForFree": true, "temporalCoverage": "1800/2250", "dateModified": "2026-12-29", "license": "https://creativecommons.org/licenses/by/4.0/", "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://raw.githubusercontent.com/itibere-muarrek/Ainu-Narayama/main/data/publicado/n_estrela.csv"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0D1B2A;--soft:#3D5166;--sky:#1B6CA8;--paper:#F7F9FB;--div:#D8E4EE;--f-display:'Cormorant Garamond',Georgia,serif;--f-mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Inter,'Segoe UI',sans-serif}
+a{color:var(--sky)}main,.in{max-width:1180px;margin:0 auto;padding:0 20px}nav{border-bottom:1px solid var(--div);background:#fff}nav .in{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;gap:16px}
+nav b{font-family:var(--f-mono);letter-spacing:.15em;color:var(--sky);font-size:.9rem}nav div div{display:flex;gap:18px;font-size:.9rem}nav a{text-decoration:none}
+h1,h2{font-family:var(--f-display);font-weight:600;line-height:1.12;text-wrap:balance}h1{font-size:clamp(2.2rem,5.6vw,4rem);margin:.2em 0 .35em}h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:0 0 .3em}
+section{margin:64px 0}.sub{color:var(--soft);max-width:68ch;margin:0 0 20px}.nota{color:var(--soft);font-size:.84rem;margin:10px 0 0}
+.hero{text-align:center;margin:28px 0 24px}.hero img{width:min(330px,74vw)}.hero .sub{margin:0 auto 20px}
+.esc{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}label{font-weight:600}
+select{font:600 1.1rem Inter,sans-serif;color:var(--ink);padding:11px 14px;border:2px solid var(--sky);border-radius:8px;background:#fff;max-width:100%}
+.card{background:#fff;border:1px solid var(--div);border-radius:12px;padding:24px}
+#pais{margin:0 0 64px;scroll-margin-top:16px}.res{display:grid;grid-template-columns:260px 1fr;padding:0;overflow:hidden}
+.res .cor{padding:28px 24px;display:flex;flex-direction:column;justify-content:center}.res .cor .q{font-size:.9rem}.res .cor strong{font-size:1.35rem;line-height:1.2}.res .cor .nn{font:700 3rem/1.1 var(--f-mono);margin:6px 0}
+.res .tx{padding:28px}.res h2{margin-bottom:.25em}.res .s{font-size:1.15rem;margin:0}.res .f{font-size:1.15rem;font-weight:600;margin:.3em 0}.res .e{font-size:1.15rem;font-weight:600}
+.res .e{margin:0 0 1.1em}.mar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;border-top:1px solid var(--div);padding-top:16px;margin-bottom:14px}.mar b{display:block;font-size:1.35rem;line-height:1.25}.mar span{font-size:.86rem;color:var(--soft)}
+.g{width:100%;display:block;touch-action:pan-y}.g text{font:12px Inter,sans-serif;fill:#3D5166}.g .fo{font-weight:600;fill:#0D1B2A;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.dica{min-height:1.6em;font-size:.92rem;font-weight:600;margin:0 0 6px}.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;margin:10px 0 0}.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid rgba(13,27,42,.3);margin-right:6px;vertical-align:-2px}.leg i.l{height:0;width:22px;border:0;border-top:3px solid;border-radius:0;vertical-align:4px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}.duo h3{margin:0 0 4px;font-size:1.05rem}
+.pcts{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0 0;font-size:.9rem;color:var(--soft)}.pcts b{color:var(--ink);font-size:1.25rem}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}th,td{padding:9px 8px;border-top:1px solid var(--div);text-align:left}th{font-size:.86rem;color:var(--soft);font-weight:600}.chip{display:inline-block;padding:2px 9px;border-radius:6px;border:1px solid rgba(13,27,42,.25);font-weight:600}td small{color:var(--soft);display:block}
+details{border-top:1px solid var(--div);padding:12px 0}details:last-child{border-bottom:1px solid var(--div)}summary{cursor:pointer;font-weight:600}.tag{font:700 .75rem var(--f-mono);color:var(--sky);margin-right:8px}
+.btn-row{display:flex;gap:10px;margin:6px 0 12px}.btn-ghost{border:1px solid var(--sky);border-radius:6px;padding:5px 14px;text-decoration:none}.box-lines{margin-top:10px}.box-lines p{margin:.25em 0}.paper-m,.paper-card-mirror{font-size:.88rem;color:var(--soft);margin:.7em 0 .2em}
+.wleg-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .5rem;font-size:.72rem}
+.wleg{padding:.2rem .55rem;border-radius:999px;border:1px solid rgba(13,27,42,.25);font-weight:600}
+.wleg-nd{background:#F1F5F9;border:1px dashed #94A3B8;color:#64748B;font-weight:500}
+.worldwrap{overflow-x:auto;border-bottom:2px solid #1a1a1a;padding-bottom:10px}
+.worldgrid{display:grid;grid-template-columns:repeat(26,minmax(36px,1fr));grid-auto-rows:minmax(52px,auto);gap:3px;min-width:1150px}
+.seriesgrid{display:grid;grid-template-columns:repeat(26,minmax(36px,1fr));gap:3px;min-width:1150px;margin-top:4px}
+.wgt{border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.6rem;font-weight:700;color:#94A3B8;background:#F1F5F9;border:1px dashed #CBD5E1}
+.wgc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px solid #1a1a1a;border-radius:5px;padding:2px;text-align:center;font-family:var(--f-mono);color:#1a1a1a;text-decoration:none;font-size:.56rem;line-height:1.1}
+.wgc:hover{box-shadow:0 6px 16px rgba(13,27,42,.35);position:relative;z-index:3}
+.wgc .wn{font-weight:700;font-size:.62rem}.wgc .wv{font-weight:700;font-size:.78rem}.wgc .wv small{font-weight:400;font-size:.55rem}
+.wgc .wp{font-size:.52rem;opacity:.85}
+@media(max-width:700px){.worldgrid,.seriesgrid{grid-template-columns:repeat(26,minmax(30px,1fr))}}
+@media(min-width:1240px){.mapw{padding-left:14px;padding-right:14px}.mapw .worldwrap{margin:0 -12px}}
+@media(max-width:760px){.esc{display:flex}#sel{width:100%;min-width:0;box-sizing:border-box}}
+.celw{overflow-x:auto}.cels{position:relative;width:1106px;margin:0 auto}.ce{cursor:pointer;outline:none}.ce rect{stroke:#fff;stroke-width:2.5}.ce:hover rect,.ce:focus-visible rect{stroke:#0D1B2A}.g .cc{fill:#0D1B2A}.cz{fill:#CBD2DA;stroke:#AEB8C3}.g .czt{fill:#4B5563;font-size:10.5px;font-weight:700}
+.eye{font:600 .78rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin:0 0 4px}
+#aberto{position:absolute;z-index:5;width:250px;border:2px solid #1a1a1a;border-radius:8px;padding:14px 12px;text-align:center;font-family:var(--f-mono);color:#1a1a1a;box-shadow:0 10px 28px rgba(13,27,42,.35);pointer-events:none}#aberto .gn{font-weight:700;font-size:.98rem}#aberto .gz{font-size:.74rem;margin-top:2px}#aberto .gv{font-weight:700;font-size:1.6rem}#aberto .gv small{font-size:.8rem;font-weight:400}#aberto .gl{font-size:.92rem}#aberto .gf{display:flex;justify-content:space-between;font-size:.74rem;margin-top:3px}
+.fil{display:flex;gap:10px;align-items:stretch;border:1px solid #B8C4D0;border-radius:9px;margin-top:8px;overflow:hidden}.fil b{color:#fff;padding:10px 14px;display:flex;align-items:center;width:150px;flex:none}.fil div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px}.fil span{width:54px;height:46px;display:grid;place-items:center;border-radius:6px;background:#CBD2DA;border:1px solid #AEB8C3;color:#4B5563;font:700 .8rem var(--f-mono)}
+@media(max-width:760px){.fil{flex-direction:column;gap:0}.fil b{width:auto}}
+.exm{font-size:.85rem;color:#3D5166;margin:6px 0 10px}.ext{font-family:inherit;text-align:right;color:#B4412F;line-height:1.25}.ext b{display:block;font-size:1.25rem}.ext span{display:block;margin-top:3px;font-size:.8rem;color:#3D5166}@media(max-width:760px){.ext b{font-size:.95rem}.ext span{font-size:.7rem}}
+footer{border-top:1px solid var(--div);background:#fff;padding:24px 0;font-size:.88rem;color:var(--soft)}
+td{overflow-wrap:anywhere}.lang{font:600 .9rem Inter,sans-serif;padding:6px 8px;border:1px solid var(--div)}nav div div{align-items:center}footer .lk{display:flex;flex-wrap:wrap;gap:6px 18px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.ctl button,.volta{font:600 .9rem Inter,'Segoe UI',sans-serif;padding:7px 14px;border-radius:99px;border:1.5px solid var(--sky);background:#fff;color:var(--sky);cursor:pointer}.ctl button[aria-pressed=true]{background:var(--sky);color:#fff}.volta{margin-bottom:10px}[hidden]{display:none!important}#tempo{margin:36px 0 40px;scroll-margin-top:12px}.dica{min-height:3.2em}#g1{cursor:pointer}
+@media(max-width:760px){section{margin:44px 0}#pais{margin-bottom:44px}nav div div a:not(:last-child){display:none}.card{padding:16px}.res{grid-template-columns:1fr;padding:0}.res .cor{padding:18px}.res .tx{padding:18px}.duo{grid-template-columns:1fr}.mar{grid-template-columns:1fr;gap:8px}.mar div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mar b{order:2;font-size:1.05rem;text-align:right}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav><div class="in"><img src="/live-transparent.png" alt="Narayama Live" width="66" height="44" style="height:44px;width:auto"><div><b>NARAYAMA.LIVE</b><select class="lang" id="langSelect" aria-label="Language"><option value="pt" selected>🇧🇷 PT</option><option value="en">🇬🇧 EN</option><option value="es">🇪🇸 ES</option><option value="fr">🇫🇷 FR</option><option value="it">🇮🇹 IT</option><option value="zh">🇨🇳 ZH</option><option value="ja">🇯🇵 JA</option><option value="ko">🇰🇷 KO</option><option value="fi">🇫🇮 FI</option></select></div></div></nav>
+<main>
+<section id="tempo"><h2 id="t1">A população, de 1800 a 2250</h2><p class="sub" id="t1s">O planeta, a soma dos 30 países e cada um deles. A cor de cada linha muda com a zona do N*. Toque em uma linha para abrir o país.</p>
+<div class="card"><div class="esc"><label for="sel">Escolha o país</label><select id="sel"><option value="">Todos os 30 países</option><option value="ZAF">África do Sul</option><option value="DEU">Alemanha</option><option value="SAU">Arábia Saudita</option><option value="ARG">Argentina</option><option value="AUS">Austrália</option><option value="BRA">Brasil</option><option value="CHL">Chile</option><option value="CHN">China</option><option value="KOR">Coreia do Sul</option><option value="CRI">Costa Rica</option><option value="EGY">Egito</option><option value="USA">Estados Unidos</option><option value="ETH">Etiópia</option><option value="FRA">França</option><option value="IND">Índia</option><option value="IDN">Indonésia</option><option value="IRN">Irã</option><option value="ITA">Itália</option><option value="JPN">Japão</option><option value="MAR">Marrocos</option><option value="MEX">México</option><option value="NGA">Nigéria</option><option value="PRY">Paraguai</option><option value="POL">Polônia</option><option value="GBR">Reino Unido</option><option value="COD">República Democrática do Congo</option><option value="RUS">Rússia</option><option value="SWE">Suécia</option><option value="THA">Tailândia</option><option value="VNM">Vietnã</option></select></div>
+<button class="volta" id="volta" hidden>Voltar a todos os países</button>
+<p class="dica" id="d1" aria-live="off"></p><svg class="g" id="g1" role="img" aria-labelledby="t1"></svg><p class="exm" id="ex" hidden></p><div class="leg" id="l1"></div>
+<p class="nota">Até 2024, população medida ou reconstruída. Depois, na área sombreada, a tendência mantida, cálculo do AINU.Systems: a taxa de fertilidade segue o movimento medido nos últimos 25 anos: a queda desde o seu ponto mais alto entre 1999 e 2024, no mesmo ritmo. A República Democrática do Congo segue a queda medida no Egito desde que ele tinha a mesma fertilidade. <b>SE</b> voltarem a 2,1 filhos por mulher: a volta começa no ano em que o N* de cada país cai abaixo de 0,71, chega a 2,1 em 25 anos (A) ou em 50 anos (B) e permanece. Ano da extinção civilizacional: o primeiro ano em que, na tendência mantida, o total de crianças é inferior a 10% do total de idosos. Sem migração. Teto de 36,2 pessoas por hectare de terra arável, o do Egito em 2023: ao chegar nele, a população para de crescer.<span id="n1"></span></p><p class="nota">Cálculo: AINU.Systems. Dados atualizados em 25/12/2026. Dados medidos: 1800 a 1949, Gapminder v7 (2022), por <a href="https://ourworldindata.org/population-sources">Our World in Data</a> (CC BY); 1950 a 2024, World Population Prospects 2024; terra arável de 2023, FAO, via Banco Mundial.</p></div></section>
+
+<div id="pais" hidden><div class="card res" aria-live="polite"><div class="cor" id="cor"><span class="q">Em 2024</span><strong id="zn"></strong><span class="nn" id="nn"></span><span class="q" id="fx"></span></div>
+<div class="tx"><h2 id="nome"></h2><a id="ficha">Ver a ficha completa</a></div></div></div>
+
+<section id="ese" hidden><h2>A recuperação com 2,1 filhos por mulher</h2><p class="sub"><span id="t3"></span> Em vermelho, a tendência mantida. Nos dois casos, mortalidade de 2024 e sem migração.</p>
+<div class="card"><p class="dica" id="d3"></p><svg class="g" id="g3" role="img" aria-label="A recuperação com 2,1 filhos por mulher"></svg><div class="leg"><span><i class="l" style="color:#1B6CA8"></i>População com 2,1 filhos</span><span><i class="l" style="color:#1B6CA8;border-top-style:dotted"></i>N* com 2,1 filhos</span><span><i class="l" style="color:#B4412F"></i>População com a tendência mantida</span><span><i class="l" style="color:#B4412F;border-top-style:dotted"></i>N* com a tendência mantida</span></div>
+<table><thead><tr><th>Ano</th><th>2,1 filhos por mulher</th><th>Tendência mantida</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+
+<section id="mapa"><h1>Onde cada sociedade está na escala da renovação geracional?</h1>
+<p class="eye">Termômetro do Índice de Narayama Sistêmico</p><h2>Tabela Geracional de Narayama</h2><div class="card mapw"><div class="celw" id="celw"><div class="cels"><svg class="g" viewBox="0 0 1106 1010" style="width:1106px;height:1010px" role="group" aria-label="Tabela Geracional de Narayama"><rect width="1106" height="1010" rx="10" fill="#E3E7EC"/><rect x="10" y="10" width="390" height="150" rx="9" fill="#fff" stroke="#B8C4D0"/><text class="fo" x="22" y="34" style="font-size:15px">Zonas do Índice N*</text><rect x="22" y="46" width="24" height="16" rx="3" fill="#f5c2c7"/><text class="fo" x="56" y="58">PEC</text><text x="96" y="58">Colapso de Narayama</text><text x="390" y="58" text-anchor="end">N* < 0,71</text><rect x="22" y="69" width="24" height="16" rx="3" fill="#ffdba8"/><text class="fo" x="56" y="81">TA</text><text x="96" y="81">Tensão Acelerada</text><text x="390" y="81" text-anchor="end">0,71 ≤ N* < 0,90</text><rect x="22" y="92" width="24" height="16" rx="3" fill="#cfe2ff"/><text class="fo" x="56" y="104">PEA</text><text x="96" y="104">Ponto de Equilíbrio Autossustentável</text><text x="390" y="104" text-anchor="end">0,90 ≤ N* < 1,40</text><rect x="22" y="115" width="24" height="16" rx="3" fill="#fff3cd"/><text class="fo" x="56" y="127">TP</text><text x="96" y="127">Tensão Populacional</text><text x="390" y="127" text-anchor="end">1,40 ≤ N* < 2,00</text><rect x="22" y="138" width="24" height="16" rx="3" fill="#ffd60a"/><text class="fo" x="56" y="150">PEEC</text><text x="96" y="150">Saturação por Excesso de Contingente</text><text x="390" y="150" text-anchor="end">N* ≥ 2,00</text><rect x="412" y="10" width="256" height="150" rx="9" fill="#fff" stroke="#B8C4D0"/><text class="fo" x="424" y="32" style="font-size:15px">Como ler a célula</text><rect x="424" y="42" width="66" height="66" rx="7" fill="#fff3cd"/><text class="cc" text-anchor="middle" x="457.0" y="63.8" style="font-size:15.5px;font-weight:700">BRA</text><text class="cc" text-anchor="middle" x="457.0" y="81.6" style="font-size:15.5px;font-weight:700">1,43</text><text class="cc" text-anchor="middle" x="457.0" y="96.1" style="font-size:10.9px;font-weight:600">212 mi</text><text x="502" y="52">Código do país (ISO)</text><text x="502" y="66">Índice N*</text><text x="502" y="80">População (milhões)</text><text x="502" y="94">Cor = Zona geracional</text><text x="502" y="108">Tamanho = População</text><rect x="680" y="10" width="416" height="54" rx="9" fill="#fff" stroke="#B8C4D0"/><rect class="cz" x="692" y="22" width="30" height="30" rx="5"/><text x="734" y="42">País sem N* calculado: sem dado ainda</text><g aria-disabled="true"><title>AFG — sem dado ainda</title><rect class="cz" x="767.6" y="470.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="783.1" y="489.9" text-anchor="middle">AFG</text></g><g aria-disabled="true"><title>AGO — sem dado ainda</title><rect class="cz" x="473.7" y="889.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="489.2" y="908.9" text-anchor="middle">AGO</text></g><g aria-disabled="true"><title>ALB — sem dado ainda</title><rect class="cz" x="516.2" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="531.7" y="559.7" text-anchor="middle">ALB</text></g><g aria-disabled="true"><title>ARE — sem dado ainda</title><rect class="cz" x="814.0" y="693.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="829.5" y="712.7" text-anchor="middle">ARE</text></g><g class="ce" tabindex="0" role="button" data-cel="ARG" data-x="197" data-y="905" aria-label="Argentina (54), 1,25, +, Atual: 46mi, 2074: 32mi → 41mi"><rect x="167.9" y="876.0" width="58.5" height="58.5" rx="7" fill="#cfe2ff"/><text class="cc" text-anchor="middle" x="197.1" y="895.3" style="font-size:13.8px;font-weight:700">ARG</text><text class="cc" text-anchor="middle" x="197.1" y="911.1" style="font-size:13.8px;font-weight:700">1,25</text><text class="cc" text-anchor="middle" x="197.1" y="924.0" style="font-size:9.7px;font-weight:600">46 mi</text></g><g aria-disabled="true"><title>ARM — sem dado ainda</title><rect class="cz" x="686.4" y="400.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="701.9" y="420.0" text-anchor="middle">ARM</text></g><g class="ce" tabindex="0" role="button" data-cel="AUS" data-x="1000" data-y="905" aria-label="Austrália (61), 1,33, +, Atual: 27mi, 2074: 21mi → 25mi"><rect x="972.2" y="877.8" width="54.9" height="54.9" rx="7" fill="#cfe2ff"/><text class="cc" text-anchor="middle" x="999.7" y="895.9" style="font-size:12.9px;font-weight:700">AUS</text><text class="cc" text-anchor="middle" x="999.7" y="910.7" style="font-size:12.9px;font-weight:700">1,33</text><text class="cc" text-anchor="middle" x="999.7" y="922.8" style="font-size:9.1px;font-weight:600">27 mi</text></g><g aria-disabled="true"><title>AUT — sem dado ainda</title><rect class="cz" x="473.7" y="400.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="489.2" y="420.0" text-anchor="middle">AUT</text></g><g aria-disabled="true"><title>AZE — sem dado ainda</title><rect class="cz" x="665.6" y="470.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="681.1" y="489.9" text-anchor="middle">AZE</text></g><g aria-disabled="true"><title>BDI — sem dado ainda</title><rect class="cz" x="728.9" y="959.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="744.4" y="978.7" text-anchor="middle">BDI</text></g><g aria-disabled="true"><title>BEL — sem dado ainda</title><rect class="cz" x="429.9" y="331.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="445.4" y="350.2" text-anchor="middle">BEL</text></g><g aria-disabled="true"><title>BEN — sem dado ainda</title><rect class="cz" x="431.2" y="889.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="446.7" y="908.9" text-anchor="middle">BEN</text></g><g aria-disabled="true"><title>BFA — sem dado ainda</title><rect class="cz" x="418.0" y="750.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="433.5" y="769.2" text-anchor="middle">BFA</text></g><g aria-disabled="true"><title>BGD — sem dado ainda</title><rect class="cz" x="902.8" y="610.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="918.3" y="629.5" text-anchor="middle">BGD</text></g><g aria-disabled="true"><title>BGR — sem dado ainda</title><rect class="cz" x="601.3" y="470.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="616.8" y="489.9" text-anchor="middle">BGR</text></g><g aria-disabled="true"><title>BIH — sem dado ainda</title><rect class="cz" x="516.2" y="470.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="531.7" y="489.9" text-anchor="middle">BIH</text></g><g aria-disabled="true"><title>BLR — sem dado ainda</title><rect class="cz" x="601.3" y="261.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="616.8" y="280.4" text-anchor="middle">BLR</text></g><g aria-disabled="true"><title>BLZ — sem dado ainda</title><rect class="cz" x="90.8" y="470.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="106.3" y="489.9" text-anchor="middle">BLZ</text></g><g aria-disabled="true"><title>BOL — sem dado ainda</title><rect class="cz" x="175.6" y="819.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="191.1" y="839.0" text-anchor="middle">BOL</text></g><g class="ce" tabindex="0" role="button" data-cel="BRA" data-x="234" data-y="766" aria-label="Brasil (55), 1,43, +, Atual: 212mi, 2074: 154mi → 182mi"><rect x="195.7" y="727.3" width="76.5" height="76.5" rx="7" fill="#fff3cd"/><text class="cc" text-anchor="middle" x="234.0" y="752.6" style="font-size:18.0px;font-weight:700">BRA</text><text class="cc" text-anchor="middle" x="234.0" y="773.2" style="font-size:18.0px;font-weight:700">1,43</text><text class="cc" text-anchor="middle" x="234.0" y="790.1" style="font-size:12.6px;font-weight:600">212 mi</text></g><g aria-disabled="true"><title>BTN — sem dado ainda</title><rect class="cz" x="856.5" y="483.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="872.0" y="502.7" text-anchor="middle">BTN</text></g><g aria-disabled="true"><title>BWA — sem dado ainda</title><rect class="cz" x="516.2" y="959.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="531.7" y="978.7" text-anchor="middle">BWA</text></g><g aria-disabled="true"><title>CAF — sem dado ainda</title><rect class="cz" x="567.1" y="750.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="582.6" y="769.2" text-anchor="middle">CAF</text></g><g aria-disabled="true"><title>CAN — sem dado ainda</title><rect class="cz" x="48.3" y="261.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="63.8" y="280.4" text-anchor="middle">CAN</text></g><g aria-disabled="true"><title>CHE — sem dado ainda</title><rect class="cz" x="436.6" y="400.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="452.1" y="420.0" text-anchor="middle">CHE</text></g><g class="ce" tabindex="0" role="button" data-cel="CHL" data-x="138" data-y="905" aria-label="Chile (56), 0,98, +, Atual: 20mi, 2074: 12mi → 17mi"><rect x="111.6" y="878.6" width="53.2" height="53.2" rx="7" fill="#cfe2ff"/><text class="cc" text-anchor="middle" x="138.3" y="896.2" style="font-size:12.5px;font-weight:700">CHL</text><text class="cc" text-anchor="middle" x="138.3" y="910.6" style="font-size:12.5px;font-weight:700">0,98</text><text class="cc" text-anchor="middle" x="138.3" y="922.3" style="font-size:8.8px;font-weight:600">20 mi</text></g><g class="ce" tabindex="0" role="button" data-cel="CHN" data-x="866" data-y="416" aria-label="China (86), 0,74, +, Atual: 1419mi, 2074: 611mi → 1028mi"><rect x="801.6" y="350.9" width="129.6" height="129.6" rx="7" fill="#ffdba8"/><text class="cc" text-anchor="middle" x="866.4" y="393.7" style="font-size:30.5px;font-weight:700">CHN</text><text class="cc" text-anchor="middle" x="866.4" y="428.7" style="font-size:30.5px;font-weight:700">0,74</text><text class="cc" text-anchor="middle" x="866.4" y="457.2" style="font-size:21.4px;font-weight:600">1419 mi</text></g><g aria-disabled="true"><title>CIV — sem dado ainda</title><rect class="cz" x="384.0" y="750.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="399.5" y="769.2" text-anchor="middle">CIV</text></g><g aria-disabled="true"><title>CMR — sem dado ainda</title><rect class="cz" x="472.7" y="819.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="488.2" y="839.0" text-anchor="middle">CMR</text></g><g class="ce" tabindex="0" role="button" data-cel="COD" data-x="574" data-y="839" aria-label="República Democrática do Congo (243), 4,58, s/d, Atual: 109mi, 2074: 344mi → 344mi"><rect x="540.7" y="805.2" width="67.0" height="67.0" rx="7" fill="#ffd60a"/><text class="cc" text-anchor="middle" x="574.3" y="827.3" style="font-size:15.8px;font-weight:700">COD</text><text class="cc" text-anchor="middle" x="574.3" y="845.4" style="font-size:15.8px;font-weight:700">4,58</text><text class="cc" text-anchor="middle" x="574.3" y="860.2" style="font-size:11.1px;font-weight:600">109 mi</text></g><g aria-disabled="true"><title>COG — sem dado ainda</title><rect class="cz" x="506.7" y="819.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="522.2" y="839.0" text-anchor="middle">COG</text></g><g aria-disabled="true"><title>COL — sem dado ainda</title><rect class="cz" x="133.4" y="750.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="148.9" y="769.2" text-anchor="middle">COL</text></g><g class="ce" tabindex="0" role="button" data-cel="CRI" data-x="106" data-y="696" aria-label="Costa Rica (506), 1,32, +, Atual: 5mi, 2074: 3mi → 4mi"><rect x="82.2" y="671.6" width="48.2" height="48.2" rx="7" fill="#cfe2ff"/><text class="cc" text-anchor="middle" x="106.3" y="687.6" style="font-size:11.3px;font-weight:700">CRI</text><text class="cc" text-anchor="middle" x="106.3" y="700.6" style="font-size:11.3px;font-weight:700">1,32</text><text class="cc" text-anchor="middle" x="106.3" y="711.2" style="font-size:8.0px;font-weight:600">5 mi</text></g><g aria-disabled="true"><title>CZE — sem dado ainda</title><rect class="cz" x="531.0" y="331.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="546.5" y="350.2" text-anchor="middle">CZE</text></g><g class="ce" tabindex="0" role="button" data-cel="DEU" data-x="496" data-y="347" aria-label="Alemanha (49), 0,77, -, Atual: 85mi, 2074: 47mi → 62mi"><rect x="463.9" y="314.5" width="64.1" height="64.1" rx="7" fill="#ffdba8"/><text class="cc" text-anchor="middle" x="495.9" y="335.7" style="font-size:15.1px;font-weight:700">DEU</text><text class="cc" text-anchor="middle" x="495.9" y="353.0" style="font-size:15.1px;font-weight:700">0,77</text><text class="cc" text-anchor="middle" x="495.9" y="367.1" style="font-size:10.6px;font-weight:600">85 mi</text></g><g aria-disabled="true"><title>DJI — sem dado ainda</title><rect class="cz" x="643.8" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="659.3" y="699.4" text-anchor="middle">DJI</text></g><g aria-disabled="true"><title>DNK — sem dado ainda</title><rect class="cz" x="469.1" y="261.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="484.6" y="280.4" text-anchor="middle">DNK</text></g><g aria-disabled="true"><title>DZA — sem dado ainda</title><rect class="cz" x="402.7" y="610.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="418.2" y="629.5" text-anchor="middle">DZA</text></g><g aria-disabled="true"><title>ECU — sem dado ainda</title><rect class="cz" x="90.8" y="750.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="106.3" y="769.2" text-anchor="middle">ECU</text></g><g class="ce" tabindex="0" role="button" data-cel="EGY" data-x="538" data-y="626" aria-label="Egito (20), 3,26, s/d, Atual: 117mi, 2074: 117mi → 117mi"><rect x="504.3" y="592.0" width="67.8" height="67.8" rx="7" fill="#ffd60a"/><text class="cc" text-anchor="middle" x="538.2" y="614.4" style="font-size:15.9px;font-weight:700">EGY</text><text class="cc" text-anchor="middle" x="538.2" y="632.7" style="font-size:15.9px;font-weight:700">3,26</text><text class="cc" text-anchor="middle" x="538.2" y="647.6" style="font-size:11.2px;font-weight:600">117 mi</text></g><g aria-disabled="true"><title>ERI — sem dado ainda</title><rect class="cz" x="601.3" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="616.8" y="699.4" text-anchor="middle">ERI</text></g><g aria-disabled="true"><title>ESH — sem dado ainda</title><rect class="cz" x="308.6" y="610.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="324.1" y="629.5" text-anchor="middle">ESH</text></g><g aria-disabled="true"><title>ESP — sem dado ainda</title><rect class="cz" x="382.3" y="470.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="397.8" y="489.9" text-anchor="middle">ESP</text></g><g aria-disabled="true"><title>EST — sem dado ainda</title><rect class="cz" x="558.8" y="191.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="574.3" y="210.5" text-anchor="middle">EST</text></g><g class="ce" tabindex="0" role="button" data-cel="ETH" data-x="670" data-y="766" aria-label="Etiópia (251), 4,00, +, Atual: 132mi, 2074: 238mi → 238mi"><rect x="635.1" y="730.9" width="69.4" height="69.4" rx="7" fill="#ffd60a"/><text class="cc" text-anchor="middle" x="669.8" y="753.8" style="font-size:16.3px;font-weight:700">ETH</text><text class="cc" text-anchor="middle" x="669.8" y="772.5" style="font-size:16.3px;font-weight:700">4,00</text><text class="cc" text-anchor="middle" x="669.8" y="787.8" style="font-size:11.5px;font-weight:600">132 mi</text></g><g aria-disabled="true"><title>FIN — sem dado ainda</title><rect class="cz" x="517.4" y="191.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="532.9" y="210.5" text-anchor="middle">FIN</text></g><g class="ce" tabindex="0" role="button" data-cel="FRA" data-x="403" data-y="416" aria-label="França (33), 0,91, -, Atual: 67mi, 2074: 46mi → 59mi"><rect x="371.9" y="385.5" width="61.8" height="61.8" rx="7" fill="#cfe2ff"/><text class="cc" text-anchor="middle" x="402.7" y="405.9" style="font-size:14.5px;font-weight:700">FRA</text><text class="cc" text-anchor="middle" x="402.7" y="422.6" style="font-size:14.5px;font-weight:700">0,91</text><text class="cc" text-anchor="middle" x="402.7" y="436.2" style="font-size:10.2px;font-weight:600">67 mi</text></g><g aria-disabled="true"><title>GAB — sem dado ainda</title><rect class="cz" x="431.2" y="819.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="446.7" y="839.0" text-anchor="middle">GAB</text></g><g class="ce" tabindex="0" role="button" data-cel="GBR" data-x="396" data-y="347" aria-label="Reino Unido (44), 0,97, n, Atual: 69mi, 2074: 46mi → 60mi"><rect x="364.7" y="315.5" width="62.1" height="62.1" rx="7" fill="#cfe2ff"/><text class="cc" text-anchor="middle" x="395.8" y="336.0" style="font-size:14.6px;font-weight:700">GBR</text><text class="cc" text-anchor="middle" x="395.8" y="352.8" style="font-size:14.6px;font-weight:700">0,97</text><text class="cc" text-anchor="middle" x="395.8" y="366.5" style="font-size:10.3px;font-weight:600">69 mi</text></g><g aria-disabled="true"><title>GEO — sem dado ainda</title><rect class="cz" x="686.4" y="331.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="701.9" y="350.2" text-anchor="middle">GEO</text></g><g aria-disabled="true"><title>GHA — sem dado ainda</title><rect class="cz" x="452.0" y="750.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="467.5" y="769.2" text-anchor="middle">GHA</text></g><g aria-disabled="true"><title>GIN — sem dado ainda</title><rect class="cz" x="346.1" y="750.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="361.6" y="769.2" text-anchor="middle">GIN</text></g><g aria-disabled="true"><title>GMB — sem dado ainda</title><rect class="cz" x="303.5" y="750.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="319.0" y="769.2" text-anchor="middle">GMB</text></g><g aria-disabled="true"><title>GNB — sem dado ainda</title><rect class="cz" x="303.5" y="819.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="319.0" y="839.0" text-anchor="middle">GNB</text></g><g aria-disabled="true"><title>GNQ — sem dado ainda</title><rect class="cz" x="686.4" y="819.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="701.9" y="839.0" text-anchor="middle">GNQ</text></g><g aria-disabled="true"><title>GRC — sem dado ainda</title><rect class="cz" x="601.3" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="616.8" y="559.7" text-anchor="middle">GRC</text></g><g aria-disabled="true"><title>GRL — sem dado ainda</title><rect class="cz" x="175.9" y="191.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="191.4" y="210.5" text-anchor="middle">GRL</text></g><g aria-disabled="true"><title>GTM — sem dado ainda</title><rect class="cz" x="48.3" y="470.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="63.8" y="489.9" text-anchor="middle">GTM</text></g><g aria-disabled="true"><title>GUF — sem dado ainda</title><rect class="cz" x="303.5" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="319.0" y="699.4" text-anchor="middle">GUF</text></g><g aria-disabled="true"><title>GUY — sem dado ainda</title><rect class="cz" x="218.5" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="234.0" y="699.4" text-anchor="middle">GUY</text></g><g aria-disabled="true"><title>HND — sem dado ainda</title><rect class="cz" x="90.8" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="106.3" y="559.7" text-anchor="middle">HND</text></g><g aria-disabled="true"><title>HRV — sem dado ainda</title><rect class="cz" x="480.0" y="470.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="495.5" y="489.9" text-anchor="middle">HRV</text></g><g aria-disabled="true"><title>HTI — sem dado ainda</title><rect class="cz" x="175.9" y="470.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="191.4" y="489.9" text-anchor="middle">HTI</text></g><g aria-disabled="true"><title>HUN — sem dado ainda</title><rect class="cz" x="516.2" y="400.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="531.7" y="420.0" text-anchor="middle">HUN</text></g><g class="ce" tabindex="0" role="button" data-cel="IDN" data-x="954" data-y="766" aria-label="Indonésia (62), 1,78, +, Atual: 283mi, 2074: 285mi → 291mi"><rect x="913.4" y="724.7" width="81.7" height="81.7" rx="7" fill="#fff3cd"/><text class="cc" text-anchor="middle" x="954.3" y="751.7" style="font-size:19.2px;font-weight:700">IDN</text><text class="cc" text-anchor="middle" x="954.3" y="773.8" style="font-size:19.2px;font-weight:700">1,78</text><text class="cc" text-anchor="middle" x="954.3" y="791.7" style="font-size:13.5px;font-weight:600">283 mi</text></g><g class="ce" tabindex="0" role="button" data-cel="IND" data-x="835" data-y="625" aria-label="Índia (91), 1,71, +, Atual: 1451mi, 2074: 1218mi → 1422mi"><rect x="769.2" y="560.0" width="130.6" height="130.6" rx="7" fill="#fff3cd"/><text class="cc" text-anchor="middle" x="834.5" y="603.1" style="font-size:30.7px;font-weight:700">IND</text><text class="cc" text-anchor="middle" x="834.5" y="638.4" style="font-size:30.7px;font-weight:700">1,71</text><text class="cc" text-anchor="middle" x="834.5" y="667.1" style="font-size:21.6px;font-weight:600">1451 mi</text></g><g aria-disabled="true"><title>IRL — sem dado ainda</title><rect class="cz" x="330.7" y="331.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="346.2" y="350.2" text-anchor="middle">IRL</text></g><g class="ce" tabindex="0" role="button" data-cel="IRN" data-x="732" data-y="486" aria-label="Irã (98), 2,05, +, Atual: 92mi, 2074: 78mi → 86mi"><rect x="699.6" y="453.7" width="65.0" height="65.0" rx="7" fill="#ffd60a"/><text class="cc" text-anchor="middle" x="732.1" y="475.2" style="font-size:15.3px;font-weight:700">IRN</text><text class="cc" text-anchor="middle" x="732.1" y="492.8" style="font-size:15.3px;font-weight:700">2,05</text><text class="cc" text-anchor="middle" x="732.1" y="507.1" style="font-size:10.7px;font-weight:600">92 mi</text></g><g aria-disabled="true"><title>IRQ — sem dado ainda</title><rect class="cz" x="725.7" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="741.2" y="559.7" text-anchor="middle">IRQ</text></g><g aria-disabled="true"><title>ISR — sem dado ainda</title><rect class="cz" x="608.6" y="610.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="624.1" y="629.5" text-anchor="middle">ISR</text></g><g class="ce" tabindex="0" role="button" data-cel="ITA" data-x="447" data-y="486" aria-label="Itália (39), 0,61, -, Atual: 59mi, 2074: 30mi → 42mi"><rect x="416.3" y="455.9" width="60.7" height="60.7" rx="7" fill="#f5c2c7"/><text class="cc" text-anchor="middle" x="446.7" y="475.9" style="font-size:14.3px;font-weight:700">ITA</text><text class="cc" text-anchor="middle" x="446.7" y="492.3" style="font-size:14.3px;font-weight:700">0,61</text><text class="cc" text-anchor="middle" x="446.7" y="505.7" style="font-size:10.0px;font-weight:600">59 mi</text></g><g aria-disabled="true"><title>JOR — sem dado ainda</title><rect class="cz" x="642.3" y="610.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="657.8" y="629.5" text-anchor="middle">JOR</text></g><g class="ce" tabindex="0" role="button" data-cel="JPN" data-x="1000" data-y="347" aria-label="Japão (81), 0,54, -, Atual: 124mi, 2074: 59mi → 85mi"><rect x="965.4" y="312.3" width="68.6" height="68.6" rx="7" fill="#f5c2c7"/><text class="cc" text-anchor="middle" x="999.7" y="334.9" style="font-size:16.1px;font-weight:700">JPN</text><text class="cc" text-anchor="middle" x="999.7" y="353.4" style="font-size:16.1px;font-weight:700">0,54</text><text class="cc" text-anchor="middle" x="999.7" y="368.5" style="font-size:11.3px;font-weight:600">124 mi</text></g><g aria-disabled="true"><title>KAZ — sem dado ainda</title><rect class="cz" x="686.4" y="261.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="701.9" y="280.4" text-anchor="middle">KAZ</text></g><g aria-disabled="true"><title>KEN — sem dado ainda</title><rect class="cz" x="644.8" y="819.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="660.3" y="839.0" text-anchor="middle">KEN</text></g><g aria-disabled="true"><title>KGZ — sem dado ainda</title><rect class="cz" x="728.9" y="261.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="744.4" y="280.4" text-anchor="middle">KGZ</text></g><g aria-disabled="true"><title>KHM — sem dado ainda</title><rect class="cz" x="902.8" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="918.3" y="699.4" text-anchor="middle">KHM</text></g><g class="ce" tabindex="0" role="button" data-cel="KOR" data-x="964" data-y="416" aria-label="Coreia do Sul (82), 0,48, +, Atual: 52mi, 2074: 22mi → 35mi"><rect x="934.2" y="386.6" width="59.5" height="59.5" rx="7" fill="#f5c2c7"/><text class="cc" text-anchor="middle" x="964.0" y="406.3" style="font-size:14.0px;font-weight:700">KOR</text><text class="cc" text-anchor="middle" x="964.0" y="422.4" style="font-size:14.0px;font-weight:700">0,48</text><text class="cc" text-anchor="middle" x="964.0" y="435.5" style="font-size:9.8px;font-weight:600">52 mi</text></g><g aria-disabled="true"><title>KWT — sem dado ainda</title><rect class="cz" x="735.4" y="610.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="750.9" y="629.5" text-anchor="middle">KWT</text></g><g aria-disabled="true"><title>LAO — sem dado ainda</title><rect class="cz" x="941.6" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="957.1" y="559.7" text-anchor="middle">LAO</text></g><g aria-disabled="true"><title>LBN — sem dado ainda</title><rect class="cz" x="574.9" y="610.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="590.4" y="629.5" text-anchor="middle">LBN</text></g><g aria-disabled="true"><title>LBR — sem dado ainda</title><rect class="cz" x="388.6" y="819.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="404.1" y="839.0" text-anchor="middle">LBR</text></g><g aria-disabled="true"><title>LBY — sem dado ainda</title><rect class="cz" x="470.4" y="610.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="485.9" y="629.5" text-anchor="middle">LBY</text></g><g aria-disabled="true"><title>LKA — sem dado ainda</title><rect class="cz" x="856.5" y="693.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="872.0" y="712.7" text-anchor="middle">LKA</text></g><g aria-disabled="true"><title>LSO — sem dado ainda</title><rect class="cz" x="650.5" y="959.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="666.0" y="978.7" text-anchor="middle">LSO</text></g><g aria-disabled="true"><title>LTU — sem dado ainda</title><rect class="cz" x="643.8" y="331.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="659.3" y="350.2" text-anchor="middle">LTU</text></g><g aria-disabled="true"><title>LVA — sem dado ainda</title><rect class="cz" x="563.4" y="261.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="578.9" y="280.4" text-anchor="middle">LVA</text></g><g class="ce" tabindex="0" role="button" data-cel="MAR" data-x="371" data-y="626" aria-label="Marrocos (212), 2,04, s/d, Atual: 38mi, 2074: 41mi → 43mi"><rect x="342.6" y="597.3" width="57.2" height="57.2" rx="7" fill="#ffd60a"/><text class="cc" text-anchor="middle" x="371.2" y="616.2" style="font-size:13.4px;font-weight:700">MAR</text><text class="cc" text-anchor="middle" x="371.2" y="631.6" style="font-size:13.4px;font-weight:700">2,04</text><text class="cc" text-anchor="middle" x="371.2" y="644.2" style="font-size:9.4px;font-weight:600">38 mi</text></g><g aria-disabled="true"><title>MDA — sem dado ainda</title><rect class="cz" x="643.8" y="400.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="659.3" y="420.0" text-anchor="middle">MDA</text></g><g aria-disabled="true"><title>MDG — sem dado ainda</title><rect class="cz" x="686.4" y="889.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="701.9" y="908.9" text-anchor="middle">MDG</text></g><g class="ce" tabindex="0" role="button" data-cel="MEX" data-x="64" data-y="423" aria-label="México (52), 2,26, +, Atual: 131mi, 2074: 120mi → 128mi"><rect x="29.2" y="388.2" width="69.3" height="69.3" rx="7" fill="#ffd60a"/><text class="cc" text-anchor="middle" x="63.8" y="411.1" style="font-size:16.3px;font-weight:700">MEX</text><text class="cc" text-anchor="middle" x="63.8" y="429.8" style="font-size:16.3px;font-weight:700">2,26</text><text class="cc" text-anchor="middle" x="63.8" y="445.1" style="font-size:11.4px;font-weight:600">131 mi</text></g><g aria-disabled="true"><title>MKD — sem dado ainda</title><rect class="cz" x="558.8" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="574.3" y="559.7" text-anchor="middle">MKD</text></g><g aria-disabled="true"><title>MLI — sem dado ainda</title><rect class="cz" x="431.2" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="446.7" y="699.4" text-anchor="middle">MLI</text></g><g aria-disabled="true"><title>MMR — sem dado ainda</title><rect class="cz" x="902.8" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="918.3" y="559.7" text-anchor="middle">MMR</text></g><g aria-disabled="true"><title>MNE — sem dado ainda</title><rect class="cz" x="431.2" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="446.7" y="559.7" text-anchor="middle">MNE</text></g><g aria-disabled="true"><title>MNG — sem dado ainda</title><rect class="cz" x="814.0" y="261.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="829.5" y="280.4" text-anchor="middle">MNG</text></g><g aria-disabled="true"><title>MOZ — sem dado ainda</title><rect class="cz" x="643.8" y="889.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="659.3" y="908.9" text-anchor="middle">MOZ</text></g><g aria-disabled="true"><title>MRT — sem dado ainda</title><rect class="cz" x="388.6" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="404.1" y="699.4" text-anchor="middle">MRT</text></g><g aria-disabled="true"><title>MWI — sem dado ainda</title><rect class="cz" x="558.8" y="889.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="574.3" y="908.9" text-anchor="middle">MWI</text></g><g aria-disabled="true"><title>MYS — sem dado ainda</title><rect class="cz" x="941.6" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="957.1" y="699.4" text-anchor="middle">MYS</text></g><g aria-disabled="true"><title>NAM — sem dado ainda</title><rect class="cz" x="473.7" y="959.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="489.2" y="978.7" text-anchor="middle">NAM</text></g><g aria-disabled="true"><title>NER — sem dado ainda</title><rect class="cz" x="473.7" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="489.2" y="699.4" text-anchor="middle">NER</text></g><g class="ce" tabindex="0" role="button" data-cel="NGA" data-x="525" data-y="763" aria-label="Nigéria (234), 3,36, +, Atual: 233mi, 2074: 425mi → 425mi"><rect x="486.0" y="724.1" width="78.1" height="78.1" rx="7" fill="#ffd60a"/><text class="cc" text-anchor="middle" x="525.1" y="749.9" style="font-size:18.3px;font-weight:700">NGA</text><text class="cc" text-anchor="middle" x="525.1" y="771.0" style="font-size:18.3px;font-weight:700">3,36</text><text class="cc" text-anchor="middle" x="525.1" y="788.1" style="font-size:12.9px;font-weight:600">233 mi</text></g><g aria-disabled="true"><title>NIC — sem dado ainda</title><rect class="cz" x="90.8" y="610.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="106.3" y="629.5" text-anchor="middle">NIC</text></g><g aria-disabled="true"><title>NLD — sem dado ainda</title><rect class="cz" x="431.2" y="261.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="446.7" y="280.4" text-anchor="middle">NLD</text></g><g aria-disabled="true"><title>NOR — sem dado ainda</title><rect class="cz" x="429.9" y="191.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="445.4" y="210.5" text-anchor="middle">NOR</text></g><g aria-disabled="true"><title>NPL — sem dado ainda</title><rect class="cz" x="856.5" y="526.0" width="31.0" height="31.0" rx="5"/><text class="czt" x="872.0" y="545.1" text-anchor="middle">NPL</text></g><g aria-disabled="true"><title>NZL — sem dado ainda</title><rect class="cz" x="1069.2" y="959.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="1084.7" y="978.7" text-anchor="middle">NZL</text></g><g aria-disabled="true"><title>OMN — sem dado ainda</title><rect class="cz" x="771.5" y="693.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="787.0" y="712.7" text-anchor="middle">OMN</text></g><g aria-disabled="true"><title>PAK — sem dado ainda</title><rect class="cz" x="814.0" y="526.0" width="31.0" height="31.0" rx="5"/><text class="czt" x="829.5" y="545.1" text-anchor="middle">PAK</text></g><g aria-disabled="true"><title>PAN — sem dado ainda</title><rect class="cz" x="133.4" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="148.9" y="699.4" text-anchor="middle">PAN</text></g><g aria-disabled="true"><title>PER — sem dado ainda</title><rect class="cz" x="133.4" y="819.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="148.9" y="839.0" text-anchor="middle">PER</text></g><g aria-disabled="true"><title>PHL — sem dado ainda</title><rect class="cz" x="984.2" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="999.7" y="559.7" text-anchor="middle">PHL</text></g><g aria-disabled="true"><title>PNG — sem dado ainda</title><rect class="cz" x="1032.2" y="750.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="1047.7" y="769.2" text-anchor="middle">PNG</text></g><g class="ce" tabindex="0" role="button" data-cel="POL" data-x="532" data-y="277" aria-label="Polônia (48), 0,73, n, Atual: 39mi, 2074: 19mi → 28mi"><rect x="503.1" y="248.1" width="57.3" height="57.3" rx="7" fill="#ffdba8"/><text class="cc" text-anchor="middle" x="531.7" y="267.0" style="font-size:13.5px;font-weight:700">POL</text><text class="cc" text-anchor="middle" x="531.7" y="282.5" style="font-size:13.5px;font-weight:700">0,73</text><text class="cc" text-anchor="middle" x="531.7" y="295.1" style="font-size:9.5px;font-weight:600">39 mi</text></g><g aria-disabled="true"><title>PRI — sem dado ainda</title><rect class="cz" x="261.0" y="470.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="276.5" y="489.9" text-anchor="middle">PRI</text></g><g aria-disabled="true"><title>PRK — sem dado ainda</title><rect class="cz" x="899.1" y="316.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="914.6" y="336.0" text-anchor="middle">PRK</text></g><g aria-disabled="true"><title>PRT — sem dado ainda</title><rect class="cz" x="346.1" y="470.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="361.6" y="489.9" text-anchor="middle">PRT</text></g><g class="ce" tabindex="0" role="button" data-cel="PRY" data-x="234" data-y="835" aria-label="Paraguai (595), 2,40, +, Atual: 7mi, 2074: 8mi → 8mi"><rect x="209.6" y="810.9" width="49.1" height="49.1" rx="7" fill="#ffd60a"/><text class="cc" text-anchor="middle" x="234.1" y="827.1" style="font-size:11.5px;font-weight:700">PRY</text><text class="cc" text-anchor="middle" x="234.1" y="840.3" style="font-size:11.5px;font-weight:700">2,40</text><text class="cc" text-anchor="middle" x="234.1" y="851.1" style="font-size:8.1px;font-weight:600">7 mi</text></g><g aria-disabled="true"><title>PSE — sem dado ainda</title><rect class="cz" x="686.4" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="701.9" y="699.4" text-anchor="middle">PSE</text></g><g aria-disabled="true"><title>ROU — sem dado ainda</title><rect class="cz" x="601.3" y="400.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="616.8" y="420.0" text-anchor="middle">ROU</text></g><g class="ce" tabindex="0" role="button" data-cel="RUS" data-x="702" data-y="209" aria-label="Rússia (7), 0,98, +, Atual: 145mi, 2074: 70mi → 101mi"><rect x="666.5" y="174.0" width="70.7" height="70.7" rx="7" fill="#cfe2ff"/><text class="cc" text-anchor="middle" x="701.9" y="197.3" style="font-size:16.6px;font-weight:700">RUS</text><text class="cc" text-anchor="middle" x="701.9" y="216.4" style="font-size:16.6px;font-weight:700">0,98</text><text class="cc" text-anchor="middle" x="701.9" y="232.0" style="font-size:11.7px;font-weight:600">145 mi</text></g><g aria-disabled="true"><title>RWA — sem dado ainda</title><rect class="cz" x="728.9" y="889.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="744.4" y="908.9" text-anchor="middle">RWA</text></g><g class="ce" tabindex="0" role="button" data-cel="SAU" data-x="704" data-y="626" aria-label="Arábia Saudita (966), 4,05, s/d, Atual: 34mi, 2074: 33mi → 37mi"><rect x="676.1" y="597.7" width="56.4" height="56.4" rx="7" fill="#ffd60a"/><text class="cc" text-anchor="middle" x="704.3" y="616.3" style="font-size:13.3px;font-weight:700">SAU</text><text class="cc" text-anchor="middle" x="704.3" y="631.6" style="font-size:13.3px;font-weight:700">4,05</text><text class="cc" text-anchor="middle" x="704.3" y="644.0" style="font-size:9.3px;font-weight:600">34 mi</text></g><g aria-disabled="true"><title>SDN — sem dado ainda</title><rect class="cz" x="558.8" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="574.3" y="699.4" text-anchor="middle">SDN</text></g><g aria-disabled="true"><title>SEN — sem dado ainda</title><rect class="cz" x="346.1" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="361.6" y="699.4" text-anchor="middle">SEN</text></g><g aria-disabled="true"><title>SLE — sem dado ainda</title><rect class="cz" x="346.1" y="819.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="361.6" y="839.0" text-anchor="middle">SLE</text></g><g aria-disabled="true"><title>SLV — sem dado ainda</title><rect class="cz" x="48.3" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="63.8" y="559.7" text-anchor="middle">SLV</text></g><g aria-disabled="true"><title>SOM — sem dado ainda</title><rect class="cz" x="707.5" y="750.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="723.0" y="769.2" text-anchor="middle">SOM</text></g><g aria-disabled="true"><title>SRB — sem dado ainda</title><rect class="cz" x="558.8" y="470.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="574.3" y="489.9" text-anchor="middle">SRB</text></g><g aria-disabled="true"><title>SSD — sem dado ainda</title><rect class="cz" x="601.1" y="750.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="616.6" y="769.2" text-anchor="middle">SSD</text></g><g aria-disabled="true"><title>SUR — sem dado ainda</title><rect class="cz" x="261.0" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="276.5" y="699.4" text-anchor="middle">SUR</text></g><g aria-disabled="true"><title>SVK — sem dado ainda</title><rect class="cz" x="565.0" y="331.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="580.5" y="350.2" text-anchor="middle">SVK</text></g><g aria-disabled="true"><title>SVN — sem dado ainda</title><rect class="cz" x="558.8" y="400.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="574.3" y="420.0" text-anchor="middle">SVN</text></g><g class="ce" tabindex="0" role="button" data-cel="SWE" data-x="489" data-y="207" aria-label="Suécia (46), 0,96, +, Atual: 11mi, 2074: 7mi → 9mi"><rect x="463.9" y="181.7" width="50.5" height="50.5" rx="7" fill="#cfe2ff"/><text class="cc" text-anchor="middle" x="489.2" y="198.3" style="font-size:11.9px;font-weight:700">SWE</text><text class="cc" text-anchor="middle" x="489.2" y="212.0" style="font-size:11.9px;font-weight:700">0,96</text><text class="cc" text-anchor="middle" x="489.2" y="223.1" style="font-size:8.3px;font-weight:600">11 mi</text></g><g aria-disabled="true"><title>SWZ — sem dado ainda</title><rect class="cz" x="686.4" y="959.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="701.9" y="978.7" text-anchor="middle">SWZ</text></g><g aria-disabled="true"><title>SYR — sem dado ainda</title><rect class="cz" x="686.4" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="701.9" y="559.7" text-anchor="middle">SYR</text></g><g aria-disabled="true"><title>TCD — sem dado ainda</title><rect class="cz" x="516.2" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="531.7" y="699.4" text-anchor="middle">TCD</text></g><g aria-disabled="true"><title>TGO — sem dado ainda</title><rect class="cz" x="388.6" y="889.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="404.1" y="908.9" text-anchor="middle">TGO</text></g><g class="ce" tabindex="0" role="button" data-cel="THA" data-x="968" data-y="626" aria-label="Tailândia (66), 0,68, +, Atual: 72mi, 2074: 38mi → 56mi"><rect x="936.7" y="594.7" width="62.5" height="62.5" rx="7" fill="#f5c2c7"/><text class="cc" text-anchor="middle" x="967.9" y="615.3" style="font-size:14.7px;font-weight:700">THA</text><text class="cc" text-anchor="middle" x="967.9" y="632.2" style="font-size:14.7px;font-weight:700">0,68</text><text class="cc" text-anchor="middle" x="967.9" y="645.9" style="font-size:10.3px;font-weight:600">72 mi</text></g><g aria-disabled="true"><title>TJK — sem dado ainda</title><rect class="cz" x="766.6" y="331.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="782.1" y="350.2" text-anchor="middle">TJK</text></g><g aria-disabled="true"><title>TKM — sem dado ainda</title><rect class="cz" x="728.9" y="400.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="744.4" y="420.0" text-anchor="middle">TKM</text></g><g aria-disabled="true"><title>TLS — sem dado ainda</title><rect class="cz" x="998.2" y="750.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="1013.7" y="769.2" text-anchor="middle">TLS</text></g><g aria-disabled="true"><title>TUN — sem dado ainda</title><rect class="cz" x="436.6" y="610.4" width="31.0" height="31.0" rx="5"/><text class="czt" x="452.1" y="629.5" text-anchor="middle">TUN</text></g><g aria-disabled="true"><title>TUR — sem dado ainda</title><rect class="cz" x="643.8" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="659.3" y="559.7" text-anchor="middle">TUR</text></g><g aria-disabled="true"><title>TWN — sem dado ainda</title><rect class="cz" x="899.1" y="483.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="914.6" y="502.7" text-anchor="middle">TWN</text></g><g aria-disabled="true"><title>TZA — sem dado ainda</title><rect class="cz" x="601.3" y="889.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="616.8" y="908.9" text-anchor="middle">TZA</text></g><g aria-disabled="true"><title>UGA — sem dado ainda</title><rect class="cz" x="610.8" y="819.9" width="31.0" height="31.0" rx="5"/><text class="czt" x="626.3" y="839.0" text-anchor="middle">UGA</text></g><g aria-disabled="true"><title>UKR — sem dado ainda</title><rect class="cz" x="601.3" y="331.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="616.8" y="350.2" text-anchor="middle">UKR</text></g><g aria-disabled="true"><title>URY — sem dado ainda</title><rect class="cz" x="229.4" y="889.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="244.9" y="908.9" text-anchor="middle">URY</text></g><g class="ce" tabindex="0" role="button" data-cel="USA" data-x="64" data-y="342" aria-label="Estados Unidos (1), 1,15, n, Atual: 345mi, 2074: 239mi → 289mi"><rect x="20.9" y="299.5" width="85.7" height="85.7" rx="7" fill="#cfe2ff"/><text class="cc" text-anchor="middle" x="63.8" y="327.8" style="font-size:20.2px;font-weight:700">USA</text><text class="cc" text-anchor="middle" x="63.8" y="350.9" style="font-size:20.2px;font-weight:700">1,15</text><text class="cc" text-anchor="middle" x="63.8" y="369.8" style="font-size:14.1px;font-weight:600">345 mi</text></g><g aria-disabled="true"><title>UZB — sem dado ainda</title><rect class="cz" x="728.9" y="331.1" width="31.0" height="31.0" rx="5"/><text class="czt" x="744.4" y="350.2" text-anchor="middle">UZB</text></g><g aria-disabled="true"><title>VEN — sem dado ainda</title><rect class="cz" x="175.9" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="191.4" y="699.4" text-anchor="middle">VEN</text></g><g class="ce" tabindex="0" role="button" data-cel="VNM" data-x="1035" data-y="626" aria-label="Vietnã (84), 1,79, +, Atual: 101mi, 2074: 86mi → 95mi"><rect x="1002.2" y="592.9" width="66.1" height="66.1" rx="7" fill="#fff3cd"/><text class="cc" text-anchor="middle" x="1035.2" y="614.7" style="font-size:15.5px;font-weight:700">VNM</text><text class="cc" text-anchor="middle" x="1035.2" y="632.5" style="font-size:15.5px;font-weight:700">1,79</text><text class="cc" text-anchor="middle" x="1035.2" y="647.1" style="font-size:10.9px;font-weight:600">101 mi</text></g><g aria-disabled="true"><title>XKX — sem dado ainda</title><rect class="cz" x="473.7" y="540.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="489.2" y="559.7" text-anchor="middle">XKX</text></g><g aria-disabled="true"><title>YEM — sem dado ainda</title><rect class="cz" x="725.7" y="680.2" width="31.0" height="31.0" rx="5"/><text class="czt" x="741.2" y="699.4" text-anchor="middle">YEM</text></g><g class="ce" tabindex="0" role="button" data-cel="ZAF" data-x="617" data-y="975" aria-label="África do Sul (27), 2,11, +, Atual: 64mi, 2074: 61mi → 63mi"><rect x="586.1" y="944.4" width="61.4" height="61.4" rx="7" fill="#ffd60a"/><text class="cc" text-anchor="middle" x="616.8" y="964.6" style="font-size:14.4px;font-weight:700">ZAF</text><text class="cc" text-anchor="middle" x="616.8" y="981.2" style="font-size:14.4px;font-weight:700">2,11</text><text class="cc" text-anchor="middle" x="616.8" y="994.7" style="font-size:10.1px;font-weight:600">64 mi</text></g><g aria-disabled="true"><title>ZMB — sem dado ainda</title><rect class="cz" x="516.2" y="889.8" width="31.0" height="31.0" rx="5"/><text class="czt" x="531.7" y="908.9" text-anchor="middle">ZMB</text></g><g aria-disabled="true"><title>ZWE — sem dado ainda</title><rect class="cz" x="552.1" y="959.6" width="31.0" height="31.0" rx="5"/><text class="czt" x="567.6" y="978.7" text-anchor="middle">ZWE</text></g></svg><div id="aberto" hidden></div></div></div><div class="fil"><b style="background:#3B7F80">Ilhas</b><div><span title="JAM — sem dado ainda">JAM</span><span title="DOM — sem dado ainda">DOM</span><span title="CUB — sem dado ainda">CUB</span><span title="TTO — sem dado ainda">TTO</span><span title="BHS — sem dado ainda">BHS</span><span title="BRB — sem dado ainda">BRB</span><span title="ATG — sem dado ainda">ATG</span><span title="LCA — sem dado ainda">LCA</span><span title="VCT — sem dado ainda">VCT</span><span title="GRD — sem dado ainda">GRD</span><span title="KNA — sem dado ainda">KNA</span><span title="DMA — sem dado ainda">DMA</span><span title="CPV — sem dado ainda">CPV</span><span title="STP — sem dado ainda">STP</span><span title="COM — sem dado ainda">COM</span><span title="SYC — sem dado ainda">SYC</span><span title="MUS — sem dado ainda">MUS</span><span title="MDV — sem dado ainda">MDV</span><span title="FJI — sem dado ainda">FJI</span><span title="WSM — sem dado ainda">WSM</span><span title="TON — sem dado ainda">TON</span><span title="TUV — sem dado ainda">TUV</span><span title="PLW — sem dado ainda">PLW</span><span title="MHL — sem dado ainda">MHL</span><span title="FSM — sem dado ainda">FSM</span><span title="KIR — sem dado ainda">KIR</span><span title="NRU — sem dado ainda">NRU</span><span title="VUT — sem dado ainda">VUT</span><span title="SLB — sem dado ainda">SLB</span></div></div><div class="fil"><b style="background:#22404F">Microestados</b><div><span title="AND — sem dado ainda">AND</span><span title="LIE — sem dado ainda">LIE</span><span title="SMR — sem dado ainda">SMR</span><span title="VAT — sem dado ainda">VAT</span><span title="MCO — sem dado ainda">MCO</span><span title="LUX — sem dado ainda">LUX</span><span title="MLT — sem dado ainda">MLT</span><span title="CYP — sem dado ainda">CYP</span><span title="BRN — sem dado ainda">BRN</span><span title="ISL — sem dado ainda">ISL</span><span title="GIB — sem dado ainda">GIB</span><span title="SGP — sem dado ainda">SGP</span><span title="BHR — sem dado ainda">BHR</span><span title="QAT — sem dado ainda">QAT</span><span title="HKG — sem dado ainda">HKG</span><span title="MAC — sem dado ainda">MAC</span></div></div><p class="nota">Ilhas e Microestados: sem dado ainda.</p></div></section>
+
+<section id="antes"><h2>Antes de 1800</h2><div class="duo"><div class="card"><h3>Do ano 1 a 1000</h3><p>A população mundial quase não muda: cerca de 230 milhões de pessoas no início, cerca de 320 milhões no ano 1000.</p></div>
+<div class="card"><h3>De 1000 a 1800</h3><p>O crescimento é lento: de cerca de 320 milhões para cerca de 980 milhões de pessoas em oito séculos. Depois, em pouco mais de dois, a humanidade chega a 8,2 bilhões.</p></div></div>
+<p class="nota">População mundial como um todo, em estimativas reconstruídas: HYDE 3.3 (2023) e, em 1800, Gapminder (2022), reunidas por Our World in Data.</p></section>
+
+</main>
+<footer><div class="in"><p>Observatório público do Índice de Narayama Sistêmico.</p><p class="lk"><a href="/paises/?lang=pt">Todos os 30 países</a><a href="https://ainu.systems/?lang=pt">Pesquisa e metodologia: AINU.Systems →</a></p><p>Quer revisar a tradução do seu idioma ou criticar o método? Escreva para <a href="mailto:narayama.live@gmail.com">narayama.live@gmail.com</a>.</p><p>© 2026 Narayama.live · Itiberê Muarrek</p></div></footer>
+<script src="/home/dados.js?v=466e357d5d"></script>
 <script>
-const i18n = {
-  pt: {
-    reg_n: "N*: dados de 2024 (ONU, WPP 2024) · atualizado em 25/12/2026 ·", // REGN
-    reg_n_csv: "baixar os dados (CSV)", // REGN
-    reg_n_todos: "Todos os 30 países", // REGN
-    nov_ultima: "Última atualização: 03/12/2026", // NOV
-    nov_novo: "Novo:", // NOV
-    nov_lista: "<li>Publicações: Paper 3, “O emprego que nascerá”.</li><li>Renovação insuficiente (“Como ler o N*”) e, no app, “estoque não é fluxo”.</li>", // NOV
-    ai_translation_note: "Traduções feitas por IA, ainda sem revisão nativa; em caso de dúvida, vale o texto em português.",
-    country_arg: "Argentina",
-    country_bra: "Brasil",
-    country_chn: "China",
-    country_fra: "França",
-    country_ind: "Índia",
-    country_ita: "Itália",
-    country_jpn: "Japão",
-    country_kor: "Coreia do Sul",
-    country_cri: "Costa Rica",
-    country_mex: "México",
-    country_nga: "Nigéria",
-    country_usa: "Estados Unidos",
-    example_tag: "(exemplo)",
-    hero_eyebrow: "Termômetro do Índice de Narayama Sistêmico",
-    n_cta: "Ver a Tabela Geracional completa",
-    n_foot_ainu: "Pesquisa e metodologia: AINU.Systems →",
-    n_foot_desc: "Observatório público do Índice de Narayama Sistêmico.",
-    n_hero_sub: "O Índice N* mostra, de forma simples, a capacidade de 12 países de renovar suas gerações. Valores observados de fontes oficiais, com atualização trimestral.",
-    n_hero_title: "Onde cada sociedade está na escala da renovação geracional?",
-    n_l1: "O N* compara a base e o topo da pirâmide etária, os nascimentos e as mortes, e a fecundidade de hoje com a da geração anterior.",
-    n_l2: "Abaixo de 0,90 a renovação é insuficiente; de 0,90 a 1,40 há equilíbrio; acima de 1,40 há excesso.",
-    n_l3: "Valores observados (UN WPP 2024), sem ajustes; as zonas ainda são provisórias.",
-    n_l4: "<strong>Quando a renovação é insuficiente</strong>, as gerações sucessivas são menores: cresce a sobrecarga de quem sustenta e a pressão sobre a previdência; a economia reflui, com estruturas feitas para mais gente servindo menos; o processo se retroalimenta, porque a sobrecarga reduz a formação das gerações seguintes; e enfraquece a transmissão de conhecimento, cultura e memória.",
-    n_read: "Como ler o N*",
-    p1_l1: "Aplica o Índice de Narayama Sistêmico ao caso italiano: TFR 1,21, N* 0,61, zona PEC.",
-    p1_l2: "Propõe a expansão da floresta como marca territorial da perda de reprodução geracional.",
-    p1_l3: "Propõe IVAT e glocalização ativa como reversão.",
-    p1_note: "O PDF está em revisão: a versão 2 trará os valores atuais do AINU.",
-    p3_metodo: "Método (base lógica e matemática): <a href=\"https://ainu.systems/metodo-paper3/?lang=pt\" target=\"_blank\" rel=\"noopener\">ler a página</a>",
-    p3_academia_note: "Também disponível no Academia.edu: <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    p3_doi_note: "DOI do texto integral (versão em inglês, Zenodo): <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
-    p3_l1: "Cada criança adicional sustenta de 0,19 a 0,31 empregos brutos por ano (teto de demanda) em Costa Rica, Coreia do Sul e Itália.",
-    p3_l2: "O custo recai sobretudo sobre os pais: na Costa Rica, as transferências privadas financiam 61% do consumo de quem tem de 0 a 22 anos.",
-    p3_l3: "Estudo exploratório e condicional; o N* é o ponto de partida, não a evidência.",
-    p3_row_abr: "Versão resumida (PDF):",
-    p3_row_art: "Artigo de divulgação (PDF):",
-    p3_row_full: "Texto integral (PDF):",
-    p2_l1: "As sociedades prolongam a vida das gerações existentes enquanto perdem capacidade de produzir a seguinte.",
-    p2_l2: "Introduz a Unidade de Reprodução Social Sustentável (URSS).",
-    p2_l3: "Propõe o N* como hipótese testável de mensuração, não como medida definitiva.",
-    paper2_academia_note: "Também disponível no Academia.edu: <a href=\"https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_academia_note: "Também disponível no Academia.edu: <a href=\"https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_doi_note: "ResearchGate: <a href=\"https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX\" target=\"_blank\" rel=\"noopener\">EN</a> · DOI da versão original em português: <a href=\"https://doi.org/10.13140/RG.2.2.16911.55206\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.16911.55206</a>",
-    paper_floresta_doi_note: "DOI da versão original em português: <a href=\"https://doi.org/10.13140/RG.2.2.29067.25122\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.29067.25122</a>",
-    paper_read_en: "Read in English (PDF)",
-    paper_read_pt: "Ler em Português (PDF)",
-    papers_title: "Publicações",
-    review_invite: "Quer revisar a tradução do seu idioma ou criticar o método? Escreva para <a href=\"mailto:narayama.live@gmail.com\">narayama.live@gmail.com</a>.",
-    snapshot_obs: "Valores observados (N*_Obs), calculados das fontes oficiais sem ajustes. Zonas provisórias (teste F4).",
-    snapshot_title: "Onde os 12 países estão agora",
-    wake_note: "O app roda em servidor gratuito: na primeira visita pode levar 30–60 s para acordar.",
-    zone_pea: "Equilíbrio",
-    zone_pec: "Colapso de Narayama (PEC)",
-    zone_peec: "Saturação",
-    zone_ta: "Tensão Acelerada",
-    zone_tp: "Tensão Populacional",
-  },
-  en: {
-    reg_n: "N*: 2024 data (UN, WPP 2024) · updated 25 Dec 2026 ·", // REGN
-    reg_n_csv: "download the data (CSV)", // REGN
-    reg_n_todos: "All 30 countries", // REGN
-    nov_ultima: "Last updated: 3 Dec 2026", // NOV
-    nov_novo: "New:", // NOV
-    nov_lista: "<li>Publications: Paper 3, “The job that will be born”.</li><li>Insufficient renewal (“How to read N*”) and, in the app, “a stock is not a flow”.</li>", // NOV
-    ai_translation_note: "Translations made by AI, not yet reviewed by native speakers; in case of doubt, the Portuguese text prevails.",
-    country_arg: "Argentina",
-    country_bra: "Brazil",
-    country_chn: "China",
-    country_fra: "France",
-    country_ind: "India",
-    country_ita: "Italy",
-    country_jpn: "Japan",
-    country_kor: "South Korea",
-    country_cri: "Costa Rica",
-    country_mex: "Mexico",
-    country_nga: "Nigeria",
-    country_usa: "United States",
-    example_tag: "(example)",
-    hero_eyebrow: "Thermometer of the Systemic Narayama Index",
-    n_cta: "See the full Generational Table",
-    n_foot_ainu: "Research and methodology: AINU.Systems →",
-    n_foot_desc: "Public observatory of the Systemic Narayama Index.",
-    n_hero_sub: "The N* Index shows, in simple terms, the capacity of 12 countries to renew their generations. Observed values from official sources, updated quarterly.",
-    n_hero_title: "Where does each society stand on the scale of generational renewal?",
-    n_l1: "N* compares the base and the top of the age pyramid, births and deaths, and today's fertility with that of the previous generation.",
-    n_l2: "Below 0.90 renewal is insufficient; from 0.90 to 1.40 there is balance; above 1.40 there is excess.",
-    n_l3: "Observed values (UN WPP 2024), no adjustments; the zones are still provisional.",
-    n_l4: "<strong>When renewal is insufficient</strong>, successive generations are smaller: the load on those who provide support and the pressure on pensions grow; the economy flows backwards, with structures built for more people serving fewer; the process feeds itself, because the overload reduces the formation of the following generations; and the transmission of knowledge, culture and memory weakens.",
-    n_read: "How to read N*",
-    p1_l1: "Applies the Systemic Narayama Index to the Italian case: TFR 1.21, N* 0.61, PEC zone.",
-    p1_l2: "Proposes forest expansion as the territorial mark of lost generational reproduction.",
-    p1_l3: "Proposes IVAT and active glocalization as the reversal.",
-    p1_note: "The PDF is under revision: version 2 will carry AINU's current values.",
-    p3_metodo: "Method (logic and mathematics): <a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">read the page</a>",
-    p3_academia_note: "Also available on Academia.edu: <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    p3_doi_note: "DOI of the full text (English version, Zenodo): <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
-    p3_l1: "Each additional child supports 0.19 to 0.31 gross jobs per year (demand ceiling) in Costa Rica, South Korea and Italy.",
-    p3_l2: "The cost falls mainly on parents: in Costa Rica, private transfers finance 61% of the consumption of those aged 0–22.",
-    p3_l3: "Exploratory and conditional study; N* is the starting point, not the evidence.",
-    p3_row_abr: "Abridged version (PDF):",
-    p3_row_art: "Article for general readers (PDF):",
-    p3_row_full: "Full text (PDF):",
-    p2_l1: "Societies prolong the lives of existing generations while losing the capacity to produce the next.",
-    p2_l2: "Introduces the Sustainable Social Reproduction Unit (URSS).",
-    p2_l3: "Proposes N* as a testable measurement hypothesis, not a definitive measure.",
-    paper2_academia_note: "Also available on Academia.edu: <a href=\"https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_academia_note: "Also available on Academia.edu: <a href=\"https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_doi_note: "ResearchGate: <a href=\"https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX\" target=\"_blank\" rel=\"noopener\">EN</a> · DOI of the original Portuguese version: <a href=\"https://doi.org/10.13140/RG.2.2.16911.55206\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.16911.55206</a>",
-    paper_floresta_doi_note: "DOI of the original Portuguese version: <a href=\"https://doi.org/10.13140/RG.2.2.29067.25122\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.29067.25122</a>",
-    paper_read_en: "Read in English (PDF)",
-    paper_read_pt: "Ler em Português (PDF)",
-    papers_title: "Publications",
-    review_invite: "Would you like to review the translation in your language or critique the method? Write to <a href=\"mailto:narayama.live@gmail.com\">narayama.live@gmail.com</a>.",
-    snapshot_obs: "Observed values (N*_Obs), computed from official sources with no adjustments. Zones are provisional (test F4).",
-    snapshot_title: "Where the 12 countries stand now",
-    wake_note: "The app runs on a free server: on the first visit it may take 30–60 s to wake up.",
-    zone_pea: "Equilibrium",
-    zone_pec: "Narayama Collapse (PEC)",
-    zone_peec: "Saturation",
-    zone_ta: "Accelerated Tension",
-    zone_tp: "Population Tension",
-  },
-  es: {
-    reg_n: "N*: datos de 2024 (ONU, WPP 2024) · actualizado el 25/12/2026 ·", // REGN
-    reg_n_csv: "descargar los datos (CSV)", // REGN
-    reg_n_todos: "Los 30 países", // REGN
-    nov_ultima: "Última actualización: 03/12/2026", // NOV
-    nov_novo: "Novedades:", // NOV
-    nov_lista: "<li>Publicaciones: Paper 3, «The job that will be born».</li><li>Renovación insuficiente («Cómo leer el N*») y, en la app, «el stock no es el flujo».</li>", // NOV
-    ai_translation_note: "Traducciones hechas por IA, aún sin revisión de hablantes nativos; en caso de duda, prevalece el texto en portugués.",
-    country_arg: "Argentina",
-    country_bra: "Brasil",
-    country_chn: "China",
-    country_fra: "Francia",
-    country_ind: "India",
-    country_ita: "Italia",
-    country_jpn: "Japón",
-    country_kor: "Corea del Sur",
-    country_cri: "Costa Rica",
-    country_mex: "México",
-    country_nga: "Nigeria",
-    country_usa: "Estados Unidos",
-    example_tag: "(ejemplo)",
-    hero_eyebrow: "Termómetro del Índice de Narayama Sistémico",
-    n_cta: "Ver la Tabla Generacional completa",
-    n_foot_ainu: "Investigación y metodología: AINU.Systems →",
-    n_foot_desc: "Observatorio público del Índice de Narayama Sistémico.",
-    n_hero_sub: "El Índice N* muestra, de forma simple, la capacidad de 12 países para renovar sus generaciones. Valores observados de fuentes oficiales, con actualización trimestral.",
-    n_hero_title: "¿Dónde está cada sociedad en la escala de la renovación generacional?",
-    n_l1: "El N* compara la base y la cima de la pirámide de edades, los nacimientos y las muertes, y la fecundidad de hoy con la de la generación anterior.",
-    n_l2: "Por debajo de 0,90 la renovación es insuficiente; de 0,90 a 1,40 hay equilibrio; por encima de 1,40 hay exceso.",
-    n_l3: "Valores observados (UN WPP 2024), sin ajustes; las zonas aún son provisionales.",
-    n_l4: "<strong>Cuando la renovación es insuficiente</strong>, las generaciones sucesivas son menores: crecen la sobrecarga de quienes sostienen y la presión sobre las pensiones; la economía refluye, con estructuras hechas para más gente sirviendo a menos; el proceso se retroalimenta, porque la sobrecarga reduce la formación de las generaciones siguientes; y se debilita la transmisión del conocimiento, la cultura y la memoria.",
-    n_read: "Cómo leer el N*",
-    p1_l1: "Aplica el Índice de Narayama Sistémico al caso italiano: TFR 1,21, N* 0,61, zona PEC.",
-    p1_l2: "Propone la expansión del bosque como marca territorial de la pérdida de reproducción generacional.",
-    p1_l3: "Propone IVAT y glocalización activa como reversión.",
-    p1_note: "El PDF está en revisión: la versión 2 traerá los valores actuales del AINU.",
-    p3_metodo: "Método (base lógica y matemática): <a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">leer la página</a>",
-    p3_academia_note: "También disponible en Academia.edu: <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    p3_doi_note: "DOI del texto completo (versión en inglés, Zenodo): <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
-    p3_l1: "Cada niño adicional sostiene de 0,19 a 0,31 empleos brutos por año (techo de demanda) en Costa Rica, Corea del Sur e Italia.",
-    p3_l2: "El costo recae sobre todo en los padres: en Costa Rica, las transferencias privadas financian el 61% del consumo de las personas de 0 a 22 años.",
-    p3_l3: "Estudio exploratorio y condicional; el N* es el punto de partida, no la evidencia.",
-    p3_row_abr: "Versión resumida (PDF):",
-    p3_row_art: "Artículo de divulgación (PDF):",
-    p3_row_full: "Texto completo (PDF):",
-    p2_l1: "Las sociedades prolongan la vida de las generaciones existentes mientras pierden capacidad de producir la siguiente.",
-    p2_l2: "Introduce la Unidad de Reproducción Social Sostenible (URSS).",
-    p2_l3: "Propone el N* como hipótesis de medición contrastable, no como medida definitiva.",
-    paper2_academia_note: "También disponible en Academia.edu: <a href=\"https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_academia_note: "También disponible en Academia.edu: <a href=\"https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_doi_note: "ResearchGate: <a href=\"https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX\" target=\"_blank\" rel=\"noopener\">EN</a> · DOI de la versión original en portugués: <a href=\"https://doi.org/10.13140/RG.2.2.16911.55206\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.16911.55206</a>",
-    paper_floresta_doi_note: "DOI de la versión original en portugués: <a href=\"https://doi.org/10.13140/RG.2.2.29067.25122\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.29067.25122</a>",
-    paper_read_en: "Read in English (PDF)",
-    paper_read_pt: "Ler em Português (PDF)",
-    papers_title: "Publicaciones",
-    review_invite: "¿Quiere revisar la traducción a su idioma o criticar el método? Escriba a <a href=\"mailto:narayama.live@gmail.com\">narayama.live@gmail.com</a>.",
-    snapshot_obs: "Valores observados (N*_Obs), calculados de fuentes oficiales sin ajustes. Zonas provisionales (prueba F4).",
-    snapshot_title: "Dónde están ahora los 12 países",
-    wake_note: "La app funciona en un servidor gratuito: en la primera visita puede tardar 30–60 s en despertar.",
-    zone_pea: "Equilibrio",
-    zone_pec: "Colapso de Narayama (PEC)",
-    zone_peec: "Saturación",
-    zone_ta: "Tensión Acelerada",
-    zone_tp: "Tensión Poblacional",
-  },
-  fr: {
-    reg_n: "N* : données 2024 (ONU, WPP 2024) · mis à jour le 25/12/2026 ·", // REGN
-    reg_n_csv: "télécharger les données (CSV)", // REGN
-    reg_n_todos: "Les 30 pays", // REGN
-    nov_ultima: "Dernière mise à jour : 03/12/2026", // NOV
-    nov_novo: "Nouveau :", // NOV
-    nov_lista: "<li>Publications : Paper 3, « The job that will be born ».</li><li>Renouvellement insuffisant (« Comment lire le N* ») et, dans l’application, « un stock n’est pas un flux ».</li>", // NOV
-    ai_translation_note: "Traductions réalisées par IA, pas encore relues par des locuteurs natifs ; en cas de doute, le texte portugais fait foi.",
-    country_arg: "Argentine",
-    country_bra: "Brésil",
-    country_chn: "Chine",
-    country_fra: "France",
-    country_ind: "Inde",
-    country_ita: "Italie",
-    country_jpn: "Japon",
-    country_kor: "Corée du Sud",
-    country_cri: "Costa Rica",
-    country_mex: "Mexique",
-    country_nga: "Nigéria",
-    country_usa: "États-Unis",
-    example_tag: "(exemple)",
-    hero_eyebrow: "Thermomètre de l'indice de Narayama systémique",
-    n_cta: "Voir le tableau générationnel complet",
-    n_foot_ainu: "Recherche et méthodologie : AINU.Systems →",
-    n_foot_desc: "Observatoire public de l'Indice de Narayama Systémique.",
-    n_hero_sub: "L'indice N* montre, de façon simple, la capacité de 12 pays à renouveler leurs générations. Valeurs observées issues de sources officielles, mises à jour chaque trimestre.",
-    n_hero_title: "Où se situe chaque société sur l'échelle du renouvellement générationnel ?",
-    n_l1: "Le N* compare la base et le sommet de la pyramide des âges, les naissances et les décès, et la fécondité d'aujourd'hui à celle de la génération précédente.",
-    n_l2: "En dessous de 0,90, le renouvellement est insuffisant ; de 0,90 à 1,40, il y a équilibre ; au-dessus de 1,40, il y a excès.",
-    n_l3: "Valeurs observées (UN WPP 2024), sans ajustements ; les zones restent provisoires.",
-    n_l4: "<strong>Quand le renouvellement est insuffisant</strong>, les générations successives sont plus petites : la charge de ceux qui soutiennent et la pression sur les retraites augmentent ; l'économie reflue, des structures conçues pour davantage de personnes en servant moins ; le processus s'entretient lui-même, car la surcharge réduit la formation des générations suivantes ; et la transmission du savoir, de la culture et de la mémoire s'affaiblit.",
-    n_read: "Comment lire le N*",
-    p1_l1: "Applique l'Indice de Narayama Systémique au cas italien : TFR 1,21, N* 0,61, zone PEC.",
-    p1_l2: "Propose l'expansion de la forêt comme marque territoriale de la perte de reproduction générationnelle.",
-    p1_l3: "Propose l'IVAT et la glocalisation active comme renversement.",
-    p1_note: "Le PDF est en révision : la version 2 reprendra les valeurs actuelles de l'AINU.",
-    p3_metodo: "Méthode (base logique et mathématique) : <a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">lire la page</a>",
-    p3_academia_note: "Également disponible sur Academia.edu : <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    p3_doi_note: "DOI du texte intégral (version anglaise, Zenodo) : <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
-    p3_l1: "Chaque enfant supplémentaire soutient de 0,19 à 0,31 emploi brut par an (plafond de demande) au Costa Rica, en Corée du Sud et en Italie.",
-    p3_l2: "Le coût pèse surtout sur les parents : au Costa Rica, les transferts privés financent 61 % de la consommation des 0-22 ans.",
-    p3_l3: "Étude exploratoire et conditionnelle ; le N* est le point de départ, pas la preuve.",
-    p3_row_abr: "Version abrégée (PDF) :",
-    p3_row_art: "Article de vulgarisation (PDF) :",
-    p3_row_full: "Texte intégral (PDF) :",
-    p2_l1: "Les sociétés prolongent la vie des générations existantes tout en perdant la capacité de produire la suivante.",
-    p2_l2: "Introduit l'Unité de Reproduction Sociale Durable (URSS).",
-    p2_l3: "Propose le N* comme hypothèse de mesure testable, et non comme mesure définitive.",
-    paper2_academia_note: "Également disponible sur Academia.edu : <a href=\"https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_academia_note: "Également disponible sur Academia.edu : <a href=\"https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_doi_note: "ResearchGate: <a href=\"https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX\" target=\"_blank\" rel=\"noopener\">EN</a> · DOI de la version originale en portugais : <a href=\"https://doi.org/10.13140/RG.2.2.16911.55206\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.16911.55206</a>",
-    paper_floresta_doi_note: "DOI de la version originale en portugais : <a href=\"https://doi.org/10.13140/RG.2.2.29067.25122\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.29067.25122</a>",
-    paper_read_en: "Read in English (PDF)",
-    paper_read_pt: "Ler em Português (PDF)",
-    papers_title: "Publications",
-    review_invite: "Vous souhaitez relire la traduction dans votre langue ou critiquer la méthode ? Écrivez à <a href=\"mailto:narayama.live@gmail.com\">narayama.live@gmail.com</a>.",
-    snapshot_obs: "Valeurs observées (N*_Obs), calculées à partir de sources officielles sans ajustements. Zones provisoires (test F4).",
-    snapshot_title: "Où en sont les 12 pays",
-    wake_note: "L'application tourne sur un serveur gratuit : à la première visite, elle peut mettre 30 à 60 s à se réveiller.",
-    zone_pea: "Équilibre",
-    zone_pec: "Effondrement de Narayama (PEC)",
-    zone_peec: "Saturation",
-    zone_ta: "Tension Accélérée",
-    zone_tp: "Tension Démographique",
-  },
-  ko: {
-    reg_n: "N*: 2024년 데이터 (UN, WPP 2024) · 2026년 12월 25일 업데이트 ·", // REGN
-    reg_n_csv: "데이터 다운로드 (CSV)", // REGN
-    reg_n_todos: "30개국 전체", // REGN
-    nov_ultima: "최종 업데이트: 2026년 12월 3일", // NOV
-    nov_novo: "새 소식:", // NOV
-    nov_lista: "<li>출판물: Paper 3, ‘The job that will be born’.</li><li>불충분한 갱신(‘N* 읽는 법’)과, 앱의 ‘저량은 유량이 아니다’.</li>", // NOV
-    ai_translation_note: "번역은 AI로 작성되었으며 원어민 검수를 거치지 않았습니다. 의문이 있을 경우 포르투갈어 원문이 우선합니다.",
-    country_arg: "아르헨티나",
-    country_bra: "브라질",
-    country_chn: "중국",
-    country_fra: "프랑스",
-    country_ind: "인도",
-    country_ita: "이탈리아",
-    country_jpn: "일본",
-    country_kor: "대한민국",
-    country_cri: "코스타리카",
-    country_mex: "멕시코",
-    country_nga: "나이지리아",
-    country_usa: "미국",
-    example_tag: "(예시)",
-    hero_eyebrow: "체계적 나라야마 지수 온도계",
-    n_cta: "세대표 전체 보기",
-    n_foot_ainu: "연구와 방법론: AINU.Systems →",
-    n_foot_desc: "체계적 나라야마 지수의 공개 관측소.",
-    n_hero_sub: "N* 지수는 12개국이 세대를 재생산하는 능력을 간단하게 보여 줍니다. 공식 자료에서 얻은 관측값이며 분기마다 갱신합니다.",
-    n_hero_title: "각 사회는 세대 재생산의 척도에서 어디에 있을까요?",
-    n_l1: "N*는 연령 피라미드의 아랫부분과 윗부분, 출생과 사망, 그리고 오늘의 출산력과 이전 세대의 출산력을 비교합니다.",
-    n_l2: "0.90 미만이면 재생산이 부족하고, 0.90~1.40은 균형이며, 1.40을 넘으면 과잉입니다.",
-    n_l3: "관측값(UN WPP 2024)이며 조정이 없고, 구간은 아직 잠정적입니다.",
-    n_l4: "<strong>갱신이 불충분하면</strong> 뒤따르는 세대가 점점 작아집니다. 부양하는 사람의 부담과 연금에 대한 압력이 커지고, 더 많은 사람을 위해 만든 구조가 더 적은 사람을 섬기며 경제가 역류합니다. 과부하가 다음 세대의 형성을 줄이므로 이 과정은 스스로를 강화하며, 지식·문화·기억의 전승이 약해집니다.",
-    n_read: "N* 읽는 법",
-    p1_l1: "체계적 나라야마 지수를 이탈리아 사례에 적용합니다: TFR 1.21, N* 0.61, PEC 구간.",
-    p1_l2: "숲의 확장을 세대 재생산 상실의 영토적 표지로 제안합니다.",
-    p1_l3: "IVAT와 능동적 글로컬화를 반전 수단으로 제안합니다.",
-    p1_note: "PDF는 개정 중이며, 2판에는 AINU의 현재 값이 반영됩니다.",
-    p3_metodo: "방법(논리·수학 기초): <a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">페이지 보기</a>",
-    p3_academia_note: "Academia.edu에서도 확인 가능: <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    p3_doi_note: "전문(영어판) DOI, Zenodo: <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
-    p3_l1: "추가 아동 한 명은 코스타리카, 한국, 이탈리아에서 연간 0.19~0.31개의 총 일자리를 뒷받침합니다(수요 상한).",
-    p3_l2: "비용은 주로 부모에게 돌아갑니다. 코스타리카에서는 민간 이전이 0~22세 소비의 61%를 충당합니다.",
-    p3_l3: "탐색적이고 조건부인 연구이며, N*는 증거가 아니라 출발점입니다.",
-    p3_row_abr: "요약본 (PDF):",
-    p3_row_art: "일반 독자용 글 (PDF):",
-    p3_row_full: "전문 (PDF):",
-    p2_l1: "사회는 현존 세대의 수명을 늘리는 동안 다음 세대를 낳을 능력을 잃어 갑니다.",
-    p2_l2: "지속가능한 사회적 재생산 단위(URSS)를 소개합니다.",
-    p2_l3: "N*를 확정된 척도가 아니라 검증 가능한 측정 가설로 제안합니다.",
-    paper2_academia_note: "Academia.edu에서도 확인 가능: <a href=\"https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_academia_note: "Academia.edu에서도 확인 가능: <a href=\"https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_doi_note: "ResearchGate: <a href=\"https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX\" target=\"_blank\" rel=\"noopener\">EN</a> · 포르투갈어 원본 DOI: <a href=\"https://doi.org/10.13140/RG.2.2.16911.55206\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.16911.55206</a>",
-    paper_floresta_doi_note: "포르투갈어 원본 DOI: <a href=\"https://doi.org/10.13140/RG.2.2.29067.25122\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.29067.25122</a>",
-    paper_read_en: "Read in English (PDF)",
-    paper_read_pt: "Ler em Português (PDF)",
-    papers_title: "출판물",
-    review_invite: "해당 언어 번역을 검수하거나 방법론에 대해 비평하고 싶으신가요? 다음 주소로 연락해 주세요: <a href=\"mailto:narayama.live@gmail.com\">narayama.live@gmail.com</a>",
-    snapshot_obs: "관측값(N*_Obs)으로, 공식 자료에서 조정 없이 산출했습니다. 구간은 잠정적입니다(F4 검정).",
-    snapshot_title: "지금 12개국의 현황",
-    wake_note: "앱은 무료 서버에서 실행됩니다. 처음 접속하면 깨어나는 데 30~60초가 걸릴 수 있습니다.",
-    zone_pea: "균형",
-    zone_pec: "나라야마 붕괴 (PEC)",
-    zone_peec: "포화",
-    zone_ta: "가속 긴장",
-    zone_tp: "인구 긴장",
-  },
-  it: {
-    reg_n: "N*: dati 2024 (ONU, WPP 2024) · aggiornato il 25/12/2026 ·", // REGN
-    reg_n_csv: "scarica i dati (CSV)", // REGN
-    reg_n_todos: "Tutti i 30 paesi", // REGN
-    nov_ultima: "Ultimo aggiornamento: 03/12/2026", // NOV
-    nov_novo: "Novità:", // NOV
-    nov_lista: "<li>Pubblicazioni: Paper 3, «The job that will be born».</li><li>Rinnovamento insufficiente («Come leggere l'N*») e, nell'app, «lo stock non è il flusso».</li>", // NOV
-    ai_translation_note: "Traduzioni realizzate con IA, non ancora riviste da madrelingua; in caso di dubbio fa fede il testo in portoghese.",
-    country_arg: "Argentina",
-    country_bra: "Brasile",
-    country_chn: "Cina",
-    country_fra: "Francia",
-    country_ind: "India",
-    country_ita: "Italia",
-    country_jpn: "Giappone",
-    country_kor: "Corea del Sud",
-    country_cri: "Costa Rica",
-    country_mex: "Messico",
-    country_nga: "Nigeria",
-    country_usa: "Stati Uniti",
-    example_tag: "(esempio)",
-    hero_eyebrow: "Termometro dell'Indice di Narayama Sistemico",
-    n_cta: "Vedi la Tabella Generazionale completa",
-    n_foot_ainu: "Ricerca e metodologia: AINU.Systems →",
-    n_foot_desc: "Osservatorio pubblico dell'Indice di Narayama Sistemico.",
-    n_hero_sub: "L'indice N* mostra, in modo semplice, la capacità di 12 paesi di rinnovare le proprie generazioni. Valori osservati da fonti ufficiali, aggiornati ogni trimestre.",
-    n_hero_title: "Dove si colloca ogni società sulla scala del rinnovamento generazionale?",
-    n_l1: "L'N* confronta la base e il vertice della piramide per età, le nascite e i decessi, e la fecondità di oggi con quella della generazione precedente.",
-    n_l2: "Sotto 0,90 il rinnovamento è insufficiente; tra 0,90 e 1,40 c'è equilibrio; sopra 1,40 c'è eccesso.",
-    n_l3: "Valori osservati (UN WPP 2024), senza aggiustamenti; le zone sono ancora provvisorie.",
-    n_l4: "<strong>Quando il rinnovamento è insufficiente</strong>, le generazioni successive sono più piccole: crescono il carico su chi sostiene e la pressione sulle pensioni; l'economia rifluisce, con strutture pensate per più persone che ne servono meno; il processo si autoalimenta, perché il sovraccarico riduce la formazione delle generazioni successive; e si indebolisce la trasmissione di conoscenza, cultura e memoria.",
-    n_read: "Come leggere l'N*",
-    p1_l1: "Applica l'Indice di Narayama Sistemico al caso italiano: TFR 1,21, N* 0,61, zona PEC.",
-    p1_l2: "Propone l'espansione del bosco come segno territoriale della perdita di riproduzione generazionale.",
-    p1_l3: "Propone IVAT e glocalizzazione attiva come inversione.",
-    p1_note: "Il PDF è in revisione: la versione 2 riporterà i valori attuali dell'AINU.",
-    p3_metodo: "Metodo (base logica e matematica): <a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">leggi la pagina</a>",
-    p3_academia_note: "Disponibile anche su Academia.edu: <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    p3_doi_note: "DOI del testo integrale (versione inglese, Zenodo): <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
-    p3_l1: "Ogni figlio in più sostiene da 0,19 a 0,31 posti di lavoro lordi all’anno (tetto di domanda) in Costa Rica, Corea del Sud e Italia.",
-    p3_l2: "Il costo ricade soprattutto sui genitori: in Costa Rica i trasferimenti privati finanziano il 61% dei consumi delle persone da 0 a 22 anni.",
-    p3_l3: "Studio esplorativo e condizionale; l’N* è il punto di partenza, non la prova.",
-    p3_row_abr: "Versione ridotta (PDF):",
-    p3_row_art: "Articolo divulgativo (PDF):",
-    p3_row_full: "Testo integrale (PDF):",
-    p2_l1: "Le società prolungano la vita delle generazioni esistenti mentre perdono la capacità di produrre la successiva.",
-    p2_l2: "Introduce l'Unità di Riproduzione Sociale Sostenibile (URSS).",
-    p2_l3: "Propone l'N* come ipotesi di misurazione verificabile, non come misura definitiva.",
-    paper2_academia_note: "Disponibile anche su Academia.edu: <a href=\"https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_academia_note: "Disponibile anche su Academia.edu: <a href=\"https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_doi_note: "ResearchGate: <a href=\"https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX\" target=\"_blank\" rel=\"noopener\">EN</a> · DOI della versione originale in portoghese: <a href=\"https://doi.org/10.13140/RG.2.2.16911.55206\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.16911.55206</a>",
-    paper_floresta_doi_note: "DOI della versione originale in portoghese: <a href=\"https://doi.org/10.13140/RG.2.2.29067.25122\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.29067.25122</a>",
-    paper_read_en: "Read in English (PDF)",
-    paper_read_pt: "Ler em Português (PDF)",
-    papers_title: "Pubblicazioni",
-    review_invite: "Vuoi rivedere la traduzione nella tua lingua o criticare il metodo? Scrivi a <a href=\"mailto:narayama.live@gmail.com\">narayama.live@gmail.com</a>.",
-    snapshot_obs: "Valori osservati (N*_Obs), calcolati da fonti ufficiali senza aggiustamenti. Zone provvisorie (test F4).",
-    snapshot_title: "Dove si trovano ora i 12 paesi",
-    wake_note: "L'app gira su un server gratuito: alla prima visita può impiegare 30–60 s a riattivarsi.",
-    zone_pea: "Equilibrio",
-    zone_pec: "Collasso di Narayama (PEC)",
-    zone_peec: "Saturazione",
-    zone_ta: "Tensione Accelerata",
-    zone_tp: "Tensione Demografica",
-  },
-  zh: {
-    reg_n: "N*：2024年数据（联合国，WPP 2024）· 2026年12月25日更新 ·", // REGN
-    reg_n_csv: "下载数据（CSV）", // REGN
-    reg_n_todos: "全部30个国家", // REGN
-    nov_ultima: "最近更新：2026年12月3日", // NOV
-    nov_novo: "新增：", // NOV
-    nov_lista: "<li>出版物：Paper 3《The job that will be born》。</li><li>更新不足（“如何解读N*”），以及应用内的“存量不是流量”。</li>", // NOV
-    ai_translation_note: "译文由人工智能生成，尚未经母语者审校；如有疑义，以葡萄牙语原文为准。",
-    country_arg: "阿根廷",
-    country_bra: "巴西",
-    country_chn: "中国",
-    country_fra: "法国",
-    country_ind: "印度",
-    country_ita: "意大利",
-    country_jpn: "日本",
-    country_kor: "韩国",
-    country_cri: "哥斯达黎加",
-    country_mex: "墨西哥",
-    country_nga: "尼日利亚",
-    country_usa: "美国",
-    example_tag: "(示例)",
-    hero_eyebrow: "系统性楢山指数温度计",
-    n_cta: "查看完整的世代表",
-    n_foot_ainu: "研究与方法：AINU.Systems →",
-    n_foot_desc: "系统性纳拉亚马指数公共观测站。",
-    n_hero_sub: "N*指数以简明的方式呈现12个国家更新自身世代的能力。数据为来自官方来源的观测值，每季度更新。",
-    n_hero_title: "每个社会处在代际更替这把标尺的哪个位置？",
-    n_l1: "N*比较年龄金字塔的底部与顶部、出生与死亡，以及当今生育率与上一代生育率。",
-    n_l2: "低于0.90表示更替不足；0.90至1.40之间为平衡；高于1.40则为过剩。",
-    n_l3: "观测值（UN WPP 2024），未作调整；区间仍为暂定。",
-    n_l4: "<strong>当更新不足时</strong>,后续各代人数更少:供养者的负担和养老金压力上升;经济回落,为更多人口建设的结构服务更少的人;这一过程自我强化,因为过重负担减少了下一代的培养;知识、文化和记忆的传承随之减弱。",
-    n_read: "如何解读N*",
-    p1_l1: "将系统性纳拉亚马指数应用于意大利：TFR 1.21，N* 0.61，PEC区。",
-    p1_l2: "提出以森林扩张作为代际再生产丧失的地域标记。",
-    p1_l3: "提出以IVAT和主动全球在地化来扭转。",
-    p1_note: "PDF正在修订：第2版将采用AINU当前的数值。",
-    p3_metodo: "方法（逻辑与数学基础）：<a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">阅读页面</a>",
-    p3_academia_note: "也可在 Academia.edu 上查看：<a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    p3_doi_note: "全文（英文版）DOI，Zenodo：<a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
-    p3_l1: "在哥斯达黎加、韩国和意大利，每增加一个孩子每年可支撑0.19至0.31个总就业岗位（需求上限）。",
-    p3_l2: "成本主要落在父母身上：在哥斯达黎加，私人转移支付承担了0至22岁人群消费的61%。",
-    p3_l3: "这是探索性、有条件的研究；N*是出发点，而非证据。",
-    p3_row_abr: "精简版（PDF）：",
-    p3_row_art: "科普文章（PDF）：",
-    p3_row_full: "全文（PDF）：",
-    p2_l1: "社会延长了现有世代的寿命，却在丧失产生下一代的能力。",
-    p2_l2: "提出可持续社会再生产单元（URSS）。",
-    p2_l3: "将N*作为可检验的测量假设提出，而非定论性的度量。",
-    paper2_academia_note: "也可在 Academia.edu 上查看：<a href=\"https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_academia_note: "也可在 Academia.edu 上查看：<a href=\"https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_doi_note: "ResearchGate: <a href=\"https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX\" target=\"_blank\" rel=\"noopener\">EN</a> · 葡萄牙语原版 DOI：<a href=\"https://doi.org/10.13140/RG.2.2.16911.55206\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.16911.55206</a>",
-    paper_floresta_doi_note: "葡萄牙语原版 DOI：<a href=\"https://doi.org/10.13140/RG.2.2.29067.25122\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.29067.25122</a>",
-    paper_read_en: "Read in English (PDF)",
-    paper_read_pt: "Ler em Português (PDF)",
-    papers_title: "出版物",
-    review_invite: "愿意审校您所用语言的译文，或对方法提出批评吗？请写信至 <a href=\"mailto:narayama.live@gmail.com\">narayama.live@gmail.com</a>。",
-    snapshot_obs: "观测值（N*_Obs），依据官方来源计算，未作调整。区间为暂定（F4检验）。",
-    snapshot_title: "这12个国家目前所处的位置",
-    wake_note: "该应用运行在免费服务器上，首次访问时可能需要 30–60 秒才能唤醒。",
-    zone_pea: "均衡",
-    zone_pec: "楢山崩溃 (PEC)",
-    zone_peec: "过饱和",
-    zone_ta: "加速紧张",
-    zone_tp: "人口紧张",
-  },
-  ja: {
-    reg_n: "N*：2024年データ（国連、WPP 2024）· 2026年12月25日更新 ·", // REGN
-    reg_n_csv: "データをダウンロード（CSV）", // REGN
-    reg_n_todos: "全30か国", // REGN
-    nov_ultima: "最終更新：2026年12月3日", // NOV
-    nov_novo: "新着：", // NOV
-    nov_lista: "<li>出版物：Paper 3「The job that will be born」。</li><li>不十分な更新（「N*の読み方」）と、アプリ内の「ストックはフローではない」。</li>", // NOV
-    ai_translation_note: "翻訳はAIによるもので、ネイティブによる校閲はまだ行われていません。疑義がある場合はポルトガル語の原文が優先されます。",
-    country_arg: "アルゼンチン",
-    country_bra: "ブラジル",
-    country_chn: "中国",
-    country_fra: "フランス",
-    country_ind: "インド",
-    country_ita: "イタリア",
-    country_jpn: "日本",
-    country_kor: "韓国",
-    country_cri: "コスタリカ",
-    country_mex: "メキシコ",
-    country_nga: "ナイジェリア",
-    country_usa: "アメリカ合衆国",
-    example_tag: "(例)",
-    hero_eyebrow: "システミック・ナラヤマ指数の温度計",
-    n_cta: "世代表の全体を見る",
-    n_foot_ainu: "研究と方法論：AINU.Systems →",
-    n_foot_desc: "体系的ナラヤマ指数の公開オブザーバトリー。",
-    n_hero_sub: "N*指数は、12か国が世代を更新する力をわかりやすく示します。公的資料に基づく観測値で、四半期ごとに更新します。",
-    n_hero_title: "それぞれの社会は、世代交代の尺度のどこにいるのでしょうか。",
-    n_l1: "N*は、年齢ピラミッドの底辺と頂点、出生と死亡、そして現在の出生力と前の世代の出生力を比べます。",
-    n_l2: "0.90未満は世代交代が不足、0.90〜1.40は均衡、1.40を超えると過剰です。",
-    n_l3: "観測値（UN WPP 2024）で調整はなく、ゾーンはまだ暫定です。",
-    n_l4: "<strong>更新が不十分なとき</strong>、後に続く世代は小さくなります。支える側の負担と年金への圧力が増し、より多くの人のための仕組みがより少ない人に向けられて経済は逆流します。過重負担が次の世代の形成を減らすため、この過程は自らを強め、知識・文化・記憶の継承は弱まります。",
-    n_read: "N*の読み方",
-    p1_l1: "体系的ナラヤマ指数をイタリアに適用します：TFR 1.21、N* 0.61、PECゾーン。",
-    p1_l2: "森林の拡大を、世代的再生産の喪失を示す地域的な痕跡として提示します。",
-    p1_l3: "IVATと能動的なグローカル化を逆転の手段として提案します。",
-    p1_note: "PDFは改訂中で、第2版にはAINUの現在の値を反映します。",
-    p3_metodo: "方法（論理と数学の基礎）：<a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">ページを読む</a>",
-    p3_academia_note: "Academia.eduでも公開中：<a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    p3_doi_note: "全文（英語版）のDOI、Zenodo：<a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
-    p3_l1: "子どもが1人増えるごとに、コスタリカ・韓国・イタリアで年間0.19〜0.31件の総雇用が支えられます（需要の上限）。",
-    p3_l2: "費用は主に親にかかります。コスタリカでは、民間移転が0〜22歳の消費の61%を賄っています。",
-    p3_l3: "探索的で条件付きの研究であり、N*は証拠ではなく出発点です。",
-    p3_row_abr: "要約版（PDF）：",
-    p3_row_art: "一般向け記事（PDF）：",
-    p3_row_full: "全文（PDF）：",
-    p2_l1: "社会は現存世代の寿命を延ばす一方で、次の世代を生み出す力を失っています。",
-    p2_l2: "持続可能な社会的再生産単位（URSS）を提示します。",
-    p2_l3: "N*を最終的な尺度ではなく、検証可能な測定仮説として提案します。",
-    paper2_academia_note: "Academia.eduでも公開中：<a href=\"https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_academia_note: "Academia.eduでも公開中：<a href=\"https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_doi_note: "ResearchGate: <a href=\"https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX\" target=\"_blank\" rel=\"noopener\">EN</a> · ポルトガル語原版のDOI：<a href=\"https://doi.org/10.13140/RG.2.2.16911.55206\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.16911.55206</a>",
-    paper_floresta_doi_note: "ポルトガル語原版のDOI：<a href=\"https://doi.org/10.13140/RG.2.2.29067.25122\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.29067.25122</a>",
-    paper_read_en: "Read in English (PDF)",
-    paper_read_pt: "Ler em Português (PDF)",
-    papers_title: "刊行物",
-    review_invite: "お使いの言語の翻訳の校閲や、手法へのご批判をいただけませんか。連絡先：<a href=\"mailto:narayama.live@gmail.com\">narayama.live@gmail.com</a>",
-    snapshot_obs: "観測値（N*_Obs）で、公的資料から調整なしで算出しています。ゾーンは暫定です（テストF4）。",
-    snapshot_title: "この12か国の現状",
-    wake_note: "このアプリは無料サーバーで動作しており、初回アクセス時は起動に30〜60秒かかることがあります。",
-    zone_pea: "均衡",
-    zone_pec: "ナラヤマ崩壊 (PEC)",
-    zone_peec: "飽和",
-    zone_ta: "加速緊張",
-    zone_tp: "人口緊張",
-  },
-  fi: {
-    reg_n: "N*: vuoden 2024 tiedot (YK, WPP 2024) · päivitetty 25.12.2026 ·", // REGN
-    reg_n_csv: "lataa tiedot (CSV)", // REGN
-    reg_n_todos: "Kaikki 30 maata", // REGN
-    nov_ultima: "Viimeksi päivitetty: 3.12.2026", // NOV
-    nov_novo: "Uutta:", // NOV
-    nov_lista: "<li>Julkaisut: Paper 3, ”The job that will be born”.</li><li>Riittämätön uusiutuminen (”Näin luet N*:ää”) ja sovelluksessa ”kanta ei ole virta”.</li>", // NOV
-    ai_translation_note: "Käännökset on tehty tekoälyllä, eikä äidinkielinen puhuja ole vielä tarkistanut niitä; epäselvissä tapauksissa portugalinkielinen teksti on ensisijainen.",
-    country_arg: "Argentiina",
-    country_bra: "Brasilia",
-    country_chn: "Kiina",
-    country_fra: "Ranska",
-    country_ind: "Intia",
-    country_ita: "Italia",
-    country_jpn: "Japani",
-    country_kor: "Etelä-Korea",
-    country_cri: "Costa Rica",
-    country_mex: "Meksiko",
-    country_nga: "Nigeria",
-    country_usa: "Yhdysvallat",
-    example_tag: "(esimerkki)",
-    hero_eyebrow: "Systeemisen Narayama-indeksin lämpömittari",
-    n_cta: "Katso koko sukupolvitaulukko",
-    n_foot_ainu: "Tutkimus ja menetelmät: AINU.Systems →",
-    n_foot_desc: "Systeemisen Narayama-indeksin julkinen observatorio.",
-    n_hero_sub: "N*-indeksi näyttää yksinkertaisesti, kuinka hyvin 12 maata kykenee uusiutumaan sukupolvelta toiselle. Havaittuja arvoja virallisista lähteistä, päivitetään neljännesvuosittain.",
-    n_hero_title: "Missä kohtaa kukin yhteiskunta on sukupolvien uusiutumisen asteikolla?",
-    n_l1: "N* vertaa ikäpyramidin tyveä ja huippua, syntyneitä ja kuolleita sekä nykyistä hedelmällisyyttä edellisen sukupolven hedelmällisyyteen.",
-    n_l2: "Alle 0,90 uusiutuminen on riittämätöntä; 0,90–1,40 on tasapaino; yli 1,40 on liikaa.",
-    n_l3: "Havaittuja arvoja (UN WPP 2024) ilman oikaisuja; vyöhykkeet ovat vielä alustavia.",
-    n_l4: "<strong>Kun uusiutuminen on riittämätöntä</strong>, peräkkäiset sukupolvet pienenevät: elättäjien taakka ja eläkkeisiin kohdistuva paine kasvavat; talous virtaa taaksepäin, kun suuremmalle väkimäärälle tehdyt rakenteet palvelevat harvempia; kierre vahvistaa itseään, koska ylikuormitus vähentää seuraavien sukupolvien kasvattamista; ja tiedon, kulttuurin ja muistin välittyminen heikkenee.",
-    n_read: "Näin luet N*:ää",
-    p1_l1: "Soveltaa systeemistä Narayama-indeksiä Italiaan: TFR 1,21, N* 0,61, PEC-vyöhyke.",
-    p1_l2: "Ehdottaa metsän laajenemista sukupolvien uusintamisen menetyksen alueellisena merkkinä.",
-    p1_l3: "Ehdottaa IVATia ja aktiivista glokalisaatiota käänteen keinoksi.",
-    p1_note: "PDF on tarkistettavana: versio 2 sisältää AINUn nykyiset arvot.",
-    p3_metodo: "Menetelmä (looginen ja matemaattinen perusta): <a href=\"https://ainu.systems/metodo-paper3/?lang=en\" target=\"_blank\" rel=\"noopener\">lue sivu</a>",
-    p3_academia_note: "Saatavilla myös Academia.edu:ssa: <a href=\"https://www.academia.edu/180953467/O_emprego_que_nascer%C3%A1_ciclo_geracional_URSS_e_retorno_do_investimento_parental_em_Costa_Rica_Coreia_do_Sul_e_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/180953030/The_job_that_will_be_born_generational_cycle_URSS_and_return_on_parental_investment_in_Costa_Rica_South_Korea_and_Italy\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    p3_doi_note: "Koko tekstin (englanninkielinen versio) DOI, Zenodo: <a href=\"https://doi.org/10.5281/zenodo.24326808\" target=\"_blank\" rel=\"noopener\">10.5281/zenodo.24326808</a>",
-    p3_l1: "Jokainen lisälapsi tukee 0,19–0,31 bruttotyöpaikkaa vuodessa (kysynnän yläraja) Costa Ricassa, Etelä-Koreassa ja Italiassa.",
-    p3_l2: "Kustannus lankeaa pääosin vanhemmille: Costa Ricassa yksityiset tulonsiirrot rahoittavat 61 % 0–22-vuotiaiden kulutuksesta.",
-    p3_l3: "Tutkimus on kokeileva ja ehdollinen; N* on lähtökohta, ei todiste.",
-    p3_row_abr: "Tiivistetty versio (PDF):",
-    p3_row_art: "Yleistajuinen artikkeli (PDF):",
-    p3_row_full: "Koko teksti (PDF):",
-    p2_l1: "Yhteiskunnat pidentävät nykyisten sukupolvien elinikää mutta menettävät kyvyn tuottaa seuraava.",
-    p2_l2: "Esittelee kestävän sosiaalisen uusintamisen yksikön (URSS).",
-    p2_l3: "Ehdottaa N*:ää testattavaksi mittaushypoteesiksi, ei lopulliseksi mittariksi.",
-    paper2_academia_note: "Saatavilla myös Academia.edu:ssa: <a href=\"https://www.academia.edu/178217203/POR_QUE_%C3%8DNDICE_NARAYAMA_Extens%C3%A3o_da_vida_e_redu%C3%A7%C3%A3o_do_potencial_geracional_custos_da_reprodu%C3%A7%C3%A3o_social_e_a_necessidade_de_uma_nova_m%C3%A9trica_demogr%C3%A1fica\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/178217509/WHY_THE_NARAYAMA_INDEX_Life_Extension_and_the_Reduction_of_Generational_Potential_Costs_of_Social_Reproduction_and_the_Need_for_a_New_Demographic_Metric\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_academia_note: "Saatavilla myös Academia.edu:ssa: <a href=\"https://www.academia.edu/172714304/Glocaliza%C3%A7%C3%A3o_Destru%C3%ADda_Reprodu%C3%A7%C3%A3o_Geracional_Colapsada_A_Floresta_como_L%C3%A1pide_Demogr%C3%A1fica_nas_Cidades_Pequenas_e_M%C3%A9dias_da_It%C3%A1lia\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.academia.edu/172714222/Glocalization_Collapse_and_Generational_Reproduction_Failure_in_Small_and_Medium_Italian_Cities_The_Narayama_Systemic_and_the_Forest_as_Demographic_Tombstone\" target=\"_blank\" rel=\"noopener\">EN</a>",
-    paper_doi_note: "ResearchGate: <a href=\"https://www.researchgate.net/publication/415288735_POR_QUE_O_INDICE_NARAYAMA\" target=\"_blank\" rel=\"noopener\">PT</a> · <a href=\"https://www.researchgate.net/publication/415288500_WHY_THE_NARAYAMA_INDEX\" target=\"_blank\" rel=\"noopener\">EN</a> · Alkuperäisen portugalinkielisen version DOI: <a href=\"https://doi.org/10.13140/RG.2.2.16911.55206\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.16911.55206</a>",
-    paper_floresta_doi_note: "Alkuperäisen portugalinkielisen version DOI: <a href=\"https://doi.org/10.13140/RG.2.2.29067.25122\" target=\"_blank\" rel=\"noopener\">10.13140/RG.2.2.29067.25122</a>",
-    paper_read_en: "Read in English (PDF)",
-    paper_read_pt: "Ler em Português (PDF)",
-    papers_title: "Julkaisut",
-    review_invite: "Haluatko tarkistaa oman kielesi käännöksen tai kritisoida menetelmää? Kirjoita osoitteeseen <a href=\"mailto:narayama.live@gmail.com\">narayama.live@gmail.com</a>.",
-    snapshot_obs: "Havaitut arvot (N*_Obs), laskettu virallisista lähteistä ilman oikaisuja. Vyöhykkeet ovat alustavia (testi F4).",
-    snapshot_title: "Missä nämä 12 maata ovat nyt",
-    wake_note: "Sovellus toimii ilmaisella palvelimella: ensimmäisellä käynnillä sen herääminen voi kestää 30–60 s.",
-    zone_pea: "Tasapaino",
-    zone_pec: "Narayama-romahdus (PEC)",
-    zone_peec: "Kyllästymä",
-    zone_ta: "Kiihtyvä jännite",
-    zone_tp: "Väestöjännite",
-  },
-};
+const L={"id":"pt","loc":"pt-BR","cjk":false,"u":["bilhão","bilhões","milhão","milhões","mil"],"e":[" bi"," mi"," mil"],"hab":[" de habitantes"," habitantes"],"nomes":{"COD":"República Democrática do Congo","SAU":"Arábia Saudita","ETH":"Etiópia","NGA":"Nigéria","EGY":"Egito","PRY":"Paraguai","MEX":"México","ZAF":"África do Sul","IRN":"Irã","MAR":"Marrocos","VNM":"Vietnã","IDN":"Indonésia","IND":"Índia","BRA":"Brasil","AUS":"Austrália","CRI":"Costa Rica","ARG":"Argentina","USA":"Estados Unidos","RUS":"Rússia","CHL":"Chile","GBR":"Reino Unido","SWE":"Suécia","FRA":"França","DEU":"Alemanha","CHN":"China","POL":"Polônia","THA":"Tailândia","ITA":"Itália","JPN":"Japão","KOR":"Coreia do Sul"},"gent":{"BRA":"brasileira","KOR":"coreana","JPN":"japonesa","ITA":"italiana","CHN":"chinesa","IND":"indiana","USA":"norte-americana","IDN":"indonésia","NGA":"nigeriana","ETH":"etíope","MEX":"mexicana","EGY":"egípcia","COD":"congolesa","IRN":"iraniana","ZAF":"sul-africana","MAR":"marroquina","SAU":"saudita","PRY":"paraguaia","VNM":"vietnamita","RUS":"russa","GBR":"britânica","FRA":"francesa","ARG":"argentina","AUS":"australiana","CHL":"chilena","SWE":"sueca","CRI":"costa-riquenha","DEU":"alemã","POL":"polonesa","THA":"tailandesa"},"t":{"t_all":"A população, de 1800 a 2250","s_all":"O planeta, a soma dos 30 países e cada um deles. A cor de cada linha muda com a zona do N*. Toque em uma linha para abrir o país.","t_p":"{p}: população e N*, de 1800 a 2250","s_p":"A linha grossa é a população, na cor da zona do N* em cada período. A linha fina é o N*.","fut":"Tendência mantida","pre":"Antes da série do N* (1990)","plan":"Planeta","s30":"Soma dos 30","se_c":"2,1 em {n} anos","se_l":"Soma dos 30, SE 2,1 em {n} anos","lg_a":"SE a soma dos 30 volta a 2,1 filhos por mulher em {n} anos ({k})","lg_p":"SE volta a 2,1 filhos por mulher em {n} anos ({k})","lg_n":"N* (escala no eixo de 2024)","d_pl":"planeta {x}","d_30":"soma dos 30 {x}","d_a":"SE 2,1 em 25 anos, {x}","d_b":"em 50 anos, {x}","ext":"Ano da extinção civilizacional: {a}","ext_t":"Hipotética constatação, se a sociedade {g} mantiver a tendência de queda da taxa de fertilidade por mulher, sistematicamente, ano após ano. Extinção civilizacional: quando o total de crianças é inferior a 10% do total de idosos.","ida":" {p}: crianças, até {d} anos; idosos, {i} anos ou mais, as idades do N* do país; em 2024, {r} crianças para cada 100 idosos.","teto":" {p}: teto de {x}, atingido em {a}.","fxp":"N* nesta zona: {x}","t3_s":"{p}, cálculo do AINU.Systems: a volta começa em {a}, com o N* abaixo de 0,71 (Colapso de Narayama). A fertilidade chega a 2,1 filhos por mulher em 25 anos e permanece.","d3":"{a}: com 2,1 filhos, {x}, N* {n} ({z}); tendência mantida, {y}, N* {m} ({w})","m100":"menos de 100","tend":"tendência","cen":"cenário"},"d":{"zn":{"PEEC":"Saturação por Excesso de Contingente","TP":"Tensão Populacional","PEA":"Ponto de Equilíbrio Autossustentável","TA":"Tensão Acelerada","PEC":"Colapso de Narayama"},"fx":{"PEC":"abaixo de 0,71","TA":"0,71 a 0,90","PEA":"0,90 a 1,40","TP":"1,40 a 2,00","PEEC":"2,00 ou mais"},"cel":{"ARG":["Argentina (54)","1,25","+","Atual: 46mi","2074: 32mi → 41mi","#cfe2ff","Ponto de Equilíbrio Autossustentável"],"AUS":["Austrália (61)","1,33","+","Atual: 27mi","2074: 21mi → 25mi","#cfe2ff","Ponto de Equilíbrio Autossustentável"],"BRA":["Brasil (55)","1,43","+","Atual: 212mi","2074: 154mi → 182mi","#fff3cd","Tensão Populacional"],"CHL":["Chile (56)","0,98","+","Atual: 20mi","2074: 12mi → 17mi","#cfe2ff","Ponto de Equilíbrio Autossustentável"],"CHN":["China (86)","0,74","+","Atual: 1419mi","2074: 611mi → 1028mi","#ffdba8","Tensão Acelerada"],"COD":["República Democrática do Congo (243)","4,58","s/d","Atual: 109mi","2074: 344mi → 344mi","#ffd60a","Saturação por Excesso de Contingente"],"CRI":["Costa Rica (506)","1,32","+","Atual: 5mi","2074: 3mi → 4mi","#cfe2ff","Ponto de Equilíbrio Autossustentável"],"DEU":["Alemanha (49)","0,77","-","Atual: 85mi","2074: 47mi → 62mi","#ffdba8","Tensão Acelerada"],"EGY":["Egito (20)","3,26","s/d","Atual: 117mi","2074: 117mi → 117mi","#ffd60a","Saturação por Excesso de Contingente"],"ETH":["Etiópia (251)","4,00","+","Atual: 132mi","2074: 238mi → 238mi","#ffd60a","Saturação por Excesso de Contingente"],"FRA":["França (33)","0,91","-","Atual: 67mi","2074: 46mi → 59mi","#cfe2ff","Ponto de Equilíbrio Autossustentável"],"GBR":["Reino Unido (44)","0,97","n","Atual: 69mi","2074: 46mi → 60mi","#cfe2ff","Ponto de Equilíbrio Autossustentável"],"IDN":["Indonésia (62)","1,78","+","Atual: 283mi","2074: 285mi → 291mi","#fff3cd","Tensão Populacional"],"IND":["Índia (91)","1,71","+","Atual: 1451mi","2074: 1218mi → 1422mi","#fff3cd","Tensão Populacional"],"IRN":["Irã (98)","2,05","+","Atual: 92mi","2074: 78mi → 86mi","#ffd60a","Saturação por Excesso de Contingente"],"ITA":["Itália (39)","0,61","-","Atual: 59mi","2074: 30mi → 42mi","#f5c2c7","Colapso de Narayama"],"JPN":["Japão (81)","0,54","-","Atual: 124mi","2074: 59mi → 85mi","#f5c2c7","Colapso de Narayama"],"KOR":["Coreia do Sul (82)","0,48","+","Atual: 52mi","2074: 22mi → 35mi","#f5c2c7","Colapso de Narayama"],"MAR":["Marrocos (212)","2,04","s/d","Atual: 38mi","2074: 41mi → 43mi","#ffd60a","Saturação por Excesso de Contingente"],"MEX":["México (52)","2,26","+","Atual: 131mi","2074: 120mi → 128mi","#ffd60a","Saturação por Excesso de Contingente"],"NGA":["Nigéria (234)","3,36","+","Atual: 233mi","2074: 425mi → 425mi","#ffd60a","Saturação por Excesso de Contingente"],"POL":["Polônia (48)","0,73","n","Atual: 39mi","2074: 19mi → 28mi","#ffdba8","Tensão Acelerada"],"PRY":["Paraguai (595)","2,40","+","Atual: 7mi","2074: 8mi → 8mi","#ffd60a","Saturação por Excesso de Contingente"],"RUS":["Rússia (7)","0,98","+","Atual: 145mi","2074: 70mi → 101mi","#cfe2ff","Ponto de Equilíbrio Autossustentável"],"SAU":["Arábia Saudita (966)","4,05","s/d","Atual: 34mi","2074: 33mi → 37mi","#ffd60a","Saturação por Excesso de Contingente"],"SWE":["Suécia (46)","0,96","+","Atual: 11mi","2074: 7mi → 9mi","#cfe2ff","Ponto de Equilíbrio Autossustentável"],"THA":["Tailândia (66)","0,68","+","Atual: 72mi","2074: 38mi → 56mi","#f5c2c7","Colapso de Narayama"],"USA":["Estados Unidos (1)","1,15","n","Atual: 345mi","2074: 239mi → 289mi","#cfe2ff","Ponto de Equilíbrio Autossustentável"],"VNM":["Vietnã (84)","1,79","+","Atual: 101mi","2074: 86mi → 95mi","#fff3cd","Tensão Populacional"],"ZAF":["África do Sul (27)","2,11","+","Atual: 64mi","2074: 61mi → 63mi","#ffd60a","Saturação por Excesso de Contingente"]}}},D={...DADOS,...L.d},$=i=>document.getElementById(i),v=(x,c=2)=>x.toLocaleString(L.loc,{minimumFractionDigits:c,maximumFractionDigits:c});
+for(const i in D.paises){D.paises[i].nome=L.nomes[i];D.paises[i].gent=L.gent[i]||''}
+const F=(k,o={})=>L.t[k].replace(/\{(\w+)\}/g,(_,q)=>o[q]);
+// unidades por idioma: [divisor em milhões, casas, singular (até 1,99 em pt e fr), plural]
+const cem=m=>v(Math.round(m*10000)*100,0),un=(x,c,a,b)=>v(x,c)+' '+(L.id=='en'||L.id=='fi'?b:(L.id=='pt'||L.id=='fr'?+x.toFixed(c)<2:+x.toFixed(c)==1)?a:b);
+const pop=m=>{if(m<.0001)return F('m100');if(m<.01)return cem(m);if(L.cjk)return m>=100?v(m/100)+L.u[0]:v(m*100,m>=1?0:m*100>=10?0:1)+L.u[1];const[a,A,b,B,k]=L.u;return m>=1000?un(m/1000,2,a,A):m>=100?v(m,0)+' '+B:m>=1?un(m,1,b,B):v(m*1000,0)+' '+k},zona=n=>n<D.lim.pec?'PEC':n<.9?'TA':n<1.4?'PEA':n<2?'TP':'PEEC';
 
-function setLang(lang) {
-  document.documentElement.lang = lang;
-  const t = i18n[lang] || i18n['en'];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (t[key] !== undefined) el.innerHTML = t[key];
-  });
-  document.querySelectorAll('.lang-link').forEach(el => {
-    const base = el.getAttribute('data-base');
-    el.href = base + '?lang=' + lang;
-  });
-  localStorage.setItem('narayama_lang', lang);
-}
-
-// Init
-(function() {
-  const saved = localStorage.getItem('narayama_lang');
-  const browser = navigator.language?.slice(0,2);
-  const supported = Object.keys(i18n);
-  // ?lang=en (ou outro idioma) no endereço tem prioridade sobre o idioma salvo e o do navegador
-  const pedido = new URLSearchParams(location.search).get('lang');
-  const lang = supported.includes(pedido) ? pedido
-              : supported.includes(saved) ? saved
-              : supported.includes(browser) ? browser
-              : 'pt';
-  document.getElementById('langSelect').value = lang;
-  setLang(lang);
-})();
+// Séries de população desde 1800; N*: hist (1990-2024) e tend/meta (2024-2250). Hoje (2024) = 0, marcas a cada 25 anos.
+let iso='';const ON={mundo:1,s30:1,pp:1},LZ=[[0,.5**.5,"PEC"],[.5**.5,.9,"TA"],[.9,1.4,"PEA"],[1.4,2,"TP"],[2,5,"PEEC"]],IS=Object.keys(D.paises),A0=1800,A1=2250,INK='#0D1B2A',AZ='#1B6CA8',VM='#B4412F';
+function passo(mx){const b=10**Math.floor(Math.log10(mx/4));return [1,2,2.5,5,10].map(k=>k*b).find(s=>mx/s<=5)}
+const eixo=mx=>{const p=passo(mx),r=[];for(let q=0;q<=mx*1.001;q+=p)r.push(q);return r},casas=q=>Number.isInteger(+q.toFixed(3))?0:Number.isInteger(+(q*10).toFixed(3))?1:2;
+const fpop=q=>!q?'0':L.cjk?(q>=100?v(q/100,casas(q/100))+L.u[0]:v(q*100,q*100%1>1e-6?1:0)+L.u[1]):q>=1000?v(q/1000,casas(q/1000))+L.e[0]:q>=1?v(q,casas(q))+L.e[1]:v(q*1000,0)+L.e[2];
+const E0=['fi','es','it'].includes(L.id)?66:52;
+function base(id,a0,H,R){const s=$(id),W=Math.max(280,s.clientWidth||s.parentNode.clientWidth-32);s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('height',H);const L=E0,T=18,B=42;
+ return{s,W,H,L,R,T,B,a0,x:a=>L+(a-a0)/(A1-a0)*(W-L-R),y:(q,mx)=>H-B-q/mx*(H-T-B)}}
+function eixos(b,mx){let g='';for(const q of eixo(mx))g+=`<line x1="${b.L}" x2="${b.W-b.R}" y1="${b.y(q,mx)}" y2="${b.y(q,mx)}" stroke="#D8E4EE"/><text x="${b.L-7}" y="${b.y(q,mx)+4}" text-anchor="end">${fpop(q)}</text>`;
+ const ph=b.H-b.B,px=b.x(2049)-b.x(2024),st=px>=50?1:px>=25?2:px>=16?3:4;
+ for(let a=1800;a<=2000;a+=b.W<560?100:50)if(a>=b.a0)g+=`<line x1="${b.x(a)}" x2="${b.x(a)}" y1="${ph}" y2="${ph+5}" stroke="#3D5166"/><text x="${b.x(a)}" y="${ph+19}" text-anchor="${a==b.a0?'start':'middle'}">${b.W<560&&a==2000?'':a}</text>`;
+ for(let k=0;k<=9;k++){const a=2024+25*k;g+=`<line x1="${b.x(a)}" x2="${b.x(a)}" y1="${ph}" y2="${ph+5}" stroke="#3D5166"/>`;if(k%st==0&&b.x(a)<b.W-14)g+=`<text class="${k?'':'fo'}" x="${b.x(a)}" y="${ph+19}" text-anchor="middle">${k?'+'+25*k:'0'}</text><text class="${k?'':'fo'}" x="${b.x(a)}" y="${ph+34}" text-anchor="middle">${a}</text>`}
+ return g}
+const cam=(b,f,mx,de,ate)=>{let p='';for(let a=de;a<=ate;a++)p+=(p?'L':'M')+b.x(a).toFixed(1)+' '+b.y(f(a),mx).toFixed(1);return p};
+const lin=(d,c,w,da)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${da?`stroke-dasharray="${da}"`:''}/>`;
+function zAno(p,a){if(a<1990)return null;if(a>=2024)return zona(p.tend[a-2024]);let z;for(const[h,n]of p.hist)if(h<=a)z=zona(n);return z}
+const nAno=(p,a)=>{if(a<1990)return null;if(a>=2024)return p.tend[a-2024];let q=p.hist[0];for(const h of p.hist){if(h[0]>=a){if(h[0]==a)return h[1];return q[1]+(h[1]-q[1])*(a-q[0])/(h[0]-q[0])}q=h}return q[1]};
+const trechos=p=>p._t||(p._t=(()=>{const r=[];let a=A0;while(a<A1){const z=zAno(p,a);let e=a+1;while(e<A1&&zAno(p,e)===z&&e!=2024)e++;r.push([a,e,z]);a=e}return r})());
+const pa=(p,a)=>p.pop[a-A0];
+// linha do país: contorno escuro fino e, por cima, a cor da zona do N* em cada período
+function linha(b,p,mx,w){const f=a=>pa(p,a);let g=lin(cam(b,f,mx,A0,A1),'#4A5A69',w+1.5);
+ for(const[a,e,z]of trechos(p))g+=lin(cam(b,f,mx,a,e),z?D.cor[z]:'#C3CED9',w);return g}
+const futuro=b=>`<rect x="${b.x(2024)}" y="${b.T}" width="${b.x(A1)-b.x(2024)}" height="${b.H-b.B-b.T}" fill="#F1F5F9"/><text x="${b.x(A1)-6}" y="${b.T+16}" text-anchor="end" style="font-size:${b.W<560?10.5:12}px">${F('fut')}</text>`;
+const cur=b=>`<line class="cur" y1="${b.T}" y2="${b.H-b.B}" stroke="${INK}" stroke-width="1" stroke-dasharray="2 2"/><circle class="pt" r="5" fill="${INK}" cx="-20" cy="-20"/>`;
+function ler(b,f,ini,clique){const vai=e=>{const r=b.s.getBoundingClientRect(),px=(e.clientX-r.left)*b.W/r.width,py=(e.clientY-r.top)*b.H/r.height,a=Math.min(A1,Math.max(b.a0,Math.round(b.a0+(px-b.L)/(b.W-b.L-b.R)*(A1-b.a0))));return f(a,py)};
+ const c=b.s.querySelector('.cur');b.cursor=a=>{c.setAttribute('x1',b.x(a));c.setAttribute('x2',b.x(a))};b.s.onpointermove=b.s.onpointerdown=vai;b.s.onclick=clique?e=>{const i=vai(e);if(i)clique(i)}:null;f(ini,-1)}
+const legZ=q=>q.map(z=>`<span><i style="background:${z?D.cor[z]:'#C3CED9'}"></i>${z?D.zn[z]:F('pre')}</span>`).join('');
+// SE voltarem a 2,1 filhos por mulher: A em 25 anos, B em 50 anos
+const VD='#0B7A4B',RX='#7A3EA1',SE=[['A',VD,'','25'],['B',RX,'7 4','50']],legSE=k0=>SE.map(([k,c,t,n])=>`<span><i class="l" style="color:${c};border-top-width:3px${t?';border-top-style:dashed':''}"></i>${F(k0,{n,k})}</span>`).join('');
+const seL=(b,mx,fa,fb,w)=>lin(cam(b,fa,mx,2024,A1),VD,w)+lin(cam(b,fb,mx,2024,A1),RX,w,'7 4');
+function gTodos(){const w=innerWidth<=760,b=base('g1',A0,w?430:560,14),vis=IS.filter(()=>ON.pp);
+ const mx=1.05*Math.max(1,...(ON.mundo?D.mundo:[]),...(ON.s30?D.s30:[]),...vis.flatMap(i=>D.paises[i].pop));let g=futuro(b)+eixos(b,mx)+`<line x1="${b.x(2024)}" x2="${b.x(2024)}" y1="${b.T}" y2="${b.H-b.B}" stroke="${INK}"/>`;
+ for(const i of[...vis].sort((p,q)=>D.paises[q].milhoes-D.paises[p].milhoes))g+=linha(b,D.paises[i],mx,w?2:2.8);
+ const R=(k,c,n)=>{if(!ON[k])return;const f=a=>D[k][a-A0];g+=lin(cam(b,f,mx,A0,A1),c,3)+`<text class="fo" style="fill:${c}" x="${b.x(1965)-8}" y="${b.y(f(1965),mx)-6}" text-anchor="end">${n}</text>`};R('mundo',INK,F('plan'));R('s30',AZ,F('s30'));g+=seL(b,mx,a=>D.s30a[a-2024],a=>D.s30b[a-2024],2.6);for(const[k,c,,n]of SE){const q=k=='A'?D.s30a:D.s30b;g+=`<text class="fo ha" style="fill:${c}" x="${b.x(A1)-4}" y="${k=='A'?b.y(q[w?120:140],mx)-10:b.y(q[226],mx)+18}" text-anchor="end">${F(w?'se_c':'se_l',{n})}</text>`}
+ if(ON.pp){const e=(i,a,an,dy)=>{const p=D.paises[i];g+=`<text class="fo" x="${b.x(a)}" y="${b.y(pa(p,a),mx)+dy}" text-anchor="${an}">${p.nome}</text>`};e('IND',w?2085:2060,'start',w?-22:-8);e('CHN',1975,'end',-8);e('COD',2215,'end',-8);if(!w)e('NGA',2095,'start',-7)}
+ // eixo do N* no ponto 0 (2024), com a cor de cada zona
+ {const x=b.x(2024),yn=q=>b.H-b.B-q/5*(b.H-b.T-b.B);for(const[q0,q1,z]of LZ)g+=`<rect x="${x-5}" y="${yn(q1)}" width="10" height="${yn(q0)-yn(q1)}" fill="${D.cor[z]}" stroke="${INK}"/>`;for(const q of[.71,.9,1.4,2,3,4])g+=`<text class="fo ha" x="${x+9}" y="${yn(q)+(q==.71?8:q==.9?2:4)}">${v(q,q%1?2:0)}</text>`;g+=`<text class="fo" x="${x}" y="12" text-anchor="middle">N*</text>`}
+ b.s.innerHTML=g+cur(b);
+ $('l1').innerHTML=legSE('lg_a')+(ON.pp?legZ([null,'PEEC','TP','PEA','TA','PEC']):'');
+ ler(b,(a,py)=>{b.cursor(a);let t=[];if(ON.mundo)t.push(F('d_pl',{x:pop(D.mundo[a-A0])}));if(ON.s30)t.push(F('d_30',{x:pop(D.s30[a-A0])}));if(a>2024)t.push(F('d_a',{x:pop(D.s30a[a-2024])}),F('d_b',{x:pop(D.s30b[a-2024])}));let m=null;const pt=b.s.querySelector('.pt');
+  if(ON.pp&&py>=0){let d=22;for(const i of IS){const q=Math.abs(b.y(pa(D.paises[i],a),mx)-py);if(q<d){d=q;m=i}}}
+  if(m){const p=D.paises[m],z=zAno(p,a);t.unshift(`${p.nome} ${pop(pa(p,a))}${z?` (${D.zn[z]}, N* ${v(nAno(p,a))})`:''}`);pt.setAttribute('cx',b.x(a));pt.setAttribute('cy',b.y(pa(p,a),mx))}else pt.setAttribute('cx',-20);
+  $('d1').textContent=t.length?`${a}: ${t.join('; ')}`:`${a}`;return m},2024,i=>escolher(i))}
+const LN=[0,.71,.9,1.4,2,3,4,5,6,7,8];
+const exT=p=>F('ext_t',{g:p.gent,p:p.nome});
+function gPais(p){const w=innerWidth<=760,b=base('g1',A0,w?400:500,14),cx=w?102:112,mx=Math.max(...p.pop,...p.popmeta,...p.popb)*1.04*(b.H-b.T-b.B)/(b.H-b.T-b.B-cx),ns=[];for(let a=1990;a<=A1;a++)ns.push(nAno(p,a));const mn=Math.max(1.6,...ns)*1.08,f=a=>pa(p,a);let g=futuro(b);
+ for(const[a,e,z]of trechos(p))g+=`<path d="${cam(b,f,mx,a,e)}L${b.x(e)} ${b.y(0,mx)}L${b.x(a)} ${b.y(0,mx)}Z" fill="${z?D.cor[z]:'#E8EDF2'}" opacity=".55"/>`;
+ g+=eixos(b,mx)+linha(b,p,mx,w?3.2:4)+seL(b,mx,a=>p.popmeta[a-2024],a=>p.popb[a-2024],2.6)+`<foreignObject x="${b.x(2024)+(w?6:34)}" y="${b.T+20}" width="${b.x(A1)-b.x(2024)-(w?8:42)}" height="${cx-22}"><div class="ext"><b>${F('ext',{a:p.ext})}</b>${w?"":`<span>${exT(p)}</span>`}</div></foreignObject>`+(p.ext<=A1?`<line x1="${b.x(p.ext)}" x2="${b.x(p.ext)}" y1="${b.T+cx}" y2="${b.H-b.B}" stroke="${VM}" stroke-width="2"/>`:'')+`<line x1="${b.x(2024)}" x2="${b.x(2024)}" y1="${b.T}" y2="${b.H-b.B}" stroke="${INK}" stroke-width="1.5"/><text class="fo" x="${b.x(2024)}" y="12" text-anchor="middle">N*</text>`;
+ let uy=1e9;for(const q of LN)if(q<=mn){const y=b.y(q,mn);if(uy-y<13)continue;uy=y;g+=`<line x1="${b.x(2024)-4}" x2="${b.x(2024)+4}" y1="${y}" y2="${y}" stroke="${INK}" stroke-width="1.5"/>`+(q?`<text class="fo ha" x="${b.x(2024)+8}" y="${y+4}">${v(q,q%1?2:0)}</text>`:'')}
+ const n=a=>nAno(p,a);g+=lin(cam(b,n,mn,1990,A1),INK,2);b.s.innerHTML=g+cur(b);
+ const z=new Set(trechos(p).map(t=>t[2]));$('l1').innerHTML=`<span><i class="l" style="color:${INK};border-top-width:2px"></i>${F('lg_n')}</span>`+legSE('lg_p')+legZ([null,'PEEC','TP','PEA','TA','PEC'].filter(q=>z.has(q)));
+ ler(b,a=>{b.cursor(a);const k=nAno(p,a);$('d1').textContent=`${a}: ${pop(f(a))}${k===null?'':`, N* ${v(k)}, ${D.zn[zAno(p,a)]}`}${a>2024?`; ${F('d_a',{x:pop(p.popmeta[a-2024])})}; ${F('d_b',{x:pop(p.popb[a-2024])})}`:''}`},2024)}
+function g3(p){const w=innerWidth<=760,b=base('g3',2024,w?340:380,46),pt=a=>pa(p,a),pm=a=>p.popmeta[a-2024],nt=a=>p.tend[a-2024],nm=a=>p.meta[a-2024],mx=1.08*Math.max(...p.popmeta,...p.pop.slice(224)),mn=1.08*Math.max(1.6,...p.tend,...p.meta);let g=eixos(b,mx),uy=1e9;
+ for(const q of LN)if(q<=mn){const y=b.y(q,mn);if(uy-y<13)continue;uy=y;g+=`<text class="fo" x="${b.W-b.R+6}" y="${y+4}">${v(q,q%1?2:0)}</text>`}g+=`<text class="fo" x="${b.W-b.R+6}" y="12">N*</text>`;
+ if(p.inicio>2024)g+=`<line x1="${b.x(p.inicio)}" x2="${b.x(p.inicio)}" y1="${b.T}" y2="${b.H-b.B}" stroke="${AZ}"/><text class="fo" x="${b.x(p.inicio)}" y="12" text-anchor="middle">${p.inicio}</text>`;
+ b.s.innerHTML=g+lin(cam(b,pt,mx,2024,A1),VM,3)+lin(cam(b,pm,mx,2024,A1),AZ,3)+lin(cam(b,nt,mn,2024,A1),VM,2,'2 4')+lin(cam(b,nm,mn,2024,A1),AZ,2,'2 4')+cur(b);
+ ler(b,a=>{b.cursor(a);$('d3').textContent=F('d3',{a,x:pop(pm(a)),n:v(nm(a)),z:D.zn[zona(nm(a))],y:pop(pt(a)),m:v(nt(a)),w:D.zn[zona(nt(a))]})},2074);
+ const c=(n,m)=>`<td><span class="chip" style="background:${D.cor[zona(n)]}">${v(n)}</span> ${D.zn[zona(n)]}<small>${pop(m)}${L.hab[m>=1?0:1]}</small></td>`;
+ $('tb').innerHTML=[2049,2074,2099,2199].map(a=>`<tr><td>+${a-2024}<small>${a}</small></td>${c(nm(a),pm(a))}${c(nt(a),pt(a))}</tr>`).join('')}
+function mostrar(i){iso=i;$('sel').value=i;const p=D.paises[i];$('pais').hidden=$('ese').hidden=$('volta').hidden=!p;document.querySelectorAll('[data-iso]').forEach(e=>e.classList.toggle('on',e.dataset.iso==i));
+ $('ex').hidden=!p||innerWidth>760;$('ex').textContent=p?exT(p):'';$('n1').textContent=p?F('ida',{p:p.nome,d:p.ida[0],i:p.ida[1],r:v(100*p.razao,0)})+(p.bate?F('teto',{p:p.nome,x:pop(p.teto),a:p.bate}):''):'';
+ if(!p){$('t1').textContent=F('t_all');$('t1s').textContent=F('s_all');gTodos();return}
+ $('t1').textContent=F('t_p',{p:p.nome});$('t1s').textContent=F('s_p');
+ $('cor').style.background=D.cor[p.z];$('zn').textContent=D.zn[p.z];$('nn').textContent=v(p.n);$('fx').textContent=F('fxp',{x:D.fx[p.z]});$('nome').textContent=p.nome;
+ $('ficha').href='/pais/'+p.slug+'/?lang='+L.id;$('t3').textContent=F('t3_s',{p:p.nome,a:p.inicio});gPais(p);g3(p)}
+function escolher(i){history.replaceState(null,'','#'+i);mostrar(i);$('tempo').scrollIntoView()}
+$('sel').onchange=e=>escolher(e.target.value);$('volta').onclick=()=>escolher('');
+document.querySelectorAll('[data-iso]').forEach(e=>e.onclick=q=>{q.preventDefault();escolher(e.dataset.iso)});
+// o quadrado abre com os dados completos: ao passar o mouse, ao clicar (fica aberto) ou pelo teclado
+{const cx=$('aberto'),w=$('celw');let fixa=null;const abre=e=>{const d=D.cel[e.dataset.cel];cx.style.background=d[5];cx.innerHTML=`<div class="gn">${d[0]}</div><div class="gz">${d[6]}</div><div class="gv">${d[1]} <small>(${d[2]})</small></div><div class="gl">${d[3]}</div><div class="gl">${d[4]}</div><div class="gf"><span>${F('tend')}</span><span>${F('cen')}</span></div>`;cx.hidden=false;
+ const lo=w.scrollLeft+4,hi=w.scrollLeft+w.clientWidth-cx.offsetWidth-4;cx.style.left=Math.max(lo,Math.min(hi,e.dataset.x-cx.offsetWidth/2))+'px';cx.style.top=Math.max(4,Math.min(1006-cx.offsetHeight,e.dataset.y-cx.offsetHeight/2))+'px'},fecha=()=>{fixa=null;cx.hidden=true};
+ document.querySelectorAll('.ce').forEach(e=>{e.onpointerenter=q=>{if(q.pointerType=='mouse'&&!fixa)abre(e)};e.onpointerleave=q=>{if(q.pointerType=='mouse'&&!fixa)cx.hidden=true};e.onclick=()=>{if(fixa==e)fecha();else{fixa=e;abre(e)}};e.onkeydown=q=>{if(q.key=='Enter'||q.key==' '){q.preventDefault();e.onclick()}}});
+ document.addEventListener('click',q=>{if(fixa&&!q.target.closest('.ce'))fecha()});document.addEventListener('keydown',q=>{if(q.key=='Escape')fecha()})}
+$('langSelect').onchange=e=>{const l=e.target.value;try{localStorage.setItem('narayama_lang',l)}catch(x){}location.href=(l=='pt'?'/':'/'+l+'/')+location.hash};
+const h=location.hash.slice(1).toUpperCase();mostrar(D.paises[h]?h:'');let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!=w){w=innerWidth;mostrar(iso)}});
 </script>
-
-<!-- Contador de visitas sem cookies (GoatCounter) -->
-<script data-goatcounter="https://narayama.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-</body>
-</html>
+<script data-goatcounter="https://narayama.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

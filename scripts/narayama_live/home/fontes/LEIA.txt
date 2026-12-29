@@ -1,0 +1,2 @@
+Terra aravel em hectares, 2023. FAO, via Banco Mundial (api.worldbank.org, indicador AG.LND.ARBL.HA), consultado em 29/12/2026.
+Populacao de 1800 a 1949 (e mundo nos anos 0 e 1000): Gapminder v7 (2022) e HYDE 3.3 (2023), via Our World in Data (CC BY), https://ourworldindata.org/population-sources, consultado em 29/12/2026; so os 30 paises e o mundo.

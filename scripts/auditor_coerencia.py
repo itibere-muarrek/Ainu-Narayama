@@ -48,10 +48,11 @@ def auditar(tese: str | None = None) -> list[str]:
             if pais in nome and n != virg(nome[pais]["n_estrela"]):
                 dif.append(f"{f}, {pais}: {n} × registro {virg(nome[pais]['n_estrela'])}")
     # 4. narayama.live
-    s = (RAIZ / "landing/narayama-live/index.html").read_text(encoding="utf-8")
-    for iso, n in re.findall(r'data-i18n="country_(\w+)".*?<span class="country-nstar">([^<]*)</span>', s):
-        if n != f"{P[iso.upper()]['n_estrela']:.2f}":
-            dif.append(f"narayama.live, {iso.upper()}: {n} × registro {P[iso.upper()]['n_estrela']:.2f}")
+    casa = json.loads((RAIZ / "landing/narayama-live/home/dados.js").read_text(encoding="utf-8").split("=", 1)[1].rstrip().rstrip(";"))["paises"]
+    if set(casa) != set(P): dif.append("narayama.live: a home não tem os 30 países")
+    for iso, q in casa.items():
+        if (q["n"], q["z"]) != (P[iso]["n_estrela"], P[iso]["zona_sigla"]) or q["tend"][0] != P[iso]["n_estrela"]:
+            dif.append(f"narayama.live, {iso}: {q['n']} {q['z']} × registro {P[iso]['n_estrela']} {P[iso]['zona_sigla']}")
     # 4b. páginas por país do narayama.live e página com todos
     for p in reg["paises"]:
         import unicodedata

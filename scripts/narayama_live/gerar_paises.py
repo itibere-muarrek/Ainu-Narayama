@@ -130,12 +130,9 @@ def slug(nome: str) -> str:
 
 
 def dicionario_home() -> dict:
-    s = (SITE / "index.html").read_text(encoding="utf-8"); out = {}
-    for lang in IDIOMAS:
-        a = re.search(rf"^\s*{lang}: \{{\n", s, re.M).end(); b = s.index("\n  },", a); bloco = s[a:b]; out[lang] = {}
-        for k in REUSO:
-            m = re.search(rf'^\s*{k}: ("(?:[^"\\]|\\.)*")', bloco, re.M); assert m, (lang, k); out[lang][k] = json.loads(m.group(1))
-    return out
+    """Textos comuns do site nos 9 idiomas (desde 29/12/2026, em home/textos_base.json; antes, no dicionário da home)."""
+    d = json.loads((Path(__file__).resolve().parent / "home" / "textos_base.json").read_text(encoding="utf-8"))
+    return {l: {k: d[l][k] for k in REUSO} for l in IDIOMAS}
 
 
 def data_fmt(iso: str, lang: str) -> str:

@@ -17,7 +17,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 PAGINAS = {
     "ainu-systems": RAIZ / "site_ainu" / "home_base.html",  # fonte; depois rode scripts/site_ainu/montar_site.py
-    "narayama-live": RAIZ / "landing" / "narayama-live" / "index.html",
+    # narayama.live: desde 29/12/2026 a home é gerada por scripts/narayama_live/home/montar_home.py, sem bloco de novidades
 }
 
 # data por site: cada um só muda de data quando muda de fato

@@ -1,10 +1,148 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://narayama.live/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/en/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/es/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/fr/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/it/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/zh/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/ja/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/ko/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/"/>
+  </url>
+  <url>
+    <loc>https://narayama.live/fi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://narayama.live/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://narayama.live/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://narayama.live/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://narayama.live/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://narayama.live/it/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://narayama.live/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://narayama.live/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://narayama.live/ko/"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://narayama.live/fi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://narayama.live/"/>
   </url>
   <url>
     <loc>https://narayama.live/tabela-geracional/</loc>
