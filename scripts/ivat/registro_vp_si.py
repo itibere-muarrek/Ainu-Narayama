@@ -13,7 +13,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[2]
 RAW = RAIZ / "data/ivat/raw"
 SAIDA = RAIZ / "data/ivat/registro/vp_si.csv"
-DATA = "2026-12-29"
+DATA = "2026-12-30"
 SETOR = "G2 calçados e vestuário (ISIC 13+14+15)"
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))

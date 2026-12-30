@@ -1,0 +1,95 @@
+AGENTE IVAT — LOG DE 2026-12-30 (início 15:02)
+Setor: G2 calçados e vestuário (ISIC 13+14+15)
+
+A varredura dos selecionados foi concluída em 2026-12-23. Hoje: conferência de edições novas e ampliação aos demais países.
+
+1. FONTES VERIFICADAS
+- UNIDO INDSTAT Rev. 4: "INDSTAT 2026, ISIC Revision 4", dat_ins 07 May 2026. Mesma edição. As 43 linhas do arquivo com salários da UNIDO: mesmo ano e mesmos valores. CRI 2023: produção igual, sem salários. ITA e KOR seguem em 2023 (o arquivo usa 2024, Eurostat e KOSIS); JPN: último ano com as três divisões 2014.
+- Itália, Eurostat (sbs_ovw_act, atualizada em 30/09/2026): último ano 2024; produção 89.023,41 e salários 10.949,81 milhões de euros, iguais ao arquivo.
+- Coreia, KOSIS (DT_1FS1101): anos 2020 a 2024, atualização de 10/04/2026, a mesma do arquivo. Valores do setor não comparados hoje. Busca sem resultado de 2025 para o setor.
+- Japão: a página do METI recusou o acesso (HTTP 403); por busca, nenhuma tabela por indústria posterior à de 29/07/2026 (resultados de 2024), já em uso.
+- Brasil, IBGE: PIA-Empresa (tabelas 10453 e 10457) último ano 2024 (24/06/2026); CEMPRE (tabela 9509) último ano 2024 (25/06/2026). Sem mudança.
+- Costa Rica, CEPAL COU-MIP: COU e MIP de 2022 disponíveis; 2023, 2024 e 2025 não existem (HTTP 404). Sem mudança.
+- OCDE TiVA 1.2, importações de 2024: os 425 pares dos cinco selecionados iguais ao arquivo. A versão 1.3 segue sendo a mais recente (não aplicada; ver log de 23/12).
+- Vietnã: produção OCDE TiVA 1.2 de 2024 = 125.307,919 mi US$, igual ao arquivo. Salários (NSO, Anuário Estatístico 2025) não reabertos hoje.
+- OCDE Financing SMEs Scoreboard (1.1): dados até 2025; os 594 valores do arquivo de 2019 em diante constam da base.
+- Banco Central, SGS 3698: até 11/2026 (5,6645). Sem mudança.
+- China, NBS: lista de publicações vista; a mais recente do tema é o lucro industrial de janeiro a novembro de 2026 (fora do período de dados). Receita anual de 2025 por ramo não reaberta (valores no log de 28/12). MIIT e salário (Public Eye): só busca, sem publicação nova localizada.
+
+2. MUDANÇAS NOS SELECIONADOS
+- Nenhum valor novo de VP, SI ou importações nos cinco países.
+
+3. ARQUIVOS DE DADOS ATUALIZADOS
+- Nenhum.
+
+4. PROCURADOS E NÃO OBTIDOS (n/d ou ano anterior mantido)
+- Indonésia: existe publicação mais recente que o dado em uso (2022): BPS, "Statistics of Indonesia Manufacturing Industry 2024" (30/09/2026) e a edição de 2023 (31/07/2025). O site do BPS exige verificação contra robôs; conteúdo não lido. Endereço: bps.go.id/en/publication/2026/09/30/79895164aa1ba45b89a9c16c/statistics-of-indonesia-manufacturing-industry-2024.html
+- Irã: a busca indica no data.gov.ir um documento da pesquisa de estabelecimentos industriais de 10 ou mais pessoas, 1401-1402 (o dado em uso é da UNIDO, 2021). data.gov.ir e amar.org.ir não responderam; conteúdo não lido.
+- Nigéria: NBS, rebaseamento do PIB (base 2019): as tabelas abertas trazem só o valor adicionado do setor "Textile, Apparel and Footwear"; sem produção e sem remuneração por setor. Mantido 2012.
+- Paquistão (2016), Etiópia (2011) e Malásia (2022): busca sem pesquisa mais recente com produção e salários do setor.
+- Não buscados hoje em fonte nacional: África do Sul, RD Congo, Egito, Bangladesh, Paraguai, Argentina, Camboja e Mianmar. Valem os registros anteriores.
+
+5. EUROSTAT 2024 PARA OUTROS PAÍSES (não aplicado; aguarda decisão do autor desde 23/12)
+- Lista no item 5 do log de 25/12. Polônia, Países Baixos, Bulgária, Finlândia, Noruega e Suíça: 2024 segue incompleto nas três divisões.
+
+6. SITUAÇÃO DOS PAÍSES DA AMPLIAÇÃO
+- Sem mudança em relação aos logs de 24 a 29/12.
+PARA O AUTOR DECIDIR — com VP, SI e importações, VP/SI de 2022 a 2024 e cobertura a partir da faixa dos selecionados (camadas 1 e 2):
+SAU, AUS, MEX, RUS, SWE, GBR, DEU, FRA, IDN, IND, USA.
+A camada 3 só existe para o Brasil. As colunas de referencias.csv não foram alteradas.
+
+7. CAMADAS REFEITAS
+- vp_si.csv, paridade.csv, paridade_resumo.csv e saida_territorial_BRA_G2.csv: idênticos aos de 29/12 (última rodada, com o Vietnã de 2024).
+- Planilha v3 e página restrita: não refeitas hoje.
+
+8. TESTES
+- test_registro_vp_si.py: ok
+- test_paridade_equalizacao.py: ok
+- test_saida_territorial.py: ok
+
+9. CAMADA 2 — TOTAIS POR REFERÊNCIA (sem mudança)
+ref  VP/SI   importações (mi US$)  cobertura  concorrentes com dado  arrecadação (mi US$)
+BRA  6,280    5.816,3               88,9%      10 de 11               1.247,6  (R$ 6.724,2 mi)
+CRI  5,364      627,2               90,5%       9 de 9                  162,2
+ITA  8,130   24.743,4               85,9%      22 de 23                 607,0
+JPN  5,673   31.331,7               85,9%       6 de 8                8.734,7
+KOR  8,322   18.754,3               90,0%       8 de 8                  244,1
+Outras referências ativas:
+CHL  5,010    4.423,9               90,6%       8 de 8                1.651,5
+CHN  7,896   33.328,4               89,1%      21 de 22               1.456,1
+MAR  8,581    3.167,6               90,2%      11 de 11                  13,3
+VNM  8,157   20.525,6               91,1%       5 de 5                   48,5
+
+Sem commit e sem push.
+
+10. SEGUNDA RODADA (30/12) — PDF do BPS entregue pelo autor (Indonésia 2024): LIDO E NÃO APLICADO (aguarda decisão do autor sobre a medida de salários)
+- Fonte: BPS, Statistik Industri Manufaktur Indonesia 2024 (catálogo 6103019, volume 13, 2026), empresas médias e grandes. Valores conferidos na imagem das páginas e no texto do PDF. O item 4 (Indonésia) descreve a primeira rodada.
+- Produção (tabela 4.6.1, p. 63), bilhões de rupias: têxteis 234.218,0; vestuário 247.668,9; couro e calçados 180.418,3; soma 662.305,2. Valor adicionado (preços de mercado): 366.010,8.
+- Salários (tabela 4.3.1, p. 45 e 46), trabalhadores da produção e demais, bilhões de rupias:
+  medida A, salários, horas extras e adicionais: 91.689,5; VP/SI 7,223.
+  medida B, A mais "outros" (bônus, gratificações, seguro dos trabalhadores e similares): 97.190,3; VP/SI 6,815.
+- Em uso (UNIDO, 2022): produção 749.986,3; salários 81.049,7; VP/SI 9,253.
+- Efeito calculado à parte. Indonésia como concorrente, alíquota: em uso / A / B: BRA 32,1% / 13,1% / 7,9%; JPN 38,7% / 21,5% / 16,7%; KOR 10,1% / 0% / 0%; CHL 45,9% / 30,6% / 26,5%; CHN 14,7% / 0% / 0%.
+- Arrecadação por referência (mi US$), em uso / A / B: BRA 1.247,6 / 1.222,2 / 1.215,3; JPN 8.734,7 / 8.567,0 / 8.521,1; KOR 244,1 / 172,4 / 172,4; CHL 1.651,5 / 1.643,5 / 1.641,3; CHN 1.456,1 / 1.307,6 / 1.307,6. CRI, ITA, MAR e VNM sem mudança.
+- Nenhum arquivo de dados alterado. Sem commit e sem push.
+
+11. TERCEIRA RODADA (30/12) — decisão do autor: "Aplicar a A, sem bônus" (Indonésia 2024)
+Os itens 3, 7, 8, 9 e 10 descrevem as rodadas anteriores; vale o que segue.
+- data/ivat/raw/unido_indstat4_g2.csv: linha da Indonésia, 2022 (UNIDO) -> 2024 (BPS): produção 662.305.210.341.000; salários 91.689.497.448.000; valor adicionado 366.010.847.539.000 rupias. VP/SI 9,253 -> 7,223.
+- Camadas 1, 2 e 3 refeitas. O campo "data" segue 2026-12-29, fixo no script. Scripts sem mudança.
+- Arrecadação (mi US$): BRA 1.247,6 -> 1.222,2 (R$ 6.587,1 mi); JPN 8.734,7 -> 8.567,0; KOR 244,1 -> 172,4; CHL 1.651,5 -> 1.643,5; CHN 1.456,1 -> 1.307,6. CRI 162,2, ITA 607,0, MAR 13,3 e VNM 48,5 sem mudança. Coberturas sem mudança.
+- Alíquota sobre a Indonésia: BRA 13,1%; JPN 21,5%; CHL 30,6%; KOR e CHN 0%.
+- Camada 3 (Brasil): 118 polos; equalização potencial dos polos 4.608,3 -> 4.514,4 milhões de reais.
+- Os 7 testes do IVAT e o das cadeias passaram.
+- Página restrita do IVAT não refeita; mostra os valores com a Indonésia de 2022.
+- Sem commit e sem push.
+
+12. QUARTA RODADA (30/12) — decisão do autor: "Sim, refazer" (página restrita do IVAT)
+- scripts/gerar_pagina_ivat.py: fonte da Indonésia 2024 (BPS), em português e inglês.
+- scripts/ivat/registro_vp_si.py: data do registro 2026-12-30 (o item 11 descreve a rodada anterior). Fórmulas sem mudança.
+- Camadas 1, 2 e 3 refeitas: valores iguais aos do item 11.
+- Página restrita refeita (app/ainu_systems/restritas/ivat/), com 9 referências e os valores novos. Páginas públicas sem mudança.
+- Os 7 testes do IVAT, o das cadeias e os do site passaram.
+- Sem commit e sem push: a página no ar não mudou.
+
+13. Commit e push do IVAT em 30/12, por ordem do autor ("Sim, commit e push"). As linhas "Sem commit e sem push" acima descrevem as rodadas anteriores.
