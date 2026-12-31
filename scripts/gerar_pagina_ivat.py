@@ -31,7 +31,8 @@ from src.i18n import nome_pais  # noqa: E402
 REG = RAIZ / "data" / "ivat" / "registro"
 PAGINA = RAIZ / "landing" / "ainu-systems" / "ivat"
 ARQS = ["vp_si.csv", "paridade.csv", "paridade_resumo.csv", "saida_territorial_BRA_G2.csv"]
-REFERENCIAS = ["BRA", "ITA", "JPN", "KOR", "CRI", "MAR", "CHN", "VNM", "CHL"]   # MAR, CHN e VNM liberados pelo autor em 24/12/2026; CHL em 25/12/2026
+REFERENCIAS = ["BRA", "ITA", "JPN", "KOR", "CRI", "MAR", "CHN", "VNM", "CHL",
+               "SAU", "MEX", "IDN", "IND", "AUS", "USA", "RUS", "GBR", "SWE", "FRA", "DEU"]   # liberados pelo autor: MAR, CHN e VNM em 24/12/2026; CHL em 25/12/2026; os onze da segunda linha em 31/12/2026
 N_POLOS = 20
 
 _spec = importlib.util.spec_from_file_location("perfis", RAIZ / "scripts" / "gerar_perfis_nta.py")
@@ -47,11 +48,11 @@ NOMES = {
     "pt": {"ESP": "Espanha", "PAK": "Paquistão", "TUN": "Tunísia", "ROU": "Romênia", "BGD": "Bangladesh", "KHM": "Camboja",
            "TWN": "Taiwan", "E_O": "Demais da Europa (agregado da OCDE)", "COL": "Colômbia", "CZE": "Tchéquia", "AUT": "Áustria",
            "BEL": "Bélgica", "BGR": "Bulgária", "CHE": "Suíça", "MMR": "Mianmar", "NLD": "Países Baixos", "PER": "Peru",
-           "PRT": "Portugal", "TUR": "Turquia", "MYS": "Malásia", "MAR": "Marrocos"},
+           "PRT": "Portugal", "TUR": "Turquia", "MYS": "Malásia", "MAR": "Marrocos", "DNK": "Dinamarca", "EST": "Estônia", "FIN": "Finlândia", "NOR": "Noruega", "HKG": "Hong Kong", "JOR": "Jordânia"},
     "en": {"ESP": "Spain", "PAK": "Pakistan", "TUN": "Tunisia", "ROU": "Romania", "BGD": "Bangladesh", "KHM": "Cambodia",
            "TWN": "Taiwan", "E_O": "Rest of Europe (OECD aggregate)", "COL": "Colombia", "CZE": "Czechia", "AUT": "Austria",
            "BEL": "Belgium", "BGR": "Bulgaria", "CHE": "Switzerland", "MMR": "Myanmar", "NLD": "Netherlands", "PER": "Peru",
-           "PRT": "Portugal", "TUR": "Türkiye", "MYS": "Malaysia", "MAR": "Morocco"},
+           "PRT": "Portugal", "TUR": "Türkiye", "MYS": "Malaysia", "MAR": "Morocco", "DNK": "Denmark", "EST": "Estonia", "FIN": "Finland", "NOR": "Norway", "HKG": "Hong Kong", "JOR": "Jordan"},
 }
 
 
@@ -80,11 +81,11 @@ def tabela(cab: list[str], linhas: list[list[str]], num_cols: set[int]) -> str:
 T = {
     "pt": {
         "titulo": "IVAT · Paridade setorial: calçados e vestuário | AINU.Systems",
-        "desc": "IVAT: razão VP/SI, índice de paridade setorial, alíquota de equalização e saída territorial do setor de calçados e vestuário (Brasil, Itália, Japão, Coreia do Sul, Costa Rica, Marrocos, China, Vietnã e Chile).",
+        "desc": "IVAT: razão VP/SI, índice de paridade setorial, alíquota de equalização e saída territorial do setor de calçados e vestuário (Brasil, Itália, Japão, Coreia do Sul, Costa Rica, Marrocos, China, Vietnã, Chile, Arábia Saudita, México, Indonésia, Índia, Austrália, Estados Unidos, Rússia, Reino Unido, Suécia, França e Alemanha).",
         "eyebrow": "IVAT · Calçados e vestuário (ISIC 13–15)",
         "h1": "IVAT: paridade setorial em calçados e vestuário",
         "lead": "O IVAT mede assimetrias setoriais de valorização do trabalho humano para devolver isonomia competitiva às cidades do interior, do campo e às pequenas e médias empresas. É o equilibrador do corpo da sustentabilidade geracional e da glocalização. A automação é imputada apenas indústria por indústria.",
-        "esc": "Escalas. O IVAT opera setor por setor (país × país). A automação é imputada indústria por indústria (CNPJ × CNPJ). Países iniciais: Brasil, Itália, Japão, Coreia do Sul e Costa Rica. Países incluídos em 24/12/2026: Marrocos, China e Vietnã. País incluído em 25/12/2026: Chile. Setor piloto: calçados e vestuário.",
+        "esc": "Escalas. O IVAT opera setor por setor (país × país). A automação é imputada indústria por indústria (CNPJ × CNPJ). Países iniciais: Brasil, Itália, Japão, Coreia do Sul e Costa Rica. Países incluídos em 24/12/2026: Marrocos, China e Vietnã. País incluído em 25/12/2026: Chile. Países incluídos em 31/12/2026: Arábia Saudita, México, Indonésia, Índia, Austrália, Estados Unidos, Rússia, Reino Unido, Suécia, França e Alemanha. Setor piloto: calçados e vestuário.",
         "down": "Dados", "d1": "VP/SI por país (CSV)", "d2": "Paridade por concorrente (CSV)", "d3": "Resumo por país (CSV)", "d4": "Polos do Brasil (CSV)",
         "a_h": "A. Fórmulas",
         "a_f": "VP/SI = valor da produção ÷ salários pagos<br>Índice de Paridade = (VP/SI)<sub>referência</sub> ÷ (VP/SI)<sub>concorrente</sub><br>Imputação = Índice de Paridade − 1<br>Alíquota / Redução = max(0, 1 − Índice de Paridade)",
@@ -101,7 +102,7 @@ T = {
         "e_h": "E. Fontes",
         "e_li": [
             "UNIDO, INDSTAT 2026 (ISIC Rev. 4, divisões 13, 14 e 15), <a href='https://stat.unido.org/' target='_blank' rel='noopener'>stat.unido.org</a>.",
-            "Itália 2024: Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15). Coreia do Sul 2024: KOSIS, Mining and Manufacturing Survey (KSIC 13+14+15).",
+            "Itália, França, Alemanha, Espanha, Suécia, Portugal, Áustria, Bélgica, Tchéquia, Romênia, Dinamarca e Estônia 2024: Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15). Coreia do Sul 2024: KOSIS, Mining and Manufacturing Survey (KSIC 13+14+15).",
             "China 2024: receita e emprego das empresas acima do porte mínimo (NBS); salário efetivamente pago (Public Eye, 2024).",
             "Japão 2024: METI, 経済構造実態調査 2025, 産業別統計表 (e-Stat). Costa Rica 2022: BCCR, matriz insumo-produto (CEPAL, repositório COU-MIP). Vietnã 2024: produção OCDE TiVA e salários NSO, Anuário Estatístico 2025.",
             "Marrocos 2024: HCP, contas nacionais base 2014, quadro de recursos e empregos (ramo CB0). Taiwan 2024: MOEA, censo de operação das fábricas, tabela 6-1 (receita operacional e salários). Nigéria 2012: NBS, relatório do setor manufatureiro 2010–2012 (setor formal). Argentina 2023: INDEC, quadro de oferta e utilização (produção; salários n/d).",
@@ -115,11 +116,11 @@ T = {
     },
     "en": {
         "titulo": "IVAT · Sector parity: footwear and apparel | AINU.Systems",
-        "desc": "IVAT: VP/SI ratio, sector parity index, equalization rate and territorial output for footwear and apparel (Brazil, Italy, Japan, South Korea, Costa Rica, Morocco, China, Vietnam and Chile).",
+        "desc": "IVAT: VP/SI ratio, sector parity index, equalization rate and territorial output for footwear and apparel (Brazil, Italy, Japan, South Korea, Costa Rica, Morocco, China, Vietnam, Chile, Saudi Arabia, Mexico, Indonesia, India, Australia, United States, Russia, United Kingdom, Sweden, France and Germany).",
         "eyebrow": "IVAT · Footwear and apparel (ISIC 13–15)",
         "h1": "IVAT: sector parity in footwear and apparel",
         "lead": "The IVAT measures sector asymmetries in how human labour is valued, to restore competitive isonomy to inland and rural towns and to small and medium-sized firms. It is the balancer of the body of generational sustainability and glocalization. Automation is imputed only firm by firm.",
-        "esc": "Scales. The IVAT works sector by sector (country × country). Automation is imputed firm by firm. Initial countries: Brazil, Italy, Japan, South Korea and Costa Rica. Countries added on 24 Dec 2026: Morocco, China and Vietnam. Country added on 25 Dec 2026: Chile. Pilot sector: footwear and apparel.",
+        "esc": "Scales. The IVAT works sector by sector (country × country). Automation is imputed firm by firm. Initial countries: Brazil, Italy, Japan, South Korea and Costa Rica. Countries added on 24 Dec 2026: Morocco, China and Vietnam. Country added on 25 Dec 2026: Chile. Countries added on 31 Dec 2026: Saudi Arabia, Mexico, Indonesia, India, Australia, United States, Russia, United Kingdom, Sweden, France and Germany. Pilot sector: footwear and apparel.",
         "down": "Data", "d1": "VP/SI by country (CSV)", "d2": "Parity by competitor (CSV)", "d3": "Summary by country (CSV)", "d4": "Brazil's hubs (CSV)",
         "a_h": "A. Formulas",
         "a_f": "VP/SI = value of production ÷ wages paid<br>Parity Index = (VP/SI)<sub>reference</sub> ÷ (VP/SI)<sub>competitor</sub><br>Imputation = Parity Index − 1<br>Rate / Reduction = max(0, 1 − Parity Index)",
@@ -136,7 +137,7 @@ T = {
         "e_h": "E. Sources",
         "e_li": [
             "UNIDO, INDSTAT 2026 (ISIC Rev. 4, divisions 13, 14 and 15), <a href='https://stat.unido.org/' target='_blank' rel='noopener'>stat.unido.org</a>.",
-            "Italy 2024: Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15). South Korea 2024: KOSIS, Mining and Manufacturing Survey (KSIC 13+14+15).",
+            "Italy, France, Germany, Spain, Sweden, Portugal, Austria, Belgium, Czechia, Romania, Denmark and Estonia 2024: Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15). South Korea 2024: KOSIS, Mining and Manufacturing Survey (KSIC 13+14+15).",
             "China 2024: revenue and employment of enterprises above designated size (NBS); wage actually paid (Public Eye, 2024).",
             "Japan 2024: METI, Economic Structure Survey 2025, tables by industry (e-Stat). Costa Rica 2022: BCCR input-output table (ECLAC SUT-IOT repository). Viet Nam 2024: OECD TiVA output and NSO wages, Statistical Yearbook 2025.",
             "Morocco 2024: HCP, national accounts base 2014, supply and use table (branch CB0). Taiwan 2024: MOEA, factory operation census, table 6-1 (operating revenues and salaries). Nigeria 2012: NBS, manufacturing sector report 2010–2012 (formal sector). Argentina 2023: INDEC, supply and use table (output; wages n/a).",
@@ -162,6 +163,11 @@ EN = {
     "MoSPI (Índia), Annual Survey of Industries 2024-25, Volume I, tabelas 2b e 4a, NIC 13+14+15; salários = Wages and Salary sem bônus (conceito igual ao da UNIDO em 2022); ano fiscal 04/2024 a 03/2025 (microdata.gov.in/nada/index.php/catalog/309; consulta de 26/12/2026)": "MoSPI (India), Annual Survey of Industries 2024-25, Volume I, tables 2b and 4a, NIC 13+14+15; wages = Wages and Salary excluding bonus (same concept as UNIDO in 2022); fiscal year Apr 2024 to Mar 2025 (microdata.gov.in/nada/index.php/catalog/309; accessed 26 Dec 2026)",
     "U.S. Census Bureau, 2022 Economic Census, EC2231BASIC, NAICS 313+314+315+316; produção = value of shipments, salários = annual payroll (conceitos iguais aos da UNIDO em 2021); valor adicionado não divulgado (www2.census.gov/programs-surveys/economic-census/data/2022/sector31; consulta de 26/12/2026)": "U.S. Census Bureau, 2022 Economic Census, EC2231BASIC, NAICS 313+314+315+316; output = value of shipments, wages = annual payroll (same concepts as UNIDO in 2021); value added not disclosed (www2.census.gov/programs-surveys/economic-census/data/2022/sector31; accessed 26 Dec 2026)",
     "BPS (Indonésia), Statistik Industri Manufaktur Indonesia 2024 (catálogo 6103019, volume 13, 2026), empresas médias e grandes, divisões KBLI 13+14+15; produção e valor adicionado: tabela 4.6.1, p. 63; salários, horas extras e adicionais: tabela 4.3.1, p. 45 e 46; consulta de 30/12/2026": "BPS (Indonesia), Statistics of Indonesia Manufacturing Industry 2024 (catalogue 6103019, volume 13, 2026), medium and large enterprises, KBLI divisions 13+14+15; output and value added: table 4.6.1, p. 63; wages/salaries, overtime and allowances: table 4.3.1, p. 45-46; accessed 30 Dec 2026",
+    "Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15, atualizada em 30/09/2026), resultados de 2024; consulta de 31/12/2026": "Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15, updated 30 Sep 2026), 2024 results; accessed 31 Dec 2026",
+    "Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15, atualizada em 30/09/2026), resultados de 2024; euros convertidos em RON pelo câmbio médio de 2024 do Eurostat (ert_bil_eur_a: 4,9746); consulta de 31/12/2026": "Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15, updated 30 Sep 2026), 2024 results; euros converted to RON at Eurostat's 2024 average rate (ert_bil_eur_a: 4.9746); accessed 31 Dec 2026",
+    "Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15, atualizada em 30/09/2026), resultados de 2024; euros convertidos em CZK pelo câmbio médio de 2024 do Eurostat (ert_bil_eur_a: 25,12); consulta de 31/12/2026": "Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15, updated 30 Sep 2026), 2024 results; euros converted to CZK at Eurostat's 2024 average rate (ert_bil_eur_a: 25.12); accessed 31 Dec 2026",
+    "Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15, atualizada em 30/09/2026), resultados de 2024; euros convertidos em SEK pelo câmbio médio de 2024 do Eurostat (ert_bil_eur_a: 11,4325); consulta de 31/12/2026": "Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15, updated 30 Sep 2026), 2024 results; euros converted to SEK at Eurostat's 2024 average rate (ert_bil_eur_a: 11.4325); accessed 31 Dec 2026",
+    "Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15, atualizada em 30/09/2026), resultados de 2024; euros convertidos em DKK pelo câmbio médio de 2024 do Eurostat (ert_bil_eur_a: 7,4589); consulta de 31/12/2026": "Eurostat, SBS (sbs_ovw_act, NACE C13+C14+C15, updated 30 Sep 2026), 2024 results; euros converted to DKK at Eurostat's 2024 average rate (ert_bil_eur_a: 7.4589); accessed 31 Dec 2026",
     "UNIDO INDSTAT 2026": "UNIDO INDSTAT 2026",
     "METI, 経済構造実態調査 2025, 産業別統計表 第4表 (divisões JSIC 11 e 20), resultados de 2024": "METI, Economic Structure Survey 2025, tables by industry, table 4 (JSIC divisions 11 and 20), 2024 results",
     "BCCR, matriz insumo-produto 2022 (CEPAL, repositório COU-MIP)": "BCCR, input-output table 2022 (ECLAC SUT-IOT repository)",

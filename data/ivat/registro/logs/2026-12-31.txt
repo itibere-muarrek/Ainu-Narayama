@@ -1,0 +1,88 @@
+AGENTE IVAT — LOG DE 2026-12-31 (início 15:04)
+Setor: G2 calçados e vestuário (ISIC 13+14+15)
+
+A varredura dos selecionados foi concluída em 2026-12-23. Hoje: conferência de edições novas e ampliação aos demais países.
+
+1. FONTES VERIFICADAS
+- UNIDO INDSTAT Rev. 4: "INDSTAT 2026, ISIC Revision 4", dat_ins 07 May 2026. Mesma edição. As 42 linhas do arquivo com salários da UNIDO: mesmo ano e mesmos valores. CRI 2023: produção igual, sem salários. ITA e KOR seguem em 2023 (o arquivo usa 2024, Eurostat e KOSIS); JPN: último ano com as três divisões 2014.
+- Itália, Eurostat (sbs_ovw_act, atualizada em 30/09/2026): último ano 2024; produção 89.023,41 e salários 10.949,81 milhões de euros, iguais ao arquivo.
+- Coreia, KOSIS (Mining and Manufacturing Survey, KSIC 11): anos 2020 a 2024, sem 2025. Valores do setor não comparados hoje. Ver item 2.
+- Japão: a página do METI recusou o acesso (HTTP 403); por busca, a edição de 29/07/2026 (resultados de 2024), já em uso, é a mais recente localizada da pesquisa de estabelecimentos industriais. Em 23/12/2026 saiu a quarta apuração da pesquisa de 2025, na parte intersetorial (産業横断調査), que não é a tabela por indústria em uso; conteúdo não aberto.
+- Brasil, IBGE: PIA-Empresa (tabelas 10453 e 10457) último ano 2024 (24/06/2026); CEMPRE (tabela 9509) último ano 2024 (25/06/2026). Sem mudança.
+- Costa Rica, CEPAL COU-MIP: COU e MIP de 2022 disponíveis; 2023, 2024 e 2025 não existem (HTTP 404). Sem mudança.
+- OCDE TiVA 1.2, importações de 2024: os 425 pares dos cinco selecionados iguais ao arquivo. A versão 1.3 segue sendo a mais recente (não aplicada; ver log de 23/12).
+- Vietnã: produção OCDE TiVA 1.2 de 2024 = 125.307,919 mi US$, igual ao arquivo. Salários (NSO, Anuário Estatístico 2025) não reabertos hoje.
+- OCDE Financing SMEs Scoreboard (1.1): dados até 2025; os 594 valores do arquivo de 2019 em diante constam da base.
+- Banco Central, SGS 3698: até 11/2026 (5,6645). Sem mudança.
+- China, NBS: lista de publicações vista; sem publicação nova de receita anual por ramo na lista. MIIT e salário (Public Eye): só busca, sem publicação nova localizada.
+
+2. MUDANÇAS NOS SELECIONADOS
+- Nenhum valor novo de VP, SI ou importações nos cinco países.
+- Coreia, calendário: em 28/12/2026 saiu o resultado provisório do Censo Econômico de 2025, com estabelecimentos e pessoal. Segundo a imprensa (Aju Business Daily, ajunews.com/view/20261228104821299), o resultado definitivo, com vendas e dados de gestão, sai a partir do fim de junho de 2027. Produção e salários do setor em 2025: não localizados.
+
+3. ARQUIVOS DE DADOS ATUALIZADOS
+- Nenhum.
+
+4. PROCURADOS E NÃO OBTIDOS (n/d ou ano anterior mantido)
+- Argentina, salários do setor: INDEC, série da conta de geração da renda (serie_cgi_10_26.xls, salva em 14/10/2026) aberta. Traz a remuneração por setor de atividade, sem linha de têxteis, vestuário ou couro. Segue n/d.
+- África do Sul: a busca só trouxe os boletins mensais; relatório 30-02-03 não obtido.
+- Bangladesh (2018), Egito (2021) e Paraguai (2010): busca sem pesquisa mais recente com produção e salários do setor.
+- RD Congo, Mianmar e Camboja: busca sem tabela oficial de produção e salários do setor.
+- Não buscados hoje em fonte nacional: Irã, Nigéria, Paquistão, Etiópia e Malásia. Valem os registros anteriores.
+
+5. EUROSTAT 2024 PARA OUTROS PAÍSES (não aplicado; aguarda decisão do autor desde 23/12)
+- Lista no item 5 do log de 25/12. Polônia, Países Baixos, Bulgária, Finlândia, Noruega e Suíça: 2024 segue incompleto nas três divisões.
+
+6. SITUAÇÃO DOS PAÍSES DA AMPLIAÇÃO
+- Sem mudança em relação aos logs de 24 a 30/12.
+PARA O AUTOR DECIDIR — com VP, SI e importações, VP/SI de 2022 a 2024 e cobertura a partir da faixa dos selecionados (camadas 1 e 2):
+SAU, AUS, MEX, RUS, SWE, GBR, DEU, FRA, IDN, IND, USA.
+A camada 3 só existe para o Brasil. As colunas de referencias.csv não foram alteradas.
+
+7. CAMADAS REFEITAS
+- vp_si.csv, paridade.csv, paridade_resumo.csv e saida_territorial_BRA_G2.csv: idênticos aos de 30/12 (última rodada, com a Indonésia de 2024). O campo "data" segue 2026-12-30, fixo no script.
+- Planilha v3 e página restrita: não refeitas hoje.
+
+8. TESTES
+- test_registro_vp_si.py: ok
+- test_paridade_equalizacao.py: ok
+- test_saida_territorial.py: ok
+
+9. CAMADA 2 — TOTAIS POR REFERÊNCIA (sem mudança)
+ref  VP/SI   importações (mi US$)  cobertura  concorrentes com dado  arrecadação (mi US$)
+BRA  6,280    5.816,3               88,9%      10 de 11               1.222,2  (R$ 6.587,1 mi)
+CRI  5,364      627,2               90,5%       9 de 9                  162,2
+ITA  8,130   24.743,4               85,9%      22 de 23                 607,0
+JPN  5,673   31.331,7               85,9%       6 de 8                8.567,0
+KOR  8,322   18.754,3               90,0%       8 de 8                  172,4
+Outras referências ativas:
+CHL  5,010    4.423,9               90,6%       8 de 8                1.643,5
+CHN  7,896   33.328,4               89,1%      21 de 22               1.307,6
+MAR  8,581    3.167,6               90,2%      11 de 11                  13,3
+VNM  8,157   20.525,6               91,1%       5 de 5                   48,5
+
+Sem commit e sem push.
+
+10. SEGUNDA RODADA (31/12) — decisão do autor: "aplicar e commitar tudo"
+Os itens 3, 5, 6, 7 e 9 descrevem a primeira rodada; vale o que segue.
+- Eurostat 2024 (sbs_ovw_act, atualizada em 30/09/2026) aplicado em data/ivat/raw/unido_indstat4_g2.csv a onze países: FRA, DEU, ESP, SWE, PRT, AUT, BEL, CZE, ROU, DNK e EST. SWE, CZE, ROU e DNK: euros convertidos em moeda nacional pelo câmbio médio de 2024 do Eurostat (SEK 11,4325; CZK 25,12; RON 4,9746; DKK 7,4589).
+  VP/SI: FRA 5,980 -> 6,313; DEU 5,051 -> 4,914; ESP 6,117 -> 5,700; SWE 5,817 -> 5,734; PRT 4,773 -> 4,595; AUT 5,480 -> 4,934; BEL 7,518 -> 7,173; CZE 6,242 -> 6,051; ROU 3,524 -> 3,047; DNK 5,567 -> 5,578; EST 5,040 -> 4,417.
+- data/ivat/registro/referencias.csv: SAU, MEX, IDN, IND, AUS, USA, RUS, GBR, SWE, FRA e DEU com ativo, completo_compativel e liberado_pelo_autor = sim. Referências ativas: 20.
+- scripts/ivat/registro_vp_si.py: data 2026-12-31 e siglas de moeda dos países novos. scripts/gerar_pagina_ivat.py: os onze países, fontes e nomes, em português e inglês. Fórmulas sem mudança.
+- Camadas 1, 2 e 3 refeitas e página restrita refeita (app/ainu_systems/restritas/ivat/).
+- Arrecadação das nove referências anteriores: JPN 8.567,0 -> 8.605,3; as demais sem mudança no arredondamento.
+- Referências novas:
+ref  VP/SI   importações (mi US$)  cobertura  concorrentes com dado  arrecadação (mi US$)
+SAU  6,954    6.613,4               90,7%       6 de 6                  881,0
+MEX  4,683   12.612,7               89,9%      11 de 12               4.484,0
+IDN  7,223    7.958,7               91,5%       7 de 7                  712,9
+IND 10,293    7.311,3               90,8%      13 de 13                  59,1
+AUS  5,498   11.411,3               90,6%       9 de 9                3.653,1
+USA  5,410  116.170,6               88,1%      12 de 13              36.401,7
+RUS  9,801   17.539,2               90,6%       7 de 7                   30,2
+GBR  4,707   23.160,9               89,1%      15 de 16               9.109,0
+SWE  5,734    2.889,9               89,5%      18 de 19                 532,0
+FRA  6,313   22.218,2               89,5%      16 de 17               4.382,3
+DEU  4,914   28.519,0               86,8%      16 de 19              10.120,3
+- Os 7 testes do IVAT, o das cadeias e o do site passaram.
+- Commit local; sem push.
