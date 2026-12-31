@@ -1,0 +1,62 @@
+AGENTE DAS CADEIAS DE OIKOBIONOMIA — 28/12/2026 (início 16:00; fim 16:15, antes do limite de 1 hora)
+
+1. COLETADO (polos_cadeias.csv: 21 linhas atualizadas, nenhuma nova; total 83; 20 células saíram de n/d; valores por polo no arquivo)
+
+1.1 Japão, nutrientes (10 províncias)
+  a) Fertilizantes com registro no governo central, por endereço do registrante, base de 15/12/2026; de lodo (汚泥肥料 e 混合汚泥複合肥料):
+     Hokkaido 165; Fukuoka 47; Ibaraki 41; Hiroshima 30; Niigata 25; Fukushima 24; Kumamoto 18; Iwate 15; Yamaguchi 9; Ishikawa 5. País: 1.240
+     Fonte: 農林水産省, 肥料登録銘柄検索システム, CSV 国内生産登録(国).
+  b) Eletricidade nas estações de esgoto, ano fiscal 2019, mil kWh: Hokkaido 286.559; Fukuoka 217.624; Hiroshima 147.191; Ibaraki 131.582;
+     Niigata 83.088; Kumamoto 62.716; Yamaguchi 56.647; Ishikawa 54.026; Fukushima 53.429; Iwate 35.081. Também o volume tratado.
+     Fonte: 国土交通省, エネルギー消費量と原単位 (2019年度). Conferência: a soma das 2.175 estações é igual ao total da planilha.
+  c) Matéria orgânica do lodo com aproveitamento energético, ano fiscal 2024: Hiroshima 55%; Fukuoka 54%; Kumamoto 47%; Niigata 37%;
+     Ishikawa 34%; Iwate 34%; Hokkaido 31%; Yamaguchi 30%; Fukushima 12%; Ibaraki 10%
+     Fonte: 国土交通省, 下水汚泥エネルギー化率 (令和6年度実績).
+1.2 Coreia, nutrientes (9 províncias), 31/12/2024
+  Efluentes industriais, m³/dia: Gyeongsang do Norte 580.191,2; Chungcheong do Sul 514.164,0; Chungcheong do Norte 502.819,2; Ulsan 364.772,4;
+    Jeolla do Sul 328.659,3; Jeolla do Norte 307.474,1; Gyeongsang do Sul 253.255,8; Sejong 92.859,5; Jeju 10.239,3
+  Também: estabelecimentos; carga de T-N e T-P gerada e lançada; número e capacidade das instalações públicas de esgoto, excreta e dejetos.
+  Fonte: 국립환경과학원, 전국오염원 조사자료 (data.go.kr 3045217), planilhas 3 e 8-1.
+1.3 Brasil, nutrientes (Curitiba e Toledo; valores do estado do Paraná), 2025
+  Sanepar: 27.234,1 t para reciclagem agrícola (32.055 em 2024; 24.207 em 2023); 359.355 t em biodigestão; 144.895,4 t em aterro (todos os
+    resíduos não perigosos da companhia). Fonte: Relato Integrado 2025, p. 84 (GRI 306-5).
+  Conferência: 2024 e 2025 somam 59.289,1 t; a linha já registrada traz "cerca de 60 mil t".
+1.4 fontes_cadeias.csv: 4 linhas novas.
+
+2. VP/SI: nenhum valor novo. importacoes, unido e nacionais_cadeias.csv sem mudança.
+
+3. FICOU N/D
+  BRA: lodo em MG: a Copasa não separa o lodo dos demais resíduos, e o relatório de 2025 traz dois totais (166.214,0 t no texto; 150.062,9 t na
+    tabela); não gravado. SP: relatório de sustentabilidade de 2025 da Sabesp não localizado (duas buscas). BA, MA, Uberaba e Catalão:
+    uma busca (MA e Catalão na mesma), sem massa. Módulos, inversores e baterias coletados por estado: uma busca, sem dado. IBAMA: 403.
+  ITA: EEA (estações de esgoto) ainda 503. Registro de fabricantes de fertilizantes: duas buscas, lista não localizada; o endereço do SIAN não respondeu.
+    Comércio exterior por província: o fluxo da ISTAT traz só o país; Coeweb não respondeu. Módulos em fim de vida por região: uma busca, sem dado.
+    Rapporto Gestione RAEE 2025: não localizado. Lodo por província e por gestor: uma busca, sem dado.
+  KOR: registro de produtores de fertilizantes por província: uma busca; só listas de alguns municípios.
+  JPN: massa de dejetos por província: uma busca; só total nacional. Volume de esgoto tratado de Niigata (ver item 4).
+  CRI: lodo da estação Los Tajos: uma busca, sem massa anual com data. INEC 403; IFAM não respondeu.
+  Todos os polos: volume no raio, distância máxima e perdas seguem n/d; status_escala e status_circularidade seguem n/d.
+
+4. DEFINIÇÕES DOS DADOS
+  JPN, registros: o endereço é o do registrante, não o da fábrica; contados os registros sem marca de vencido (満期失効) ou cancelado (廃止失効).
+    O arquivo dos registros feitos pelas províncias tem 2.496 itens com prazo vencido (ou sem prazo) e sem marca; não foi usado.
+  JPN, eletricidade: último ano localizado por estação. Compostagem, incineração e aterro da mesma planilha não foram gravados: têm frações que
+    indicam cálculo na fonte. Em Niigata, o volume de duas estações (新潟浄化センター, 222,0 milhões de m³; 新津浄化センター, 110,2 milhões)
+    destoa da eletricidade (0,03 e 0,04 kWh/m³); o volume da província ficou n/d.
+  KOR: efluentes de todos os setores industriais; cargas como publicadas; a capacidade vem sem unidade no cabeçalho da planilha. A soma do país é
+    5.081.961 m³/dia; o índice nacional (index.go.kr, visto na busca) traz 4.951 mil m³/dia.
+  BRA: reciclagem agrícola = destino do lodo higienizado; biodigestão e aterro incluem outros resíduos.
+
+5. TESTE
+  scripts/ivat/registro_cadeias.py: executado. test_registro_cadeias.py: ok. Nenhum script alterado; sem commit e sem push.
+
+6. VARREDURA E OUTROS PAÍSES
+  Varredura dos selecionados: não concluída (parâmetros dos polos nos cinco países; CRI por cantón).
+  Nenhum outro país coletado como referência. Completos e compatíveis para decisão do autor: nenhum.
+
+7. PRÓXIMO DIA
+  a) KOR: mesma base, planilhas 8-2 e 8-5 (vazão e qualidade por estação) e 6 (chorume de aterros).
+  b) ITA: EEA quando voltar; registro de fabricantes de fertilizantes no site do MASAF; bilancio di sostenibilità dos gestores (Hera e outros).
+  c) BRA: relatório de sustentabilidade de 2025 da Sabesp; Embasa, Saneago e Caema; SINIR por município.
+  d) JPN: eletricidade por estação em ano mais recente.
+  e) CRI: AyA, informes de operação; ENA 2025 no INEC.

@@ -1,0 +1,63 @@
+AGENTE DAS CADEIAS DE OIKOBIONOMIA — 30/12/2026 (início 16:01; fim 16:12, antes do limite de 1 hora)
+
+1. COLETADO (polos_cadeias.csv: 35 linhas atualizadas, nenhuma nova; total 83; 23 células saíram de n/d; valores por polo no arquivo)
+
+1.1 Japão, energia (10 municípios)
+  a) Instalações exclusivas de reciclagem de módulos e capacidade por província, novembro de 2025:
+     Ibaraki 3, 14.112 t/ano; Shizuoka 5, 9.662; Hyogo 2, 3.571; Fukui 1, 2.791; Mie 1, 2.088; Kagoshima 2, 1.958; Shimane 1, 469;
+     Tokushima 1, 358; Shiga 0
+     Conferência: a soma das 47 províncias dá 93 instalações e 149.380 t/ano; o texto da fonte traz 93 e cerca de 150 mil t.
+  b) Módulos recolhidos no país, ano fiscal 2024 (51 empresas): 5.046 t; reúso 1.015 t; tratamento intermediário 4.021 t (reciclagem 2.543,
+     recuperação de calor 1.127, trituração simples 352); disposição final de resíduo da reciclagem 359 t
+     Fonte de a) e b): 環境省, 太陽光パネルのリサイクル制度について, 資料1 (23/01/2026), p. 6 e 16.
+  c) Lixiviação de módulos, anos fiscais 2013 e 2014: silício cristalino, chumbo de <0,01 a 0,90 mg/L; módulos de compostos, cádmio de <0,01 a
+     0,13 mg/L e selênio de <0,01 a 1,1 mg/L. Fonte: 環境省, relatório de reúso, reciclagem e tratamento adequado, tabela 1-8.
+  d) Shizuoka (Kosai), início de 2025: 9 de 33 empresas já trataram módulos; 7 delas de 1 a 5 t/mês e 2 menos de 1 t/mês. Fonte: 静岡県.
+1.2 Itália, energia (14 comuni; valores do país), 2023: módulos colocados no mercado 434.313 t; recolhidos em fim de vida 30.003 t (21.943 t em 2022);
+  tratados 29.008 t; valorizados 26.211 t; reciclados 26.061 t; preparados para reúso 49 t. Fonte: Eurostat, env_waseleeos, EE_LE_PVP.
+1.3 Brasil, energia (10 municípios; ensaio nacional): lixiviação pela NBR 10005: silício policristalino, chumbo 8,69 mg/L; telureto de cádmio,
+  cádmio 1,01 mg/L; limite da NBR 10004 para chumbo, 1 mg/L. Fonte: Petroli, Camargo e Veit (UFRGS), Eng. Sanitária e Ambiental, v. 30, 2025.
+1.4 Itália, nutrientes (Cremona)
+  a) Uso agronômico de lodo não admitido em 23 de 113 municípios (2026) e em 29 de 113 (campanha 2025-2026). Fonte: Regione Lombardia,
+     decretos 4532/2026 e 13414/2025. Conferência: a contagem da lista dá 68 e 82 municípios na região, iguais aos totais da fonte.
+  b) Estação de Cremona: lodo 4.557 t; volume tratado 9.801.957 m³; efluente reutilizado na irrigação 3.123.167 m³; energia elétrica 3.113.930 kWh;
+     metano 82.318 Smc; biogás 80.000 Smc. Fonte: Padania Acque, apresentação de 16/06/2026.
+1.5 fontes_cadeias.csv: 9 linhas novas (uma é endereço que não respondeu).
+
+2. VP/SI: nenhum valor novo. importacoes, unido, nacionais e paridade_cadeias.csv sem mudança.
+
+3. FICOU N/D
+  ITA: Cuneo: o anexo ATO 4 da Região Piemonte (2025) tem o lodo de 2024 por destino, mas o servidor não respondeu (curl e leitor web); o valor
+    visto só no trecho da busca não foi gravado. Verona e Rovigo: relatórios da Acque Veronesi não baixaram; Rovigo sem dado na busca. Chieti e
+    Ragusa: uma busca, sem massa. Fabricantes de fertilizantes por província: uma busca, lista não localizada. Lixiviação de módulos em fonte
+    italiana: duas buscas, sem valor lido. EEA: não consultada hoje.
+  BRA: Sabesp 2025: não localizado. Embasa, Caema e Saneago: uma busca, sem massa de lodo. Módulos coletados no país: uma busca, só dado de uma empresa
+    (Engie, 132 t em 2025, na imprensa); não gravado. SINIR por município e compostagem por instalação: não buscados hoje.
+  JPN: módulos descartados por província ou município: três buscas, sem dado; Mie tem pesquisa de 2023, relatório não localizado.
+    Eletricidade por estação após 2019: não buscada hoje.
+  KOR: produtores de fertilizantes por província: uma busca, só municípios isolados. Planilhas 8-2 e 8-5, tipos A e I: não lidas hoje.
+  CRI: lodo de Los Tajos: uma busca, sem massa anual oficial. Fertilizantes registrados no SFE: uma busca, sem contagem. ENA 2025: não buscada hoje.
+  Todos os polos: volume no raio, distância máxima e perdas seguem n/d; status_escala e status_circularidade seguem n/d.
+
+4. DEFINIÇÕES DOS DADOS
+  JPN, capacidade: a fonte a obtém com 8 horas por dia e 240 dias por ano, a partir de pesquisa nas 47 províncias e 82 cidades (100% de resposta).
+  JPN, volumes: só empresas que responderam. A série anterior (2.215,6 t em 2022 e 3.020,7 t em 2023) tem outro conjunto de empresas e está só em
+    fontes_cadeias.csv. Hitachi e Hitachinaka recebem o mesmo valor, da província de Ibaraki.
+  JPN, lixiviação: Notificação 13; o próprio relatório registra variação entre laboratórios (selênio de 0,02 a 1,1 mg/L no mesmo produto).
+  BRA, lixiviação: um módulo por tecnologia; o de silício é de fabricante chinês.
+  ITA, módulos: valores do país, sem abertura por região.
+  ITA, Cremona: a fonte não indica o ano dos valores da estação; a célula diz isso.
+
+5. TESTE
+  scripts/ivat/registro_cadeias.py: executado. test_registro_cadeias.py: ok. Nenhum script alterado; sem commit e sem push.
+
+6. VARREDURA E OUTROS PAÍSES
+  Varredura dos selecionados: não concluída (parâmetros dos polos nos cinco países; CRI por cantón).
+  Nenhum outro país coletado como referência. Completos e compatíveis para decisão do autor: nenhum.
+
+7. PRÓXIMO DIA
+  a) ITA: anexo ATO 4 do Piemonte (endereço em fontes_cadeias.csv); Acque Veronesi, acquevenete, SASI e Iblea Acque; EEA.
+  b) KOR: planilhas 8-2 e 8-5, tipos A e I.
+  c) BRA: SINIR por município; compostagem e biofertilizante por instalação; Sabesp 2025.
+  d) JPN: relatório de Mie sobre módulos; eletricidade por estação após 2019.
+  e) CRI: AyA, informes de operação; ENA 2025 no INEC; registro de fertilizantes no SFE.

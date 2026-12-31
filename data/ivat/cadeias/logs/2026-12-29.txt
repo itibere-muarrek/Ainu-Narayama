@@ -1,0 +1,63 @@
+AGENTE DAS CADEIAS DE OIKOBIONOMIA — 29/12/2026 (início 16:01; fim 16:14, antes do limite de 1 hora)
+
+1. COLETADO (polos_cadeias.csv: 27 linhas atualizadas, nenhuma nova; total 83; 16 células saíram de n/d; valores por polo no arquivo)
+
+1.1 Coreia, nutrientes (9 províncias): recebido nas instalações públicas em 2024
+  Dejetos animais, m³ (instalações): Chungcheong do Sul 587.123,8 (10); Gyeongsang do Norte 527.001,5 (16); Gyeongsang do Sul 462.359,8 (14);
+    Jeolla do Norte 386.837,6 (9); Jeolla do Sul 233.297,5 (11); Jeju 165.721,5 (3); Chungcheong do Norte 147.766,6 (6); Ulsan 36.813,4 (1);
+    Sejong 32.135,0 (1). Também T-N e T-P na entrada e na saída.
+  Excreta e lodo de fossas, m³: Gyeongsang do Sul 456.646,1; Chungcheong do Norte 388.229,0; Chungcheong do Sul 361.608,4;
+    Gyeongsang do Norte 359.193,0; Jeolla do Sul 235.712,2; Jeju 210.811,8; Jeolla do Norte 201.072,5; Ulsan 108.953,0; Sejong 21.911,3
+  Fonte: 국립환경과학원, 전국오염원 조사자료 (data.go.kr 3045217), planilhas 8-1, 8-2-1, 8-2-2, 8-5-1 e 8-5-2.
+1.2 Itália, nutrientes (Bologna, Modena, Ravenna e Ferrara), 2024: compostagem e tratamento integrado
+  Província: capacidade autorizada t/ano; t tratadas; das quais lodos; composto t
+    Bologna 210.090; 161.594; 2.156; misto 17.709 e verde 3.196
+    Ravenna 180.500; 141.078; 49.742; misto 7.494, verde 21.782 e de lodos 48.344
+    Modena 168.000; 60.018; 1.900; misto 17.741
+    Ferrara 88.000; 28.586; 0; misto 1.827
+  Também: biogás, biometano, recuperação energética e certificações (ISO, EMAS, Marchio C.I.C.) por instalação.
+  Região Emilia-Romagna, matéria seca: lodo urbano produzido 53.849 t (2023); lodos usados na agricultura 39.992 t (2024) e 42.462 t em 9.578 ha (2023).
+  Fonte: Regione Emilia-Romagna e Arpae, Report 2025, tabela A2, tabela 1 e p. 121; Arpae, Annuario 2024.
+  Conferência: a soma das 23 instalações da tabela é igual aos totais da região no texto (714.132 t tratadas; 156.495 t de composto).
+1.3 Itália, nutrientes (10 províncias), 2025: capacidade autorizada e volume tratado na região (Abruzzo, Emilia-Romagna, Lombardia, Piemonte, Sicilia, Veneto)
+  Fonte: ISPRA, Rapporto Rifiuti Urbani ed. 2026 (442/2026), tabelas 3.2.4 e 3.2.6.
+1.4 Coreia, energia (8 províncias; valores do país): módulos descartados em 2025: 2.547 t; capacidade de reciclagem: cerca de 23 mil t/ano, com cerca de
+  11% de utilização; teor de chumbo nos módulos (2018): 0,009 a 0,02%. Fonte: 기후에너지환경부, 보도설명 de 12/02/2026.
+1.5 fontes_cadeias.csv: 5 linhas novas.
+
+2. VP/SI: nenhum valor novo. importacoes, unido, nacionais e paridade_cadeias.csv sem mudança.
+
+3. FICOU N/D
+  KOR: chorume de aterros (planilha 6): a maior parte dos aterros traz de 1 a 12 registros no ano; total anual não gravado. Registro de produtores de
+    fertilizantes por província: uma busca, sem contagem oficial. Módulos descartados por província: uma busca, sem dado.
+  ITA: EEA ainda 503. Registro de fabricantes de fertilizantes: uma busca, lista não localizada. Lodo por província (Cremona, Verona, Rovigo, Cuneo): uma
+    busca por região, sem dado recente; regione.piemonte.it e arpa.piemonte.it não responderam. Hera: lodo só do grupo (162,7 mil t em 2024); não
+    gravado. Módulos em fim de vida por região: uma busca, sem dado.
+  BRA: relatório de sustentabilidade de 2025 da Sabesp não localizado. Embasa e Saneago: uma busca cada, sem massa de lodo. Caema e SINIR: não buscados hoje.
+  CRI: lodo de Los Tajos: uma busca, sem massa anual. ENA 2025: fertilizantes e província não localizados; INEC 403; AyA não respondeu.
+  JPN: eletricidade por estação em ano mais recente: uma busca, só dados de municípios isolados. Módulos descartados e capacidade de reciclagem por
+    província: duas buscas, sem dado.
+  Todos os polos: volume no raio, distância máxima e perdas seguem n/d; status_escala e status_circularidade seguem n/d.
+
+4. DEFINIÇÕES DOS DADOS
+  KOR: volume anual = soma dos registros de vazão de entrada de cada instalação (diários na maioria; algumas têm só 12 registros ou menos de 366 dias).
+    T-N e T-P são médias calculadas aqui, ponderadas pela vazão nos dias com análise. Na excreta não foi gravada a concentração: os valores vão de
+    dezenas a milhares de mg/L entre instalações. Em Ulsan, os dejetos têm T-N de 212,6 mg/L, frente a 2.774 a 4.710 nas demais províncias.
+  ITA: os dados da Emilia-Romagna (2024, 23 instalações) e os do catasto ISPRA já registrados (2025) usam conjuntos de instalações diferentes;
+    em Ravenna, 141.078 t e 583.926 t. Os dois ficaram no arquivo, cada um com ano e fonte.
+    css (combustível) e av (176 t em Modena) aparecem em separado. O PDF regional foi lido em cópia publicada em certifico.com.
+  ITA: lodos na agricultura incluem os da agroindústria (62,3% em 2024).
+
+5. TESTE
+  scripts/ivat/registro_cadeias.py: executado. test_registro_cadeias.py: ok. Nenhum script alterado; sem commit e sem push.
+
+6. VARREDURA E OUTROS PAÍSES
+  Varredura dos selecionados: não concluída (parâmetros dos polos nos cinco países; CRI por cantón).
+  Nenhum outro país coletado como referência. Completos e compatíveis para decisão do autor: nenhum.
+
+7. PRÓXIMO DIA
+  a) ITA: relatórios regionais equivalentes ao da Emilia-Romagna (ARPAV, ARPA Lombardia, Piemonte, Abruzzo, Sicilia), com composto por instalação; EEA.
+  b) BRA: Sabesp 2025; Caema; SINIR por município; compostagem e biofertilizante por instalação.
+  c) KOR: mesma base, tipos A e I (estações de distritos industriais e agroindustriais) nas planilhas 8-2 e 8-5.
+  d) JPN: lista de instalações de reciclagem de módulos por província; eletricidade por estação após 2019.
+  e) CRI: AyA, informes de operação; ENA 2025 no INEC.

@@ -1,0 +1,62 @@
+AGENTE DAS CADEIAS DE OIKOBIONOMIA — 27/12/2026 (início 16:00; fim 16:12, antes do limite de 1 hora)
+
+1. COLETADO (polos_cadeias.csv: 45 linhas atualizadas, nenhuma nova; total 83; 29 células saíram de n/d; valores por polo no arquivo)
+
+1.1 Coreia, nutrientes (9 províncias): dejetos animais em 31/12/2024, t/dia, e forma de tratamento
+    Chungcheong do Sul 22.335,6; Gyeongsang do Norte 19.757,6; Jeolla do Sul 18.034,2; Jeolla do Norte 15.992,6; Gyeongsang do Sul 12.276,9;
+    Chungcheong do Norte 9.385,5; Jeju 3.488,1; Sejong 1.135,1; Ulsan 700,6
+  Fonte: 국립환경과학원, 전국오염원 조사자료 (data.go.kr 3045217), planilha 2. 축산계.
+  Conferência: em cada província, a soma das formas de tratamento é igual ao total gerado. Total do país: 133.796,9 t/dia.
+1.2 Japão, nutrientes (10 províncias), ano fiscal 2024: excreta e lodo de fossas recebidos nas instalações municipais, material recuperado,
+    lodo incinerado e em aterro; incineração municipal de resíduos e energia gerada.
+    Exemplo, Fukuoka: 460.817,2 kL de excreta; 472.294,4 kL de lodo de fossas; 23 incineradores com 1.156.227,3 t e 501.313,2 MWh
+  Fonte: 環境省, 一般廃棄物処理実態調査 (令和6年度実績), lista de instalações.
+1.3 Itália, energia (14 comuni, 12 províncias), 2025: RAEE domésticos coletados na província, por grupo R1 a R5, e rota de coleta.
+    Total, t: Milano 23.395; Bergamo 6.920; Genova 6.655; Monza e Brianza 5.853; Vicenza 5.828; Catania 5.610; Verona 5.533; Varese 4.578;
+    Reggio Emilia 2.534; Lecco 1.869; L'Aquila 1.554; Frosinone 1.500
+  Fonte: Centro di Coordinamento RAEE, Rapporto annuale 2025. Conferência: a soma dos grupos é igual ao total, com diferença de até 2 t de arredondamento.
+1.4 Brasil, nutrientes (10 municípios): estabelecimentos com registro ativo no MAPA (fertilizantes, inoculantes e corretivos), 27/12/2026
+    Produtores: Uberaba 32; Catalão 18; Patos de Minas 12; Curitiba 11; Candeias 11; São Luís 11; Paulínia 11; Toledo 10; Araxá 6; São Joaquim da Barra 2
+    Também: classes (inclui biofertilizante e inoculante), importadores, exportadores e comerciantes. Fonte: MAPA, SIPEAGRO.
+    Paraná, estado (Sanepar): quase 300 mil t de lodo úmido geradas em 2025; cerca de 60 mil t destinadas a agricultores em 2024 e 2025 somados.
+1.5 Costa Rica (linhas com polo n/d; valores do país)
+    RAEE em 2023: gerado 81.000 t; recolhido por gestores autorizados 6.930 t. Destino em 2024: setor informal 37%; armazenado 29%;
+    desconhecido 18%; unidades de cumprimento e gestores autorizados 9%; aterros 7%. 53 gestores autorizados.
+    Fonte: Ministerio de Salud, Estrategia nacional RAEE 2025-2029, figuras 8 a 11.
+    Importação em 2025: adubos 459.777,9 t; módulos 3.237,1 t; conversores 3.176,2 t; baterias de lítio 1.734,2 t (soma de importacoes_cadeias.csv).
+1.6 fontes_cadeias.csv: 7 linhas novas.
+
+2. VP/SI: nenhum valor novo. importacoes, unido, nacionais e paridade_cadeias.csv sem mudança.
+
+3. FICOU N/D
+  TUN, TTO e QAT nutrientes: uma busca cada, sem produção e salários da classe.
+  CRI: lodos, duas buscas, sem massa anual; compostagem e geração distribuída por cantón, uma busca cada, sem dado; IFAM não respondeu; CCSS respondeu 403.
+  CRI: ENA 2025 lida só na imprensa; sem fertilizantes nem área total de 2025.
+  BRA: lodo por município, duas buscas, sem massa. O panorama da AFD foi lido (130 páginas): as massas por região são estimadas na fonte; não gravadas.
+  BRA energia: IBAMA dados abertos respondeu 403; SINIR e entidades gestoras, uma busca cada, sem massa por município. Nenhuma linha alterada.
+  ITA: tratamento de esgoto por estação (EEA) fora do ar (503); ISTAT por ATO só até 2012, não gravado; rebanho por província (BDN), uma busca, sem dado.
+  JPN e KOR: módulos em fim de vida por província, uma busca cada, sem dado medido. Registro de fertilizantes por província, uma busca cada, sem dado.
+  Todos os polos: volume no raio, distância máxima e perdas seguem n/d; status_escala e status_circularidade seguem n/d.
+
+4. DEFINIÇÕES DOS DADOS
+  KOR: massa de dejetos publicada pelo levantamento, por espécie e localidade. O arquivo tem o nome de 2025 (축산계 수정_260427) e o portal
+    informa a data-base 31/12/2024. Inclui outras espécies além das do rebanho já registrado.
+  JPN: soma das instalações da província, valores declarados pelo município.
+  ITA: RAEE da província, repetido nos comuni da mesma província (Verona e Milano); módulos fotovoltaicos não aparecem em separado.
+  BRA: um estabelecimento pode ter mais de uma classe; as classes não somam o total de produtores.
+  CRI: na mesma fonte, o texto traz outros percentuais de destino (41% informal; 32% desconhecido; 19% com os resíduos ordinários; 8% formal);
+    foram gravados os da figura 11. Peso dos módulos importados n/d em 3 origens.
+
+5. TESTE
+  scripts/ivat/registro_cadeias.py: executado. test_registro_cadeias.py: ok. Nenhum script alterado; sem commit e sem push.
+
+6. VARREDURA E OUTROS PAÍSES
+  Varredura dos selecionados: não concluída (parâmetros dos polos nos cinco países; CRI por cantón).
+  Nenhum outro país coletado como referência. Completos e compatíveis para decisão do autor: nenhum.
+
+7. PRÓXIMO DIA
+  a) KOR: mesma base de 2024, planilhas 8 (estações: vazão e qualidade) e 3 (indústria); arquivo de 251 MB, sem download parcial.
+  b) ITA: EEA, estações de esgoto por província, quando o serviço voltar; Rapporto Gestione RAEE 2025 (instalações de tratamento).
+  c) BRA: lodo no Relato Integrado da Sanepar 2025; SINIR por município.
+  d) CRI: Indicadores cantonales (IFAM); ENA 2025 no INEC.
+  e) JPN: 下水道統計; registros de fertilizante de lodo (FAMIC).

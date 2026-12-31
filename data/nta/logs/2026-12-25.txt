@@ -1,0 +1,36 @@
+Agente NTA · log de 2026-12-25
+Fontes consultadas: portal NTA (Browse database, grade por país; NTA Lab, arquivo mestre "NTA master per capita", de 11/11/2026, sem versão nova), ENTA (Zenodo, v2.0.1, 11/11/2026, versão mais recente), repositório público de C. H. Correa (GitHub, última alteração 06/05/2025), IPSS (página do projeto e relatório n. 124, maio de 2026), KDI (divulgação oficial coreana de 17/09/2026), CEPAL (repositório), UNU-WIDER, UNFPA (Irã e Vietnã), reunião NTA15, buscas em fontes nacionais.
+
+varredura dos selecionados concluída em 2026-12-25
+
+Selecionados (5), ano mais recente por variável:
+BRA: todas as variáveis 2018. Sem ano novo encontrado.
+ITA: todas as variáveis 2023 (ENTA v2.0.1). Sem versão nova.
+JPN: todas as variáveis 2019 (IPSS, versão 3.00). Sem ano novo.
+KOR: consumo e renda do trabalho 2024; transferências 2024 por grupo etário e por idade até 2023; poupança total por idade 2000, poupança privada 2012. Sem ano novo.
+CRI: consumo, renda do trabalho e transferências públicas (pagas e recebidas) 2018; transferências privadas e poupança 2013. Ano novo.
+
+Novos dados encontrados:
+CRI: 2018, consumo / renda do trabalho / transferências públicas, M. Madrigal Meneses e R. Holz, CEPAL, Serie Población y Desarrollo 145 (LC/TS.2026/81), 2026. Fontes do estudo: ENIGH 2018 (INEC) e Banco Central de Costa Rica. Gráficos por idade; sem tabela por idade no documento. Transferências privadas não incluídas no estudo. Registro: de 2013 para 2018; status de atualizado para parcial, porque transferências privadas e poupança seguem em 2013.
+
+Rodízio verificado (10): CHN, COD, SAU, ETH, NGA, EGY, PRY, ZAF, IRN, MAR.
+Sem ano novo no registro:
+CHN: 2014 no portal. Estudo NTA de F. Wang, K. Shen e Y. Cai (2025), com perfis da década de 2010; texto integral não acessado, ano do último perfil não confirmado. Status: parcial.
+ETH: 2005 no portal, só consumo e renda do trabalho. Status: parcial.
+NGA: 2016 no portal (consumo e renda do trabalho). Estudo acadêmico com método NTA e a pesquisa NLSS 2018/2019 (Onisanwa e Yohanna, 2024), anotado na observação; ano do registro mantido em 2016. Status: parcial.
+PRY: 2012 no portal e na publicação nacional. Status: parcial.
+ZAF: 2015 (UNU-WIDER WP 2019/24), resumo conferido na página da publicação. Status: parcial.
+IRN: 2011, apresentação da equipe nacional. Status: parcial.
+
+Permanências em n/d: COD, SAU, EGY, MAR. No portal, COD, EGY e MAR constam da lista, sem dados na grade; SAU não consta da lista. EGY: resumo de estudo NTA da CAPMAS e UNFPA, sem ano-base nem perfis.
+
+Fora do rodízio, só busca, sem alteração no registro: VNM (2022; nenhuma publicação posterior encontrada).
+
+Países do painel com as quatro variáveis e status atualizado no registro, para decisão do autor (sem mudança em relação a 24/12):
+Com dados por idade em arquivo: USA (2024), DEU (2023), FRA (2023), SWE (2023), POL (2023), AUS (2016), IND (2004).
+Só com gráficos por idade no ano registrado: THA (2021); em arquivo, 2017.
+
+Acessos não concluídos: ScienceDirect e eScholarship, estudo da China (verificação de segurança dos sites); UNU-WIDER, texto integral do WP 2019/24 (acesso recusado); CEPAL, página da publicação e apresentação de M. Madrigal (verificação de segurança; o documento foi lido no repositório da CEPAL); CCP-UCR, página das Cuentas Nacionales de Inclusión (não encontrada no endereço); Universidade Allameh Tabataba'i, artigo sobre o Irã, 2024 (sem resposta).
+
+Para o próximo dia (data de acesso mais antiga entre parcial e n/d, ordem de referencias.csv): VNM (acesso em 2026-12-23); depois MEX, IDN, ARG, RUS, CHL, GBR (acesso em 2026-12-24); depois COD, SAU, ETH (acesso em 2026-12-25).
+Perfis em data/raw/ não alterados.

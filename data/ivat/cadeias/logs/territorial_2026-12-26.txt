@@ -1,0 +1,73 @@
+AGENTE TERRITORIAL DAS CADEIAS DE OIKOBIONOMIA — 26/12/2026 (segunda rodada; início 10:21, fim 10:36)
+
+1. POLOS VERIFICADOS (polos_cadeias.csv: 83 linhas, nenhuma nova; 52 atualizadas)
+  JPN energia 10; KOR nutrientes 9; KOR energia 8; ITA nutrientes 10; ITA energia 14; CRI energia 1.
+  Nenhum valor anterior foi apagado. Vocação e status mantidos.
+  Células preenchidas que estavam em n/d: resíduo 18; destino 18; comparação com a alternativa 37; demanda 1.
+
+2. PARÂMETROS PREENCHIDOS (valores por polo em polos_cadeias.csv)
+2.1 Japão, energia (10 municípios), ano fiscal 2024
+  Baterias de lítio recolhidas pelo município, kg: Yokkaichi 88.116; Hitachinaka 570; Kirishima 171,7; Izumo 105,99; Kusatsu 0;
+    Echizen, Hitachi e Kosai n/d (o município declara não saber a massa); Himeji n/d (coleta em preparação); Anan n/d (sem coleta).
+  Produtos com bateria não removível, kg: Yokkaichi 287.830; Hitachinaka 571; Kusatsu 0; demais n/d.
+  Também: rota de coleta e empresa que recebe, coleta de pequenos eletroeletrônicos, metais recuperados e disposição final.
+  Fonte: 環境省 一般廃棄物処理実態調査 (令和6年度実績), por município.
+2.2 Coreia, 2024, por província
+  Energia (8): eletroeletrônicos, e pilhas e baterias: gerados, reciclados, incinerados e em aterro.
+    Eletroeletrônicos de domicílios, t: Gyeonggi 30.824,7; Gyeongsang do Sul 10.491,7; Busan 9.498,2; Gyeongsang do Norte 7.879,9;
+    Incheon 5.941,1; Chungcheong do Sul 5.369,9; Chungcheong do Norte 4.823,9; Ulsan 2.996,2
+  Nutrientes (9): resíduos alimentares domiciliares: coleta separada e misturada, reciclagem, energia, incineração e aterro.
+    Coleta separada, t: Gyeongsang do Sul 306.424,1; Gyeongsang do Norte 233.689,4; Jeolla do Norte 203.834,9; Jeolla do Sul 203.749,7;
+    Chungcheong do Sul 202.319,3; Chungcheong do Norte 145.853,2; Ulsan 92.302,6; Jeju 62.142,0; Sejong 17.114,3
+  Fonte: 한국환경공단, 2024년 전국 폐기물 발생 및 처리현황 (cópia em kwaste.or.kr).
+2.3 Itália
+  Nutrientes (10 províncias), 2025: aterros e incineradores de resíduos urbanos na província e massa recebida (ISPRA).
+    Aterro, t: Chieti 120.063,1; Modena 95.876,7; Verona 92.263,9; Rovigo 66.310,7; Cuneo 38.189,4; Ferrara 41,8; sem aterro nas demais.
+    Incinerador, t: Bologna 186.148; Modena 177.078; Ferrara 121.947; Cremona 53.076; sem incinerador nas demais.
+  Energia (14 comuni): produção fotovoltaica da província em 2025 e armazenamento da região em 31/12/2025 (GSE, tabelas 2 e 19).
+2.4 Costa Rica, energia (linha com polo n/d)
+  Geração distribuída fotovoltaica com leitura em dezembro de 2025, serviços e kW: CNFL 1.428 e 48.405,1; ICE 1.350 e 34.793,3;
+    Coopelesca 167 e 9.964,9; Coopeguanacaste 357 e 6.599,9 (fevereiro); ESPH 203 e 6.015,3; JASEC 71 e 4.436,6; Coopesantos 69 e 1.014,3;
+    Coopealfaroruiz 9 e 202,3
+  Fonte: ARESEP. O serviço de dados responde com um só parâmetro, o ano (.../ObtenerEnergiaGeneradaRetiradaInyectadaTipoFuente/2025);
+    o endereço divulgado na página (/0/0) responde 404.
+  A tabela traz identificação de assinantes: usadas só as somas; os arquivos baixados foram apagados.
+
+3. STATUS
+  status_escala: nenhum atualizado; n/d nos 83 polos (volume no raio e distância máxima não medidos).
+  status_circularidade: n/d nos 83 polos (balanço de massa e energia incompleto).
+
+4. FICOU N/D
+  Todos: volume no raio de coleta, distância máxima, perdas no transporte e no processo.
+  Módulos e inversores em fim de vida por polo: uma busca em BRA, KOR e ITA, e recicladoras por província no JPN e na ITA; sem dado.
+  BRA: nenhuma linha alterada. Lodo por município: uma busca, sem massa. SINIR: sem massa por UF ou município.
+  KOR: comércio de adubos por província (K-stat): a página por região pede login; não acessada. Dejetos por província: uma busca, sem dado.
+  ITA: importação de adubos por província: uma busca, sem dado; o serviço da ISTAT não respondeu em 40 e em 55 segundos.
+    GSE Atlaimpianti e CdC RAEE: sem resposta.
+  CRI: vocação por cantón (INEC respondeu 403); lodos, uma busca, sem massa anual; resíduos por cantón, uma busca, sem dado aberto; SEPSE e CNFL sem resposta.
+
+5. DEFINIÇÕES DOS DADOS
+  JPN: valores declarados pelo município. Em Yokkaichi, as baterias de lítio são recolhidas junto com pilhas, Ni-Cd, Ni-MH e termômetros.
+  JPN: a disposição final é de todos os resíduos sólidos urbanos, não de equipamentos.
+  KOR: "estabelecimentos" = 사업장비배출시설계 (sem instalação emissora). Eletroeletrônicos e pilhas são mais amplos que a cadeia.
+  ITA: aterros e incineradores recebem também resíduos de outras províncias; coincineração não incluída. O armazenamento é da região; não somar entre polos.
+  CRI: capacidade em kW, unidade não escrita na tabela; confere com a potência do ICE publicada na imprensa (34 MW). A energia gerada não foi
+    gravada: há leituras fora de escala (1.195.800 num sistema de 32,5 kW).
+  Correção nesta rodada: a primeira gravação trouxe 0 incineradores em Cremona, Bologna, Ferrara e Modena, porque a ISPRA usa a sigla da
+    província nessa seção. Corrigido; as somas nacionais conferem com a linha TOTALE (36 incineradores e 96 aterros).
+  Fontes novas não entraram em fontes_cadeias.csv (fora do escopo de edição deste agente); estão na coluna fonte de cada polo.
+
+6. TESTE
+  scripts/ivat/registro_cadeias.py: executado. test_registro_cadeias.py: ok. paridade_cadeias.csv sem mudança.
+  Nenhum script alterado; sem commit e sem push.
+
+7. VARREDURA E OUTROS PAÍSES
+  Varredura dos selecionados: não concluída (falta CRI: vocação, lodos e resíduos; e parâmetros dos polos nos cinco países).
+  Nenhum outro país coletado. Completos e compatíveis para decisão do autor: nenhum.
+
+8. PRÓXIMO SÁBADO (02/01/2027)
+  a) CRI: vocação por cantón (CCSS), lodos (AyA) e resíduos por cantón (Ministerio de Salud, regionalización 2024).
+  b) BRA: massa de lodo por prestador; massa de eletroeletrônicos e baterias por município.
+  c) KOR: dejetos por província (환경부 가축분뇨처리통계). Resíduos por 시군구 (o arquivo de 2024 também abre por município).
+  d) JPN: lodo por província em massa (下水道統計); importação de adubos por alfândega (財務省).
+  e) ITA: comércio por província (nova base da ISTAT); potência por comune (GSE).

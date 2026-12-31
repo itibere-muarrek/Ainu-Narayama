@@ -1,0 +1,63 @@
+AGENTE DAS CADEIAS DE OIKOBIONOMIA — 26/12/2026 (início 16:00; fim 16:15, antes do limite de 1 hora)
+
+1. COLETADO (polos_cadeias.csv: 39 linhas atualizadas, nenhuma nova; total 83; nenhum valor anterior apagado; 5 células saíram de n/d)
+
+1.1 Coreia, nutrientes (9 províncias): rebanho em 2024, cabeças (bovino de corte; bovino leiteiro; suíno; frangos e galinhas; patos)
+    Chungcheong do Norte 243.037; 17.872; 598.203; 13.360.479; 348.177      Chungcheong do Sul 429.512; 65.459; 2.232.534; 30.371.854; 142.424
+    Jeolla do Norte 437.766; 30.637; 1.287.528; 32.385.186; 1.693.499       Jeolla do Sul 628.329; 27.693; 1.156.470; 21.471.214; 4.179.413
+    Gyeongsang do Norte 755.162; 30.194; 1.272.051; 24.515.998; 89.220      Gyeongsang do Sul 320.557; 24.493; 1.265.275; 10.527.273; 592.800
+    Jeju 40.168; 4.230; 519.209; 1.860.177; 0       Ulsan 37.538; 677; 34.253; 333.453; n/d       Sejong 23.713; 4.312; 92.252; 2.666.390; n/d
+  Fonte: 농림축산식품통계연보 2025, p. 108 e 109. Conferência: a soma das 17 províncias é igual ao total nacional nas quatro primeiras espécies.
+1.2 Coreia, energia (8 províncias): potência fotovoltaica acumulada e nova (2024) e energia gerada (2024), uso comercial e uso próprio.
+  Fonte: 한국에너지공단, 2024년 신·재생에너지 보급통계, quadros 2.2.1, 2.3.1 e 2.4.1. Conferência: o total por província é igual ao que já estava no arquivo.
+  Exemplo, Gyeonggi: 1.883.282 kW comercial e 748.528 kW próprio; 2.071.655 MWh comercial e 808.492 MWh próprio.
+1.3 Japão, nutrientes (10 províncias): rebanho. Bovinos em 1º/2/2025; suínos, poedeiras e frangos de corte em 1º/2/2024.
+  Fonte: 農林水産省, 畜産統計. Hokkaido: leiteiro 816.800; corte 544.700; suíno 752.200; poedeiras 5.692 mil; frangos de corte 5.531 mil.
+1.4 Itália, nutrientes (10 províncias): rebanho da região em 2023, cabeças (bovino; bubalino; suíno; aves). Fonte: ISTAT.
+    Piemonte 765.824; 4.844; 1.317.714; 9.114.131        Lombardia 1.541.108; 3.371; 4.175.782; 24.764.034     Veneto 745.284; 1.928; 856.910; 64.566.248
+    Emilia-Romagna 549.386; 518; 905.233; 26.210.462     Abruzzo 63.419; 19; 81.065; 1.152.861                 Sicilia 339.608; 5.000; 53.213; 4.160.414
+1.5 Costa Rica (linhas com polo n/d; valores do país ou da região)
+  Nutrientes: resíduos ordinários por região (2022), t: Central 979.705,34; Chorotega 89.859,47; Pacífico Central 78.470,47; Brunca 60.136,7;
+    Caribe 55.942,12; Huetar Norte 47.442,62 (Ministerio de Salud, 2024).
+    País, 2021, t: compostagem 43.755; reciclagem 63.917; coprocessamento 48.259; aterros e vertedouros 1.282.057; locais não controlados 180.544.
+    Rebanho 2025: bovino 1.495.930; suíno 441.886 (ENA/INEC, lida na imprensa). Área cultivada 386.261 ha (ENA 2024, lida na imprensa).
+    Área orgânica certificada 10.360 ha e 20 biofábricas em 2024 (SEPSA, Boletín 35).
+  Energia: RAEE recolhido em 2020: aproximadamente 5.100 t (Ministerio de Salud, 2022).
+1.6 fontes_cadeias.csv: 7 linhas novas.
+
+2. VP/SI: nenhum valor novo. paridade_cadeias.csv, unido_cadeias.csv, nacionais_cadeias.csv e importacoes_cadeias.csv sem mudança.
+
+3. FICOU N/D
+  RUS nutrientes: EMISS respondeu 403; o Rosstat não abriu (certificado do site não reconhecido neste computador; a verificação não foi contornada).
+    Três buscas, sem a produção da classe 20.15.
+  CHL nutrientes: ENIA 2024 (INE) aberta; só por divisão CIIU, sem a classe 2012.
+  NGA nutrientes: NBS 2010-2012 traz produção de fertilizantes (2012: 2.538.605 mil nairas); salários só do grupo químico e farmacêutico.
+  MAR nutrientes: sem salários da classe. As contas da OCP S.A. de 2024 trazem encargos de pessoal da empresa, que não é a classe; não gravado.
+  ISR: o CBS interrompeu a conexão nas duas tentativas; uma busca, sem dado. QAT e VNM: uma busca cada, sem dado.
+  Eurostat, 2008 a 2024, conferido: NLD 2720 em sigilo ou não confiável; CHE 2720 com salários em sigilo; ROU 2720 em sigilo; ROU 2015 em sigilo desde 2011;
+    SVK 2015 em sigilo em todos os anos.
+  CRI: lodo, uma busca, sem massa anual. Indicadores cantonales 2023-2024 (resíduos por cantón): o arquivo do ministério responde 404.
+  BRA: lodo por município, uma busca, sem dado para os polos; ANDA por UF no ano fechado de 2025, uma busca, sem dado. Nenhuma linha do Brasil alterada.
+  KOR: massa de dejetos por província, sem dado: o levantamento de 2024 do ministério só publica o total nacional.
+  Todos os polos: volume no raio, distância máxima e perdas seguem n/d; status_escala e status_circularidade seguem n/d.
+
+4. DEFINIÇÕES DOS DADOS
+  KOR: galinhas em criações de 3.000 ou mais e patos de 2.000 ou mais; os das cidades metropolitanas são incluídos na província vizinha, segundo a nota da fonte.
+  JPN: em 2025 a pesquisa só tem quadros de bovinos; por isso suínos e aves são de 2024. "-" na fonte foi gravado como 0 (frangos de corte em Ishikawa).
+  ITA: rebanho da região, repetido nas províncias da mesma região; não somar entre polos.
+  CRI: as 43.755 t de compostagem são a soma de 41.394,7 t (quadro 5) e 2.360,4 t (quadro 6).
+
+5. TESTE
+  scripts/ivat/registro_cadeias.py: executado. test_registro_cadeias.py: ok. Nenhum script alterado por este agente; sem commit e sem push.
+  scripts/gerar_pagina_ivat.py e scripts/ivat/registro_vp_si.py aparecem modificados às 16:09; não foram tocados por este agente.
+
+6. VARREDURA E OUTROS PAÍSES
+  Varredura dos selecionados: não concluída (parâmetros dos polos nos cinco países; CRI por cantón).
+  Nenhum outro país coletado como referência. Completos e compatíveis para decisão do autor: nenhum.
+
+7. PRÓXIMO DIA
+  a) CRI: Indicadores cantonales 2023-2024 (IFAM); ENA 2025 no site do INEC.
+  b) ISR: CBS, quadros por grupo. QAT: boletim anual de indústria. MAR: salários da classe.
+  c) BRA: panorama de lodos da AFD; Sanepar 2025; bioinsumos (MAPA).
+  d) KOR: potência por 시군구 (tabela 3 da mesma fonte). ITA: rebanho por província (BDN); potência por comune (GSE).
+  e) JPN: 下水道統計.

@@ -1,0 +1,33 @@
+Agente NTA · log de 2026-12-28
+Fontes consultadas: portal NTA (Browse database, só a lista de países, sem a grade de anos; NTA Lab, arquivo "NTA master per capita", com data de 26/12/2026, sem edição posterior), ENTA (Zenodo, v2.0.1, versão mais recente), repositório público de C. H. Correa (GitHub, última alteração 06/05/2025), repositório da CEPAL, GSO e UNFPA (ficha do Vietnã), HSE (livro de 2024 sobre os países pós-soviéticos), buscas em fontes nacionais.
+
+varredura dos selecionados concluída em 2026-12-25; reconferida em 2026-12-27; hoje, sem ano novo:
+BRA: todas as variáveis 2018. Repositório dos autores sem alteração. Status: atualizado.
+ITA: todas as variáveis 2023 (ENTA v2.0.1). Status: atualizado.
+CRI: consumo, renda do trabalho e transferências públicas 2018; transferências privadas e poupança 2013. Repositório da CEPAL sem NTA mais recente. Status: parcial.
+JPN (2019) e KOR (2024): só busca, sem publicação posterior encontrada; data_acesso mantida em 2026-12-27. Página do IPSS com acesso recusado hoje.
+
+Rodízio verificado (10): MEX, VNM, IDN, ARG, RUS, CHL, GBR, COD, SAU, ETH.
+
+Novos dados encontrados:
+RUS: 2020, consumo e renda do trabalho por sexo, em tabelas por grupo etário (0-19, 20-64, 65+), a preços de 2016; M. Denisenko, V. Kozlov e K. Kuznetsov, seção 4.3 do livro "Население постсоветских стран", HSE, 2024. Séries de 2013, 2016, 2019 e 2020. Poupança e transferências seguem em 2016. Registro: de 2019 para 2020. Status: parcial.
+ARG: 2016, cobertura conferida no texto integral (P. Comelatto, CEPAL, LC/TS.2019/105, 2020): consumo, renda do trabalho, entradas e saídas de transferências públicas e renda de ativos privados por idade, em gráficos. Transferências privadas e poupança privada só em perfil conjunto. Ano mantido. Status: parcial.
+IDN: 2024, localizada a tabela estatística do BPS "NTA (Neraca Transfer Nasional) per Kapita dan Agregat, 2024"; conteúdo não acessado (verificação de segurança do site). Ano mantido. Status: parcial.
+VNM: 2022, a ficha do GSO e UNFPA informa que as realocações públicas e privadas por idade não foram estimadas. Ano mantido. Status: parcial.
+
+Sem ano novo no registro:
+MEX: 2014. Informe do CIEP de 12/08/2025 lido: renda, gasto e poupança por idade com a ENIGH 2024, sem harmonização com as contas nacionais, conforme o próprio texto; não registrado como NTA. Status: parcial.
+CHL: 2018. Status: parcial.
+GBR: 2015. Status: parcial.
+ETH: 2005, só consumo e renda do trabalho. Status: parcial.
+
+Permanências em n/d: COD, SAU. No portal, COD consta da lista; SAU não consta. Nenhuma NTA nacional encontrada nas buscas.
+
+Países do painel com as quatro variáveis e status atualizado no registro, para decisão do autor (sem mudança em relação a 27/12):
+Com dados por idade em arquivo: USA (2024), DEU (2023), FRA (2023), SWE (2023), POL (2023), AUS (2016), IND (2004).
+Só com gráficos por idade no ano registrado: THA (2021); em arquivo, 2017.
+
+Acessos não concluídos: BPS, tabela da NTA 2024 (verificação de segurança); Bappenas, livro sobre a NTA da Indonésia, 2026 (acesso recusado); IPSS, página do projeto (acesso recusado); CEPAL, duas páginas do site (acesso recusado); Viet Nam News (sem resposta).
+
+Para o próximo dia (data de acesso mais antiga entre parcial e n/d, ordem de referencias.csv): NGA, EGY, PRY, ZAF, IRN, MAR, CHN (acesso em 2026-12-27); depois COD, SAU, ETH (acesso em 2026-12-28).
+Perfis em data/raw/ não alterados.

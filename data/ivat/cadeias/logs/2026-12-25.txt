@@ -1,0 +1,84 @@
+AGENTE DAS CADEIAS DE OIKOBIONOMIA — 25/12/2026 (início 16:39; fim 16:51, antes do limite de 1 hora)
+
+1. COLETADO
+
+1.1 VP/SI das origens (unido_cadeias.csv: 65 linhas novas, 47 com valor e 18 em n/d)
+  Fonte: UNIDO INDSTAT 2026, ISIC Revision 4 (stat.unido.org, dat_ins 07 May 2026), consultada hoje pela primeira vez nesta tarefa. A página abriu no
+  navegador sem verificação. Conferência: BRA e KOR 2023 iguais ao arquivo.
+  Critério: último ano com salários e produção, sem classe que a fonte marca como agregada a outras.
+  Nutrientes (ISIC 2012), VP/SI:
+    AUS 2024 13,99    BOL 2010 26,22    DZA 2015 7,77     ECU 2023 16,58    EGY 2021 18,32    IDN 2022 39,48    IRN 2021 26,59
+    IRQ 2022 1,28     JOR 2021 23,41    KAZ 2023 24,33    LAO 2015 26,08    LKA 2017 14,04    MKD 2010 2,24     NIC 2021 3,12
+    OMN 2023 13,11    PAK 2016 12,02    PER 2023 13,63    PHL 2018 32,70    PRY 2010 10,97    SAU 2018 15,02    THA 2021 41,65
+    TZA 2014 13,95    URY 2014 11,59    UZB 2023 7,19
+  Energia (ISIC 2610+2710+2720), VP/SI:
+    ARM 2023 2,44     AZE 2023 8,30     BGD 2018 23,25    BIH 2016 4,65     CHL 2016 4,35     ECU 2023 11,12    EGY 2021 11,10
+    IDN 2022 13,21    IRN 2021 15,72    ISL 2019 2,05     JOR 2021 10,05    KAZ 2016 9,03     LKA 2021 15,58    NPL 2020 13,64
+    OMN 2023 6,83     PAK 2016 13,01    PHL 2022 12,94    PRY 2010 11,96    SAU 2023 8,75     THA 2021 17,05    TUR 2023 10,07
+    TZA 2021 12,88    UZB 2023 15,57
+  Duas linhas trocadas por ano mais recente (retiradas de nacionais_cadeias.csv, que tem precedência sobre a UNIDO):
+    TUR energia: Eurostat 2014 (VP 5.025.500.000; SI 590.200.000 euros; 8,51) > UNIDO 2023 (10,07)
+    PHL energia: PSA 2017 (VP 620.568.405.000; SI 62.281.047.000 pesos; 9,96) > UNIDO 2022 (12,94)
+
+1.2 Polos de nutrientes (polos_cadeias.csv: 19 linhas atualizadas, nenhuma nova; total 83)
+  ITA, 10 províncias: fertilizantes distribuídos em 2025, no lugar de 2024, e elementos nutritivos por hectare na região em 2025 (ISTAT 104_466).
+    Total, t (2024 > 2025): Chieti 24.830 > 32.845; Cremona 53.986 > 77.398; Bologna 75.213 > 121.131; Verona 126.183 > 172.903;
+    Ravenna 348.397 > 378.395; Ferrara 78.250 > 95.529; Modena 59.949 > 68.587; Cuneo 83.181 > 370.774; Rovigo 54.061 > 75.573;
+    Ragusa 54.987 > 46.323
+    Corretivos orgânicos em 2024, valor retirado, t: Chieti 2.995; Cremona 1.987; Bologna 20.023; Verona 40.133; Ravenna 36.643;
+    Ferrara 19.720; Modena 8.856; Cuneo 35.910; Rovigo 9.213; Ragusa 7.603
+  BRA, 9 municípios: entregas de fertilizantes no estado, janeiro a novembro de 2025, milhões de t (ANDA, publicado pela Agrolink e pela Band):
+    PR 5,42; SP 4,83; MG 4,38; GO 4,36; BA 2,95. São Luís: MA não consta.
+
+1.3 Fontes (fontes_cadeias.csv): 4 linhas novas.
+
+2. RESULTADO DO CÁLCULO (paridade_cadeias.csv)
+  Cobertura das importações com VP/SI dos dois lados (antes > agora) | alíquota x importações, US$ milhões (antes > agora)
+  BRA energia 96,6% > 97,2% | 1.055,9 > 1.062,2     BRA nutrientes 39,4% > 53,6% | 18,0 > 18,0
+  JPN energia 95,0% > 96,9% | 2.983,1 > 3.125,3     JPN nutrientes 83,6% > 91,0% | 239,6 > 258,3
+  KOR energia 82,9% > 94,1% | 1.455,5 > 1.534,3     KOR nutrientes 75,7% > 83,6% | 167,7 > 182,4
+  ITA energia 81,7% > 82,1% | 776,0 > 785,9         ITA nutrientes 45,0% > 74,5% | 68,2 > 132,8
+  CRI energia 90,7% > 91,3% | 24,5 > 24,9           CRI nutrientes 58,3% > 58,9% | 53,4 > 54,0
+
+3. FICOU N/D
+  Confirmado na UNIDO, sem par de salários e produção da classe:
+    RUS nutrientes: salários de 2023 publicados (75.443.830.000 rublos); produção só no grupo 201 agregado com 202 e 203.
+    RUS energia: produção de 2610 e 2710 agregada com outras classes.
+    MAR nutrientes: produção de 2019 publicada (52.496.884.110 dirhams); sem salários.
+    VNM: salários de 2023 publicados (nutrientes 3.906.284.080.000 dongs); sem produção.
+    ISR e QAT: 2012 agregada a outras classes ou não publicada; energia agregada. NGA: fora da base.
+    TUN, CHL, GEO, BLR, TTO (nutrientes): sem par. CHE: 2012 agregada em 2011; 2720 sem par. SGP: 2720 agregada em 2790.
+    HKG: 2610 agregada com 27. NLD energia: 2720 sem par. ROU energia, PAN e NZL: sem par. CRI: sem salários.
+  RUS, MAR e NGA: mais uma busca cada, sem o dado que falta.
+  CRI, geração distribuída: aberta a página da ARESEP e pedida a tabela de 2025; o servidor respondeu 500; o serviço de dados, 404. ICE: sem resposta.
+    CEPAL 2024 não abre a geração distribuída. Imprensa, não gravado: 3.549 serviços e 96.489 kW, atribuídos à ARESEP (El Financiero, 28/05/2024).
+  CRI, lodos: duas buscas, sem massa anual publicada. CRI, polos: seguem em n/d.
+  BRA, lodo por município: Codau, Caema, Embasa e Saneago, uma busca, sem massa. Copasa 2025 só publica resíduos de ETA e ETE somados (166.214 t).
+    O panorama de lodos da AFD (2024) baixou com o arquivo danificado e não foi lido.
+  JPN, massa de lodo e módulos em fim de vida por província: uma busca cada, sem dado.
+  ITA, potência fotovoltaica por comune: uma busca, sem arquivo aberto; a página do GSE recusou o acesso (403).
+  KOR: nenhum polo coletado hoje.
+  Todos os polos: status_escala e status_circularidade seguem n/d.
+
+4. DEFINIÇÕES DOS DADOS
+  Anos antigos entre as linhas novas: BOL, MKD e PRY 2010; TZA (nutrientes) e URY 2014; DZA e LAO 2015; BIH, CHL, KAZ (energia) e PAK 2016. O ano está em cada linha.
+  CAN nutrientes 2021 (linha de 22/12, não alterada): a UNIDO marca os salários como "2012 includes 2021" e a produção sem essa marca.
+    O último par sem agregação é 2014: VP/SI 12,57 (no arquivo, 9,99).
+  MEX: a UNIDO tem 2024 (nutrientes 10,29; energia 3,44); seguem no arquivo os Censos Económicos de 2023 (18,41 e 4,86).
+  COL nutrientes: a UNIDO tem 2023 (25,08); segue o DANE 2025 provisório (22,08).
+  ITA: elementos nutritivos são da região, repetidos nas províncias da mesma região. BRA: entregas são do estado, em 11 meses; não somar entre polos.
+  Cuneo, de 83.181 para 370.774 t: valores como publicados pelo ISTAT.
+
+5. TESTE
+  scripts/ivat/registro_cadeias.py: executado. test_registro_cadeias.py: ok. Nenhum script alterado; sem commit e sem push.
+
+6. VARREDURA E OUTROS PAÍSES
+  Varredura dos selecionados: não concluída (falta CRI em polos, geração distribuída e lodos; parâmetros de polos em BRA, JPN, KOR e ITA).
+  Nenhum outro país coletado como referência. Completos e compatíveis para decisão do autor: nenhum.
+
+7. PRÓXIMO DIA
+  a) CRI: repetir a ARESEP (tabela por ano e empresa) e o ICE.
+  b) RUS: produção da classe 20.15 (Rosstat, EMISS). MAR: salários da classe (ministério da indústria, HCP). VNM: produção da classe (GSO).
+  c) KOR: potência fotovoltaica fora das usinas por província; comércio de adubos por província. JPN: 下水道統計.
+  d) BRA: panorama de lodos da AFD (baixar de novo), Sanepar 2025, ANDA por UF no ano fechado, bioinsumos (MAPA).
+  e) ITA: potência fotovoltaica por comune (GSE); módulos em fim de vida (CdC RAEE).

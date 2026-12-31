@@ -1,0 +1,32 @@
+Agente NTA · log de 2026-12-30
+Fontes consultadas: portal NTA (Browse database, só a página de apresentação, sem a grade de anos; NTA Lab, arquivo "NTA master per capita", de 26/12/2026, sem edição posterior, anos por variável conferidos no arquivo), ENTA (registro do DOI no DataCite, v2.0.1, versão mais recente), repositório público de C. H. Correa (GitHub, última alteração 06/05/2025), IPSS (página da linha de pesquisa NTA), Coreia (divulgação de 17/09/2026, por busca), repositório da CEPAL (estudo regional de 10/12/2026), HSE (publicações sobre a Rússia), Katadata, buscas em fontes nacionais.
+
+varredura dos selecionados concluída em 2026-12-25; reconferida em 2026-12-30, sem ano novo:
+BRA: todas as variáveis 2018. O estudo regional da CEPAL lista 2018 como último ano. Status: atualizado.
+ITA: todas as variáveis 2023 (ENTA v2.0.1). Status: atualizado.
+JPN: todas as variáveis 2019. Relatório mais recente do IPSS: n. 124, maio de 2026. Status: atualizado.
+KOR: consumo, renda do trabalho e transferências 2024; poupança total por idade 2000, poupança privada 2012. Status: atualizado.
+CRI: consumo, renda do trabalho e transferências públicas 2018; transferências privadas e poupança 2013. Status: parcial.
+
+Rodízio verificado (10): MEX, VNM, IDN, ARG, RUS, CHL, GBR, COD, SAU, ETH.
+
+Novas publicações encontradas, sem mudança do ano registrado:
+IDN: artigo de M. MS Aji (Katadata, 10/08/2026) informa que a NTA 2024 do BPS inclui, além de consumo, renda do trabalho e transferências públicas e privadas, a realocação por ativos, com valores agregados para 60 anos ou mais; sem perfis por idade no artigo. Ano mantido: 2024. Status: parcial.
+RUS: contas de transferências agregadas de 2011 a 2020 (A. Nazarova, HSE, 2024), com poupança das famílias, soma de todas as idades; só o resumo acessado. Outro artigo da mesma autora (2025) traz a poupança por região, 2011 a 2020. Ano mantido: 2020. Status: parcial.
+MEX, CHL, ARG: anos listados no estudo regional da CEPAL de 10/12/2026: México 2004, 2010 e 2014; Chile 1987, 1997, 2008 e 2017; Argentina 1997, 2010 e 2016. O arquivo mestre do NTA Lab traz o Chile com o ano 2018. Anos mantidos: 2014, 2018 e 2016. Status: parcial.
+
+Sem ano novo no registro:
+VNM: 2022, consumo e renda do trabalho. Status: parcial.
+GBR: 2015. Status: parcial.
+ETH: 2005, só consumo e renda do trabalho. Status: parcial.
+
+Permanências em n/d: COD, SAU. Nenhum dos dois consta do arquivo mestre do NTA Lab; nenhuma NTA nacional encontrada nas buscas.
+
+Países do painel com as quatro variáveis e status atualizado no registro, para decisão do autor (sem mudança em relação a 29/12):
+Com dados por idade em arquivo: USA (2024), DEU (2023), FRA (2023), SWE (2023), POL (2023), AUS (2016), IND (2004).
+Só com gráficos por idade no ano registrado: THA (2021); em arquivo, 2017.
+
+Acessos não concluídos: Zenodo (acesso recusado; versão conferida no DataCite); BPS, tabela e publicações da NTA 2024 (conteúdo não acessado); Bappenas, livro sobre a NTA da Indonésia, 2026 (acesso recusado); KOSIS, tabela DT_1NTA2003 (página aberta, sem leitura dos anos).
+
+Para o próximo dia (data de acesso mais antiga entre parcial e n/d, ordem de referencias.csv): NGA, EGY, PRY, ZAF, IRN, MAR, CHN (acesso em 2026-12-29); depois COD, SAU, ETH (acesso em 2026-12-30).
+Perfis em data/raw/ não alterados.

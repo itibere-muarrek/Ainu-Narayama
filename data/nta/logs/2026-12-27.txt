@@ -1,0 +1,43 @@
+Agente NTA · log de 2026-12-27
+Fontes consultadas: portal NTA (Browse database, lista de países; NTA Lab, arquivo "NTA master per capita", edição pública de dezembro de 2026, base montada em 26/12/2026), ENTA (registro do DOI, v2.0.1), repositório público de C. H. Correa (GitHub, última alteração 06/05/2025), IPSS (página do projeto), KDI (divulgação coreana de 17/09/2026, por busca), CEPAL (repositório; documento regional de 10/12/2026), ONU Paraguai, UCT (tese de M. Oosthuizen), Journal of Population Association of Iran, reunião NTA15, buscas em fontes nacionais.
+
+varredura dos selecionados concluída em 2026-12-25; reconferida em 2026-12-27
+
+Selecionados (5), ano mais recente por variável, sem ano novo:
+BRA: todas as variáveis 2018. Status: atualizado.
+ITA: todas as variáveis 2023 (ENTA v2.0.1). Status: atualizado.
+JPN: todas as variáveis 2019 (IPSS, versão 3.00). Status: atualizado.
+KOR: consumo, renda do trabalho e transferências 2024; poupança total por idade 2000, poupança privada 2012. Status: atualizado.
+CRI: consumo, renda do trabalho e transferências públicas 2018; transferências privadas e poupança 2013. Status: parcial.
+
+Edição nova do arquivo mestre do NTA Lab (26/12/2026), comparada com a versão guardada em 24/12/2026:
+Entraram: Canadá (série de 1997 a 2017) e Índia 2011 (consumo e renda do trabalho).
+Não constam mais: Rússia 2019; Japão 1984, 1989, 1994, 1999 e 2009; e 16 países fora do painel de 30.
+Costa Rica 2013 e Vietnã 2008: valores em unidades da moeda; antes, em milhares. Mesmos valores (fator 1.000).
+Japão 2014: valores revistos (fonte IPSS). Japão 2019: consumo, renda do trabalho, poupança e entradas de transferências iguais aos anteriores.
+Coreia 2010 a 2012: sem poupança e sem entradas e saídas de transferências.
+
+Rodízio verificado (10): NGA, EGY, PRY, ZAF, IRN, MAR, CHN, COD, SAU, ETH.
+
+Novos dados encontrados:
+PRY: 2016, consumo e renda do trabalho, por idade e sexo, em gráficos; STP, UNFPA e CEPAL, "Cuentas Nacionales de Transferencias de Tiempo, CNTT Paraguay 2016", 2021, seção 2.2. Transferências seguem em 2012. Registro: de 2012 para 2016. Status: parcial.
+IRN: 1395 (2016/17), consumo e renda do trabalho, em gráfico por idade; M. Koosheshi e L. Niakan, Journal of Population Association of Iran, v. 16, n. 32, 2022. O artigo informa perfis atualizados para 1395. Registro: de 2011 para 2016. Status: parcial.
+ZAF: 2015, cobertura confirmada no texto integral (tese de M. Oosthuizen, UCT, 2019): consumo, renda do trabalho, transferências públicas e privadas, poupança privada e pública. Ano mantido. Status: parcial, porque não foi confirmado que 2015 é o ano mais recente publicado.
+
+Sem ano novo no registro:
+NGA: 2016. Status: parcial.
+CHN: 2014. Status: parcial.
+ETH: 2005, só consumo e renda do trabalho. Status: parcial.
+
+Permanências em n/d: EGY, MAR, COD, SAU. No portal, EGY, MAR e COD constam da lista; SAU não consta. Nenhuma NTA com ano-base e perfis encontrada nas buscas.
+
+Fora do rodízio, observação acrescentada e data_acesso mantida: IND e RUS (edição nova do arquivo mestre).
+
+Países do painel com as quatro variáveis e status atualizado no registro, para decisão do autor (sem mudança em relação a 26/12):
+Com dados por idade em arquivo: USA (2024), DEU (2023), FRA (2023), SWE (2023), POL (2023), AUS (2016), IND (2004).
+Só com gráficos por idade no ano registrado: THA (2021); em arquivo, 2017.
+
+Acessos não concluídos: Zenodo, página do ENTA (acesso recusado; versão conferida no registro do DOI); CEPAL, apresentação de Nimia Torres sobre o Paraguai (acesso recusado); UNU-WIDER, WP 2019/24 (acesso recusado); revista do estudo da Nigéria (acesso recusado); Universidade Allameh Tabataba'i, artigo sobre o Irã (sem resposta); explore.ntaccounts.org/data, endereço citado na edição nova do NTA (página não encontrada).
+
+Para o próximo dia (data de acesso mais antiga entre parcial e n/d, ordem de referencias.csv): MEX, VNM, IDN, ARG, RUS, CHL, GBR (acesso em 2026-12-26); depois COD, SAU, ETH (acesso em 2026-12-27).
+Perfis em data/raw/ não alterados.

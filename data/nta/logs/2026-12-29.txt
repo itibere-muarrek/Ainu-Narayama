@@ -1,0 +1,32 @@
+Agente NTA · log de 2026-12-29
+Fontes consultadas: portal NTA (Browse database, só a lista de países, sem a grade de anos; NTA Lab, arquivo "NTA master per capita", de 26/12/2026, sem edição posterior), ENTA (Zenodo, v2.0.1, versão mais recente), repositório público de C. H. Correa (GitHub, última alteração 06/05/2025), IPSS (página da linha de pesquisa NTA), KDI (divulgação coreana de 17/09/2026), repositório da CEPAL, manual das contas de inclusão da ONU (2026), reunião NTA15, revistas iranianas, buscas em fontes nacionais.
+
+varredura dos selecionados concluída em 2026-12-25; reconferida em 2026-12-29, sem ano novo:
+BRA: todas as variáveis 2018. Status: atualizado.
+ITA: todas as variáveis 2023 (ENTA v2.0.1). Status: atualizado.
+JPN: todas as variáveis 2019. Relatório mais recente do IPSS: n. 124, maio de 2026. Status: atualizado.
+KOR: consumo, renda do trabalho e transferências 2024; poupança total por idade 2000, poupança privada 2012. Status: atualizado.
+CRI: consumo, renda do trabalho e transferências públicas 2018; transferências privadas e poupança 2013. Status: parcial.
+
+Rodízio verificado (10): NGA, EGY, PRY, ZAF, IRN, MAR, CHN, COD, SAU, ETH.
+
+Novas publicações encontradas, sem mudança do ano registrado:
+NGA: NTA estaduais de Kaduna (2017), Lagos (2020) e Ogun (2023), em resumo da reunião NTA15 (Dasogot e outros), sem perfis. Renda do trabalho por idade e sexo com a NLSS 2018/2019 e as contas nacionais de 2019 (N. Olasehinde, International Journal of Population Studies, v. 12, n. 3, publicado em 03/11/2025), só o resumo acessado; o resumo não traz consumo nem transferências. Ano mantido: 2016. Status: parcial.
+IRN: consumo público e privado de educação e saúde por idade, Irã urbano, 1365 a 1397 (1986 a 2018) (Khalili e Koosheshi, Iranian Population Studies Journal, v. 8, n. 2); sem consumo total nem renda do trabalho. Ano mantido: 2016. Status: parcial.
+ZAF: consumo e renda do trabalho de 2015 por escolaridade (M. Oosthuizen, 2024), conforme o manual das contas de inclusão da ONU (2026). Ano mantido: 2015. Status: parcial.
+
+Sem ano novo no registro:
+PRY: consumo e renda do trabalho 2016, transferências 2012. Status: parcial.
+CHN: 2014. Artigo de 2022 na revista Population Research (Renmin) com NTA e fluxo de fundos: ano dos dados não consta no resumo; não registrado. Status: parcial.
+ETH: 2005, só consumo e renda do trabalho. Status: parcial.
+
+Permanências em n/d: EGY, MAR, COD, SAU. No portal, EGY, MAR e COD constam da lista; SAU não consta. EGY: estudo da CAPMAS e UNFPA só em resumo, sem perfis. MAR, COD e SAU: nenhuma NTA nacional encontrada nas buscas.
+
+Países do painel com as quatro variáveis e status atualizado no registro, para decisão do autor (sem mudança em relação a 28/12):
+Com dados por idade em arquivo: USA (2024), DEU (2023), FRA (2023), SWE (2023), POL (2023), AUS (2016), IND (2004).
+Só com gráficos por idade no ano registrado: THA (2021); em arquivo, 2017.
+
+Acessos não concluídos: IPSS, página do projeto (acesso recusado; usada a página da linha de pesquisa); CEPAL, apresentações sobre a Costa Rica (duas) e o Paraguai (acesso recusado); CCP-UCR, publicação 142 (sem resposta); African Population Studies, artigo sobre a Nigéria (sem resposta); Universidade Allameh Tabataba'i, artigo sobre o Irã (sem resposta no site da revista; trechos consultados em ensani.ir: indicadores do portal NTA, razão de suporte e dividendo demográfico, sem perfis novos por idade).
+
+Para o próximo dia (data de acesso mais antiga entre parcial e n/d, ordem de referencias.csv): MEX, VNM, IDN, ARG, RUS, CHL, GBR (acesso em 2026-12-28); depois COD, SAU, ETH (acesso em 2026-12-29).
+Perfis em data/raw/ não alterados.

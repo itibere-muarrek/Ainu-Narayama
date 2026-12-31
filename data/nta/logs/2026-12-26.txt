@@ -1,0 +1,33 @@
+Agente NTA · log de 2026-12-26
+Fontes consultadas: portal NTA (página Browse database, lista de países; NTA Lab, arquivo mestre "NTA master per capita", de 11/11/2026, sem versão nova), ENTA (Zenodo, v2.0.1, 11/11/2026, versão mais recente), NTAWP 20-03, ESCAP (página da nota sobre o Vietnã), buscas em fontes nacionais.
+
+Selecionados (5): varredura concluída em 2026-12-25. Hoje, uma busca geral por publicações novas de BRA, ITA, JPN, KOR e CRI, sem resultado novo; ENTA (ITA) sem versão nova. Fontes nacionais não reabertas; data_acesso mantida em 2026-12-25.
+
+Rodízio verificado (10): VNM, MEX, IDN, ARG, RUS, CHL, GBR, COD, SAU, ETH.
+
+Novos dados encontrados (nenhum ano novo; ano, cobertura e status do registro mantidos):
+VNM: 2018 e 2022, transferências públicas de educação, saúde e pensões por idade e grupo de renda (contas de inclusão, NIA), ESCAP, 04/11/2026. Só o resumo acessado; PDF não encontrado na página.
+GBR: 2010, consumo, renda do trabalho e transferências públicas e privadas líquidas por idade, em gráficos, NTAWP 20-03 (Spielauer e outros, 2020). O ano do registro segue 2015.
+
+Sem ano novo no registro:
+VNM: 2022. Status: parcial.
+MEX: 2014 no portal. Apresentação "Cuentas Nacionales de Transferencia México 2024" (CEPAL, 26/06/2026) com endereço localizado, conteúdo não acessado; ano-base e variáveis não confirmados. Status: parcial.
+IDN: 2024 (BPS). Documentos não acessados; poupança não confirmada. Status: parcial.
+ARG: 2016. Status: parcial.
+RUS: 2019 (consumo e renda do trabalho). Status: parcial.
+CHL: 2018 (consumo, renda do trabalho e transferências públicas). Status: parcial.
+GBR: 2015. Status: parcial.
+ETH: 2005, só consumo e renda do trabalho. Status: parcial.
+
+Permanências em n/d: COD, SAU. No portal, COD consta da lista; SAU não consta. Nenhuma NTA nacional encontrada nas buscas.
+
+Fora do rodízio, só busca, sem alteração no registro: AUS (2016; nenhuma publicação posterior encontrada).
+
+Países do painel com as quatro variáveis e status atualizado no registro, para decisão do autor (sem mudança em relação a 25/12):
+Com dados por idade em arquivo: USA (2024), DEU (2023), FRA (2023), SWE (2023), POL (2023), AUS (2016), IND (2004).
+Só com gráficos por idade no ano registrado: THA (2021); em arquivo, 2017.
+
+Acessos não concluídos: CEPAL, apresentação do México (acesso recusado); BPS, duas publicações da NTA 2024 e uma notícia (acesso recusado).
+
+Para o próximo dia (data de acesso mais antiga entre parcial e n/d, ordem de referencias.csv): NGA, EGY, PRY, ZAF, IRN, MAR, CHN (acesso em 2026-12-25); depois COD, SAU, ETH (acesso em 2026-12-26). CRI, selecionado com status parcial, tem acesso em 2026-12-25.
+Perfis em data/raw/ não alterados.
