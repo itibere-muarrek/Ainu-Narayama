@@ -3,7 +3,8 @@ Registro único do N* (AINU.Systems): um número, um lugar.
 
 Todo valor do N* publicado (ainu.systems, narayama.live, páginas de conceito, aplicativo e tabelas da EcoPol) sai daqui.
 O registro é gerado a partir do cálculo (data/processed/n_index_2024.csv, produzido por src.data_pipeline) por
-scripts/publicar_registro_n.py e gravado em data/publicado/n_estrela.json (e .csv, para o conjunto de dados citável).
+scripts/publicar_registro_n.py, com o Reino Unido pelos seus quatro países
+(n_index_reino_unido_2024.csv, de scripts/build_reino_unido.py; ordem do autor, 31/12/2026), e gravado em data/publicado/n_estrela.json (e .csv, para o conjunto de dados citável).
 
 `atualizado_em` só muda quando algum valor muda: regenerar sem mudança não mexe no arquivo.
 """
@@ -17,10 +18,12 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.config import COMPOSICAO_PERFIL_POR_PAIS, LIMIARES_5_ZONAS_NORMALIZADOS, PAISES, cortes_por_composicao
+from src.config import COMPOSICAO_PERFIL_POR_PAIS, LIMIARES_5_ZONAS_NORMALIZADOS, PAISES, PAISES_REINO_UNIDO, PAISES_SITES, cortes_por_composicao
 
 RAIZ = Path(__file__).resolve().parent.parent
 CSV_CALCULO = RAIZ / "data" / "processed" / "n_index_2024.csv"
+CSV_REINO_UNIDO = CSV_CALCULO.with_name("n_index_reino_unido_2024.csv")
+CONJUNTO_REINO_UNIDO = CSV_CALCULO.with_name("reino_unido_conjunto.json")
 REGISTRO = RAIZ / "data" / "publicado" / "n_estrela.json"
 REGISTRO_CSV = REGISTRO.with_suffix(".csv")
 ANO_DADO = 2024
@@ -36,16 +39,31 @@ def _rotulo(comp: dict) -> str:
     return "/".join(f"{p}{round(w * 100):g}" for p, w in sorted(comp.items()))
 
 
+def calculo() -> pd.DataFrame:
+    """O cálculo dos 33 países dos sites: os 30 da ONU, com os quatro do Reino Unido no lugar do Reino Unido."""
+    df, ru = pd.read_csv(CSV_CALCULO), pd.read_csv(CSV_REINO_UNIDO)
+    assert len(df) == 30 and set(df.codigo) == set(PAISES), "o cálculo deve ter os 30 países da ONU"
+    assert set(ru.codigo) == set(PAISES_REINO_UNIDO), "faltam países do Reino Unido"
+    df = pd.concat([df[df.codigo != "GBR"], ru.dropna(axis=1, how="all")], ignore_index=True)
+    assert set(df.codigo) == set(PAISES_SITES)
+    return df
+
+
+def historico() -> pd.DataFrame:
+    """N* por ano dos 33 países dos sites (os quatro do Reino Unido a partir de 2010)."""
+    d = RAIZ / "data" / "processed"; h = pd.read_csv(d / "n_index_historico.csv")
+    return pd.concat([h[h.codigo != "GBR"], pd.read_csv(d / "n_index_historico_reino_unido.csv")], ignore_index=True)
+
+
 def montar() -> dict:
     """Registro a partir do cálculo. Valores com 4 casas, como no cálculo."""
-    df = pd.read_csv(CSV_CALCULO)
-    assert len(df) == 30 and set(df.codigo) == set(PAISES), "o cálculo deve ter os 30 países do AINU"
+    df = calculo()
     paises = []
     for r in df.sort_values("n_estrela", ascending=False).itertuples():
         comp = COMPOSICAO_PERFIL_POR_PAIS[r.codigo]; base_max, topo_min = cortes_por_composicao(comp)
         fa = None if pd.isna(r.fator_alocativo) else round(float(r.fator_alocativo), 4)
         paises.append({
-            "iso": r.codigo, "nome": PAISES[r.codigo]["nome"],
+            "iso": r.codigo, "nome": PAISES_SITES[r.codigo]["nome"],
             "n_estrela": round(float(r.n_estrela), 4), "zona": r.status, "zona_sigla": sigla_zona(r.status),
             "n_base": round(float(r.n_base), 4), "ngii_obs": round(float(r.ngii_obs), 4), "fator_geracional": round(float(r.fator_geracional), 4),
             "fator_alocativo": fa, "farol": r.farol if isinstance(r.farol, str) and fa is not None else None,
@@ -58,9 +76,11 @@ def montar() -> dict:
         "ano_do_dado": ANO_DADO,
         "metodo": "N* = √(NGII_Obs × Fator_Geracional); zonas PEC < 0,71 ≤ TA < 0,90 ≤ PEA < 1,40 ≤ TP < 2,00 ≤ PEEC; "
                   "farol: Fator_Alocativo = C(0–25)/C(65+), + acima de 1,10, − abaixo de 0,90, n entre os dois",
-        "fontes": ["UN World Population Prospects 2024 (variante média)", "National Transfer Accounts (perfis de consumo por idade)"],
+        "fontes": ["UN World Population Prospects 2024 (variante média)", "National Transfer Accounts (perfis de consumo por idade)",
+                   "Inglaterra, Escócia, País de Gales e Irlanda do Norte: ONS, NRS e NISRA (2024)"],
         "limiares": {k: round(v, 4) for k, v in lim.items()},
-        "farol_cobertura": f"{sum(p['farol'] is not None for p in paises)} de 30",
+        "farol_cobertura": f"{sum(p['farol'] is not None for p in paises)} de {len(paises)}",
+        "reino_unido": {"paises": list(PAISES_REINO_UNIDO), **json.loads(CONJUNTO_REINO_UNIDO.read_text(encoding="utf-8"))},
         "paises": paises,
     }
 

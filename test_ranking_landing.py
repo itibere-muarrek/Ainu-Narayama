@@ -4,7 +4,6 @@ Testes do ranking do N*_Obs e do quadro "N* em 30 segundos" no topo da landing a
 Rodar da raiz do repositório:  python test_ranking_landing.py
 """
 
-import csv
 import json
 import re
 import sys
@@ -14,6 +13,8 @@ RAIZ = Path(__file__).resolve().parent
 sys.path.insert(0, str(RAIZ / "scripts"))
 
 import gerar_ranking_landing as g
+from src.config import PAISES_REINO_UNIDO
+from src.registro_n import calculo
 
 PAGINA = g.PAGINA
 
@@ -28,11 +29,11 @@ def _json_da_pagina() -> dict:
     return json.loads(m.group(1))
 
 
-def test_ranking_na_pagina_bate_com_o_csv_dos_30_paises():
+def test_ranking_na_pagina_bate_com_o_registro_dos_33_paises():
     d = _json_da_pagina()
-    with g.CSV_N.open(encoding="utf-8", newline="") as f:
-        csv_n = {r["codigo"]: round(float(r["n_estrela"]), 4) for r in csv.DictReader(f)}
-    assert len(d["paises"]) == 30 == len(csv_n)
+    csv_n = {r.codigo: round(float(r.n_estrela), 4) for r in calculo().itertuples()}
+    assert len(d["paises"]) == 33 == len(csv_n)
+    assert all(set(p["nomes"]) == set(g.IDIOMAS) and all(x.endswith("*") for x in p["nomes"].values()) for p in d["paises"] if p["iso"] in PAISES_REINO_UNIDO)
     assert {p["iso"]: p["n"] for p in d["paises"]} == csv_n, "a landing está desatualizada: rode scripts/gerar_ranking_landing.py"
     assert [p["n"] for p in d["paises"]] == sorted((p["n"] for p in d["paises"]), reverse=True), "ranking fora de ordem"
 
@@ -46,8 +47,7 @@ def test_limiares_e_destaques():
 
 def test_zonas_do_json_seguem_a_classificacao_provisoria_do_csv():
     d = _json_da_pagina()
-    with g.CSV_N.open(encoding="utf-8", newline="") as f:
-        zonas = {r["codigo"]: g.codigo_zona(r["status"]) for r in csv.DictReader(f)}
+    zonas = {r.codigo: g.codigo_zona(r.status) for r in calculo().itertuples()}
     assert {p["iso"]: p["z"] for p in d["paises"]} == zonas
 
 

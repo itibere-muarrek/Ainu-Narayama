@@ -200,6 +200,10 @@ COMPOSICAO_PERFIL_POR_PAIS = {
     "CHL": {"C": 1.00},
     "SWE": {"C": 1.00},
     "GBR": {"C": 0.80, "D": 0.20},
+    "ENG": {"C": 0.80, "D": 0.20},  # os quatro do Reino Unido (31/12/2026): a mesma composição
+    "SCT": {"C": 0.80, "D": 0.20},
+    "WLS": {"C": 0.80, "D": 0.20},
+    "NIR": {"C": 0.80, "D": 0.20},
     "AUS": {"C": 1.00},
     "ZAF": {"B": 0.80, "C": 0.20},
     "JPN": {"D": 0.60, "E": 0.40},
@@ -322,6 +326,16 @@ PAISES = {
     "RUS": _pais("Rússia", "Eurásia", "RUS"),
 }
 
+# Nos dois sites, o Reino Unido aparece pelos seus quatro países (ordem do autor, 31/12/2026); siglas ISO 3166-2:GB.
+# PAISES (30, com GBR) continua sendo o conjunto da ONU, usado no IVAT e no NTA. Dados: scripts/build_reino_unido.py.
+PAISES_REINO_UNIDO = {
+    "ENG": _pais("Inglaterra", "Europa Ocidental", "ENG"),
+    "SCT": _pais("Escócia", "Europa Ocidental", "SCT"),
+    "WLS": _pais("País de Gales", "Europa Ocidental", "WLS"),
+    "NIR": _pais("Irlanda do Norte", "Europa Ocidental", "NIR"),
+}
+PAISES_SITES = {**{k: v for k, v in PAISES.items() if k != "GBR"}, **PAISES_REINO_UNIDO}  # os 33 dos sites
+
 # ---------------------------------------------------------------------------
 # Ajustes dos cenários PQDF-N* (3 ajustes multiplicativos: migração, inércia e políticas)
 # ---------------------------------------------------------------------------
@@ -415,7 +429,7 @@ CODIGO_DDI_POR_PAIS = {
     "NGA": 234, "ETH": 251, "COD": 243, "VNM": 84, "IND": 91, "IDN": 62,
     "IRN": 98, "SAU": 966, "MAR": 212, "EGY": 20, "THA": 66, "MEX": 52,
     "POL": 48, "BRA": 55, "USA": 1, "CHN": 86, "FRA": 33, "ARG": 54,
-    "CHL": 56, "SWE": 46, "GBR": 44, "AUS": 61, "ZAF": 27, "JPN": 81,
+    "CHL": 56, "SWE": 46, "GBR": 44, "ENG": 44, "SCT": 44, "WLS": 44, "NIR": 44, "AUS": 61, "ZAF": 27, "JPN": 81,
     "DEU": 49, "ITA": 39, "KOR": 82, "RUS": 7,
     "CRI": 506, "PRY": 595,
 }

@@ -5,7 +5,7 @@ Por quê: na home, "Pesquisa" e "Framework" são âncoras (#) de uma página ún
 separados. Estas páginas dão a cada tema uma URL própria, com título, descrição, hreflang e dados estruturados.
 
 Saídas:
-  landing/ainu-systems/indice-narayama/index.html  (+ en/index.html)   metodologia do N*, zonas e tabela dos 30 países
+  landing/ainu-systems/indice-narayama/index.html  (+ en/index.html)   metodologia do N*, zonas e tabela dos 33 países
   landing/ainu-systems/framework/index.html        (+ en/index.html)   Pentagonia de Narayama: os 5 pilares e os índices
   landing/ainu-systems/sitemap.xml                 bloco entre <!-- CONCEITOS-BEGIN --> e <!-- CONCEITOS-END -->
 
@@ -142,9 +142,9 @@ def moldura(slug: str, lang: str, titulo: str, descricao: str, ld: dict, corpo: 
 
 TXT_N = {
     "pt": {
-        "titulo": "Índice de Narayama Sistêmico (N*): metodologia, zonas e valores de 30 países | AINU.Systems",
+        "titulo": "Índice de Narayama Sistêmico (N*): metodologia, zonas e valores de 33 países | AINU.Systems",
         "desc": "O N* mede se uma sociedade renova suas gerações: estrutura etária, nascimentos frente a mortes e variação da "
-                "fecundidade em 25 anos. Fórmula, cinco zonas e o N*_Obs 2024 de 30 países (UN WPP 2024).",
+                "fecundidade em 25 anos. Fórmula, cinco zonas e o N*_Obs 2024 de 33 países (UN WPP 2024).",
         "h1": "Índice de Narayama Sistêmico (N*)",
         "lead": "Leitura da condição geracional das sociedades, a partir de dados oficiais.",
         "o_que": ["<strong>O que mede:</strong> se uma sociedade renova suas gerações. Combina a razão entre quem forma o futuro e quem já cumpriu o ciclo, os nascimentos frente às mortes e a variação da fecundidade em 25 anos.",
@@ -156,7 +156,7 @@ TXT_N = {
                  "<strong>Fator_Geracional (trajetória):</strong> direção do movimento geracional num ciclo de 25 anos. Acima de 1, a fecundidade melhorou em relação à geração anterior; abaixo de 1, piorou."],
         "h_zonas": "As cinco zonas", "zona": "Zona", "faixa": "Faixa do N*",
         "zonas_nota": "Zonas provisórias: o teste F4 do protocolo PQDF-N* mostrou que a ordenação dos países é estável, mas a zona de vários deles muda com pequenas escolhas de especificação.",
-        "h_tabela": "N*_Obs 2024 dos 30 países", "pais": "País", "farol": "Farol",
+        "h_tabela": "N*_Obs 2024 dos 33 países", "pais": "País", "farol": "Farol",
         "tabela_nota": "Valor observado (N*_Obs), sem ajustes, calculado das fontes oficiais (UN World Population Prospects 2024, variante média). "
                        "Farol: sinal do Fator_Alocativo (prioridade entre a coorte formadora e a idosa, por proxy de perfis NTA): "
                        "+ favorece a coorte formadora, n neutro, − favorece a coorte idosa, s/d sem perfil NTA (9 países).",
@@ -167,9 +167,9 @@ TXT_N = {
         "sd": "s/d",
     },
     "en": {
-        "titulo": "Narayama Systemic Index (N*): methodology, zones and values for 30 countries | AINU.Systems",
+        "titulo": "Narayama Systemic Index (N*): methodology, zones and values for 33 countries | AINU.Systems",
         "desc": "N* measures whether a society renews its generations: age structure, births relative to deaths and the change "
-                "in fertility over 25 years. Formula, five zones and the 2024 N*_Obs for 30 countries (UN WPP 2024).",
+                "in fertility over 25 years. Formula, five zones and the 2024 N*_Obs for 33 countries (UN WPP 2024).",
         "h1": "Narayama Systemic Index (N*)",
         "lead": "A reading of societies' generational condition, based on official data.",
         "o_que": ["<strong>What it measures:</strong> whether a society renews its generations. It combines the ratio between those who shape the future and those who have completed the cycle, births relative to deaths, and the change in fertility over 25 years.",
@@ -181,7 +181,7 @@ TXT_N = {
                  "<strong>Generational Factor (trajectory):</strong> direction of generational change over a 25-year cycle. Above 1, fertility improved relative to the previous generation; below 1, it declined."],
         "h_zonas": "The five zones", "zona": "Zone", "faixa": "N* range",
         "zonas_nota": "Provisional zones: test F4 of the PQDF-N* protocol showed that the ranking of countries is stable, but the zone of several of them changes with small specification choices.",
-        "h_tabela": "2024 N*_Obs for 30 countries", "pais": "Country", "farol": "Signal",
+        "h_tabela": "2024 N*_Obs for 33 countries", "pais": "Country", "farol": "Signal",
         "tabela_nota": "Observed value (N*_Obs), with no adjustments, computed from official sources (UN World Population Prospects 2024, medium variant). "
                        "Signal: sign of the Allocative Factor (priority between the formative and the elderly cohort, by an NTA-profile proxy): "
                        "+ favours the formative cohort, n neutral, − favours the elderly cohort, n/a no NTA profile (9 countries).",
@@ -254,7 +254,7 @@ PILARES = {  # sigla: (nome PT, nome EN, mede PT, mede EN, estado PT, estado EN)
     "NGII": ("Potência Geracional", "Generational Power",
              "A capacidade de reposição demográfica e de formação dos Descendentes.",
              "The capacity for demographic replacement and for forming the Descendants.",
-             "Implementado: é o núcleo do N* (30 países).", "Implemented: it is the core of N* (30 countries)."),
+             "Implementado: é o núcleo do N* (33 países).", "Implemented: it is the core of N* (33 countries)."),
     "NCII": ("Coesão Civilizacional Intergeracional", "Intergenerational Civilizational Cohesion",
              "A confiança institucional, a legitimidade do Pacto Ético-Geracional e o grau de atomização social: a condição de vontade para sustentar a URSS.",
              "Institutional trust, the legitimacy of the Ethical-Generational Pact and the degree of social atomisation: the condition of will to sustain the URSS.",
@@ -288,15 +288,15 @@ TXT_F = {
         "h_pilares": "Os cinco pilares", "sigla": "Sigla", "pilar": "Pilar", "mede": "O que mede", "estado": "Estado no AINU",
         "h_inst": "Instrumentos que articulam os pilares", "inst": "Instrumento", "func": "Função",
         "instrumentos": [
-            ("N*", "N* = √(NGII_Obs × Fator_Geracional)", "Métrica observável central da renovação geracional.", "Implementado (30 países)."),
-            ("Farol (Fator_Alocativo)", "C(0–25) / C(65+)", "Condicionante direto do N*: indica se a alocação favorece a coorte formadora (+) ou a idosa (−).", "Implementado por proxy (26 países)."),
+            ("N*", "N* = √(NGII_Obs × Fator_Geracional)", "Métrica observável central da renovação geracional.", "Implementado (33 países)."),
+            ("Farol (Fator_Alocativo)", "C(0–25) / C(65+)", "Condicionante direto do N*: indica se a alocação favorece a coorte formadora (+) ou a idosa (−).", "Implementado por proxy (25 países)."),
             ("EIS (Equação de Isonomia Sistêmica)", "[I_HC(0–25) / C(65+)] × L × 1/(1 + λ)", "Instrumento diagnóstico operacional: identifica gargalos e orienta o IVAT.", "Calculado para 23 países; limiares ainda não calibrados (teste F8)."),
             ("IES (Índice de Equilíbrio Sistêmico)", "L × (NGII × NCII × NSII)^(1/3)", "Condição estrutural em que o N* opera; base do IVAT.", "Implementado: por país para 26 países e por setor para 24; teste F8 ainda não executado para o IES."),
         ],
         "h_urss": "URSS",
         "urss": "A Unidade de Reprodução Social Sustentável (URSS) é a estrutura funcional, de caráter privado, familiar e civil, que assume a responsabilidade efetiva pela formação de Capital Humano Relacional e pela continuidade geracional. É o objeto que os cinco pilares protegem ou expõem.",
         "h_mais": "Para saber mais",
-        "mais": [("indice-narayama/", "Índice de Narayama Sistêmico (N*): metodologia e 30 países"),
+        "mais": [("indice-narayama/", "Índice de Narayama Sistêmico (N*): metodologia e 33 países"),
                  ("papers/indice-narayama/", "Paper: Por que o Índice Narayama?"),
                  ("papers/floresta-italia/", "Paper: a floresta como lápide demográfica (Glocalização)"),
                  ("papers/emprego-nascera/", "Paper: O emprego que nascerá (URSS e retorno do investimento parental)")],
@@ -312,15 +312,15 @@ TXT_F = {
         "h_pilares": "The five pillars", "sigla": "Acronym", "pilar": "Pillar", "mede": "What it measures", "estado": "Status in AINU",
         "h_inst": "Instruments that connect the pillars", "inst": "Instrument", "func": "Role",
         "instrumentos": [
-            ("N*", "N* = √(NGII_Obs × Generational_Factor)", "Central observable metric of generational renewal.", "Implemented (30 countries)."),
-            ("Signal (Allocative Factor)", "C(0–25) / C(65+)", "Direct conditioner of N*: shows whether allocation favours the formative cohort (+) or the elderly (−).", "Implemented by proxy (26 countries)."),
+            ("N*", "N* = √(NGII_Obs × Generational_Factor)", "Central observable metric of generational renewal.", "Implemented (33 countries)."),
+            ("Signal (Allocative Factor)", "C(0–25) / C(65+)", "Direct conditioner of N*: shows whether allocation favours the formative cohort (+) or the elderly (−).", "Implemented by proxy (25 countries)."),
             ("EIS (Systemic Isonomy Equation)", "[I_HC(0–25) / C(65+)] × L × 1/(1 + λ)", "Operational diagnostic instrument: identifies bottlenecks and guides the IVAT.", "Computed for 23 countries; thresholds not yet calibrated (test F8)."),
             ("IES (Systemic Equilibrium Index)", "L × (NGII × NCII × NSII)^(1/3)", "Structural condition in which N* operates; basis of the IVAT.", "Implemented: by country for 26 countries and by sector for 24; test F8 not yet run for the IES."),
         ],
         "h_urss": "URSS",
         "urss": "The Sustainable Social Reproduction Unit (URSS, from the Portuguese acronym) is the functional structure, private, familial and civil in nature, that takes effective responsibility for forming Relational Human Capital and for generational continuity. It is what the five pillars protect or expose.",
         "h_mais": "Further reading",
-        "mais": [("indice-narayama/en/", "Narayama Systemic Index (N*): methodology and 30 countries"),
+        "mais": [("indice-narayama/en/", "Narayama Systemic Index (N*): methodology and 33 countries"),
                  ("papers/indice-narayama/en/", "Paper: Why the Narayama Index?"),
                  ("papers/floresta-italia/en/", "Paper: the forest as a demographic tombstone (Glocalization)"),
                  ("papers/emprego-nascera/en/", "Paper: The job that will be born (URSS and return on parental investment)")],

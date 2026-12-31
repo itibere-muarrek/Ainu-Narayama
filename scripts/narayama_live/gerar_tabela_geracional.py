@@ -21,6 +21,7 @@ from gerar_paises import BASE_URL, COR, IDIOMAS, T, dicionario_home, moldura, sl
 from src.config import (LIMIARES_5_ZONAS_NORMALIZADOS as LIM, PAISES_ADICIONAIS_NARAYAMA_LIVE,  # noqa: E402
                         PAISES_DESTAQUE_NARAYAMA_LIVE, PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE)
 from src.i18n import nome_pais, nome_zona, sem_dado, sufixo_milhoes, t  # noqa: E402
+from src.i18n_reino_unido import marcado  # noqa: E402
 from src.registro_n import carregar  # noqa: E402
 import tendencia_mantida as tm  # noqa: E402
 
@@ -34,7 +35,7 @@ CODIGOS = PAISES_DESTAQUE_NARAYAMA_LIVE + PAISES_EXEMPLO_ZONAS_NARAYAMA_LIVE + P
 VIRGULA = {"pt", "es", "fr", "it", "fi"}
 
 # Mapa-múndi (layout de 27/12/2026, a partir do protótipo do autor): posição aproximada (linha, coluna) de cada país/território
-# no globo; os 30 países do AINU (registro único do N*) aparecem coloridos pela zona, com N*, farol e população; os demais
+# no globo; os 33 países do AINU (registro único do N*) aparecem coloridos pela zona, com N*, farol e população; os demais
 # países/territórios do mundo, só a sigla, sem dado. Substitui a grade() em 5 colunas por zona (até 27/12/2026, ver git).
 WORLD_TILES = [
     ("GRL", 1, 5), ("CAN", 2, 2), ("USA", 3, 2), ("MEX", 4, 2),
@@ -42,7 +43,7 @@ WORLD_TILES = [
     ("CUB", 5, 4), ("JAM", 6, 4), ("HTI", 5, 5), ("DOM", 5, 6), ("PRI", 5, 7),
     ("COL", 9, 4), ("VEN", 8, 5), ("GUY", 8, 6), ("SUR", 8, 7), ("GUF", 8, 8), ("ECU", 9, 3), ("PER", 10, 4), ("BOL", 10, 5),
     ("BRA", 9, 6), ("PRY", 10, 6), ("URY", 11, 6), ("CHL", 11, 4), ("ARG", 11, 5),
-    ("ISL", 1, 9), ("IRL", 3, 9), ("GBR", 3, 10), ("PRT", 5, 9), ("ESP", 5, 10), ("FRA", 4, 10), ("BEL", 3, 11), ("NLD", 2, 11),
+    ("ISL", 1, 9), ("IRL", 3, 9), ("NIR", 2, 9), ("SCT", 2, 10), ("WLS", 4, 9), ("ENG", 3, 10), ("PRT", 5, 9), ("ESP", 5, 10), ("FRA", 4, 10), ("BEL", 3, 11), ("NLD", 2, 11),
     ("DEU", 3, 12), ("DNK", 2, 12), ("NOR", 1, 11), ("SWE", 1, 12), ("FIN", 1, 13), ("CHE", 4, 11), ("ITA", 5, 11), ("AUT", 4, 12),
     ("CZE", 3, 13), ("POL", 2, 13), ("SVK", 3, 14), ("HUN", 4, 13), ("SVN", 4, 14), ("HRV", 5, 12), ("BIH", 5, 13), ("SRB", 5, 14),
     ("MNE", 6, 11), ("XKX", 6, 12), ("ALB", 6, 13), ("MKD", 6, 14), ("GRC", 6, 15), ("ROU", 4, 15), ("BGR", 5, 15), ("MDA", 4, 16),
@@ -110,7 +111,7 @@ def _farol(r) -> str | None:
 
 
 def mapa_mundo(todos: pd.DataFrame, lang: str) -> str:
-    """todos: os 30 países do AINU (registro único), não só os 12 do destaque do narayama.live."""
+    """todos: os 33 países do AINU (registro único), não só os 12 do destaque do narayama.live."""
     sd, mi = sem_dado(lang), sufixo_milhoes(lang)
     ativos = {r.iso: r for r in todos.itertuples()}; casa = tm.dados()
     p74 = lambda i: (f'2074: {t("tendencia_label_curto", lang)} {n(casa[i]["pop"][2074 - 1950], 0, lang)}{mi} → {t("cenario_label_curto", lang)} {n(casa[i]["popmeta"][2074 - 2024], 0, lang)}{mi}')
@@ -120,7 +121,7 @@ def mapa_mundo(todos: pd.DataFrame, lang: str) -> str:
         if iso in ativos:
             r = ativos[iso]
             celulas.append(f'<a class="wgc" style="grid-row:{row};grid-column:{col};background:{COR[r.zona_sigla]}" '
-                           f'href="/pais/{slug(r.nome)}/" title="{html.escape(nome_pais(r.iso, lang))} · {html.escape(p74(iso))}">'
+                           f'href="/pais/{slug(r.nome)}/" title="{html.escape(marcado(r.iso, lang))} · {html.escape(p74(iso))}">'
                            f'<span class="wn">{iso}</span>'
                            f'<span class="wv">{n(r.n_estrela, 2, lang)}<small> ({_farol(r) or sd})</small></span>'
                            f'<span class="wp">{n(r.populacao_milhoes, 0, lang)}{mi}</span></a>')
@@ -202,8 +203,8 @@ el('langSelect').addEventListener('change',fecha)})();</script>
 
 def main() -> None:
     sys.path.insert(0, str(Path(__file__).parent / "home"))
-    from montar_home import posicoes, tabela30  # a tabela dos 30 países, a mesma do quadro da home
-    reg = carregar(); pos = posicoes({p["iso"]: p for p in reg["paises"]}); todos = pd.DataFrame(reg["paises"]); assert len(todos) == 30
+    from montar_home import posicoes, tabela30  # a tabela dos 33 países, a mesma do quadro da home
+    reg = carregar(); pos = posicoes({p["iso"]: p for p in reg["paises"]}); todos = pd.DataFrame(reg["paises"]); assert len(todos) == 33
     df = todos[todos.iso.isin(CODIGOS)].copy(); assert len(df) == len(CODIGOS)
     home = dicionario_home(); txt = {}
     for i, l in enumerate(IDIOMAS):
@@ -232,7 +233,7 @@ def main() -> None:
 <div class="card" data-i18n="barras">{p["barras"]}</div>
 <h2 data-i18n="glo_h">{html.escape(p["glo_h"])}</h2><div class="cap" data-i18n="glo_cap">{p["glo_cap"]}</div><div class="txt" data-i18n="glo">{p["glo"]}</div>"""
     pagina = moldura("Tabela Geracional de Narayama | Narayama.live",
-                     "Tabela Geracional de Narayama: mapa-múndi com os 30 países do AINU, seu Índice de Narayama Sistêmico (N*), farol institucional e população; os demais países e territórios do mundo aguardam dado.",
+                     "Tabela Geracional de Narayama: mapa-múndi com os 33 países do AINU, seu Índice de Narayama Sistêmico (N*), farol institucional e população; os demais países e territórios do mundo aguardam dado.",
                      f"{BASE_URL}/tabela-geracional/", corpo, txt).replace("</style>", CSS_EXTRA + "</style>", 1).replace("<script data-goatcounter", JS_TAB30 + "<script data-goatcounter", 1)
     assert JS_TAB30 in pagina
     PAGINA.parent.mkdir(parents=True, exist_ok=True); PAGINA.write_bytes(pagina.encode("utf-8"))

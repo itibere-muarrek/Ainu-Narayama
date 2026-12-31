@@ -1,0 +1,5 @@
+codigo,n_base,n_estrela,farol,ngii_obs,fator_geracional,fator_alocativo,status,populacao,n_estrela_mig,n_estrela_ine,n_estrela_pol
+ENG,0.9047,0.9511,,1.0767,0.8402,,Ponto de Equilíbrio Autossustentável (PEA),58.607,,,
+SCT,0.4979,0.7056,,0.6054,0.8224,,Colapso de Narayama (PEC),5.543,,,
+WLS,0.4956,0.704,,0.6314,0.7849,,Colapso de Narayama (PEC),3.178,,,
+NIR,1.0387,1.0192,,1.2,0.8656,,Ponto de Equilíbrio Autossustentável (PEA),1.928,,,

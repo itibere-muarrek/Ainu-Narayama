@@ -63,8 +63,11 @@ W_INFANTIL = 0.25
 
 @functools.lru_cache(maxsize=1)
 def _insumos() -> dict:
-    with np.load(ARQUIVO_INSUMOS) as z:
-        return {k: z[k] for k in z.files}
+    ins = {}
+    for arq in (ARQUIVO_INSUMOS, ARQUIVO_INSUMOS.with_name("projecao_inputs_reino_unido.npz")):  # o segundo: os quatro países do Reino Unido
+        with np.load(arq) as z:
+            ins |= {k: z[k] for k in z.files}
+    return ins
 
 
 @dataclass

@@ -43,6 +43,12 @@ data/processed/*
 !data/processed/n_index_historico.csv
 !data/processed/indices_sistemicos_2024.csv
 !data/processed/projecao_inputs.npz
+# os quatro países do Reino Unido (scripts/build_reino_unido.py)
+!data/raw/reino_unido/
+!data/processed/projecao_inputs_reino_unido.npz
+!data/processed/n_index_reino_unido_2024.csv
+!data/processed/n_index_historico_reino_unido.csv
+!data/processed/reino_unido_conjunto.json
 
 # IDE
 .vscode/

@@ -107,7 +107,7 @@ css = '''
 @media (max-width: 640px) { .tema p.tema-dado { font-size: 0.64rem; } }
 .tema .news-link { margin-top: auto; padding-top: 0.8rem; } .news-link.falta { color: var(--ink-soft); font-weight: 400; font-style: italic; }
 .tres-dados .news + .news { margin-top: 0; } .tres-dados .news { border-top-width: 1px; border-top-color: var(--divider); display: flex; flex-direction: column; }
-.tres-dados .rank { --rk-name: 6.3rem; }
+.tres-dados .rank { --rk-name: 7.3rem; }
 .tres-dados .news-link { margin-top: auto; padding-top: 0.8rem; }
 #n1-body .news-text + .news-text { display: none; } /* a segunda frase fica na página completa */
 #n1-body .news-tab { font-size: 0.76rem; } #n1-body .news-tab thead small { min-height: 3.9em; font-size: 0.66rem; }
@@ -129,7 +129,7 @@ css = '''
 @media (max-width: 1080px) {
   .hero-body { padding-left: 1rem; padding-right: 1rem; } .tres { gap: 0.7rem; }
   .tema { padding: 1rem 0.8rem; } .tema h2 { font-size: 1.45rem; } .tema p { font-size: 0.82rem; } .tema p.tema-q { font-size: 0.92rem; } .tema p.tema-sub { font-size: 0.86rem; } .tema svg text { font-size: 11.5px; }
-  .tres-dados .rank { --rk-name: 5.4rem; --rk-val: 2.1rem; padding: 0.9rem 0.6rem; } .tres-dados .rk-row { font-size: 0.68rem; } .tres-dados .rk-val { font-size: 0.64rem; }
+  .tres-dados .rank { --rk-name: 6.5rem; --rk-val: 2.1rem; padding: 0.9rem 0.6rem; } .tres-dados .rk-row { font-size: 0.68rem; } .tres-dados .rk-val { font-size: 0.64rem; }
   .tres-dados .news { padding: 0.9rem 0.7rem; } .tres-dados .news-title { font-size: 1rem; } .tres-dados .news-eyebrow { font-size: 0.62rem; letter-spacing: 0.06em; }
   .tres-dados .cg-tab { font-size: 0.68rem; padding: 0.2rem 0.5rem; }
   #n1-body .news-tab { font-size: 0.68rem; } #n1-body .news-tab thead small { font-size: 0.58rem; } #n1-body .news-text { font-size: 0.8rem; }

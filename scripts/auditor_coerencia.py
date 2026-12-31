@@ -14,12 +14,10 @@ import re
 import sys
 from pathlib import Path
 
-import pandas as pd
-
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from src.registro_n import CSV_CALCULO, carregar, montar  # noqa: E402
+from src.registro_n import calculo, carregar, montar  # noqa: E402
 
 virg = lambda x, c=2: f"{x:.{c}f}".replace(".", ",")
 
@@ -30,7 +28,7 @@ def auditar(tese: str | None = None) -> list[str]:
     novo = montar()
     if {k: v for k, v in reg.items() if k not in ("versao", "atualizado_em")} != novo:
         dif.append("registro desatualizado em relação ao cálculo: rode python scripts/publicar_registro_n.py")
-    calc = pd.read_csv(CSV_CALCULO).set_index("codigo")
+    calc = calculo().set_index("codigo")
     for iso, p in P.items():
         if round(float(calc.loc[iso, "n_estrela"]), 4) != p["n_estrela"]:
             dif.append(f"cálculo × registro, {iso}: {calc.loc[iso, 'n_estrela']} × {p['n_estrela']}")
@@ -45,11 +43,12 @@ def auditar(tese: str | None = None) -> list[str]:
         tabs = [t for t in re.findall(r"<table.*?</table>", (RAIZ / f).read_text(encoding="utf-8"), re.S) if "N*_Obs</th>" in t]
         if len(tabs) != 1: dif.append(f"{f}: tabela do N* não encontrada"); continue
         for pais, n in re.findall(r'<tr><td>([^<]+)</td><td class="num">([\d,]+)</td>', tabs[0]):
+            pais = pais.rstrip("*")
             if pais in nome and n != virg(nome[pais]["n_estrela"]):
                 dif.append(f"{f}, {pais}: {n} × registro {virg(nome[pais]['n_estrela'])}")
     # 4. narayama.live
     casa = json.loads((RAIZ / "landing/narayama-live/home/dados.js").read_text(encoding="utf-8").split("=", 1)[1].rstrip().rstrip(";"))["paises"]
-    if set(casa) != set(P): dif.append("narayama.live: a home não tem os 30 países")
+    if set(casa) != set(P): dif.append("narayama.live: a home não tem os 33 países")
     for iso, q in casa.items():
         if (q["n"], q["z"]) != (P[iso]["n_estrela"], P[iso]["zona_sigla"]) or q["tend"][0] != P[iso]["n_estrela"]:
             dif.append(f"narayama.live, {iso}: {q['n']} {q['z']} × registro {P[iso]['n_estrela']} {P[iso]['zona_sigla']}")
@@ -67,8 +66,8 @@ def auditar(tese: str | None = None) -> list[str]:
     for iso, n in re.findall(r'data-i18n="p_(\w+)">[^<]*</a></td><td class="r"><span class="num" data-n="([^"]+)"', s):
         if round(float(n), 4) != P[iso]["n_estrela"]:
             dif.append(f"narayama.live/paises, {iso}: {n} × registro {P[iso]['n_estrela']}")
-    if s.count('data-i18n="p_') != 30:
-        dif.append("narayama.live/paises: a página não tem os 30 países")
+    if s.count('data-i18n="p_') != 33:
+        dif.append("narayama.live/paises: a página não tem os 33 países")
     # 5. tese (opcional, arquivo local)
     if tese:
         import docx

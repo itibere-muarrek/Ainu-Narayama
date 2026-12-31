@@ -1,12 +1,13 @@
 {
  "versao": "2026-12",
- "atualizado_em": "2026-12-25",
+ "atualizado_em": "2026-12-31",
  "nome": "AINU.Systems — Índice de Narayama Sistêmico (N*_Obs)",
  "ano_do_dado": 2024,
  "metodo": "N* = √(NGII_Obs × Fator_Geracional); zonas PEC < 0,71 ≤ TA < 0,90 ≤ PEA < 1,40 ≤ TP < 2,00 ≤ PEEC; farol: Fator_Alocativo = C(0–25)/C(65+), + acima de 1,10, − abaixo de 0,90, n entre os dois",
  "fontes": [
   "UN World Population Prospects 2024 (variante média)",
-  "National Transfer Accounts (perfis de consumo por idade)"
+  "National Transfer Accounts (perfis de consumo por idade)",
+  "Inglaterra, Escócia, País de Gales e Irlanda do Norte: ONS, NRS e NISRA (2024)"
  ],
  "limiares": {
   "pec": 0.7071,
@@ -14,7 +15,22 @@
   "pea": 1.4,
   "tensao_populacional": 2.0
  },
- "farol_cobertura": "26 de 30",
+ "farol_cobertura": "25 de 33",
+ "reino_unido": {
+  "paises": [
+   "ENG",
+   "SCT",
+   "WLS",
+   "NIR"
+  ],
+  "ano": 2024,
+  "n_estrela": 0.915,
+  "ngii_obs": 1.0047,
+  "fator_geracional": 0.8333,
+  "populacao_milhoes": 69.256,
+  "farol": "n",
+  "farol_ano": 2012
+ },
  "paises": [
   {
    "iso": "COD",
@@ -341,6 +357,24 @@
    }
   },
   {
+   "iso": "NIR",
+   "nome": "Irlanda do Norte",
+   "n_estrela": 1.0192,
+   "zona": "Ponto de Equilíbrio Autossustentável (PEA)",
+   "zona_sigla": "PEA",
+   "n_base": 1.0387,
+   "ngii_obs": 1.2,
+   "fator_geracional": 0.8656,
+   "fator_alocativo": null,
+   "farol": null,
+   "populacao_milhoes": 1.928,
+   "composicao": "C80/D20",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 60
+   }
+  },
+  {
    "iso": "RUS",
    "nome": "Rússia",
    "n_estrela": 0.978,
@@ -377,24 +411,6 @@
    }
   },
   {
-   "iso": "GBR",
-   "nome": "Reino Unido",
-   "n_estrela": 0.9667,
-   "zona": "Ponto de Equilíbrio Autossustentável (PEA)",
-   "zona_sigla": "PEA",
-   "n_base": 0.9345,
-   "ngii_obs": 1.0134,
-   "fator_geracional": 0.9222,
-   "fator_alocativo": 0.9783,
-   "farol": "n",
-   "populacao_milhoes": 69.138,
-   "composicao": "C80/D20",
-   "cortes": {
-    "descendentes_ate": 21,
-    "ascendentes_desde": 60
-   }
-  },
-  {
    "iso": "SWE",
    "nome": "Suécia",
    "n_estrela": 0.9613,
@@ -407,6 +423,24 @@
    "farol": "+",
    "populacao_milhoes": 10.607,
    "composicao": "C100",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 60
+   }
+  },
+  {
+   "iso": "ENG",
+   "nome": "Inglaterra",
+   "n_estrela": 0.9511,
+   "zona": "Ponto de Equilíbrio Autossustentável (PEA)",
+   "zona_sigla": "PEA",
+   "n_base": 0.9047,
+   "ngii_obs": 1.0767,
+   "fator_geracional": 0.8402,
+   "fator_alocativo": null,
+   "farol": null,
+   "populacao_milhoes": 58.607,
+   "composicao": "C80/D20",
    "cortes": {
     "descendentes_ate": 21,
     "ascendentes_desde": 60
@@ -482,6 +516,42 @@
    "cortes": {
     "descendentes_ate": 20,
     "ascendentes_desde": 59
+   }
+  },
+  {
+   "iso": "SCT",
+   "nome": "Escócia",
+   "n_estrela": 0.7056,
+   "zona": "Colapso de Narayama (PEC)",
+   "zona_sigla": "PEC",
+   "n_base": 0.4979,
+   "ngii_obs": 0.6054,
+   "fator_geracional": 0.8224,
+   "fator_alocativo": null,
+   "farol": null,
+   "populacao_milhoes": 5.543,
+   "composicao": "C80/D20",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 60
+   }
+  },
+  {
+   "iso": "WLS",
+   "nome": "País de Gales",
+   "n_estrela": 0.704,
+   "zona": "Colapso de Narayama (PEC)",
+   "zona_sigla": "PEC",
+   "n_base": 0.4956,
+   "ngii_obs": 0.6314,
+   "fator_geracional": 0.7849,
+   "fator_alocativo": null,
+   "farol": null,
+   "populacao_milhoes": 3.178,
+   "composicao": "C80/D20",
+   "cortes": {
+    "descendentes_ate": 21,
+    "ascendentes_desde": 60
    }
   },
   {

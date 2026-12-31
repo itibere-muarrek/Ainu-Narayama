@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Índice de Narayama Sistêmico (N*) — N*_Obs 2024",
-  "description": "O N* mede se uma sociedade renova suas gerações: estrutura etária, nascimentos frente a mortes e variação da fecundidade em 25 anos. Fórmula, cinco zonas e o N*_Obs 2024 de 30 países (UN WPP 2024).",
+  "description": "O N* mede se uma sociedade renova suas gerações: estrutura etária, nascimentos frente a mortes e variação da fecundidade em 25 anos. Fórmula, cinco zonas e o N*_Obs 2024 de 33 países (UN WPP 2024; ONS).",
   "url": "https://ainu.systems/indice-narayama/",
   "inLanguage": "pt",
   "creator": {

@@ -2,7 +2,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Narayama Systemic Index (N*) — N*_Obs 2024",
-  "description": "N* measures whether a society renews its generations: age structure, births relative to deaths and the change in fertility over 25 years. Formula, five zones and the 2024 N*_Obs for 30 countries (UN WPP 2024).",
+  "description": "N* measures whether a society renews its generations: age structure, births relative to deaths and the change in fertility over 25 years. Formula, five zones and the 2024 N*_Obs for 33 countries (UN WPP 2024; ONS).",
   "url": "https://ainu.systems/indice-narayama/en/",
   "inLanguage": "en",
   "creator": {

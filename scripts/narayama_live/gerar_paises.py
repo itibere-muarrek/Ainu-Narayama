@@ -1,7 +1,7 @@
 """
-narayama.live: uma página por país (30) e a página com todos, geradas do registro único do N* (data/publicado/n_estrela.json).
+narayama.live: uma página por país (33) e a página com todos, geradas do registro único do N* (data/publicado/n_estrela.json).
 
-Cada página: N* de 2024 e zona; série observada de 1990 a 2024 (data/processed/n_index_historico.csv); cenários a cada 25 anos
+Cada página: N* de 2024 e zona; série observada de 1990 a 2024 (data/processed/n_index_historico.csv; os quatro do Reino Unido, desde 2010); cenários a cada 25 anos
 (tendência mantida × volta a 2,1 em 25 anos, regra do autor de 29/12/2026, os números da home: home/dados.json); como o N* se forma; farol institucional;
 dados do país em CSV. Textos em 9 idiomas (troca no navegador, como na home); números no formato de cada idioma.
 
@@ -23,7 +23,8 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 from src.i18n import NOMES_PAISES, ZONAS  # noqa: E402
-from src.registro_n import carregar  # noqa: E402
+from src.i18n_reino_unido import FONTES, marcado, nota  # noqa: E402
+from src.registro_n import carregar, historico  # noqa: E402
 sys.path.insert(0, str(Path(__file__).parent))
 import tendencia_mantida as tm  # noqa: E402
 
@@ -38,8 +39,11 @@ FAIXA = {"PEC": (0, 0.7071), "TA": (0.7071, 0.9), "PEA": (0.9, 1.4), "TP": (1.4,
 ZKEY = {"PEEC": "zone_peec", "TP": "zone_tp", "PEA": "zone_pea", "TA": "zone_ta", "PEC": "zone_pec"}
 
 # textos novos (os demais vêm do dicionário da home do narayama.live)
+ONU = ["ONU, World Population Prospects 2024; National Transfer Accounts", "UN, World Population Prospects 2024; National Transfer Accounts", "ONU, World Population Prospects 2024; National Transfer Accounts",
+       "ONU, World Population Prospects 2024 ; National Transfer Accounts", "ONU, World Population Prospects 2024; National Transfer Accounts", "联合国《世界人口展望2024》；国民转移账户", "国連「世界人口推計2024」、国民移転勘定",
+       "유엔 세계인구전망 2024, 국민이전계정", "YK, World Population Prospects 2024; National Transfer Accounts"]  # trecho das fontes trocado nos quatro países do Reino Unido
 T = {
-    "todos": ["Todos os 30 países", "All 30 countries", "Los 30 países", "Les 30 pays", "Tutti i 30 paesi", "全部30个国家", "全30か国", "30개국 전체", "Kaikki 30 maata"],
+    "todos": ["Todos os 33 países", "All 33 countries", "Los 33 países", "Les 33 pays", "Tutti i 33 paesi", "全部33个国家", "全33か国", "33개국 전체", "Kaikki 33 maata"],
     "inicio": ["Início", "Home", "Inicio", "Accueil", "Home", "首页", "ホーム", "홈", "Etusivu"],
     "zona_lbl": ["Zona em 2024", "Zone in 2024", "Zona en 2024", "Zone en 2024", "Zona nel 2024", "2024年所处区间", "2024年のゾーン", "2024년 구간", "Vyöhyke 2024"],
     "serie_t": ["O N* de 1990 a 2024", "N* from 1990 to 2024", "El N* de 1990 a 2024", "Le N* de 1990 à 2024", "Il N* dal 1990 al 2024",
@@ -98,8 +102,8 @@ T = {
               "出典：国連「世界人口推計2024」、国民移転勘定。計算：AINU.Systems。{d}更新。",
               "출처: 유엔 세계인구전망 2024, 국민이전계정. 계산: AINU.Systems. {d} 업데이트.",
               "Lähteet: YK, World Population Prospects 2024; National Transfer Accounts. Laskenta: AINU.Systems. Päivitetty {d}."],
-    "idx_t": ["Os 30 países no Índice de Narayama", "The 30 countries in the Narayama Index", "Los 30 países en el Índice de Narayama", "Les 30 pays de l'Indice de Narayama",
-              "I 30 paesi nell'Indice di Narayama", "楢山指数中的30个国家", "楢山指数の30か国", "나라야마 지수의 30개국", "Narayama-indeksin 30 maata"],
+    "idx_t": ["Os 33 países no Índice de Narayama", "The 33 countries in the Narayama Index", "Los 33 países en el Índice de Narayama", "Les 33 pays de l'Indice de Narayama",
+              "I 33 paesi nell'Indice di Narayama", "楢山指数中的33个国家", "楢山指数の33か国", "나라야마 지수의 33개국", "Narayama-indeksin 33 maata"],
     "idx_sub": ["Em ordem do N* de 2024. Cada país tem a sua página: a série desde 1990, os cenários e os dados.",
                 "Ordered by 2024 N*. Each country has its own page: the series since 1990, the scenarios and the data.",
                 "En orden del N* de 2024. Cada país tiene su página: la serie desde 1990, los escenarios y los datos.",
@@ -230,7 +234,7 @@ def moldura(titulo, desc, canon, corpo, txt, ld=None):
 <style>{CSS}</style>
 </head>
 <body>
-<nav><a class="nav-logo" href="/">NARAYAMA.LIVE</a><div class="nav-right"><a href="/paises/" data-i18n="todos">Todos os 30 países</a>
+<nav><a class="nav-logo" href="/">NARAYAMA.LIVE</a><div class="nav-right"><a href="/paises/" data-i18n="todos">Todos os 33 países</a>
 <select class="lang-select" id="langSelect" onchange="setLang(this.value)" aria-label="Select language">{ops}</select></div></nav>
 <main>
 {corpo}
@@ -246,7 +250,7 @@ def moldura(titulo, desc, canon, corpo, txt, ld=None):
 
 def main() -> None:
     reg = carregar(); P = reg["paises"]; home = dicionario_home(); atual = reg["atualizado_em"]
-    hist = pd.read_csv(RAIZ / "data" / "processed" / "n_index_historico.csv")
+    hist = historico()
     casa = tm.dados()
     cen = pd.DataFrame([(i, c, l[0], *l[k:k + 3]) for i, q in casa.items() for c, k in (("tendencia", 1), ("meta", 4)) for l in q["ciclo"]], columns=["pais", "cenario", "ano", "tfr", "n_estrela", "A_E"])
     cen = cen.sort_values(["pais", "cenario", "ano"])
@@ -260,10 +264,12 @@ def main() -> None:
         iso = p["iso"]; nomes = NOMES_PAISES[iso]; z = p["zona_sigla"]
         h = hist[hist.codigo == iso].sort_values("ano"); assert abs(float(h.n_estrela.iloc[-1]) - p["n_estrela"]) < 1e-4, iso
         c = cen[cen.pais == iso]; ct, cm = c[c.cenario == "tendencia"].set_index("ano"), c[c.cenario == "meta"].set_index("ano")
+        de = int(h.ano.iloc[0]); ru = iso in FONTES; assert de == (2010 if ru else 1990), iso
+        fonte = lambda k: T["fonte"][k].replace(ONU[k], FONTES[iso]) if ru else T["fonte"][k]; assert all(x in f for x, f in zip(ONU, T["fonte"]))
         txt = {l: {**base_txt[l], "nome": nomes[l], "zona": zona_nome[l][z],
                    "cen_sub": tm.CEN_SUB[k].format(r=(tm.EGITO if iso == "COD" else tm.RITMO)[k], a=casa[iso]["inicio"]),
                    "cortes": T["c_cortes"][k].format(a=p["cortes"]["descendentes_ate"], b=p["cortes"]["ascendentes_desde"]),
-                   "fonte": T["fonte"][k].format(d=data_fmt(atual, l))} for k, l in enumerate(IDIOMAS)}
+                   "serie_t": T["serie_t"][k].replace("1990", str(de)), "fonte": fonte(k).format(d=data_fmt(atual, l)), "nota_ru": nota(l) if ru else ""} for k, l in enumerate(IDIOMAS)}
         farol = (f'<p><span class="big" style="font-size:2rem">{p["farol"]}</span> &nbsp; Fator Alocativo {num(p["fator_alocativo"])}</p>'
                  f'<p class="small" data-i18n="farol_txt">{T["farol_txt"][0]}</p>') if p["farol"] else f'<p data-i18n="farol_sd">{T["farol_sd"][0]}</p>'
         anos = [2024, 2049, 2074, 2099]
@@ -281,8 +287,8 @@ def main() -> None:
 <div class="hero"><div class="big">{num(p["n_estrela"])}</div>
 <div><div class="small"><span data-i18n="zona_lbl">Zona em 2024</span></div><span class="badge" style="background:{COR[z]}" data-i18n="zona">{html.escape(zona_nome["pt"][z])}</span></div></div>
 <div class="card"><p class="small"><strong data-i18n="n_read">{html.escape(home["pt"]["n_read"])}</strong></p><p class="small" data-i18n="n_l1">{html.escape(home["pt"]["n_l1"])}</p><p class="small" data-i18n="n_l2">{html.escape(home["pt"]["n_l2"])}</p></div>
-<h2 data-i18n="serie_t">{T["serie_t"][0]}</h2><p class="small" data-i18n="serie_n">{T["serie_n"][0]}</p>
-<div class="card">{svg_serie(h, T["serie_t"][0])}<div class="leg" style="flex-wrap:wrap">{legenda}</div></div>
+<h2 data-i18n="serie_t">{txt["pt"]["serie_t"]}</h2><p class="small" data-i18n="serie_n">{T["serie_n"][0]}</p>
+<div class="card">{svg_serie(h, txt["pt"]["serie_t"])}<div class="leg" style="flex-wrap:wrap">{legenda}</div></div>
 <h2 data-i18n="cen_t">{T["cen_t"][0]}</h2><p class="small" data-i18n="cen_sub">{html.escape(txt["pt"]["cen_sub"])}</p>
 <div class="card"><div class="leg"><span><i style="border-color:#8a96a3;border-top-style:dashed"></i><span data-i18n="col_tend">{T["col_tend"][0]}</span></span><span><i style="border-color:#1B6CA8"></i><span data-i18n="col_meta">{T["col_meta"][0]}</span></span></div>
 {svg_cenarios(c, T["cen_t"][0])}
@@ -298,17 +304,17 @@ def main() -> None:
 <h2 data-i18n="farol_t">{T["farol_t"][0]}</h2><div class="card">{farol}</div>
 <h2 data-i18n="dl_t">{T["dl_t"][0]}</h2>
 <p><a href="/pais/{slugs[iso]}/{iso.lower()}.csv" download data-i18n="dl_pais">{T["dl_pais"][0]}</a> · <a href="{CSV_TODOS}" data-i18n="dl_todos">{T["dl_todos"][0]}</a></p>
-<p class="small" data-i18n="fonte">{html.escape(txt["pt"]["fonte"])}</p>
+<p class="small" data-i18n="fonte">{html.escape(txt["pt"]["fonte"])}</p>{f'<p class="small" data-i18n="nota_ru">{html.escape(nota("pt"))}</p>' if ru else ""}
 <div class="pn">{lk(ant, "← ")}{lk(prox, "")}{" →" if False else ""}</div>"""
         corpo = corpo.replace(f'<span data-i18n="pn_{prox["iso"]}">', f'<span data-i18n="pn_{prox["iso"]}">', 1) if prox else corpo
         if prox: corpo = corpo.replace(f'{html.escape(prox["nome"])}</span></a></div>', f'{html.escape(prox["nome"])}</span> →</a></div>', 1)
         canon = f"{BASE_URL}/pais/{slugs[iso]}/"
         titulo = f"N* {p['nome']}: {p['n_estrela']:.2f}".replace(".", ",") + f" — {zona_nome['pt'][z]} | Narayama.live"
         desc = (f"{p['nome']}: Índice de Narayama Sistêmico (N*) de " + f"{p['n_estrela']:.2f}".replace(".", ",") +
-                f" em 2024, zona {zona_nome['pt'][z]}. Série desde 1990, cenários até 2099 e dados abertos.")
+                f" em 2024, zona {zona_nome['pt'][z]}. Série desde {de}, cenários até 2099 e dados abertos.")
         ld = {"@context": "https://schema.org", "@type": "Dataset", "name": f"N* — {p['nome']}", "description": desc, "url": canon,
               "creator": {"@type": "Person", "name": "Itiberê L. G. C. Muarrek"}, "license": "https://creativecommons.org/licenses/by/4.0/",
-              "temporalCoverage": "1990/2099", "dateModified": atual, "isAccessibleForFree": True,
+              "temporalCoverage": f"{de}/2099", "dateModified": atual, "isAccessibleForFree": True,
               "distribution": {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{canon}{iso.lower()}.csv"}}
         pasta = SITE / "pais" / slugs[iso]; pasta.mkdir(parents=True, exist_ok=True)
         (pasta / "index.html").write_bytes(moldura(titulo, desc, canon, corpo, txt, ld).encode("utf-8"))
@@ -323,17 +329,24 @@ def main() -> None:
         (pasta / f"{iso.lower()}.csv").write_bytes(buf.getvalue().encode("utf-8"))
         paginas.append(canon)
     # página com todos
-    txt = {l: {**base_txt[l], **{f"p_{p['iso']}": NOMES_PAISES[p["iso"]][l] for p in P}, **{f"z_{z}": zona_nome[l][z] for z in ZKEY}} for l in IDIOMAS}
-    linhas = "".join(f'<tr><td><span class="zdot" style="background:{COR[p["zona_sigla"]]}"></span><a href="/pais/{slugs[p["iso"]]}/" data-i18n="p_{p["iso"]}">{html.escape(p["nome"])}</a></td>'
+    txt = {l: {**base_txt[l], "nota_ru": nota(l), **{f"p_{p['iso']}": marcado(p["iso"], l) for p in P}, **{f"z_{z}": zona_nome[l][z] for z in ZKEY}} for l in IDIOMAS}
+    linhas = "".join(f'<tr><td><span class="zdot" style="background:{COR[p["zona_sigla"]]}"></span><a href="/pais/{slugs[p["iso"]]}/" data-i18n="p_{p["iso"]}">{html.escape(marcado(p["iso"], "pt"))}</a></td>'
                      f'<td class="r">{num(p["n_estrela"])}</td><td data-i18n="z_{p["zona_sigla"]}">{html.escape(zona_nome["pt"][p["zona_sigla"]])}</td><td class="r">{p["farol"] or "–"}</td></tr>' for p in P)
     corpo = f"""<p class="eyebrow" data-i18n="hero_eyebrow">{html.escape(home["pt"]["hero_eyebrow"])}</p>
 <h1 data-i18n="idx_t">{T["idx_t"][0]}</h1><p data-i18n="idx_sub">{T["idx_sub"][0]}</p>
 <div class="card"><table><thead><tr><th data-i18n="col_pais">País</th><th class="r">N* 2024</th><th data-i18n="col_zona">Zona</th><th class="r" data-i18n="col_farol">Farol</th></tr></thead><tbody>{linhas}</tbody></table></div>
-<p class="small" data-i18n="n_l2">{html.escape(home["pt"]["n_l2"])}</p>
+<p class="small" data-i18n="n_l2">{html.escape(home["pt"]["n_l2"])}</p><p class="small" data-i18n="nota_ru">{html.escape(nota("pt"))}</p>
 <p><a href="{CSV_TODOS}" data-i18n="dl_todos">{T["dl_todos"][0]}</a></p>"""
+    # endereço antigo do Reino Unido: leva à página com todos, onde estão os seus quatro países e a nota (*)
+    antiga = SITE / "pais" / "reino-unido"; antiga.mkdir(exist_ok=True); (antiga / "gbr.csv").unlink(missing_ok=True)
+    (antiga / "index.html").write_bytes(f'''<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8"><title>Reino Unido | Narayama.live</title><meta name="robots" content="noindex"><link rel="canonical" href="{BASE_URL}/paises/">
+<script>location.replace('/paises/'+location.search)</script><meta http-equiv="refresh" content="0;url=/paises/"></head>
+<body><p>{html.escape(nota("pt"))}</p><p><a href="/paises/">{T["todos"][0]}</a></p></body></html>
+'''.encode("utf-8"))
     pasta = SITE / "paises"; pasta.mkdir(exist_ok=True)
-    (pasta / "index.html").write_bytes(moldura("Os 30 países no Índice de Narayama (N*) | Narayama.live",
-                                               "Os 30 países no Índice de Narayama Sistêmico (N*), em ordem do valor de 2024, com zona, farol e página de cada país.",
+    (pasta / "index.html").write_bytes(moldura("Os 33 países no Índice de Narayama (N*) | Narayama.live",
+                                               "Os 33 países no Índice de Narayama Sistêmico (N*), em ordem do valor de 2024, com zona, farol e página de cada país.",
                                                f"{BASE_URL}/paises/", corpo, txt).encode("utf-8"))
     paginas.append(f"{BASE_URL}/paises/")
     # sitemap

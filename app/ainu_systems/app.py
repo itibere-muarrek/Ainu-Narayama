@@ -1,7 +1,7 @@
 """
 ainu.systems — plataforma restrita a pesquisadores e formuladores de política.
 
-Cálculos detalhados e os componentes do N* (NGII_Obs, Fator_Geracional, Fator_Alocativo) para os 30 países da amostra. A versão
+Cálculos detalhados e os componentes do N* (NGII_Obs, Fator_Geracional, Fator_Alocativo) para os 33 países da amostra. A versão
 pública e minimalista está em app/narayama_live/app.py (12 países).
 
 Dados:
@@ -9,7 +9,7 @@ Dados:
   fator_geracional, fator_alocativo, status, populacao (valores observados, N*_Obs) e, como referência, os cenários
   n_estrela_mig/ine/pol.
 - data/processed/n_index_historico.csv: série histórica (codigo, ano, n_base, n_estrela).
-Nome/perfil/região dos países vêm de src.config.PAISES; a TFR 2024 vem de docs/paises_perfil.csv.
+Nome/perfil/região dos países vêm de src.config.PAISES_SITES; a TFR 2024 vem de docs/paises_perfil.csv.
 
 `n_base` é o valor demográfico observado (N_Base_Obs); `n_estrela` é o N*_Obs (√n_base). A zona (`status`) é classificada com
 src.indices.classificar_zona_5 a partir do N_Base (a raiz é monotônica); as zonas são provisórias (teste F4,
@@ -34,11 +34,10 @@ from src.i18n_simulacao import ts
 from src.config import (
     CODIGO_DDI_POR_PAIS,
     CORES_5_ZONAS,
-    DATA_PROCESSED_DIR,
     DATA_RAW_DIR,
     DOCS_DIR,
     LIMIAR_PEEC_TFR,
-    PAISES,
+    PAISES_SITES,
 )
 from src.i18n import (
     glossario_markdown,
@@ -50,7 +49,9 @@ from src.i18n import (
     sufixo_milhoes,
     t,
 )
+from src.i18n_reino_unido import marcado, nota
 from src.i18n_tendencia import caption as legenda_seta
+from src.registro_n import calculo, historico
 from src.tendencia import populacao_2074
 
 # -----------------------------------------------------------------------
@@ -88,13 +89,9 @@ st.markdown(t("ainu_intro", lang))
 @st.cache_data
 def carregar_n_index_2024() -> pd.DataFrame:
     """Carrega o snapshot 2024 do N* e enriquece com metadados dos países."""
-    caminho = DATA_PROCESSED_DIR / "n_index_2024.csv"
-    if not caminho.exists():
-        return pd.DataFrame()
+    df = calculo()  # 33 países: o Reino Unido pelos seus quatro países (31/12/2026)
 
-    df = pd.read_csv(caminho)
-
-    metadados = pd.DataFrame.from_dict(PAISES, orient="index").reset_index()
+    metadados = pd.DataFrame.from_dict(PAISES_SITES, orient="index").reset_index()
     metadados = metadados.rename(columns={"index": "codigo"})[["codigo", "nome", "regiao", "perfil"]]
 
     df = df.merge(metadados, on="codigo", how="left")
@@ -102,6 +99,8 @@ def carregar_n_index_2024() -> pd.DataFrame:
     try:
         tfr_df = pd.read_csv(DOCS_DIR / "paises_perfil.csv")[["codigo", "tfr_2024"]]
         df = df.merge(tfr_df, on="codigo", how="left")
+        ru = pd.read_csv(DATA_RAW_DIR / "reino_unido" / "tfr_1982_2024.csv").set_index("ano").loc[2024]
+        df["tfr_2024"] = df["tfr_2024"].fillna(df["codigo"].map(ru))
     except FileNotFoundError:
         df["tfr_2024"] = None
 
@@ -115,13 +114,9 @@ def carregar_n_index_2024() -> pd.DataFrame:
 @st.cache_data
 def carregar_n_index_historico() -> pd.DataFrame:
     """Carrega a série histórica do N* (1990-2024) por país."""
-    caminho = DATA_PROCESSED_DIR / "n_index_historico.csv"
-    if not caminho.exists():
-        return pd.DataFrame()
+    df = historico()
 
-    df = pd.read_csv(caminho)
-
-    metadados = pd.DataFrame.from_dict(PAISES, orient="index").reset_index()
+    metadados = pd.DataFrame.from_dict(PAISES_SITES, orient="index").reset_index()
     metadados = metadados.rename(columns={"index": "codigo"})[["codigo", "nome"]]
 
     return df.merge(metadados, on="codigo", how="left")
@@ -132,7 +127,7 @@ df = carregar_n_index_2024()
 if df.empty:
     st.warning(t("ainu_warning_sem_dado", lang))
 else:
-    df["nome_exibicao"] = df["codigo"].map(lambda c: nome_pais(c, lang))
+    df["nome_exibicao"] = df["codigo"].map(lambda c: marcado(c, lang))
     df["regiao_exibicao"] = df["regiao"].map(lambda r: nome_regiao(r, lang) if pd.notna(r) else r)
 
 # -----------------------------------------------------------------------
@@ -250,6 +245,7 @@ if not df_filtrado.empty:
         use_container_width=True,
     )
     st.caption(t("n_obs_nota", lang))
+    st.caption(nota(lang).replace("*", "\\*"))
 else:
     st.write(t("nenhum_pais_filtro", lang))
 

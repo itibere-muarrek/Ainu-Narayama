@@ -1,0 +1,8 @@
+Inglaterra (ENG), Escocia (SCT), Pais de Gales (WLS) e Irlanda do Norte (NIR). Siglas ISO 3166-2:GB. Consultado em 31/12/2026. Open Government Licence v3.0.
+populacao_idade.csv: ONS, estimativas de meados do ano, via Nomis (NM_2002_1), idade simples; 90 = 90 ou mais.
+populacao_total_1971_2024.csv: ONS, Population estimates time series dataset (UKPOP, ENPOP, SCPOP, WAPOP, NIPOP).
+tabua_vida_2023_2025.csv: ONS, National life tables, 2023-2025, por pais.
+tfr_1982_2024.csv: ONS, National population projections, fertility assumptions, 2024-based, figura 1 (serie observada).
+nascimentos_idade_mae_2024.csv: ONS via Nomis (NM_203_1); NRS, Vital Events Reference Tables 2024, tabela 3.01b; NISRA, Registrar General Annual Report 2024, tabela 3.6a.
+nascimentos_obitos.csv: ONS, Vital statistics in the UK (2010, 2015, 2020); 2023 e 2024: ONS via Nomis (NM_203_1, NM_161_1), NRS e NISRA.
+Terra cultivavel de 2023 (data/raw/terra_aravel_2023.csv, linhas dos quatro): Defra, Agricultural land use in the United Kingdom at 1 June, "total croppable area".

@@ -8,13 +8,15 @@ def gravar(p, txt, encoding='utf-8'):
     p.parent.mkdir(parents=True, exist_ok=True); p.write_text(txt, encoding=encoding)
 EN = L.index('en')
 D = {v[0]: v[EN] for v in _T.values()}
+import sys; sys.path.insert(0, str(RAIZ)); from src.config import PAISES_REINO_UNIDO; from src.i18n_reino_unido import marcado, nota
+D.update({nota('pt'): nota('en')} | {marcado(i, 'pt'): marcado(i, 'en') for i in PAISES_REINO_UNIDO})
 D.update({
 # comuns
 'AINU.Systems · Conceito': 'AINU.Systems · Concept', 'Índice de Narayama (N*)': 'Narayama Index (N*)', 'Para saber mais': 'Further reading', 'O que é': 'What it is',
 'Framework Narayama: os cinco pilares': 'Narayama Framework: the five pillars', 'URSS: Unidade de Reprodução Social Sustentável': 'URSS: Sustainable Social Reproduction Unit',
 'Circularidade: economia e ecologia são um mesmo ciclo': 'Circularity: economy and ecology are one and the same cycle', '← Voltar à página inicial': '← Back to the home page',
 'Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · 20/12/2026.': 'Itiberê L. G. C. Muarrek · AINU.Systems Research (independent research) · 20 Dec 2026. English text translated from the Portuguese original.',
-'Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · 25/12/2026.': 'Itiberê L. G. C. Muarrek · AINU.Systems Research (independent research) · 25 Dec 2026. English text translated from the Portuguese original.',
+'Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · 31/12/2026.': 'Itiberê L. G. C. Muarrek · AINU.Systems Research (independent research) · 31 Dec 2026. English text translated from the Portuguese original.',
 'Itiberê L. G. C. Muarrek · AINU.Systems Research (pesquisa independente) · 27/12/2026.': 'Itiberê L. G. C. Muarrek · AINU.Systems Research (independent research) · 27 Dec 2026. English text translated from the Portuguese original.',
 'País': 'Country', 'Retorno:': 'Return:', 'Read in English': 'Ler em português',
 # circularidade
@@ -80,7 +82,7 @@ D.update({
 'O ciclo se completa com o nascimento, a formação e o ingresso dos descendentes no ciclo reprodutivo. É o critério de sustentabilidade geracional; a TFT de 2,1 é o parâmetro de reposição do conjunto das URSS.': 'The cycle is completed with the birth, formation and entry of descendants into the reproductive cycle. It is the criterion of generational sustainability; a TFR of 2.1 is the replacement parameter for the whole set of URSS.',
 'Paper 3: O emprego que nascerá (URSS e retorno do investimento parental)': 'Paper 3: The job that will be born (URSS and return on parental investment)',
 # N*
-'RASCUNHO · Índice de Narayama (N*): 30 países | AINU.Systems': 'DRAFT · Narayama Index (N*): 30 countries | AINU.Systems',
+'RASCUNHO · Índice de Narayama (N*): 33 países | AINU.Systems': 'DRAFT · Narayama Index (N*): 33 countries | AINU.Systems',
 'O N* mede se uma sociedade renova suas gerações. Combina a razão entre quem forma o futuro e quem já cumpriu o ciclo, os nascimentos frente às mortes e a variação da fecundidade em 25 anos.': 'N* measures whether a society renews its generations. It combines the ratio between those who shape the future and those who have completed the cycle, births relative to deaths, and the change in fertility over 25 years.',
 'O nome vem do Dilema de Narayama: processo civilizacional pelo qual uma sociedade passa a consumir recursos, atenção política e capacidade produtiva em ritmo superior à sua capacidade de formar as gerações responsáveis por sustentar seu futuro.': 'The name comes from the Narayama Dilemma: the civilizational process by which a society comes to consume resources, political attention and productive capacity faster than its capacity to form the generations responsible for sustaining its future.',
 'Por quanto tempo?': 'For how long?', 'Com a tendência mantida, quantas pessoas em idade de contribuir restam em cada ciclo de 25 anos, em milhões:': 'On the sustained trend, how many people of contributing age remain in each 25-year cycle, in millions:',
@@ -92,7 +94,7 @@ D.update({
 'Melhora ou piora?': 'Better or worse?', 'Se a fecundidade de hoje está melhor ou pior do que a de uma geração atrás.': 'Whether today’s fertility is better or worse than a generation ago.',
 'N* = √(NGII_Obs × Fator_Geracional)': 'N* = √(NGII_Obs × Generational_Factor)', 'NGII_Obs = (Pop_Base / Pop_Topo) × (Nascimentos / Óbitos)': 'NGII_Obs = (Pop_Base / Pop_Top) × (Births / Deaths)', 'Fator_Geracional = TFT(t) / TFT(t − 25)': 'Generational_Factor = TFR(t) / TFR(t − 25)',
 'Exemplo, Brasil 2024:': 'Example, Brazil 2024:', 
-'As cinco zonas e os 30 países': 'The five zones and the 30 countries', 'Colapso de Narayama (PEC)': 'Narayama Collapse (PEC)', 'Tensão Acelerada': 'Accelerated Tension', 'Ponto de Equilíbrio Autossustentável (PEA)': 'Self-Sustaining Equilibrium Point (PEA)', 'Tensão Populacional': 'Population Tension', 'Saturação por Excesso de Contingente (PEEC)': 'Population Excess Saturation (PEEC)',
+'As cinco zonas e os 33 países': 'The five zones and the 33 countries', 'Colapso de Narayama (PEC)': 'Narayama Collapse (PEC)', 'Tensão Acelerada': 'Accelerated Tension', 'Ponto de Equilíbrio Autossustentável (PEA)': 'Self-Sustaining Equilibrium Point (PEA)', 'Tensão Populacional': 'Population Tension', 'Saturação por Excesso de Contingente (PEEC)': 'Population Excess Saturation (PEEC)',
 'menos de 0,71': 'below 0.71', '0,71 a 0,90': '0.71 to 0.90', '0,90 a 1,40': '0.90 to 1.40', '1,40 a 2,00': '1.40 to 2.00', '2,00 ou mais': '2.00 or more',
 'Limite crítico a partir do qual o declínio demográfico, a pressão fiscal e a deterioração institucional passam a reforçar-se mutuamente.': 'Critical threshold beyond which demographic decline, fiscal pressure and institutional deterioration begin to reinforce one another.',
 'Envelhecimento acelerado, com a janela de reversibilidade ainda aberta, mas com urgência crescente de intervenção.': 'Accelerated ageing, with the window of reversibility still open but with growing urgency for intervention.',
@@ -102,7 +104,7 @@ D.update({
 'Valor observado em 2024 (N*_Obs), sem ajustes. As zonas são provisórias: a ordenação dos países é estável, mas a zona de vários deles muda com pequenas escolhas de especificação (teste F4).': 'Observed value in 2024 (N*_Obs), with no adjustments. The zones are provisional: the ranking of countries is stable, but the zone of several of them changes with small specification choices (test F4).',
 'Farol: para onde vão os recursos': 'Signal: where the resources go', 'O Farol informa se o presente institucional está reforçando (+) ou revertendo (−) o destino projetado pela demografia. Não altera o valor do N*.': 'The Signal shows whether the institutional present is reinforcing (+) or reversing (−) the destiny projected by demography. It does not change the value of N*.',
 'A sociedade prioriza o investimento na coorte formadora.': 'Society prioritizes investment in the formative cohort.', 'Equilíbrio entre a coorte formadora e a idosa.': 'Balance between the formative and the elderly cohort.', 'Pressão gerontocrática predominante.': 'Predominant gerontocratic pressure.',
-'Ver a tabela completa dos 30 países': 'See the full table of the 30 countries', 'Fator_Geracional': 'Generational_Factor', 'Farol': 'Signal',
+'Ver a tabela completa dos 33 países': 'See the full table of the 33 countries', 'Fator_Geracional': 'Generational_Factor', 'Farol': 'Signal',
 'Fontes: UN World Population Prospects 2024, variante média; National Transfer Accounts.': 'Sources: UN World Population Prospects 2024, medium variant; National Transfer Accounts.', 'Dados (CSV)': 'Data (CSV)', 'Testes do protocolo PQDF-N*': 'PQDF-N* protocol tests',
 'Paper 2: Por que o Índice Narayama?': 'Paper 2: Why the Narayama Index?',
 })
@@ -110,7 +112,7 @@ P = {'República Democrática do Congo': 'Democratic Republic of the Congo', 'Ar
 IGUAL = {'AINU.SYSTEMS', 'N*', 'URSS', 'Framework', 'oikos', '+', '−', 'n', '·', 'N*_Obs', 'NGII_Obs', '2024', '2049', '2074', '2099'}
 META = {'Circularidade no Framework Narayama: o retorno do nutriente ao solo e dos filhos à casa, dois ciclos com o mesmo centro, o oikos.': 'Circularity in the Narayama Framework: the return of nutrients to the soil and of children to the home, two cycles with the same centre, the oikos.',
  'URSS, Unidade de Reprodução Social Sustentável: unidade econômica em si, que se autoalimenta perpetuando o ciclo geracional. Conceito, coortes, configurações e dados de quatro países.': 'URSS, Sustainable Social Reproduction Unit: an economic unit in itself that feeds itself by perpetuating the generational cycle. Concept, cohorts, configurations and data for four countries.',
- 'Índice de Narayama (N*): o que mede, como se lê, as cinco zonas e os valores de 30 países.': 'Narayama Index (N*): what it measures, how to read it, the five zones and the values for 30 countries.'}
+ 'Índice de Narayama (N*): o que mede, como se lê, as cinco zonas e os valores de 33 países.': 'Narayama Index (N*): what it measures, how to read it, the five zones and the values for 33 countries.'}
 
 
 def troca_sep(x):

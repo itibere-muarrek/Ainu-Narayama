@@ -1298,9 +1298,23 @@ main.secao { display:block; padding-top: 1.5rem; } main.secao h1.cg-title, main.
 <script>
 const i18n = {
   pt: {
-    nov_ultima: "Última atualização: 29/12/2026", // NOV
+    nov_ultima: "Última atualização: 31/12/2026", // NOV
     nov_novo: "Novo:", // NOV
-    nov_lista: "<li><a href=\"../pressao/\">Pressão entre gerações</a>: tendência mantida, a mesma regra do narayama.live.</li><li><a href=\"../contribuicao/\">Contribuição entre gerações</a>: cuidado dos filhos incluído no Japão e na Costa Rica.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">Todas as novidades →</a></li>", // NOV
+    nov_lista: "<li><a href=\"../indice-narayama/\">N*, Índice de Narayama</a>: 33 países, com os quatro do Reino Unido em separado.</li><li><a href=\"../pressao/\">Pressão entre gerações</a>: tendência mantida, a mesma regra do narayama.live.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">Todas as novidades →</a></li>", // NOV
+    thirty_title: "N* em 30 segundos", // RANK
+    thirty_1: "<strong>O que mede:</strong> se uma sociedade renova suas gerações. Combina a razão entre quem forma o futuro e quem já cumpriu o ciclo, os nascimentos frente às mortes e a variação da fecundidade em 25 anos.", // RANK
+    thirty_2: "<strong>Como ler:</strong> não é “quanto maior, melhor”. A faixa de equilíbrio vai de 0,90 a 1,40; abaixo, a base geracional encolhe; acima, cresce além do que a sociedade consegue absorver.", // RANK
+    thirty_3: "<strong>Limites:</strong> é o valor observado, sem ajustes, e as zonas são provisórias: em vários países mudam com pequenas escolhas (teste F4). Não é previsão.", // RANK
+    rank_title: "N*_Obs 2024 · 33 países", // RANK
+    rank_sub: "Cor do ponto = zona provisória. Em destaque: países do Paper 3.", // RANK
+    rank_src: "Fonte: UN WPP 2024; cálculo do AINU.Systems (derivado, DER).", // RANK
+    rank_csv: "Dados (CSV)", // RANK
+    rank_table: "Ver a tabela de dados", // RANK
+    rank_col_pais: "País", // RANK
+    rank_col_zona: "Zona (provisória)", // RANK
+    rank_prov: "provisória", // RANK
+    rank_aria: "Ranking do N*_Obs 2024 de 33 países, do maior (acima) ao menor (abaixo).", // RANK
+    rank_reino_unido: "* O Reino Unido é formado por Inglaterra, Escócia, País de Gales e Irlanda do Norte. No conjunto, o N* de 2024 é 0,92, com 69,3 milhões de habitantes. Fontes dos quatro países e do conjunto: ONS, NRS e NISRA. Farol do conjunto: n (NTA, 2012); a NTA não separa os quatro países.", // RANK
     pg_n1_titulo: "Quem cria filhos entrega mais. Quanto volta?", // PG
     pg_pz_pop: "Quem são", // PG
     pg_pz_renda: "Quem ganha", // PG
@@ -1451,24 +1465,11 @@ const i18n = {
     cj_method: "Ver o método", // CJ
     cj_stat_low: "Sem retorno: fundo de {fundo}% em {ano}, volta a ficar positivo em {cruza}.", // CJ
     cj_stat_high: "Com retorno ({retorno}% do custo): fundo de {fundo}% em {ano}, volta a ficar positivo em {cruza}.", // CJ
-    thirty_title: "N* em 30 segundos", // RANK
-    thirty_1: "<strong>O que mede:</strong> se uma sociedade renova suas gerações. Combina a razão entre quem forma o futuro e quem já cumpriu o ciclo, os nascimentos frente às mortes e a variação da fecundidade em 25 anos.", // RANK
-    thirty_2: "<strong>Como ler:</strong> não é “quanto maior, melhor”. A faixa de equilíbrio vai de 0,90 a 1,40; abaixo, a base geracional encolhe; acima, cresce além do que a sociedade consegue absorver.", // RANK
-    thirty_3: "<strong>Limites:</strong> é o valor observado, sem ajustes, e as zonas são provisórias: em vários países mudam com pequenas escolhas (teste F4). Não é previsão.", // RANK
-    rank_title: "N*_Obs 2024 · 30 países", // RANK
-    rank_sub: "Cor do ponto = zona provisória. Em destaque: países do Paper 3.", // RANK
-    rank_src: "Fonte: UN WPP 2024; cálculo do AINU.Systems (derivado, DER).", // RANK
-    rank_csv: "Dados (CSV)", // RANK
-    rank_table: "Ver a tabela de dados", // RANK
-    rank_col_pais: "País", // RANK
-    rank_col_zona: "Zona (provisória)", // RANK
-    rank_prov: "provisória", // RANK
-    rank_aria: "Ranking do N*_Obs 2024 de 30 países, do maior (acima) ao menor (abaixo).", // RANK
     ai_translation_note: "Traduções feitas por IA, ainda sem revisão nativa; em caso de dúvida, vale o texto em português.",
     b1_btn: "Conhecer o índice N*",
     b1_l1: "Leitura da condição geracional das sociedades, a partir de dados oficiais.",
     b1_l2: "Valor observado (N*_Obs), sem ajustes; as zonas ainda são provisórias.",
-    b1_l3: "Base comparativa de 30 países (UN WPP 2024).",
+    b1_l3: "Base comparativa de 33 países (UN WPP 2024; ONS).",
     b2_btn: "Conhecer as contas por nascimentos",
     b2_l1: "Investiga a hipótese de que os nascimentos sustentam atividade econômica presente.",
     b2_l2: "Dados levantados e testados, com fonte e identificador de evidência.",
@@ -1592,7 +1593,7 @@ const i18n = {
     sim_note: "Simulações experimentais baseadas em premissas explícitas. Não são previsões e não estimam efeito causal de política.",
     snapshot_cta: "→ Ver Análise Completa do Índice (12 Países)",
     snapshot_eyebrow: "Panorama Real",
-    snapshot_note: "Amostra reduzida — a análise completa dos 30 países da amostra, com todos os componentes técnicos, é exclusiva da plataforma (colaboradores).",
+    snapshot_note: "Amostra reduzida — a análise completa dos 33 países da amostra, com todos os componentes técnicos, é exclusiva da plataforma (colaboradores).",
     snapshot_obs: "Valores observados (N*_Obs), calculados das fontes oficiais sem ajustes. Zonas provisórias (teste F4).",
     snapshot_title: "Onde os 12 países estão agora",
     stat_langs: "idiomas",
@@ -1607,9 +1608,23 @@ const i18n = {
     zones_eyebrow: "Os Cinco Regimes Geracionais",
   },
   en: {
-    nov_ultima: "Last updated: 29 Dec 2026", // NOV
+    nov_ultima: "Last updated: 31 Dec 2026", // NOV
     nov_novo: "New:", // NOV
-    nov_lista: "<li><a href=\"../pressao/?lang=en\">Pressure between generations</a>: sustained trend, the same rule as narayama.live.</li><li><a href=\"../contribuicao/?lang=en\">Contribution between generations</a>: childcare included for Japan and Costa Rica.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">All updates →</a></li>", // NOV
+    nov_lista: "<li><a href=\"../indice-narayama/\">N*, Narayama Index</a>: 33 countries, with the four of the United Kingdom shown separately.</li><li><a href=\"../pressao/?lang=en\">Pressure between generations</a>: sustained trend, the same rule as narayama.live.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">All updates →</a></li>", // NOV
+    thirty_title: "N* in 30 seconds", // RANK
+    thirty_1: "<strong>What it measures:</strong> whether a society renews its generations. It combines the ratio between those who shape the future and those who have completed the cycle, births relative to deaths, and the change in fertility over 25 years.", // RANK
+    thirty_2: "<strong>How to read it:</strong> not “higher is better”. The equilibrium band runs from 0.90 to 1.40; below it, the generational base shrinks; above it, it grows beyond what society can absorb.", // RANK
+    thirty_3: "<strong>Limits:</strong> it is the observed value, with no adjustments, and the zones are provisional: for several countries they change with small choices (test F4). It is not a forecast.", // RANK
+    rank_title: "N*_Obs 2024 · 33 countries", // RANK
+    rank_sub: "Dot colour = provisional zone. Highlighted: Paper 3 countries.", // RANK
+    rank_src: "Source: UN WPP 2024; AINU.Systems calculation (derived, DER).", // RANK
+    rank_csv: "Data (CSV)", // RANK
+    rank_table: "View the data table", // RANK
+    rank_col_pais: "Country", // RANK
+    rank_col_zona: "Zone (provisional)", // RANK
+    rank_prov: "provisional", // RANK
+    rank_aria: "Ranking of N*_Obs 2024 for 33 countries, highest at the top.", // RANK
+    rank_reino_unido: "* The United Kingdom is made up of England, Scotland, Wales and Northern Ireland. Taken together, N* in 2024 is 0.92, with 69.3 million inhabitants. Sources for the four countries and for the whole: ONS, NRS and NISRA. Beacon for the whole: n (NTA, 2012); NTA does not separate the four countries.", // RANK
     pg_n1_titulo: "Those who raise children give more. How much comes back?", // PG
     pg_pz_pop: "Who they are", // PG
     pg_pz_renda: "Who earns", // PG
@@ -1760,24 +1775,11 @@ const i18n = {
     cj_method: "See the method", // CJ
     cj_stat_low: "No return: trough of {fundo}% in {ano}, turns positive again in {cruza}.", // CJ
     cj_stat_high: "With return ({retorno}% of the cost): trough of {fundo}% in {ano}, turns positive again in {cruza}.", // CJ
-    thirty_title: "N* in 30 seconds", // RANK
-    thirty_1: "<strong>What it measures:</strong> whether a society renews its generations. It combines the ratio between those who shape the future and those who have completed the cycle, births relative to deaths, and the change in fertility over 25 years.", // RANK
-    thirty_2: "<strong>How to read it:</strong> not “higher is better”. The equilibrium band runs from 0.90 to 1.40; below it, the generational base shrinks; above it, it grows beyond what society can absorb.", // RANK
-    thirty_3: "<strong>Limits:</strong> it is the observed value, with no adjustments, and the zones are provisional: for several countries they change with small choices (test F4). It is not a forecast.", // RANK
-    rank_title: "N*_Obs 2024 · 30 countries", // RANK
-    rank_sub: "Dot colour = provisional zone. Highlighted: Paper 3 countries.", // RANK
-    rank_src: "Source: UN WPP 2024; AINU.Systems calculation (derived, DER).", // RANK
-    rank_csv: "Data (CSV)", // RANK
-    rank_table: "View the data table", // RANK
-    rank_col_pais: "Country", // RANK
-    rank_col_zona: "Zone (provisional)", // RANK
-    rank_prov: "provisional", // RANK
-    rank_aria: "Ranking of N*_Obs 2024 for 30 countries, highest at the top.", // RANK
     ai_translation_note: "Translations made by AI, not yet reviewed by native speakers; in case of doubt, the Portuguese text prevails.",
     b1_btn: "Explore the N* index",
     b1_l1: "A reading of societies' generational condition, based on official data.",
     b1_l2: "Observed value (N*_Obs), no adjustments; the zones are still provisional.",
-    b1_l3: "Comparative base of 30 countries (UN WPP 2024).",
+    b1_l3: "Comparative base of 33 countries (UN WPP 2024; ONS).",
     b2_btn: "Explore the accounts by births",
     b2_l1: "Investigates the hypothesis that births sustain present economic activity.",
     b2_l2: "Data gathered and tested, with source and evidence identifier.",
@@ -1901,7 +1903,7 @@ const i18n = {
     sim_note: "Experimental simulations based on explicit premises. They are not forecasts and do not estimate the causal effect of policy.",
     snapshot_cta: "→ See the Full Index Analysis (12 Countries)",
     snapshot_eyebrow: "Real Snapshot",
-    snapshot_note: "Reduced sample — the full analysis of all 30 sample countries, with every technical component, is exclusive to the platform (collaborators).",
+    snapshot_note: "Reduced sample — the full analysis of all 33 sample countries, with every technical component, is exclusive to the platform (collaborators).",
     snapshot_obs: "Observed values (N*_Obs), computed from official sources with no adjustments. Zones are provisional (test F4).",
     snapshot_title: "Where the 12 countries stand now",
     stat_langs: "languages",
@@ -1916,9 +1918,23 @@ const i18n = {
     zones_eyebrow: "The Five Generational Regimes",
   },
   es: {
-    nov_ultima: "Última actualización: 29/12/2026", // NOV
+    nov_ultima: "Última actualización: 31/12/2026", // NOV
     nov_novo: "Novedades:", // NOV
-    nov_lista: "<li><a href=\"../pressao/?lang=es\">Presión entre generaciones</a>: tendencia mantenida, la misma regla de narayama.live.</li><li><a href=\"../contribuicao/?lang=es\">Contribución entre generaciones</a>: cuidado de los hijos incluido en Japón y Costa Rica.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">Todas las novedades →</a></li>", // NOV
+    nov_lista: "<li><a href=\"../indice-narayama/\">N*, Índice de Narayama</a>: 33 países, con los cuatro del Reino Unido por separado.</li><li><a href=\"../pressao/?lang=es\">Presión entre generaciones</a>: tendencia mantenida, la misma regla de narayama.live.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">Todas las novedades →</a></li>", // NOV
+    thirty_title: "N* en 30 segundos", // RANK
+    thirty_1: "<strong>Qué mide:</strong> si una sociedad renueva sus generaciones. Combina la razón entre quienes forman el futuro y quienes ya cumplieron el ciclo, los nacimientos frente a las muertes y la variación de la fecundidad en 25 años.", // RANK
+    thirty_2: "<strong>Cómo leerlo:</strong> no es «cuanto más alto, mejor». La franja de equilibrio va de 0,90 a 1,40; por debajo, la base generacional se reduce; por encima, crece más allá de lo que la sociedad puede absorber.", // RANK
+    thirty_3: "<strong>Límites:</strong> es el valor observado, sin ajustes, y las zonas son provisionales: en varios países cambian con pequeñas decisiones (prueba F4). No es una previsión.", // RANK
+    rank_title: "N*_Obs 2024 · 33 países", // RANK
+    rank_sub: "Color del punto = zona provisional. Destacados: países del Paper 3.", // RANK
+    rank_src: "Fuente: UN WPP 2024; cálculo de AINU.Systems (derivado, DER).", // RANK
+    rank_csv: "Datos (CSV)", // RANK
+    rank_table: "Ver la tabla de datos", // RANK
+    rank_col_pais: "País", // RANK
+    rank_col_zona: "Zona (provisional)", // RANK
+    rank_prov: "provisional", // RANK
+    rank_aria: "Ranking del N*_Obs 2024 de 33 países, del mayor (arriba) al menor (abajo).", // RANK
+    rank_reino_unido: "* El Reino Unido está formado por Inglaterra, Escocia, Gales e Irlanda del Norte. En conjunto, el N* de 2024 es 0,92, con 69,3 millones de habitantes. Fuentes de los cuatro países y del conjunto: ONS, NRS y NISRA. Faro del conjunto: n (NTA, 2012); la NTA no separa los cuatro países.", // RANK
     pg_n1_titulo: "Quien cría hijos entrega más. ¿Cuánto vuelve?", // PG
     pg_pz_pop: "Quiénes son", // PG
     pg_pz_renda: "Quién gana", // PG
@@ -2069,24 +2085,11 @@ const i18n = {
     cj_method: "Ver el método", // CJ
     cj_stat_low: "Sin retorno: fondo de {fundo}% en {ano}, vuelve a ser positivo en {cruza}.", // CJ
     cj_stat_high: "Con retorno ({retorno}% del costo): fondo de {fundo}% en {ano}, vuelve a ser positivo en {cruza}.", // CJ
-    thirty_title: "N* en 30 segundos", // RANK
-    thirty_1: "<strong>Qué mide:</strong> si una sociedad renueva sus generaciones. Combina la razón entre quienes forman el futuro y quienes ya cumplieron el ciclo, los nacimientos frente a las muertes y la variación de la fecundidad en 25 años.", // RANK
-    thirty_2: "<strong>Cómo leerlo:</strong> no es «cuanto más alto, mejor». La franja de equilibrio va de 0,90 a 1,40; por debajo, la base generacional se reduce; por encima, crece más allá de lo que la sociedad puede absorber.", // RANK
-    thirty_3: "<strong>Límites:</strong> es el valor observado, sin ajustes, y las zonas son provisionales: en varios países cambian con pequeñas decisiones (prueba F4). No es una previsión.", // RANK
-    rank_title: "N*_Obs 2024 · 30 países", // RANK
-    rank_sub: "Color del punto = zona provisional. Destacados: países del Paper 3.", // RANK
-    rank_src: "Fuente: UN WPP 2024; cálculo de AINU.Systems (derivado, DER).", // RANK
-    rank_csv: "Datos (CSV)", // RANK
-    rank_table: "Ver la tabla de datos", // RANK
-    rank_col_pais: "País", // RANK
-    rank_col_zona: "Zona (provisional)", // RANK
-    rank_prov: "provisional", // RANK
-    rank_aria: "Ranking del N*_Obs 2024 de 30 países, del mayor (arriba) al menor (abajo).", // RANK
     ai_translation_note: "Traducciones hechas por IA, aún sin revisión de hablantes nativos; en caso de duda, prevalece el texto en portugués.",
     b1_btn: "Conocer el índice N*",
     b1_l1: "Lectura de la condición generacional de las sociedades, a partir de datos oficiales.",
     b1_l2: "Valor observado (N*_Obs), sin ajustes; las zonas aún son provisionales.",
-    b1_l3: "Base comparativa de 30 países (UN WPP 2024).",
+    b1_l3: "Base comparativa de 33 países (UN WPP 2024; ONS).",
     b2_btn: "Conocer las cuentas por nacimientos",
     b2_l1: "Investiga la hipótesis de que los nacimientos sostienen la actividad económica presente.",
     b2_l2: "Datos recopilados y probados, con fuente e identificador de evidencia.",
@@ -2210,7 +2213,7 @@ const i18n = {
     sim_note: "Simulaciones experimentales basadas en premisas explícitas. No son pronósticos ni estiman el efecto causal de políticas.",
     snapshot_cta: "→ Ver el Análisis Completo del Índice (12 Países)",
     snapshot_eyebrow: "Panorama Real",
-    snapshot_note: "Muestra reducida — el análisis completo de los 30 países de la muestra, con todos los componentes técnicos, es exclusivo de la plataforma (colaboradores).",
+    snapshot_note: "Muestra reducida — el análisis completo de los 33 países de la muestra, con todos los componentes técnicos, es exclusivo de la plataforma (colaboradores).",
     snapshot_obs: "Valores observados (N*_Obs), calculados de fuentes oficiales sin ajustes. Zonas provisionales (prueba F4).",
     snapshot_title: "Dónde están ahora los 12 países",
     stat_langs: "idiomas",
@@ -2225,9 +2228,23 @@ const i18n = {
     zones_eyebrow: "Los Cinco Regímenes Generacionales",
   },
   fr: {
-    nov_ultima: "Dernière mise à jour : 29/12/2026", // NOV
+    nov_ultima: "Dernière mise à jour : 31/12/2026", // NOV
     nov_novo: "Nouveau :", // NOV
-    nov_lista: "<li><a href=\"../pressao/?lang=fr\">Pression entre générations</a> : tendance maintenue, la même règle que narayama.live.</li><li><a href=\"../contribuicao/?lang=fr\">Contribution entre générations</a> : soins aux enfants inclus pour le Japon et le Costa Rica.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">Toutes les nouveautés →</a></li>", // NOV
+    nov_lista: "<li><a href=\"../indice-narayama/\">N*, Indice de Narayama</a> : 33 pays, avec les quatre du Royaume-Uni séparément.</li><li><a href=\"../pressao/?lang=fr\">Pression entre générations</a> : tendance maintenue, la même règle que narayama.live.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">Toutes les nouveautés →</a></li>", // NOV
+    thirty_title: "N* en 30 secondes", // RANK
+    thirty_1: "<strong>Ce qu’il mesure :</strong> si une société renouvelle ses générations. Il combine le rapport entre ceux qui forment l’avenir et ceux qui ont achevé leur cycle, les naissances rapportées aux décès et l’évolution de la fécondité sur 25 ans.", // RANK
+    thirty_2: "<strong>Comment le lire :</strong> ce n’est pas « plus c’est haut, mieux c’est ». La zone d’équilibre va de 0,90 à 1,40 ; en dessous, la base générationnelle se réduit ; au-dessus, elle croît au-delà de ce que la société peut absorber.", // RANK
+    thirty_3: "<strong>Limites :</strong> c’est la valeur observée, sans ajustement, et les zones sont provisoires : pour plusieurs pays, elles changent selon de petits choix (test F4). Ce n’est pas une prévision.", // RANK
+    rank_title: "N*_Obs 2024 · 33 pays", // RANK
+    rank_sub: "Couleur du point = zone provisoire. En évidence : pays du Paper 3.", // RANK
+    rank_src: "Source : UN WPP 2024 ; calcul d’AINU.Systems (dérivé, DER).", // RANK
+    rank_csv: "Données (CSV)", // RANK
+    rank_table: "Voir le tableau de données", // RANK
+    rank_col_pais: "Pays", // RANK
+    rank_col_zona: "Zone (provisoire)", // RANK
+    rank_prov: "provisoire", // RANK
+    rank_aria: "Classement du N*_Obs 2024 de 33 pays, du plus élevé (en haut) au plus bas (en bas).", // RANK
+    rank_reino_unido: "* Le Royaume-Uni est formé de l'Angleterre, de l'Écosse, du Pays de Galles et de l'Irlande du Nord. Pour l'ensemble, le N* de 2024 est de 0,92, avec 69,3 millions d'habitants. Sources pour les quatre pays et pour l'ensemble : ONS, NRS et NISRA. Phare de l'ensemble : n (NTA, 2012) ; la NTA ne sépare pas les quatre pays.", // RANK
     pg_n1_titulo: "Qui élève des enfants donne plus. Combien revient ?", // PG
     pg_pz_pop: "Qui ils sont", // PG
     pg_pz_renda: "Qui gagne", // PG
@@ -2378,24 +2395,11 @@ const i18n = {
     cj_method: "Voir la méthode", // CJ
     cj_stat_low: "Sans retour : creux de {fundo}% en {ano}, redevient positif en {cruza}.", // CJ
     cj_stat_high: "Avec retour ({retorno}% du coût) : creux de {fundo}% en {ano}, redevient positif en {cruza}.", // CJ
-    thirty_title: "N* en 30 secondes", // RANK
-    thirty_1: "<strong>Ce qu’il mesure :</strong> si une société renouvelle ses générations. Il combine le rapport entre ceux qui forment l’avenir et ceux qui ont achevé leur cycle, les naissances rapportées aux décès et l’évolution de la fécondité sur 25 ans.", // RANK
-    thirty_2: "<strong>Comment le lire :</strong> ce n’est pas « plus c’est haut, mieux c’est ». La zone d’équilibre va de 0,90 à 1,40 ; en dessous, la base générationnelle se réduit ; au-dessus, elle croît au-delà de ce que la société peut absorber.", // RANK
-    thirty_3: "<strong>Limites :</strong> c’est la valeur observée, sans ajustement, et les zones sont provisoires : pour plusieurs pays, elles changent selon de petits choix (test F4). Ce n’est pas une prévision.", // RANK
-    rank_title: "N*_Obs 2024 · 30 pays", // RANK
-    rank_sub: "Couleur du point = zone provisoire. En évidence : pays du Paper 3.", // RANK
-    rank_src: "Source : UN WPP 2024 ; calcul d’AINU.Systems (dérivé, DER).", // RANK
-    rank_csv: "Données (CSV)", // RANK
-    rank_table: "Voir le tableau de données", // RANK
-    rank_col_pais: "Pays", // RANK
-    rank_col_zona: "Zone (provisoire)", // RANK
-    rank_prov: "provisoire", // RANK
-    rank_aria: "Classement du N*_Obs 2024 de 30 pays, du plus élevé (en haut) au plus bas (en bas).", // RANK
     ai_translation_note: "Traductions réalisées par IA, pas encore relues par des locuteurs natifs ; en cas de doute, le texte portugais fait foi.",
     b1_btn: "Découvrir l'indice N*",
     b1_l1: "Lecture de la condition générationnelle des sociétés, à partir de données officielles.",
     b1_l2: "Valeur observée (N*_Obs), sans ajustements ; les zones restent provisoires.",
-    b1_l3: "Base comparative de 30 pays (UN WPP 2024).",
+    b1_l3: "Base comparative de 33 pays (UN WPP 2024; ONS).",
     b2_btn: "Découvrir les comptes par naissances",
     b2_l1: "Étudie l'hypothèse selon laquelle les naissances soutiennent l'activité économique présente.",
     b2_l2: "Données recueillies et testées, avec source et identifiant de preuve.",
@@ -2519,7 +2523,7 @@ const i18n = {
     sim_note: "Simulations expérimentales fondées sur des prémisses explicites. Ce ne sont pas des prévisions et elles n'estiment pas l'effet causal des politiques.",
     snapshot_cta: "→ Voir l'analyse complète de l'indice (12 pays)",
     snapshot_eyebrow: "Aperçu réel",
-    snapshot_note: "Échantillon réduit — l'analyse complète des 30 pays de l'échantillon, avec tous les composants techniques, est réservée à la plateforme (collaborateurs).",
+    snapshot_note: "Échantillon réduit — l'analyse complète des 33 pays de l'échantillon, avec tous les composants techniques, est réservée à la plateforme (collaborateurs).",
     snapshot_obs: "Valeurs observées (N*_Obs), calculées à partir de sources officielles sans ajustements. Zones provisoires (test F4).",
     snapshot_title: "Où en sont les 12 pays",
     stat_langs: "langues",
@@ -2534,9 +2538,23 @@ const i18n = {
     zones_eyebrow: "Les Cinq Régimes Générationnels",
   },
   ko: {
-    nov_ultima: "최종 업데이트: 2026년 12월 29일", // NOV
+    nov_ultima: "최종 업데이트: 2026년 12월 31일", // NOV
     nov_novo: "새 소식:", // NOV
-    nov_lista: "<li><a href=\"../pressao/?lang=ko\">세대 간 압력</a>: 추세 지속, narayama.live와 같은 규칙.</li><li><a href=\"../contribuicao/?lang=ko\">세대 간 기여</a>: 일본과 코스타리카에 자녀 돌봄 포함.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">모든 새 소식 →</a></li>", // NOV
+    nov_lista: "<li><a href=\"../indice-narayama/\">N*, 나라야마 지수</a>: 33개국, 영국은 네 나라로 나누어 표시.</li><li><a href=\"../pressao/?lang=ko\">세대 간 압력</a>: 추세 지속, narayama.live와 같은 규칙.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">모든 새 소식 →</a></li>", // NOV
+    thirty_title: "30초로 보는 N*", // RANK
+    thirty_1: "<strong>무엇을 측정하나:</strong> 사회가 세대를 갱신하고 있는지입니다. 미래를 만드는 층과 이미 주기를 마친 층의 비율, 사망 대비 출생, 25년간의 출산율 변화를 결합합니다.", // RANK
+    thirty_2: "<strong>읽는 법:</strong> “높을수록 좋다”가 아닙니다. 균형 구간은 0.90~1.40이며, 그보다 낮으면 세대의 기반이 줄어들고 높으면 사회가 감당할 수 있는 범위를 넘어 늘어납니다.", // RANK
+    thirty_3: "<strong>한계:</strong> 조정을 가하지 않은 관측값이며 구간은 잠정적입니다. 여러 나라에서 작은 선택에도 구간이 바뀝니다(F4 검정). 예측이 아닙니다.", // RANK
+    rank_title: "N*_Obs 2024 · 33개국", // RANK
+    rank_sub: "점 색 = 잠정 구간. 강조: Paper 3 대상 국가.", // RANK
+    rank_src: "출처: UN WPP 2024; AINU.Systems 계산(파생값, DER).", // RANK
+    rank_csv: "데이터(CSV)", // RANK
+    rank_table: "데이터 표 보기", // RANK
+    rank_col_pais: "국가", // RANK
+    rank_col_zona: "구간(잠정)", // RANK
+    rank_prov: "잠정", // RANK
+    rank_aria: "33개국의 2024년 N*_Obs 순위. 위가 높고 아래가 낮음.", // RANK
+    rank_reino_unido: "* 영국은 잉글랜드, 스코틀랜드, 웨일스, 북아일랜드로 이루어져 있습니다. 전체로 보면 2024년 N*는 0.92, 인구는 6930만 명입니다. 네 나라와 전체의 출처: ONS, NRS, NISRA. 전체의 등대: n(NTA, 2012년). NTA는 네 나라를 구분하지 않습니다.", // RANK
     pg_n1_titulo: "자녀를 기르는 사람이 더 많이 내놓습니다. 얼마가 돌아올까요?", // PG
     pg_pz_pop: "누가 있나", // PG
     pg_pz_renda: "누가 버나", // PG
@@ -2687,24 +2705,11 @@ const i18n = {
     cj_method: "방법 보기", // CJ
     cj_stat_low: "환류 없음: {ano}년에 {fundo}%로 최저점, {cruza}년에 다시 플러스로 전환.", // CJ
     cj_stat_high: "환류 포함(비용의 {retorno}%): {ano}년에 {fundo}%로 최저점, {cruza}년에 다시 플러스로 전환.", // CJ
-    thirty_title: "30초로 보는 N*", // RANK
-    thirty_1: "<strong>무엇을 측정하나:</strong> 사회가 세대를 갱신하고 있는지입니다. 미래를 만드는 층과 이미 주기를 마친 층의 비율, 사망 대비 출생, 25년간의 출산율 변화를 결합합니다.", // RANK
-    thirty_2: "<strong>읽는 법:</strong> “높을수록 좋다”가 아닙니다. 균형 구간은 0.90~1.40이며, 그보다 낮으면 세대의 기반이 줄어들고 높으면 사회가 감당할 수 있는 범위를 넘어 늘어납니다.", // RANK
-    thirty_3: "<strong>한계:</strong> 조정을 가하지 않은 관측값이며 구간은 잠정적입니다. 여러 나라에서 작은 선택에도 구간이 바뀝니다(F4 검정). 예측이 아닙니다.", // RANK
-    rank_title: "N*_Obs 2024 · 30개국", // RANK
-    rank_sub: "점 색 = 잠정 구간. 강조: Paper 3 대상 국가.", // RANK
-    rank_src: "출처: UN WPP 2024; AINU.Systems 계산(파생값, DER).", // RANK
-    rank_csv: "데이터(CSV)", // RANK
-    rank_table: "데이터 표 보기", // RANK
-    rank_col_pais: "국가", // RANK
-    rank_col_zona: "구간(잠정)", // RANK
-    rank_prov: "잠정", // RANK
-    rank_aria: "30개국의 2024년 N*_Obs 순위. 위가 높고 아래가 낮음.", // RANK
     ai_translation_note: "번역은 AI로 작성되었으며 원어민 검수를 거치지 않았습니다. 의문이 있을 경우 포르투갈어 원문이 우선합니다.",
     b1_btn: "N* 지수 알아보기",
     b1_l1: "공식 자료에 근거해 사회의 세대적 조건을 읽어냅니다.",
     b1_l2: "관측값(N*_Obs)이며 조정이 없고, 구간은 아직 잠정적입니다.",
-    b1_l3: "30개국 비교 기반(UN WPP 2024).",
+    b1_l3: "33개국 비교 기반(UN WPP 2024; ONS).",
     b2_btn: "출생별 계정 알아보기",
     b2_l1: "출생이 현재의 경제 활동을 떠받친다는 가설을 탐구합니다.",
     b2_l2: "수집하고 검증한 데이터이며, 출처와 증거 식별자가 붙어 있습니다.",
@@ -2828,7 +2833,7 @@ const i18n = {
     sim_note: "명시된 전제에 기반한 실험적 시뮬레이션입니다. 예측이 아니며 정책의 인과 효과를 추정하지 않습니다.",
     snapshot_cta: "→ 지수 전체 분석 보기 (12개국)",
     snapshot_eyebrow: "실제 현황",
-    snapshot_note: "축소된 표본입니다 — 전체 기술 구성 요소를 포함한 표본 30개국의 완전한 분석은 플랫폼(협력자) 전용입니다.",
+    snapshot_note: "축소된 표본입니다 — 전체 기술 구성 요소를 포함한 표본 33개국의 완전한 분석은 플랫폼(협력자) 전용입니다.",
     snapshot_obs: "관측값(N*_Obs)으로, 공식 자료에서 조정 없이 산출했습니다. 구간은 잠정적입니다(F4 검정).",
     snapshot_title: "지금 12개국의 현황",
     stat_langs: "개 언어",
@@ -2843,9 +2848,23 @@ const i18n = {
     zones_eyebrow: "다섯 가지 세대적 체제",
   },
   it: {
-    nov_ultima: "Ultimo aggiornamento: 29/12/2026", // NOV
+    nov_ultima: "Ultimo aggiornamento: 31/12/2026", // NOV
     nov_novo: "Novità:", // NOV
-    nov_lista: "<li><a href=\"../pressao/?lang=it\">Pressione tra generazioni</a>: tendenza mantenuta, la stessa regola di narayama.live.</li><li><a href=\"../contribuicao/?lang=it\">Contributo tra generazioni</a>: cura dei figli inclusa per Giappone e Costa Rica.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">Tutte le novità →</a></li>", // NOV
+    nov_lista: "<li><a href=\"../indice-narayama/\">N*, Indice di Narayama</a>: 33 paesi, con i quattro del Regno Unito separati.</li><li><a href=\"../pressao/?lang=it\">Pressione tra generazioni</a>: tendenza mantenuta, la stessa regola di narayama.live.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">Tutte le novità →</a></li>", // NOV
+    thirty_title: "N* in 30 secondi", // RANK
+    thirty_1: "<strong>Cosa misura:</strong> se una società rinnova le proprie generazioni. Combina il rapporto tra chi forma il futuro e chi ha già concluso il ciclo, le nascite rispetto ai decessi e la variazione della fecondità in 25 anni.", // RANK
+    thirty_2: "<strong>Come leggerlo:</strong> non è «più alto, meglio è». La fascia di equilibrio va da 0,90 a 1,40; al di sotto, la base generazionale si restringe; al di sopra, cresce oltre ciò che la società riesce ad assorbire.", // RANK
+    thirty_3: "<strong>Limiti:</strong> è il valore osservato, senza correzioni, e le zone sono provvisorie: in vari paesi cambiano con piccole scelte (test F4). Non è una previsione.", // RANK
+    rank_title: "N*_Obs 2024 · 33 paesi", // RANK
+    rank_sub: "Colore del punto = zona provvisoria. In evidenza: paesi del Paper 3.", // RANK
+    rank_src: "Fonte: UN WPP 2024; calcolo di AINU.Systems (derivato, DER).", // RANK
+    rank_csv: "Dati (CSV)", // RANK
+    rank_table: "Vedi la tabella dei dati", // RANK
+    rank_col_pais: "Paese", // RANK
+    rank_col_zona: "Zona (provvisoria)", // RANK
+    rank_prov: "provvisoria", // RANK
+    rank_aria: "Classifica del N*_Obs 2024 di 33 paesi, dal più alto (in alto) al più basso (in basso).", // RANK
+    rank_reino_unido: "* Il Regno Unito è formato da Inghilterra, Scozia, Galles e Irlanda del Nord. Nell'insieme, l'N* del 2024 è 0,92, con 69,3 milioni di abitanti. Fonti dei quattro paesi e dell'insieme: ONS, NRS e NISRA. Faro dell'insieme: n (NTA, 2012); la NTA non separa i quattro paesi.", // RANK
     pg_n1_titulo: "Chi cresce figli dà di più. Quanto torna?", // PG
     pg_pz_pop: "Chi sono", // PG
     pg_pz_renda: "Chi guadagna", // PG
@@ -2996,24 +3015,11 @@ const i18n = {
     cj_method: "Vedi il metodo", // CJ
     cj_stat_low: "Senza ritorno: minimo del {fundo}% nel {ano}, torna positivo nel {cruza}.", // CJ
     cj_stat_high: "Con ritorno ({retorno}% del costo): minimo del {fundo}% nel {ano}, torna positivo nel {cruza}.", // CJ
-    thirty_title: "N* in 30 secondi", // RANK
-    thirty_1: "<strong>Cosa misura:</strong> se una società rinnova le proprie generazioni. Combina il rapporto tra chi forma il futuro e chi ha già concluso il ciclo, le nascite rispetto ai decessi e la variazione della fecondità in 25 anni.", // RANK
-    thirty_2: "<strong>Come leggerlo:</strong> non è «più alto, meglio è». La fascia di equilibrio va da 0,90 a 1,40; al di sotto, la base generazionale si restringe; al di sopra, cresce oltre ciò che la società riesce ad assorbire.", // RANK
-    thirty_3: "<strong>Limiti:</strong> è il valore osservato, senza correzioni, e le zone sono provvisorie: in vari paesi cambiano con piccole scelte (test F4). Non è una previsione.", // RANK
-    rank_title: "N*_Obs 2024 · 30 paesi", // RANK
-    rank_sub: "Colore del punto = zona provvisoria. In evidenza: paesi del Paper 3.", // RANK
-    rank_src: "Fonte: UN WPP 2024; calcolo di AINU.Systems (derivato, DER).", // RANK
-    rank_csv: "Dati (CSV)", // RANK
-    rank_table: "Vedi la tabella dei dati", // RANK
-    rank_col_pais: "Paese", // RANK
-    rank_col_zona: "Zona (provvisoria)", // RANK
-    rank_prov: "provvisoria", // RANK
-    rank_aria: "Classifica del N*_Obs 2024 di 30 paesi, dal più alto (in alto) al più basso (in basso).", // RANK
     ai_translation_note: "Traduzioni realizzate con IA, non ancora riviste da madrelingua; in caso di dubbio fa fede il testo in portoghese.",
     b1_btn: "Scopri l'indice N*",
     b1_l1: "Lettura della condizione generazionale delle società, a partire da dati ufficiali.",
     b1_l2: "Valore osservato (N*_Obs), senza aggiustamenti; le zone sono ancora provvisorie.",
-    b1_l3: "Base comparativa di 30 paesi (UN WPP 2024).",
+    b1_l3: "Base comparativa di 33 paesi (UN WPP 2024; ONS).",
     b2_btn: "Scopri i conti per nascite",
     b2_l1: "Indaga l'ipotesi che le nascite sostengano l'attività economica presente.",
     b2_l2: "Dati raccolti e verificati, con fonte e identificatore di evidenza.",
@@ -3137,7 +3143,7 @@ const i18n = {
     sim_note: "Simulazioni sperimentali basate su premesse esplicite. Non sono previsioni e non stimano l'effetto causale delle politiche.",
     snapshot_cta: "→ Vedi l'analisi completa dell'indice (12 paesi)",
     snapshot_eyebrow: "Panorama reale",
-    snapshot_note: "Campione ridotto — l'analisi completa dei 30 paesi del campione, con tutte le componenti tecniche, è esclusiva della piattaforma (collaboratori).",
+    snapshot_note: "Campione ridotto — l'analisi completa dei 33 paesi del campione, con tutte le componenti tecniche, è esclusiva della piattaforma (collaboratori).",
     snapshot_obs: "Valori osservati (N*_Obs), calcolati da fonti ufficiali senza aggiustamenti. Zone provvisorie (test F4).",
     snapshot_title: "Dove si trovano ora gli 12 paesi",
     stat_langs: "lingue",
@@ -3152,9 +3158,23 @@ const i18n = {
     zones_eyebrow: "I Cinque Regimi Generazionali",
   },
   zh: {
-    nov_ultima: "最近更新：2026年12月29日", // NOV
+    nov_ultima: "最近更新：2026年12月31日", // NOV
     nov_novo: "新增：", // NOV
-    nov_lista: "<li><a href=\"../pressao/?lang=zh\">代际压力</a>：趋势延续，与narayama.live采用同一规则。</li><li><a href=\"../contribuicao/?lang=zh\">代际贡献</a>：日本和哥斯达黎加已计入子女照料。</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">全部更新 →</a></li>", // NOV
+    nov_lista: "<li><a href=\"../indice-narayama/\">N*, 楢山指数</a>：33个国家，英国按其四个组成国分别列出。</li><li><a href=\"../pressao/?lang=zh\">代际压力</a>：趋势延续，与narayama.live采用同一规则。</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">全部更新 →</a></li>", // NOV
+    thirty_title: "30秒了解N*", // RANK
+    thirty_1: "<strong>衡量什么：</strong>一个社会能否更新自己的世代。它综合了塑造未来的人群与已完成生命周期的人群之比、出生与死亡之比，以及25年间生育率的变化。", // RANK
+    thirty_2: "<strong>如何解读：</strong>并非“越高越好”。均衡区间为0.90至1.40；低于该区间，世代基础萎缩；高于该区间，增长超出社会的承载能力。", // RANK
+    thirty_3: "<strong>局限：</strong>这是未经调整的观测值，分区仅为暂定：在多个国家，细微的选择就会改变分区（F4检验）。这不是预测。", // RANK
+    rank_title: "N*_Obs 2024 · 33个国家", // RANK
+    rank_sub: "圆点颜色 = 暂定分区。突出显示：Paper 3 涉及的国家。", // RANK
+    rank_src: "来源：UN WPP 2024；AINU.Systems 计算（衍生数据，DER）。", // RANK
+    rank_csv: "数据（CSV）", // RANK
+    rank_table: "查看数据表", // RANK
+    rank_col_pais: "国家", // RANK
+    rank_col_zona: "分区（暂定）", // RANK
+    rank_prov: "暂定", // RANK
+    rank_aria: "33个国家2024年N*_Obs排名，由高（上）到低（下）。", // RANK
+    rank_reino_unido: "* 英国由英格兰、苏格兰、威尔士和北爱尔兰组成。整体而言，2024年的N*为0.92，人口6930万。四国及整体的数据来源：ONS、NRS和NISRA。整体的灯塔：n（NTA，2012年）；NTA不单列这四个国家。", // RANK
     pg_n1_titulo: "养育子女的人付出更多。能收回多少？", // PG
     pg_pz_pop: "谁是谁", // PG
     pg_pz_renda: "谁在挣钱", // PG
@@ -3305,24 +3325,11 @@ const i18n = {
     cj_method: "查看方法", // CJ
     cj_stat_low: "无回流：{ano}年谷底为{fundo}%，{cruza}年转为正值。", // CJ
     cj_stat_high: "含回流（成本的{retorno}%）：{ano}年谷底为{fundo}%，{cruza}年转为正值。", // CJ
-    thirty_title: "30秒了解N*", // RANK
-    thirty_1: "<strong>衡量什么：</strong>一个社会能否更新自己的世代。它综合了塑造未来的人群与已完成生命周期的人群之比、出生与死亡之比，以及25年间生育率的变化。", // RANK
-    thirty_2: "<strong>如何解读：</strong>并非“越高越好”。均衡区间为0.90至1.40；低于该区间，世代基础萎缩；高于该区间，增长超出社会的承载能力。", // RANK
-    thirty_3: "<strong>局限：</strong>这是未经调整的观测值，分区仅为暂定：在多个国家，细微的选择就会改变分区（F4检验）。这不是预测。", // RANK
-    rank_title: "N*_Obs 2024 · 30个国家", // RANK
-    rank_sub: "圆点颜色 = 暂定分区。突出显示：Paper 3 涉及的国家。", // RANK
-    rank_src: "来源：UN WPP 2024；AINU.Systems 计算（衍生数据，DER）。", // RANK
-    rank_csv: "数据（CSV）", // RANK
-    rank_table: "查看数据表", // RANK
-    rank_col_pais: "国家", // RANK
-    rank_col_zona: "分区（暂定）", // RANK
-    rank_prov: "暂定", // RANK
-    rank_aria: "30个国家2024年N*_Obs排名，由高（上）到低（下）。", // RANK
     ai_translation_note: "译文由人工智能生成，尚未经母语者审校；如有疑义，以葡萄牙语原文为准。",
     b1_btn: "了解N*指数",
     b1_l1: "基于官方数据解读各社会的代际状况。",
     b1_l2: "观测值（N*_Obs），未作调整；区间仍为暂定。",
-    b1_l3: "30个国家的比较基础（UN WPP 2024）。",
+    b1_l3: "33个国家的比较基础（UN WPP 2024; ONS）。",
     b2_btn: "了解按出生核算的账户",
     b2_l1: "研究“出生支撑当前经济活动”这一假设。",
     b2_l2: "经收集并检验的数据，附来源和证据标识符。",
@@ -3446,7 +3453,7 @@ const i18n = {
     sim_note: "基于明确前提的实验性模拟。它们不是预测，也不估计政策的因果效应。",
     snapshot_cta: "→ 查看指数完整分析（12个国家）",
     snapshot_eyebrow: "实时概览",
-    snapshot_note: "样本已精简——包含全部技术组件的30个样本国家完整分析仅限平台（合作者）查看。",
+    snapshot_note: "样本已精简——包含全部技术组件的33个样本国家完整分析仅限平台（合作者）查看。",
     snapshot_obs: "观测值（N*_Obs），依据官方来源计算，未作调整。区间为暂定（F4检验）。",
     snapshot_title: "这12个国家目前所处的位置",
     stat_langs: "种语言",
@@ -3461,9 +3468,23 @@ const i18n = {
     zones_eyebrow: "五大代际区间",
   },
   ja: {
-    nov_ultima: "最終更新：2026年12月29日", // NOV
+    nov_ultima: "最終更新：2026年12月31日", // NOV
     nov_novo: "新着：", // NOV
-    nov_lista: "<li><a href=\"../pressao/?lang=ja\">世代間の圧力</a>：趨勢が続いた場合、narayama.liveと同じ規則。</li><li><a href=\"../contribuicao/?lang=ja\">世代間の貢献</a>：日本とコスタリカに子のケアを追加。</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">すべての更新 →</a></li>", // NOV
+    nov_lista: "<li><a href=\"../indice-narayama/\">N*, ナラヤマ指数</a>：33か国、英国は4か国に分けて表示。</li><li><a href=\"../pressao/?lang=ja\">世代間の圧力</a>：趨勢が続いた場合、narayama.liveと同じ規則。</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">すべての更新 →</a></li>", // NOV
+    thirty_title: "30秒でわかるN*", // RANK
+    thirty_1: "<strong>何を測るか：</strong>社会が世代を更新できているかどうか。未来を担う層とすでに周期を終えた層の比、死亡に対する出生、25年間の出生力の変化を組み合わせています。", // RANK
+    thirty_2: "<strong>読み方：</strong>「高いほど良い」ではありません。均衡の範囲は0.90〜1.40で、それより低いと世代の基盤が縮み、高いと社会が吸収できる範囲を超えて増えます。", // RANK
+    thirty_3: "<strong>限界：</strong>調整を加えない観測値で、区分は暫定です。いくつかの国では小さな選択で区分が変わります（F4検定）。予測ではありません。", // RANK
+    rank_title: "N*_Obs 2024 · 33か国", // RANK
+    rank_sub: "点の色＝暫定区分。強調表示：Paper 3 の対象国。", // RANK
+    rank_src: "出典：UN WPP 2024；AINU.Systems による算出（派生値、DER）。", // RANK
+    rank_csv: "データ（CSV）", // RANK
+    rank_table: "データ表を見る", // RANK
+    rank_col_pais: "国", // RANK
+    rank_col_zona: "区分（暫定）", // RANK
+    rank_prov: "暫定", // RANK
+    rank_aria: "33か国の2024年N*_Obsランキング。上が高く、下が低い。", // RANK
+    rank_reino_unido: "* 英国はイングランド、スコットランド、ウェールズ、北アイルランドで構成されます。全体では2024年のN*は0.92、人口は6930万人です。4か国と全体の出典：ONS、NRS、NISRA。全体の灯台：n（NTA、2012年）。NTAは4か国を分けていません。", // RANK
     pg_n1_titulo: "子を育てる人はより多く差し出しています。どれだけ戻るのでしょうか。", // PG
     pg_pz_pop: "誰がいるか", // PG
     pg_pz_renda: "誰が稼ぐか", // PG
@@ -3614,24 +3635,11 @@ const i18n = {
     cj_method: "方法を見る", // CJ
     cj_stat_low: "還元なし：{ano}年に{fundo}%で底、{cruza}年に再びプラスへ。", // CJ
     cj_stat_high: "還元あり（費用の{retorno}%）：{ano}年に{fundo}%で底、{cruza}年に再びプラスへ。", // CJ
-    thirty_title: "30秒でわかるN*", // RANK
-    thirty_1: "<strong>何を測るか：</strong>社会が世代を更新できているかどうか。未来を担う層とすでに周期を終えた層の比、死亡に対する出生、25年間の出生力の変化を組み合わせています。", // RANK
-    thirty_2: "<strong>読み方：</strong>「高いほど良い」ではありません。均衡の範囲は0.90〜1.40で、それより低いと世代の基盤が縮み、高いと社会が吸収できる範囲を超えて増えます。", // RANK
-    thirty_3: "<strong>限界：</strong>調整を加えない観測値で、区分は暫定です。いくつかの国では小さな選択で区分が変わります（F4検定）。予測ではありません。", // RANK
-    rank_title: "N*_Obs 2024 · 30か国", // RANK
-    rank_sub: "点の色＝暫定区分。強調表示：Paper 3 の対象国。", // RANK
-    rank_src: "出典：UN WPP 2024；AINU.Systems による算出（派生値、DER）。", // RANK
-    rank_csv: "データ（CSV）", // RANK
-    rank_table: "データ表を見る", // RANK
-    rank_col_pais: "国", // RANK
-    rank_col_zona: "区分（暫定）", // RANK
-    rank_prov: "暫定", // RANK
-    rank_aria: "30か国の2024年N*_Obsランキング。上が高く、下が低い。", // RANK
     ai_translation_note: "翻訳はAIによるもので、ネイティブによる校閲はまだ行われていません。疑義がある場合はポルトガル語の原文が優先されます。",
     b1_btn: "N*指数を知る",
     b1_l1: "公的データに基づき、各社会の世代的状況を読み解きます。",
     b1_l2: "観測値（N*_Obs）で調整はなく、ゾーンはまだ暫定です。",
-    b1_l3: "30か国の比較基盤（UN WPP 2024）。",
+    b1_l3: "33か国の比較基盤（UN WPP 2024; ONS）。",
     b2_btn: "出生別勘定を知る",
     b2_l1: "出生が現在の経済活動を支えているという仮説を検討します。",
     b2_l2: "収集・検証したデータで、出典と証拠識別子が付いています。",
@@ -3755,7 +3763,7 @@ const i18n = {
     sim_note: "明示した前提に基づく実験的なシミュレーションです。予測ではなく、政策の因果効果も推定しません。",
     snapshot_cta: "→ 指数の完全な分析を見る（12か国）",
     snapshot_eyebrow: "リアルな現状",
-    snapshot_note: "縮小サンプルです — 全ての技術コンポーネントを含む30か国のサンプルの完全な分析は、プラットフォーム（協力者）限定です。",
+    snapshot_note: "縮小サンプルです — 全ての技術コンポーネントを含む33か国のサンプルの完全な分析は、プラットフォーム（協力者）限定です。",
     snapshot_obs: "観測値（N*_Obs）で、公的資料から調整なしで算出しています。ゾーンは暫定です（テストF4）。",
     snapshot_title: "この12か国の現状",
     stat_langs: "言語",
@@ -3770,9 +3778,23 @@ const i18n = {
     zones_eyebrow: "5つの世代的体制",
   },
   fi: {
-    nov_ultima: "Viimeksi päivitetty: 29.12.2026", // NOV
+    nov_ultima: "Viimeksi päivitetty: 31.12.2026", // NOV
     nov_novo: "Uutta:", // NOV
-    nov_lista: "<li><a href=\"../pressao/?lang=fi\">Sukupolvien välinen paine</a>: jatkuva trendi, sama sääntö kuin narayama.livessä.</li><li><a href=\"../contribuicao/?lang=fi\">Sukupolvien välinen panos</a>: lasten hoiva mukana Japanissa ja Costa Ricassa.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">Kaikki päivitykset →</a></li>", // NOV
+    nov_lista: "<li><a href=\"../indice-narayama/\">N*, Narayama-indeksi</a>: 33 maata, Yhdistyneen kuningaskunnan neljä maata erikseen.</li><li><a href=\"../pressao/?lang=fi\">Sukupolvien välinen paine</a>: jatkuva trendi, sama sääntö kuin narayama.livessä.</li><li class=\"nov-todas\"><a href=\"https://ainu-systems.onrender.com/Novidades?lang=pt\">Kaikki päivitykset →</a></li>", // NOV
+    thirty_title: "N* 30 sekunnissa", // RANK
+    thirty_1: "<strong>Mitä se mittaa:</strong> uudistaako yhteiskunta sukupolviaan. Se yhdistää tulevaisuutta rakentavien ja kiertonsa jo päättäneiden suhteen, syntyvyyden suhteessa kuolemiin ja hedelmällisyyden muutoksen 25 vuoden ajalta.", // RANK
+    thirty_2: "<strong>Miten lukea:</strong> ei ole kyse siitä, että suurempi on parempi. Tasapainoalue on 0,90–1,40; sen alapuolella sukupolvien perusta kapenee, yläpuolella se kasvaa yli sen, mitä yhteiskunta pystyy omaksumaan.", // RANK
+    thirty_3: "<strong>Rajoitukset:</strong> kyseessä on havaittu arvo ilman korjauksia, ja vyöhykkeet ovat alustavia: useassa maassa ne muuttuvat pienillä valinnoilla (F4-testi). Se ei ole ennuste.", // RANK
+    rank_title: "N*_Obs 2024 · 33 maata", // RANK
+    rank_sub: "Pisteen väri = alustava vyöhyke. Korostettu: Paper 3 -maat.", // RANK
+    rank_src: "Lähde: UN WPP 2024; AINU.Systemsin laskenta (johdettu, DER).", // RANK
+    rank_csv: "Data (CSV)", // RANK
+    rank_table: "Näytä datataulukko", // RANK
+    rank_col_pais: "Maa", // RANK
+    rank_col_zona: "Vyöhyke (alustava)", // RANK
+    rank_prov: "alustava", // RANK
+    rank_aria: "33 maan N*_Obs 2024 -järjestys, suurin ylhäällä.", // RANK
+    rank_reino_unido: "* Yhdistynyt kuningaskunta koostuu Englannista, Skotlannista, Walesista ja Pohjois-Irlannista. Kokonaisuutena vuoden 2024 N* on 0,92 ja väkiluku 69,3 miljoonaa. Neljän maan ja kokonaisuuden lähteet: ONS, NRS ja NISRA. Kokonaisuuden majakka: n (NTA, 2012); NTA ei erottele näitä neljää maata.", // RANK
     pg_n1_titulo: "Lapsia kasvattavat antavat enemmän. Paljonko palaa takaisin?", // PG
     pg_pz_pop: "Keitä he ovat", // PG
     pg_pz_renda: "Kuka ansaitsee", // PG
@@ -3923,24 +3945,11 @@ const i18n = {
     cj_method: "Katso menetelmä", // CJ
     cj_stat_low: "Ilman paluuta: pohja {fundo} % vuonna {ano}, muuttuu positiiviseksi vuonna {cruza}.", // CJ
     cj_stat_high: "Paluun kanssa ({retorno} % kustannuksesta): pohja {fundo} % vuonna {ano}, muuttuu positiiviseksi vuonna {cruza}.", // CJ
-    thirty_title: "N* 30 sekunnissa", // RANK
-    thirty_1: "<strong>Mitä se mittaa:</strong> uudistaako yhteiskunta sukupolviaan. Se yhdistää tulevaisuutta rakentavien ja kiertonsa jo päättäneiden suhteen, syntyvyyden suhteessa kuolemiin ja hedelmällisyyden muutoksen 25 vuoden ajalta.", // RANK
-    thirty_2: "<strong>Miten lukea:</strong> ei ole kyse siitä, että suurempi on parempi. Tasapainoalue on 0,90–1,40; sen alapuolella sukupolvien perusta kapenee, yläpuolella se kasvaa yli sen, mitä yhteiskunta pystyy omaksumaan.", // RANK
-    thirty_3: "<strong>Rajoitukset:</strong> kyseessä on havaittu arvo ilman korjauksia, ja vyöhykkeet ovat alustavia: useassa maassa ne muuttuvat pienillä valinnoilla (F4-testi). Se ei ole ennuste.", // RANK
-    rank_title: "N*_Obs 2024 · 30 maata", // RANK
-    rank_sub: "Pisteen väri = alustava vyöhyke. Korostettu: Paper 3 -maat.", // RANK
-    rank_src: "Lähde: UN WPP 2024; AINU.Systemsin laskenta (johdettu, DER).", // RANK
-    rank_csv: "Data (CSV)", // RANK
-    rank_table: "Näytä datataulukko", // RANK
-    rank_col_pais: "Maa", // RANK
-    rank_col_zona: "Vyöhyke (alustava)", // RANK
-    rank_prov: "alustava", // RANK
-    rank_aria: "30 maan N*_Obs 2024 -järjestys, suurin ylhäällä.", // RANK
     ai_translation_note: "Käännökset on tehty tekoälyllä, eikä äidinkielinen puhuja ole vielä tarkistanut niitä; epäselvissä tapauksissa portugalinkielinen teksti on ensisijainen.",
     b1_btn: "Tutustu N*-indeksiin",
     b1_l1: "Yhteiskuntien sukupolvitilan tulkinta virallisten tietojen pohjalta.",
     b1_l2: "Havaittu arvo (N*_Obs) ilman oikaisuja; vyöhykkeet ovat vielä alustavia.",
-    b1_l3: "30 maan vertailuaineisto (UN WPP 2024).",
+    b1_l3: "33 maan vertailuaineisto (UN WPP 2024; ONS).",
     b2_btn: "Tutustu syntymätileihin",
     b2_l1: "Tutkii hypoteesia, että syntymät ylläpitävät nykyistä taloudellista toimintaa.",
     b2_l2: "Kerättyä ja testattua aineistoa lähteineen ja todisteen tunnisteineen.",
@@ -4064,7 +4073,7 @@ const i18n = {
     sim_note: "Kokeellisia simulaatioita, jotka perustuvat avoimiin oletuksiin. Ne eivät ole ennusteita eivätkä arvioi politiikan kausaalivaikutusta.",
     snapshot_cta: "→ Katso indeksin täydellinen analyysi (12 maata)",
     snapshot_eyebrow: "Todellinen tilannekuva",
-    snapshot_note: "Suppea otos — täydellinen analyysi kaikista 30 otoksen maasta, kaikkine teknisine osineen, on varattu alustalle (yhteistyökumppanit).",
+    snapshot_note: "Suppea otos — täydellinen analyysi kaikista 33 otoksen maasta, kaikkine teknisine osineen, on varattu alustalle (yhteistyökumppanit).",
     snapshot_obs: "Havaitut arvot (N*_Obs), laskettu virallisista lähteistä ilman oikaisuja. Vyöhykkeet ovat alustavia (testi F4).",
     snapshot_title: "Missä nämä 12 maata ovat nyt",
     stat_langs: "kieltä",
@@ -4150,6 +4159,7 @@ function renderRank(lang) {
   let reg = null;
   try { reg = new Intl.DisplayNames([lang], {type: 'region'}); } catch (e) {}
   const nome = p => {
+    if (p.nomes) return p.nomes[lang] || p.nomes.en;  // os quatro países do Reino Unido
     if (lang === 'pt' && p.iso === 'COD') return 'RD Congo';  // o nome padrão do navegador ("Congo - Kinshasa") é estranho em português
     try { return (reg && reg.of(p.iso2)) || p.nome; } catch (e) { return p.nome; }
   };

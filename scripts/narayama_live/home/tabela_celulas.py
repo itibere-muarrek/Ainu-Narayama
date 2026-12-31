@@ -19,7 +19,7 @@ ILHAS += [k for k in SERIES_2 if k not in ILHAS + MICRO]; MICRO += [k for k in S
 
 
 def posicoes(P):
-    """Todos os países do mapa publicado: os 30 com N* e os demais em cinza. Ilhas e Microestados ficam nas fileiras."""
+    """Todos os países do mapa publicado: os 33 com N* e os demais em cinza. Ilhas e Microestados ficam nas fileiras."""
     al = {i: (W * (c - .5) / 26, TOPO + (H - TOPO) * (l - .5) / 12) for i, l, c in WORLD_TILES if i in P or i not in ILHAS + MICRO}; ks = sorted(al); assert set(P) <= set(ks)
     A = np.array([al[k] for k in ks]); s = np.array([43 + 2.3 * math.sqrt(P[k]["populacao_milhoes"]) if k in P else CZ for k in ks]); p = A.copy(); m = s ** 2
     M = (s[:, None] + s[None]) / 2 + 3; peso = m[None] / (m[:, None] + m[None]); dA = A[:, None] - A[None]
@@ -37,9 +37,9 @@ def posicoes(P):
 
 
 def montar(paises, COR, pos, L):
-    """L: textos do idioma (montar_home.py): tab, zn, nomes, v (número), mi (sufixo), sd, atual, tg."""
+    """L: textos do idioma (montar_home.py): tab, zn, nomes, v (número), mi (sufixo), sd, atual, tg, nota (*)."""
     v, T, mi = L["v"], L["tab"], L["mi"]; ZONAS = [(s, L["zn"][s], f if v(.5) == "0,50" else f.replace(",", ".")) for s, f in FAIXAS]
-    casa = json.loads((Path(__file__).parent / "dados.json").read_text(encoding="utf-8"))["paises"]; P = {p["iso"]: p for p in paises}; assert len(P) == 30
+    casa = json.loads((Path(__file__).parent / "dados.json").read_text(encoding="utf-8"))["paises"]; P = {p["iso"]: p for p in paises}; assert len(P) == 33
     leg, ler = (10, 10, 400, 160), (412, 10, 668, 160)
     tx = lambda t, a, b, z, w=700: f'<text class="cc" text-anchor="middle" x="{a:.1f}" y="{b:.1f}" style="font-size:{z:.1f}px;font-weight:{w}">{t}</text>'
     cel = lambda i, n, m, a, b, s: tx(i, a, b - .17 * s, .235 * s) + tx(n, a, b + .1 * s, .235 * s) + tx(m, a, b + .32 * s, .165 * s, 600)
@@ -58,4 +58,4 @@ def montar(paises, COR, pos, L):
         g += f'<g class="ce" tabindex="0" role="button" data-cel="{i}" data-x="{a:.0f}" data-y="{y:.0f}" aria-label="{html.escape(", ".join(D[i][:5]))}"><rect x="{a-s/2:.1f}" y="{y-s/2:.1f}" width="{s:.1f}" height="{s:.1f}" rx="7" fill="{COR[p["zona_sigla"]]}"/>{cel(i, v(p["n_estrela"]), f"{p["populacao_milhoes"]:.0f} {mi}", a, y, s)}</g>'
     fila = lambda t, cor, L_: f'<div class="fil"><b style="background:{cor}">{t}</b><div>{"".join(f"""<span title="{k} — {T["sd"]}">{k}</span>""" for k in L_)}</div></div>'
     return (f'<div class="celw" id="celw"><div class="cels"><svg class="g" viewBox="0 0 {W} {H}" style="width:{W}px;height:{H}px" role="group" aria-label="{L["tg"]}">{g}</svg><div id="aberto" hidden></div></div></div>'
-            + fila(T["ilhas"], "#3B7F80", ILHAS) + fila(T["micro"], "#22404F", MICRO) + f'<p class="nota">{T["fnota"]}</p>'), D
+            + fila(T["ilhas"], "#3B7F80", ILHAS) + fila(T["micro"], "#22404F", MICRO) + f'<p class="nota">{T["fnota"]}</p><p class="nota">{L["nota"]}</p>'), D

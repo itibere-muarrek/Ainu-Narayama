@@ -1,4 +1,4 @@
-"""src/tendencia.py tem de dar os mesmos números da home do narayama.live (dados.json), nos 30 países."""
+"""src/tendencia.py tem de dar os mesmos números da home do narayama.live (dados.json), nos 33 países."""
 import json
 from pathlib import Path
 
@@ -12,11 +12,11 @@ CASA = json.loads((Path(__file__).parent / "scripts/narayama_live/home/dados.jso
 
 
 def test_igual_a_home():
-    assert len(CASA) == 30
+    assert len(CASA) == 33
     for i, p in CASA.items():
         assert T.ano_inicio(i) == p["inicio"], i
         cd, ca = cortes_por_composicao(COMPOSICAO_PERFIL_POR_PAIS[i])
-        for res, pop, n, col in ((T.projetar_tendencia(i), p["pop"][74:], p["tend"], 1), (T.projetar_volta(i), p["popmeta"], p["meta"], 4)):
+        for res, pop, n, col in ((T.projetar_tendencia(i), np.array(p["pop"][74:]), p["tend"], 1), (T.projetar_volta(i), p["popmeta"], p["meta"], 4)):
             assert np.allclose(res.pop_total[1:] / 1000, pop[1:77], atol=1e-3), i
             s = n_estrela_serie(res)["n_estrela"]
             assert np.allclose(s[1:], n[1:77], atol=1e-3), i
@@ -30,4 +30,4 @@ def test_igual_a_home():
 
 if __name__ == "__main__":
     test_igual_a_home()
-    print("ok: 30 países iguais à home do narayama.live")
+    print("ok: 33 países iguais à home do narayama.live")
