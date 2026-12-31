@@ -1,0 +1,33 @@
+Agente NTA · log de 2026-12-31
+Fontes consultadas: portal NTA (Browse database, só a página de apresentação e a lista de países, sem a grade de anos; NTA Lab, arquivo "NTA master per capita", de 26/12/2026, sem edição posterior, anos conferidos no arquivo), ENTA (registro do DOI no DataCite, v2.0.1), repositório público de C. H. Correa (GitHub, última alteração 06/05/2025), DataCite e Crossref (títulos com "National Transfer Accounts"), Plano Nacional Estratégico de Desenvolvimento da RDC 2024-2028, UNFPA RDC, actualite.cd, Banco Mundial, buscas em fontes nacionais.
+
+varredura dos selecionados concluída em 2026-12-25; reconferida em 2026-12-31, sem ano novo:
+BRA: todas as variáveis 2018. Status: atualizado.
+ITA: todas as variáveis 2023 (ENTA v2.0.1). Status: atualizado.
+JPN: todas as variáveis 2019, conferido no arquivo mestre do NTA Lab; páginas do IPSS com acesso recusado hoje; busca sem publicação posterior ao relatório n. 124 (maio de 2026). Status: atualizado.
+KOR: consumo, renda do trabalho e transferências 2024 (divulgação de 17/09/2026, por busca); poupança total por idade 2000, poupança privada 2012. Status: atualizado.
+CRI: consumo, renda do trabalho e transferências públicas 2018; transferências privadas e poupança 2013. Status: parcial.
+
+Rodízio verificado (10): NGA, EGY, PRY, ZAF, IRN, MAR, CHN, COD, SAU, ETH.
+
+Nova publicação encontrada, sem mudança do ano registrado:
+COD: relatório nacional com método NTA, "Profil pays sur le Dividende Démographique" (RPDD_RDC 2019), do Ministério do Plano, com apoio do UNFPA e do CREFAT; validação em 24/02/2021 e apresentação pública em 05/09/2022. Documento não acessado: ano-base e perfis por idade de consumo e renda do trabalho não confirmados. O PNSD 2024-2028 reproduz a razão de suporte (43 produtores efetivos por 100 consumidores efetivos em 2019) e o primeiro dividendo demográfico. Ano vazio. Status: n/d.
+
+Sem ano novo no registro:
+NGA: 2016. Status: parcial.
+PRY: consumo e renda do trabalho 2016, transferências 2012. Status: parcial.
+ZAF: 2015. Status: parcial.
+IRN: 2016. Status: parcial.
+CHN: 2014. Status: parcial.
+ETH: 2005, só consumo e renda do trabalho. Status: parcial.
+
+Permanências em n/d: EGY, MAR, COD, SAU. No portal, EGY, MAR e COD constam da lista; SAU não consta. EGY: estudo da CAPMAS e UNFPA só em resumo, sem perfis. MAR e SAU: nenhuma NTA nacional encontrada nas buscas.
+
+Países do painel com as quatro variáveis e status atualizado no registro, para decisão do autor (sem mudança em relação a 30/12):
+Com dados por idade em arquivo: USA (2024), DEU (2023), FRA (2023), SWE (2023), POL (2023), AUS (2016), IND (2004).
+Só com gráficos por idade no ano registrado: THA (2021); em arquivo, 2017.
+
+Acessos não concluídos: IPSS, duas páginas (acesso recusado); KDI, página 291829 (conteúdo não disponível); RPDD_RDC, documento não localizado para leitura; zoom-eco.net (sem conteúdo).
+
+Para o próximo dia (data de acesso mais antiga entre parcial e n/d, ordem de referencias.csv): MEX, VNM, IDN, ARG, RUS, CHL, GBR (acesso em 2026-12-30); depois COD, SAU, ETH (acesso em 2026-12-31).
+Perfis em data/raw/ não alterados.
