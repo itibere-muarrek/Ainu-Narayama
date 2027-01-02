@@ -1,4 +1,4 @@
-# Testes F1–F10 do PQDF-N* — execução de 2026-12-29
+# Testes F1–F10 do PQDF-N* — execução de 2027-01-02
 
 > Sensibilidades, especificações e limiares (aprovados em 11/12/2026) definidos no mesmo dia da execução, não pré-registrados: valem como diagnóstico, não como confirmação nem refutação formal. Os testes não executados constam como tal.
 
@@ -69,7 +69,7 @@ Perfis NTA de anos diferentes (de 1997 a 2017) com a população de 2024; n pequ
 
 ## F8 — EIS (parcial)
 
-23 países com EIS. Spearman entre componentes: I_HC/C65 × L 0,12; I_HC/C65 × 1/(1+λ) −0,57; L × 1/(1+λ) −0,02. EIS × N*: 0,58; EIS × crescimento 2024–2049: 0,54. Regimes: Equilíbrio sustentável 15, Tensão moderada 5, Alerta crítico 3. Limiares 0,12 / 0,08 / 0,04 não calibrados para a escala de λ adotada (produtividade industrial relativa); I_HC sem as horas parentais (CHR); NGA sem L.
+23 países com EIS. Spearman entre componentes: I_HC/C65 × L 0,11; I_HC/C65 × 1/(1+λ) −0,57; L × 1/(1+λ) −0,01. EIS × N*: 0,58; EIS × crescimento 2024–2049: 0,53. Regimes: Equilíbrio sustentável 15, Tensão moderada 5, Alerta crítico 3. Limiares 0,12 / 0,08 / 0,04 não calibrados para a escala de λ adotada (produtividade industrial relativa); I_HC sem as horas parentais (CHR); NGA sem L.
 
 ## F10 — elasticidade do gasto por criança em relação à TFR
 

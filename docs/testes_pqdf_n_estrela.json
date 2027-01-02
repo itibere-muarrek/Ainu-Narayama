@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-29",
+  "data": "2027-01-02",
   "ano_referencia": 2024,
   "aviso": "Sensibilidades, especificações e limiares (aprovados em 11/12/2026) definidos no mesmo dia da execução, não pré-registrados: valem como diagnóstico, não como confirmação nem refutação formal. Os testes não executados constam como tal.",
   "F1": {
@@ -372,12 +372,12 @@
     "criterio": "sinais contraditórios persistentes, alta redundância ou ausência de validade discriminante",
     "n_paises_com_EIS": 23,
     "correlacao_de_postos_entre_componentes": {
-      "I_HC/C65 × L": 0.119,
-      "I_HC/C65 × 1/(1+λ)": -0.566,
-      "L × 1/(1+λ)": -0.02
+      "I_HC/C65 × L": 0.107,
+      "I_HC/C65 × 1/(1+λ)": -0.574,
+      "L × 1/(1+λ)": -0.006
     },
-    "eis_vs_n_estrela_spearman": 0.582,
-    "eis_vs_crescimento_2024_2049_spearman": 0.537,
+    "eis_vs_n_estrela_spearman": 0.581,
+    "eis_vs_crescimento_2024_2049_spearman": 0.533,
     "distribuicao_por_regime": {
       "Equilíbrio sustentável": 15,
       "Tensão moderada": 5,
